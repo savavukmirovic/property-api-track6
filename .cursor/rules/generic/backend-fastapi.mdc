@@ -1,6 +1,6 @@
 ---
 description: FastAPI service and Postgres conventions for the API layer
-globs: app/**/*.py, alembic/**/*.py
+globs: app/**/*.py, migrations/**/*.py
 alwaysApply: false
 ---
 
