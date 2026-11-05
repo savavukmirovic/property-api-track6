@@ -1,6 +1,9 @@
 import httpx
+import pytest
 
 from app.clients.socrata import SocrataClient
+from app.errors import AppError
+from app.schemas.errors import ErrorCode
 from tests.conftest import make_settings
 
 
@@ -27,3 +30,29 @@ async def test_socrata_client_omits_app_token_when_not_configured() -> None:
     request = await _captured_request(None)
 
     assert "X-App-Token" not in request.headers
+
+
+async def test_socrata_client_raises_upstream_error_when_the_request_fails() -> None:
+    def fail(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("connection refused", request=request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fail)) as http:
+        client = SocrataClient(http, make_settings(socrata_app_token=None))
+        with pytest.raises(AppError) as raised:
+            await client.get_rows("64uk-42ks", {"$limit": "1"})
+
+    assert raised.value.code is ErrorCode.UPSTREAM_UNAVAILABLE
+    assert isinstance(raised.value.__cause__, httpx.ConnectError)
+
+
+async def test_socrata_client_raises_upstream_error_when_status_is_not_ok() -> None:
+    def fail(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(503, request=request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fail)) as http:
+        client = SocrataClient(http, make_settings(socrata_app_token=None))
+        with pytest.raises(AppError) as raised:
+            await client.get_rows("64uk-42ks", {"$limit": "1"})
+
+    assert raised.value.code is ErrorCode.UPSTREAM_UNAVAILABLE
+    assert isinstance(raised.value.__cause__, httpx.HTTPStatusError)

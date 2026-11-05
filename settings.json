@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Edit(*.py)",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/format-python.sh",
+            "statusMessage": "Formatting..."
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/verify-done.sh",
+            "timeout": 600,
+            "statusMessage": "Verifying the change..."
+          }
+        ]
+      }
+    ],
+
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(terraform apply *)",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/refuse.sh"
+          },
+          {
+            "type": "command",
+            "if": "Bash(terraform destroy *)",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/refuse.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

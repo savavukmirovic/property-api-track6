@@ -1,0 +1,37 @@
+name: Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: "https://github.com/anthropics/claude-code.git"
+          plugins: "code-review@claude-code-plugins"
+          prompt: "/code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
+
+# Setup
+#   Easiest path: run /install-github-app inside Claude Code (needs repo admin).
+#   Manual path: install github.com/apps/claude, grant Contents R/W, Issues R/W and
+#   Pull requests R/W, then add ANTHROPIC_API_KEY as a repository secret.
+#
+# Note
+#   v1 is GA. If you copied a workflow using @beta from an older blog post, it needs
+#   migrating: mode: is gone (auto-detected), direct_prompt: is now prompt:, and
+#   max_turns / model / allowed_tools move into claude_args.
+#
+# Keep it non-blocking
+#   Do not make this a required check. An AI reviewer with a veto is a bottleneck with
+#   no accountability. It exists so the human reviewer starts from a cleaner diff.
