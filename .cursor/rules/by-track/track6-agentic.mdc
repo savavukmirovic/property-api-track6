@@ -1,0 +1,33 @@
+---
+description: CrewAI, Ollama and retrieval conventions
+globs: agents/**/*.py, pipelines/corpus/**/*.py
+alwaysApply: false
+---
+
+## Local only
+- Every model call goes to our Ollama endpoint.
+- Setting `llm=` is not sufficient. Memory and knowledge embedders default to a cloud
+  provider and must be overridden explicitly.
+- Never enable `Crew(tracing=True)` — it sends full prompts and responses to a hosted
+  service. Use the self-hosted tracer.
+
+## Architecture
+- Deterministic work goes in a Flow or plain Python. Agents make judgements, not
+  plumbing.
+- Never OCR inside an agent's tool loop. OCR is a batch step and its output is
+  persisted.
+- Retrieval tools return text **plus** section and page. A tool returning bare text makes
+  citation impossible downstream.
+
+## Output
+- Every claim carries section, page and source. A finding without a citation is dropped,
+  not shown.
+- Always null-check `result.pydantic` — structured output can silently fall back to raw
+  text on local models.
+- Guardrails exact-match every cited section against the corpus before a finding is
+  returned. This turns "is it hallucinating?" into a string comparison.
+
+## Versions
+- CrewAI is pinned. It ships several releases a week; do not upgrade mid-project.
+
+Reference: @agents/flows/due_diligence.py

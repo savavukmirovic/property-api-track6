@@ -1,0 +1,31 @@
+---
+description: Infrastructure, CI and deployment conventions
+globs: infra/**, docker/**, .github/workflows/*.yml
+alwaysApply: false
+---
+
+## Hard boundary
+- You may write config and run `fmt`, `validate`, `plan`, `diff` and `build`.
+- You may NEVER run `apply`, `destroy`, `import`, `state rm`, `state mv`,
+  `kubectl delete` or `helm upgrade`.
+- The plan output is the deliverable. A human applies it.
+- Never run against a context you did not create in this session. Ask which environment.
+
+## Secrets
+- No secret value in code, config, workflow files, commit messages or chat. Reference by
+  name only. If a task appears to require a real credential, stop and ask.
+
+## CI
+- Third-party actions pinned to a full commit SHA.
+- Least-privilege `permissions:` declared per job.
+- Tests, lint and types are required checks. **The AI review is never a required check.**
+- One human approval is always required.
+
+## This project
+- Postgres runs the pgvector image. Track 6 needs the extension and retrofitting it is
+  painful.
+- Alert on each source's own as-of date, not on whether the ingestion job ran. Those are
+  different, and only one of them tells a user the truth.
+
+This file reduces accidents. It is NOT a security boundary — credentials and IAM are.
+Behave as though it were enforced anyway.

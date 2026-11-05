@@ -1,0 +1,45 @@
+# Property API
+
+Track 1 of the NYC Property Due Diligence Copilot: FastAPI, Pydantic v2, httpx, Postgres + PostGIS. See [track1-plan.md](track1-plan.md) for the build plan.
+
+## Quickstart
+
+Requires Docker and [uv](https://docs.astral.sh/uv/).
+
+```sh
+cp .env.example .env      # set POSTGRES_PASSWORD; SOCRATA_APP_TOKEN is optional
+docker compose up --build # db -> migrate (alembic upgrade head) -> api
+curl localhost:8000/ready # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
+```
+
+API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
+
+## Local development
+
+```sh
+uv sync                   # creates .venv with Python 3.13
+uv run pre-commit install
+make test                 # needs the compose db running (uses property_api_test)
+make lint
+```
+
+Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.data` checks against the dev database; they need real ingested data, so they are excluded from `make test` and CI.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `app/routers/` | HTTP layer: parse input, declare `response_model` |
+| `app/services/` | Business logic; raises `AppError(code, message)` |
+| `app/repositories/` | The only layer that runs SQL |
+| `app/clients/` | Socrata and GeoSearch clients on the shared `httpx.AsyncClient` |
+| `migrations/` | Alembic revisions (never edit one once committed) |
+| `pipelines/` | Ingestion jobs (Step 2 onwards); open their own httpx client |
+
+## Repository settings (manual)
+
+Configure branch protection on `main`:
+
+- Required checks: `checks`, `test` and `docker`
+- One human approval
+- The AI review is never a required check

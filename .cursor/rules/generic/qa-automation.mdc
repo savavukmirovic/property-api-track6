@@ -1,0 +1,36 @@
+---
+description: Test authoring standards for pytest and Playwright
+globs: tests/**/*.py, e2e/**/*.spec.ts
+alwaysApply: false
+---
+
+# Test conventions
+
+## What a test is for
+- Assert observable behaviour and contracts. Do not assert internal call order, private
+  attributes, or the number of times a helper was invoked.
+- A test name states the behaviour under test:
+  `test_rejects_order_when_stock_is_zero`, not `test_order_2`.
+- One reason to fail per test. If a test can fail for three reasons, it is three tests.
+- A test must fail if the behaviour it describes is broken. Before you finish, break the
+  implementation on purpose and confirm the test goes red.
+
+## Banned outright
+- `sleep()` in any form. Wait on a condition, not on the clock.
+- Selectors by CSS class, tag structure or `nth-child`. Use `getByRole` and `getByLabel`.
+- Mocking the thing under test.
+- Tests that depend on execution order, or on data left behind by another test.
+- Editing an existing assertion to make a failing test pass. If an existing test fails,
+  that is a finding to report, not an obstacle to remove.
+
+## Data
+- Build inputs with the factories in `tests/factories`. Do not hand-write fixture dicts.
+- Any randomness uses a fixed seed so a failure reproduces.
+- Each test creates what it needs and cleans up after itself.
+
+## Coverage
+- New behaviour ships with a test. Bug fixes ship with a test that fails without the fix.
+- Do not write tests for third-party library behaviour or for generated code.
+- Do not chase a coverage percentage by testing getters.
+
+Reference: @tests/api/test_orders.py

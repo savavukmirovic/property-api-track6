@@ -1,0 +1,39 @@
+---
+description: Terraform, Kubernetes and CI conventions for the platform
+globs: infra/**/*.tf, infra/**/*.yaml, .github/workflows/*.yml
+alwaysApply: false
+---
+
+# Infrastructure conventions
+
+## Hard boundary — read this first
+- You may write and modify Terraform. You may run `fmt`, `validate` and `plan`.
+- You may NEVER run `apply`, `destroy`, `import`, `state rm`, `state mv`, or any other
+  state-mutating command. Produce the plan and show it to me.
+- You may never run a command against a cluster, account or workspace context you did
+  not create in this session. Ask which context to use.
+- The same applies to `kubectl delete`, `kubectl apply`, and any Helm command that
+  installs or upgrades.
+
+This is guidance, not a security boundary. Real enforcement is credentials and IAM.
+Behave as though it were enforced anyway.
+
+## Secrets
+- No secret values in code, tfvars, workflow files, commit messages, or chat.
+- Reference secrets by name from the secret store. If a task appears to require a real
+  credential, stop and ask.
+
+## Conventions
+- Resources are created through the modules in `infra/modules/`. Do not inline provider
+  resources in an environment directory.
+- Every resource carries `owner`, `service` and `env` tags. Untagged resources fail the
+  policy check.
+- Everything is defined per-environment under `infra/envs/`. No manual console changes,
+  ever — if something exists that is not in code, that is a defect to report.
+
+## CI
+- Third-party actions are pinned to a full commit SHA, never a tag.
+- Workflows declare least-privilege `permissions:` explicitly at the job level.
+- No workflow has write access to production without a manual approval gate.
+
+Reference stack: @infra/envs/staging/

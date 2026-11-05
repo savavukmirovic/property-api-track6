@@ -1,0 +1,39 @@
+---
+description: Ingestion pipeline and warehouse model conventions
+globs: pipelines/**/*.py, models/**/*.sql, dbt/**
+alwaysApply: false
+---
+
+# Data engineering conventions
+
+## Non-negotiable
+- Every pipeline step is idempotent. Re-running the same window must produce the same
+  result, not duplicates.
+- Loads are merge/upsert on an explicitly stated business key. Never a blind append.
+- Late-arriving data is expected. State the watermark and the reprocessing window
+  explicitly in the code, not in a comment.
+- A partial failure must leave the target in a consistent state. Stage, then swap.
+
+## Types and time
+- All timestamps are timezone-aware UTC. Convert to local time at the presentation
+  layer only, never in storage.
+- Money is DECIMAL with an explicit scale. Never FLOAT.
+- Identifiers are strings unless there is a reason. Leading zeros are real.
+- snake_case for every column, table and model name.
+
+## Tests come with the model
+- Every new model ships with `not_null` and `unique` tests on its key.
+- Plus at least one business assertion — a row count range, a sum that must reconcile,
+  or a referential check against the source.
+- A model with no test is not done.
+
+## Environments
+- Never connect to production. If a task appears to need production data, stop and ask
+  which environment to use.
+- Sample data for local work comes from `scripts/seed_*.py`, which is deterministic.
+
+## Documentation
+- Every model has a one-line description of what a row represents. Not what the query
+  does — what a row *is*.
+
+Data contract: @docs/data-contracts/orders.md

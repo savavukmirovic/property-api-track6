@@ -1,0 +1,38 @@
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+import httpx
+from fastapi import FastAPI
+
+from app.db import create_engine, create_sessionmaker
+from app.errors import register_error_handlers
+from app.logging import configure_logging
+from app.routers import health
+from app.settings import Settings, get_settings
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    configure_logging(settings.log_level)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        if settings.socrata_app_token is None:
+            logger.warning("socrata_app_token_missing: Socrata requests will be throttled")
+        engine = create_engine(settings)
+        app.state.settings = settings
+        app.state.sessionmaker = create_sessionmaker(engine)
+        async with httpx.AsyncClient(timeout=settings.http_timeout_seconds) as http_client:
+            app.state.http_client = http_client
+            try:
+                yield
+            finally:
+                await engine.dispose()
+
+    app = FastAPI(title="Property API", version="0.1.0", lifespan=lifespan)
+    register_error_handlers(app)
+    app.include_router(health.router)
+    return app

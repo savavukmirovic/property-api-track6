@@ -1,0 +1,27 @@
+---
+description: Test authoring standards for the copilot
+globs: tests/**/*.py, e2e/**/*.spec.ts
+alwaysApply: false
+---
+
+## What a test is
+- Assert observable behaviour, never implementation.
+- Before you finish, break the behaviour on purpose and confirm the test goes red. A
+  test that passes either way is not a test.
+- One reason to fail per test.
+
+## Banned
+- `sleep()` of any kind. Wait on a condition.
+- CSS class or nth-child selectors. Use `getByRole` and `getByLabel`.
+- Mocking the thing under test.
+- **Editing an existing assertion to make a build green.** That is a finding to report,
+  not an obstacle to remove.
+
+## This project specifically
+- No test calls NYC Open Data live. Use recorded fixtures captured from the real API —
+  hand-written fixtures are more complete than reality and hide the bugs that matter.
+- An empty result from a lot query is a suspected bug. Assert non-empty against the
+  canary building.
+- Test `failed` separately from `empty`. They must not render the same way.
+
+Reference: @tests/data_quality/test_canary.py

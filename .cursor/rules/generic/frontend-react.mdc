@@ -1,0 +1,41 @@
+---
+description: React and TypeScript component conventions for the web client
+globs: src/**/*.tsx, src/**/*.ts
+alwaysApply: false
+---
+
+# Frontend conventions
+
+## Components
+- Named exports only. No default exports.
+- Keep components under 200 lines. When one grows past that, extract subcomponents into
+  the same directory rather than a shared folder.
+- Compose with children or render props. Do not prop-drill through more than two layers.
+- No `any`. If a type is genuinely unknown, use `unknown` and narrow it.
+
+## State
+- Server state is TanStack Query. Do not copy fetched data into `useState` or a global
+  store — that is how stale data bugs start.
+- Forms use react-hook-form with a zod resolver. The zod schema is the single source of
+  validation truth and is shared with the API contract where possible.
+- Local UI state stays local. Reach for a store only when three or more unrelated
+  components genuinely need the same value.
+
+## Every data view handles three states
+- **Loading** — a skeleton matching the eventual layout, not a centred spinner.
+- **Empty** — an explanation and an action, not a blank panel.
+- **Error** — what failed and a retry, not a thrown boundary.
+
+No exceptions. A view that only handles the happy path is not finished.
+
+## Accessibility
+- Interactive elements are real `<button>` and `<a>` elements. Never a clickable div.
+- Every input has an associated label. Every image has meaningful alt text, or `alt=""`
+  if it is decorative.
+- Anything reachable by mouse is reachable by keyboard, and focus is visible.
+
+## Styling
+- Use the existing design tokens. Do not introduce new colour or spacing values.
+- No inline style objects except for genuinely dynamic values.
+
+Follow the patterns in @src/features/orders/

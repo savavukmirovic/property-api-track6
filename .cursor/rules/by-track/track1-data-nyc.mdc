@@ -1,0 +1,35 @@
+---
+description: NYC open-data ingestion and warehouse rules
+globs: pipelines/**/*.py, app/repositories/**/*.py
+alwaysApply: false
+---
+
+## Ingestion
+- Every job is idempotent. Upsert on the stated business key, never blind append.
+- Always paginate with an explicit `$order=:id`. Without it, paging silently drops and
+  repeats rows.
+- Socrata omits null fields entirely. Use `.get()`, never `[]`.
+- Jobs default to `--dry-run` and take a `--limit`. Never process a whole dataset
+  without an explicit flag.
+
+## Identity
+- All BBL handling goes through `normalise_bbl()`. Never format a BBL inline.
+- Padding differs by agency: ACRIS and HPD unpadded, DOB and ECB padded to five.
+- **An empty result from a lot query is a suspected bug, not a finding.** Assert
+  non-empty against a known dirty building before believing it.
+- Resolve a BBL to a set of BINs. Filter placeholder BINs and block/lot 99999.
+
+## ACRIS
+- Never hardcode party roles. Resolve `party_type` through the document control codes —
+  `1` is the grantor on a deed and the borrower on a mortgage.
+- Filter to conveyances by `class_code_description`, not by the presence of an amount.
+- Deduplicate by `document_id` before summing; one deed can cover many lots.
+
+## Types and time
+- Timestamps are timezone-aware UTC. Money is DECIMAL, never FLOAT.
+- Source date columns are text and often malformed. Bound to [1900, today+1y] on ingest.
+
+## Environments
+- Never connect to production. Ask which environment to use.
+
+Reference: @pipelines/ingest_pluto.py

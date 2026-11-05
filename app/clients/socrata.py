@@ -1,0 +1,29 @@
+from typing import Any
+
+import httpx
+
+from app.settings import Settings
+
+
+class SocrataClient:
+    """NYC Open Data (Socrata SODA) client on the app's shared AsyncClient."""
+
+    def __init__(self, http: httpx.AsyncClient, settings: Settings) -> None:
+        self._http = http
+        self._base_url = str(settings.socrata_base_url).rstrip("/")
+        self._token = settings.socrata_app_token
+
+    def _headers(self) -> dict[str, str]:
+        if self._token is None:
+            return {}
+        return {"X-App-Token": self._token.get_secret_value()}
+
+    async def get_rows(self, dataset_id: str, params: dict[str, str]) -> list[dict[str, Any]]:
+        response = await self._http.get(
+            f"{self._base_url}/resource/{dataset_id}.json",
+            params=params,
+            headers=self._headers(),
+        )
+        response.raise_for_status()
+        rows: list[dict[str, Any]] = response.json()
+        return rows

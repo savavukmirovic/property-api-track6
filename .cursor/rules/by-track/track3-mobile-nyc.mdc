@@ -1,0 +1,26 @@
+---
+description: React Native conventions for the copilot app
+globs: apps/mobile/**/*.tsx, apps/mobile/**/*.ts
+alwaysApply: false
+---
+
+## Boundaries
+- The app calls the BFF and nothing else. Never the Python API, never Socrata, never
+  GeoSearch from the device.
+- Types come from `packages/shared`. Never redefine an interface that exists there.
+
+## Security
+- Auth tokens go in secure device storage. Never AsyncStorage, never plain state that
+  survives a reload.
+
+## Offline is the normal case
+- Every screen handles being offline explicitly and says so.
+- **Two ages must be distinguishable:** how old the source data is, and how old our copy
+  of it is. A stale copy of already-lagging data is two problems, not one.
+- The four panel states from the web app apply here too.
+
+## While this stack is new to us
+- Any platform API not already used in this repo gets a comment naming the doc page it
+  came from. Delete these once the team is fluent.
+
+Open questions that are not yet rules: @docs/mobile-questions.md

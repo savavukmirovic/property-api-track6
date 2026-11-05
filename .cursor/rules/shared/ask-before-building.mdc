@@ -1,0 +1,19 @@
+---
+description: How to approach a non-trivial task before writing code
+alwaysApply: false
+---
+
+# Before you build
+
+For anything larger than a single obvious edit:
+
+1. List the assumptions you would have to make to complete this task.
+2. Ask me about any assumption that changes the design, the data model, or a public
+   contract. Ask about all of them at once rather than one at a time.
+3. If the request is ambiguous, ask. Do not pick the most likely reading and proceed.
+4. State what "done" means and how you intend to prove it, before you start.
+
+Asking a good question is a better outcome than a confident wrong implementation.
+
+When I give you a plan or a spec, implement what it says. If you believe something in
+it is wrong, say so and wait — do not silently improve it.

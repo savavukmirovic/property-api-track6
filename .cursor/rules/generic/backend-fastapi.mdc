@@ -1,0 +1,46 @@
+---
+description: FastAPI service and Postgres conventions for the API layer
+globs: app/**/*.py, alembic/**/*.py
+alwaysApply: false
+---
+
+# Backend conventions
+
+## Layering
+- Routers parse and validate input. Services hold business logic. Repositories are the
+  only layer that touches SQL or the ORM session.
+- A router never imports a repository directly.
+- Services never construct HTTP responses or raise HTTPException.
+
+## Contracts
+- Every endpoint declares an explicit Pydantic v2 `response_model`. Never return a
+  bare dict.
+- Request models validate at the boundary. Internal functions may assume valid input.
+- Errors raise `AppError(code, message)`. The global handler maps it to a response.
+  Never raise a bare string, and never return a 200 with an error body.
+- Any change to a request or response shape is a breaking change. Say so explicitly in
+  your summary, and ask before making one.
+
+## Async
+- No blocking I/O inside an `async def`. Use asyncpg and httpx, not psycopg2 and
+  requests.
+- Work that can exceed one second goes to the task queue, not the request path.
+
+## Database
+- Queries live in repositories. No raw SQL in routers or services.
+- Every query that can return more than one row is paginated.
+- N+1 queries are a defect, not a style issue. Use explicit joins or selectinload.
+
+## Migrations
+- Schema changes are Alembic revisions. Never raw DDL.
+- Never alter a column in place. Add the new column, backfill, then drop the old one in
+  a separate revision.
+- Every revision has a working `downgrade()`.
+- Never run a migration against a database you did not create in this session. Show me
+  the revision and let me apply it.
+
+## Tests
+- Every new endpoint gets a happy-path test and at least one failure-path test.
+- Tests use the factories in `tests/factories`, not hand-written literals.
+
+Reference implementation: @app/routers/orders.py

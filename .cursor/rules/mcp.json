@@ -1,0 +1,28 @@
+{
+  "_comment": "Project-scoped MCP servers. Committed to the repo and shared with the team. Personal servers belong in ~/.cursor/mcp.json instead. Never paste a credential here - interpolate it with ${env:NAME}.",
+
+  "mcpServers": {
+    "postgres": {
+      "command": "uvx",
+      "args": ["postgres-mcp", "--access-mode=restricted"],
+      "env": {
+        "DATABASE_URI": "${env:LOCAL_DATABASE_URI}"
+      }
+    },
+
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--headless", "--isolated"]
+    },
+
+    "aws": {
+      "command": "uvx",
+      "args": ["awslabs.aws-api-mcp-server@latest"],
+      "env": {
+        "AWS_REGION": "${env:AWS_REGION}",
+        "AWS_API_MCP_PROFILE_NAME": "readonly-dev",
+        "AWS_API_MCP_WORKING_DIR": "${workspaceFolder}/tmp"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+services:
+  migrate:
+    volumes:
+      - ./migrations:/app/migrations:ro
+      - ./app:/app/app:ro
+
+  api:
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      LOG_LEVEL: DEBUG
+    volumes:
+      - ./app:/app/app:ro
+      - ./migrations:/app/migrations:ro
+      - ./pipelines:/app/pipelines:ro
