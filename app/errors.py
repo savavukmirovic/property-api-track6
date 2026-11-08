@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.schemas.errors import ErrorCode, ErrorDetail, ErrorResponse
@@ -36,5 +37,16 @@ async def _handle_app_error(_: Request, exc: Exception) -> JSONResponse:
     return JSONResponse(status_code=status, content=body.model_dump(mode="json"))
 
 
+async def _handle_validation_error(_: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, RequestValidationError)  # noqa: S101
+    logger.info("validation_failed", extra={"code": ErrorCode.VALIDATION_FAILED.value})
+    fields = ", ".join(sorted({".".join(str(p) for p in e["loc"]) for e in exc.errors()}))
+    body = ErrorResponse(
+        error=ErrorDetail(code=ErrorCode.VALIDATION_FAILED, message=f"Invalid request: {fields}")
+    )
+    return JSONResponse(status_code=422, content=body.model_dump(mode="json"))
+
+
 def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(AppError, _handle_app_error)
+    app.add_exception_handler(RequestValidationError, _handle_validation_error)
