@@ -26,7 +26,7 @@ Define Pydantic models for `PropertyProfile` and the search result. Build `GET /
 ```
 GET /properties/{bbl} -> PropertyProfile {
   bbl, bin_list[], address, borough,
-  zoning{district, overlay, far_built, far_max},
+  zoning{district, overlay, far_built, far_max}
   ownership{source, name, as_of},
   sales[], permits[], violations{dob[], ecb[], hpd[]},
   risk{score, band, drivers[]},

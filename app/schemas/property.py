@@ -1,0 +1,277 @@
+from datetime import date
+from decimal import Decimal
+from enum import StrEnum
+from typing import Annotated, Literal, Self
+
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+
+Bbl = Annotated[str, StringConstraints(pattern=r"^[1-5][0-9]{9}$")]
+Bin = Annotated[str, StringConstraints(pattern=r"^[1-5][0-9]{6}$")]
+
+BIN_DESCRIPTION = (
+    "Building ID, 7 digits, first digit is the borough. "
+    "Placeholder BINs (1000000 ... 5000000) are never returned."
+)
+
+
+class Borough(StrEnum):
+    MANHATTAN = "manhattan"
+    BRONX = "bronx"
+    BROOKLYN = "brooklyn"
+    QUEENS = "queens"
+    STATEN_ISLAND = "staten_island"
+
+
+_BOROUGH_BY_DIGIT = {
+    "1": Borough.MANHATTAN,
+    "2": Borough.BRONX,
+    "3": Borough.BROOKLYN,
+    "4": Borough.QUEENS,
+    "5": Borough.STATEN_ISLAND,
+}
+
+
+class Dataset(StrEnum):
+    PLUTO = "pluto"
+    BUILDING_FOOTPRINTS = "building_footprints"
+    ACRIS_LEGALS = "acris_legals"
+    ACRIS_MASTER = "acris_master"
+    ACRIS_PARTIES = "acris_parties"
+    ACRIS_CODES = "acris_codes"
+    DOB_VIOLATIONS = "dob_violations"
+    ECB_VIOLATIONS = "ecb_violations"
+    HPD_VIOLATIONS = "hpd_violations"
+    DOB_PERMITS_BIS = "dob_permits_bis"
+    DOB_PERMITS_NOW = "dob_permits_now"
+
+
+class SourceStatus(StrEnum):
+    OK = "ok"
+    UNAVAILABLE = "unavailable"
+    NOT_COVERED = "not_covered"
+
+
+class RiskBand(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+
+class ViolationStatus(StrEnum):
+    OPEN = "open"
+    CLOSED = "closed"
+
+
+class PermitSource(StrEnum):
+    BIS = "bis"
+    DOB_NOW = "dob_now"
+
+
+class Zoning(BaseModel):
+    district: str | None = Field(
+        description="Base zoning district (PLUTO zonedist1). May be a non-district value "
+        "such as PARK.",
+        examples=["R10A"],
+    )
+    overlay: str | None = Field(
+        description="Commercial overlay on a residential district (PLUTO overlay1). "
+        "Null when the lot has no overlay.",
+        examples=["C1-5"],
+    )
+    far_built: float | None = Field(
+        ge=0,
+        description="Floor area ratio actually built (PLUTO builtfar).",
+        examples=[8.92],
+    )
+    far_max: float | None = Field(
+        ge=0,
+        description="Maximum floor area ratio zoning allows. Derived from PLUTO's "
+        "residential, commercial and community facility FAR columns, not read directly.",
+        examples=[10.0],
+    )
+
+
+class Ownership(BaseModel):
+    source: Dataset = Field(
+        description="Dataset the owner name came from: PLUTO ownername, or the grantee "
+        "of the latest ACRIS conveyance.",
+        examples=["acris_parties"],
+    )
+    name: str = Field(description="Owner of record.", examples=["NEW IG 79TH LLC"])
+    as_of: date = Field(
+        description="Date this ownership fact is valid from: the deed date (ACRIS) or "
+        "the dataset version (PLUTO).",
+        examples=["2024-04-10"],
+    )
+
+
+class Party(BaseModel):
+    name: str = Field(description="Party name as recorded in ACRIS.", examples=["OLD OWNER LLC"])
+
+
+class Sale(BaseModel):
+    document_id: str = Field(
+        description="ACRIS document ID. One deed can cover many lots.",
+        examples=["2024041500123001"],
+    )
+    doc_type: str = Field(
+        description="ACRIS document type, resolved through the ACRIS Codes table.",
+        examples=["DEED"],
+    )
+    class_code_description: str = Field(
+        description="ACRIS document class. Only conveyances are returned as sales.",
+        examples=["DEEDS AND OTHER CONVEYANCES"],
+    )
+    document_date: date | None = Field(
+        description="Document date. Null when the source date is malformed or outside "
+        "1900 to one year from today.",
+        examples=["2024-04-10"],
+    )
+    amount: Decimal | None = Field(
+        description="Consideration paid, serialised as a decimal string. 0 is a real value "
+        "(nominal transfer); null means the source omitted it.",
+        examples=["18500000.00"],
+    )
+    percent_trans: float | None = Field(
+        ge=0,
+        le=100,
+        description="Percentage of the property transferred.",
+        examples=[100],
+    )
+    grantors: list[Party] = Field(description="Sellers. May be empty.")
+    grantees: list[Party] = Field(description="Buyers. May be empty.")
+
+
+class Permit(BaseModel):
+    source: PermitSource = Field(description="Permit system the record came from.")
+    permit_id: str = Field(description="Permit or job number in the source system.")
+    bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=["1048300"])
+    work_type: str | None = Field(
+        description="Work type as written by the source.", examples=["ALTERATION"]
+    )
+    status: str | None = Field(
+        description="Permit status as written by the source. BIS and DOB NOW use "
+        "different vocabularies."
+    )
+    issued_date: date | None = Field(description="Date the permit was issued.")
+    description: str | None = Field(description="Job description from the source.")
+
+
+class ViolationBase(BaseModel):
+    violation_id: str = Field(description="Violation number in the source system.")
+    bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=["1048300"])
+    issued_date: date | None = Field(description="Date the violation was issued.")
+    status: ViolationStatus | None = Field(
+        description="Normalised open/closed status. Null when the source cannot tell."
+    )
+    description: str | None = Field(description="Violation description from the source.")
+
+
+class DobViolation(ViolationBase):
+    violation_type: str | None = Field(description="DOB violation type as written by DOB.")
+
+
+class EcbViolation(ViolationBase):
+    penalty_imposed: Decimal | None = Field(
+        description="Penalty imposed, serialised as a decimal string.", examples=["2500.00"]
+    )
+    balance_due: Decimal | None = Field(
+        description="Unpaid penalty balance, serialised as a decimal string.",
+        examples=["0.00"],
+    )
+
+
+class HpdViolation(ViolationBase):
+    violation_class: Literal["A", "B", "C", "I"] | None = Field(
+        description="HPD hazard class: A non-hazardous, B hazardous, C immediately "
+        "hazardous, I information order."
+    )
+
+
+class Violations(BaseModel):
+    dob: list[DobViolation] | None = Field(
+        description="DOB violations. Null when the source is unavailable; empty when none "
+        "were found."
+    )
+    ecb: list[EcbViolation] | None = Field(
+        description="ECB violations. Null when the source is unavailable; empty when none "
+        "were found."
+    )
+    hpd: list[HpdViolation] | None = Field(
+        description="HPD violations. Null when the source is unavailable; empty when none "
+        "were found."
+    )
+
+
+class RiskDriver(BaseModel):
+    label: str = Field(
+        description="What this driver is.", examples=["3 open HPD class C violations"]
+    )
+    evidence: str = Field(description="Record IDs or counts behind the label.")
+    source: Dataset = Field(description="Dataset the evidence came from.")
+    contribution: int = Field(description="Points this driver adds to the score.")
+
+
+class Risk(BaseModel):
+    score: int = Field(ge=0, le=100, description="Risk score from 0 (lowest) to 100.")
+    band: RiskBand
+    drivers: list[RiskDriver] = Field(
+        min_length=1, description="Why the score is what it is. Never empty."
+    )
+
+
+class SourceInfo(BaseModel):
+    dataset: Dataset
+    as_of: date | None = Field(
+        description="The source's own freshness date, taken from rowsUpdatedAt. Null when "
+        "the source is unavailable and that timestamp could not be read.",
+        examples=["2026-11-03"],
+    )
+    status: SourceStatus = Field(
+        description="ok: data loaded. unavailable: the source failed, so its section is "
+        "null. not_covered: the source has no data for this lot by design (for example "
+        "ACRIS and Staten Island), so its section is null."
+    )
+
+
+class PropertyProfile(BaseModel):
+    bbl: Bbl = Field(
+        description="Tax lot ID: borough (1 digit) + block (5 digits) + lot (4 digits). "
+        "Lots 7501+ are condo billing lots; 1001-6999 are condo unit lots.",
+        examples=["1015590019"],
+    )
+    bin_list: list[Bin] = Field(
+        description="Buildings on this lot, as 7-digit BINs. Empty for a vacant lot; several "
+        "for a multi-building lot. Placeholder BINs are never returned.",
+        examples=[["1048300"]],
+    )
+    address: str | None = Field(
+        description="PLUTO primary address, for display. Null when PLUTO has none.",
+        examples=["1 EAST 79 STREET"],
+    )
+    borough: Borough = Field(description="Borough, always consistent with the first BBL digit.")
+    zoning: Zoning | None = Field(description="Null when PLUTO has no row for this lot.")
+    ownership: Ownership | None = Field(description="Null when no owner is known.")
+    sales: list[Sale] | None = Field(
+        description="ACRIS conveyances, newest first. Null when ACRIS is unavailable or "
+        "does not cover the lot (see sources[].status); empty when none were found."
+    )
+    permits: list[Permit] | None = Field(
+        description="DOB permits, newest first. Null when the source is unavailable; "
+        "empty when none were found."
+    )
+    violations: Violations
+    risk: Risk | None = Field(description="Null when the score cannot be computed.")
+    sources: list[SourceInfo] = Field(
+        description="Freshness and status of every dataset behind this profile."
+    )
+
+    @model_validator(mode="after")
+    def check_borough_matches_bbl(self) -> Self:
+        expected = _BOROUGH_BY_DIGIT[self.bbl[0]]
+        if self.borough is not expected:
+            raise ValueError(
+                f"borough {self.borough.value!r} does not match BBL {self.bbl} "
+                f"(expected {expected.value!r})"
+            )
+        return self
