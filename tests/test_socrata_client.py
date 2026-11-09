@@ -56,3 +56,15 @@ async def test_socrata_client_raises_upstream_error_when_status_is_not_ok() -> N
 
     assert raised.value.code is ErrorCode.UPSTREAM_UNAVAILABLE
     assert isinstance(raised.value.__cause__, httpx.HTTPStatusError)
+
+
+async def test_socrata_client_fetches_view_metadata() -> None:
+    def respond(request: httpx.Request) -> httpx.Response:
+        assert request.url.path.endswith("/api/views/64uk-42ks.json")
+        return httpx.Response(200, json={"rowsUpdatedAt": 1700000000000})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        client = SocrataClient(http, make_settings(socrata_app_token="t"))
+        meta = await client.get_view_metadata("64uk-42ks")
+
+    assert meta["rowsUpdatedAt"] == 1700000000000

@@ -75,31 +75,31 @@ Build the BBL↔BIN crosswalk from Building Footprints (`5zhs-2jue`).
 
 ---
 
-## Step 4 — Violations ingestion & joins (Module 2)
+## Step 4 — Violations fetch & joins (Module 2)
 
-Ingest DOB, ECB and HPD violations idempotently and join them to a property.
+On `GET /properties/{bbl}`, fetch DOB (BIS + DOB NOW Safety), ECB and HPD violations from Socrata when the per-dataset TTL has expired; upsert into `dob_violations`, `ecb_violations`, `hpd_violations` and replace the cached set for that lot. Query by padded block/lot **or** any BIN in `bin_list`, dedupe on the record key. Capture `source_as_of` on `bbl_fetches` at fetch time (not live `dataset_freshness`).
 
 **Acceptance criteria**
 - [ ] The canary (known dirty) building returns violations from all three sources
 - [ ] A test asserts a **non-empty** result, and it fails if the padding style is swapped
-- [ ] Re-running the ingestion does not duplicate rows
+- [ ] Re-fetching the same BBL does not duplicate rows (replace-the-set)
 
 ---
 
-## Step 5 — Permits ingestion
+## Step 5 — Permits fetch
 
-Ingest legacy BIS permits and DOB NOW permits into one combined table, with a column recording which source each row came from.
+Per-BBL fetch (same TTL/cache pattern as Step 4) into one combined `dob_permits` table with a `source` column (`bis` | `dob_now`).
 
 **Acceptance criteria**
 - [ ] Recent permits appear for active buildings (nothing looks as if it stopped in 2019)
 - [ ] Date columns are parsed and bounded to [1900, today + 1 year] on ingest
-- [ ] Ingestion is idempotent
+- [ ] Re-fetch is idempotent (replace-the-set)
 
 ---
 
 ## Step 6 — ACRIS ownership & sale history (Module 3)
 
-Chain the four datasets:
+Per-BBL fetch (skipped for condo billing lots — report `not_covered`, not an empty list). Chain the four datasets:
 
 1. Legals `8h5j-fqxa`: unpadded borough/block/lot → `document_id` list
 2. Master `bnx9-e6tj`: `document_id` → doc_type, document_date, document_amt
@@ -121,7 +121,7 @@ Replace the stub with real data in `app/routers/property.py`. SQL lives in repos
 
 **Acceptance criteria**
 - [ ] The canary building returns a full, real profile
-- [ ] `sources[]` shows each dataset's actual as-of date (permits ~3 days, ACRIS ~4 weeks, PLUTO ~3 months, tax liens >1 year)
+- [ ] `sources[]` shows each dataset's **payload** as-of date — from `bbl_fetches.source_as_of` / `ingest_runs.source_as_of` (captured at load time), never live Socrata `rowsUpdatedAt` alone; ACRIS prefers `good_through_date` when present
 - [ ] `/search` returns the BBL and BIN for an address
 - [ ] The contract shape has not changed since Step 1
 
@@ -140,10 +140,11 @@ Return `risk{score, band, drivers[]}`, where every driver names its evidence and
 
 ## Step 9 — Hardening (extension)
 
-Add per-source cache TTLs (permits daily, PLUTO twice a year) and tighten the OpenAPI schema with examples, enums and no bare types.
+Per-source cache TTLs live in `app/datasets/registry.py` (permits/violations ~7 days, PLUTO ~6 months). `dataset_freshness` monitors staleness (source ahead of our copy) but does not set `sources[].as_of`. Tighten the OpenAPI schema with examples, enums and no bare types.
 
 **Acceptance criteria**
-- [ ] Caching respects each source's refresh rate
+- [ ] TTL refetch respects each source's configured cache window; stale cache + failed refetch → section `unavailable`
+- [ ] First fetch for a BBL may block the request (synchronous parallel Socrata calls) — documented exception to the >1s task-queue rule
 - [ ] The generated TypeScript has no `any` or loose types
 
 ---
@@ -160,7 +161,7 @@ Write `.cursor/rules/data-nyc.mdc`, scoped to `pipelines/**/*.py` and `app/repos
 
 ## Step 11 — Handover to Track 2
 
-Hand over the running API, the OpenAPI URL and a one-page note on what is deliberately missing (for example, incomplete condo sale history or a year-stale tax lien dataset).
+Hand over the running API, the OpenAPI URL and a one-page note on what is deliberately missing (for example, **condo sale history** — billing lots report ACRIS as `not_covered`; unit-lot mapping not implemented — or a year-stale tax lien dataset).
 
 **Acceptance criteria: definition of done**
 - [ ] The stack comes up from a clean clone (`docker compose up`, then the API answers)

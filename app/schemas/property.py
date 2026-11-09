@@ -223,8 +223,10 @@ class Risk(BaseModel):
 class SourceInfo(BaseModel):
     dataset: Dataset
     as_of: date | None = Field(
-        description="The source's own freshness date, taken from rowsUpdatedAt. Null when "
-        "the source is unavailable and that timestamp could not be read.",
+        description="Payload as-of date captured at ingest or per-BBL fetch time "
+        "(ingest_runs.source_as_of or bbl_fetches.source_as_of). For ACRIS, "
+        "good_through_date when present. Not live Socrata rowsUpdatedAt alone. Null when "
+        "the source is unavailable and no capture timestamp exists.",
         examples=["2026-11-03"],
     )
     status: SourceStatus = Field(

@@ -35,3 +35,18 @@ class SocrataClient:
             ) from exc
         rows: list[dict[str, Any]] = response.json()
         return rows
+
+    async def get_view_metadata(self, view_id: str) -> dict[str, Any]:
+        try:
+            response = await self._http.get(
+                f"{self._base_url}/api/views/{view_id}.json",
+                headers=self._headers(),
+            )
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise AppError(
+                ErrorCode.UPSTREAM_UNAVAILABLE,
+                "NYC Open Data metadata is not reachable",
+            ) from exc
+        body: dict[str, Any] = response.json()
+        return body
