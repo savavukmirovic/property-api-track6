@@ -6,7 +6,9 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from asgi_lifespan import LifespanManager
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.db import create_engine, create_sessionmaker
 from app.main import create_app
 from app.settings import Settings
 
@@ -49,3 +51,12 @@ async def client(migrated_test_db: Settings) -> AsyncIterator[httpx.AsyncClient]
 async def client_without_db() -> AsyncIterator[httpx.AsyncClient]:
     async for c in _client_for(make_settings(postgres_port=UNREACHABLE_PORT)):
         yield c
+
+
+@pytest.fixture
+async def db_session(migrated_test_db: Settings) -> AsyncIterator[AsyncSession]:
+    engine = create_engine(migrated_test_db)
+    sessionmaker = create_sessionmaker(engine)
+    async with sessionmaker() as session:
+        yield session
+    await engine.dispose()

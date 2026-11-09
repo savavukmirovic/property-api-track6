@@ -29,6 +29,12 @@ def test_normalise_bbl_string_pluto_decimal() -> None:
     assert parse_bbl("1015590019.00000000") == ("1", "01559", "0019")
 
 
+@pytest.mark.parametrize("raw", ["0000000000", "9999999999"])
+def test_normalise_bbl_string_rejects_invalid_borough_digit(raw: str) -> None:
+    with pytest.raises(ValueError):
+        normalise_bbl_string(raw)
+
+
 def test_is_condo_billing_lot_by_lot_range() -> None:
     assert is_condo_billing_lot("1015597501")
     assert not is_condo_billing_lot("1015590019")

@@ -70,6 +70,9 @@ def normalise_bbl_string(raw: str) -> str:
     if len(s) != 10:
         msg = f"invalid bbl length: {raw!r}"
         raise ValueError(msg)
+    if s[0] not in "12345":
+        msg = f"borough digit must be 1-5 in bbl: {raw!r}"
+        raise ValueError(msg)
     return s
 
 
