@@ -32,7 +32,7 @@ GET /properties/{bbl} -> PropertyProfile {
   risk{score, band, drivers[]},
   sources[{dataset, as_of}]
 }
-GET /search?q=<address> -> [{bbl, bin, label, confidence}]
+GET /search?q=<address>&limit=<1..10, default 5> -> {results: [{bbl, bin|null, label, confidence 0..1}]}
 ```
 
 **Acceptance criteria**

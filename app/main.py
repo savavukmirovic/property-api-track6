@@ -10,6 +10,7 @@ from app.errors import register_error_handlers
 from app.logging import configure_logging
 from app.routers import health
 from app.routers import property as property_router
+from app.routers import search as search_router
 from app.settings import Settings, get_settings
 
 logger = logging.getLogger(__name__)
@@ -37,4 +38,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     app.include_router(health.router)
     app.include_router(property_router.router)
+    app.include_router(search_router.router)
     return app
