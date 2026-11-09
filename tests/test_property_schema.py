@@ -53,7 +53,7 @@ def test_sale_amount_serialises_as_decimal_string() -> None:
         "10155900190",
         "1015590019.00000000",
         "1O15590019",
-        "1٠١٥٥٩٠٠١٩",
+        "1\u0660\u0661\u0665\u0665\u0669\u0660\u0660\u0661\u0669",  # Arabic-Indic digits
     ],
 )
 def test_rejects_malformed_bbl(bbl: str) -> None:
