@@ -16,6 +16,7 @@ METADATA_CACHE_SECONDS = 600.0
 # (base_url, view_id) -> (monotonic capture time, rowsUpdatedAt). Process-wide on purpose:
 # a SocrataClient is built per request, and one request fans out to ~10 datasets.
 _rows_updated_at_cache: dict[tuple[str, str], tuple[float, datetime | None]] = {}
+_column_max_cache: dict[tuple[str, str], tuple[float, str | None]] = {}
 
 
 def parse_rows_updated_at(metadata: dict[str, Any]) -> datetime | None:
@@ -42,6 +43,7 @@ def parse_rows_updated_at(metadata: dict[str, Any]) -> datetime | None:
 
 def clear_metadata_cache() -> None:
     _rows_updated_at_cache.clear()
+    _column_max_cache.clear()
 
 
 class SocrataClient:
@@ -97,4 +99,23 @@ class SocrataClient:
             return cached[1]
         value = parse_rows_updated_at(await self.get_view_metadata(view_id))
         _rows_updated_at_cache[key] = (now, value)
+        return value
+
+    async def column_max(self, view_id: str, column: str) -> str | None:
+        """``max(column)`` over the whole dataset, as Socrata returns it (cached 10 minutes).
+
+        ``column`` must be a plain identifier; it is interpolated into ``$select``.
+        """
+        if not column.isidentifier():
+            msg = f"not a column name: {column!r}"
+            raise ValueError(msg)
+        key = (self._base_url, f"{view_id}:max({column})")
+        cached = _column_max_cache.get(key)
+        now = time.monotonic()
+        if cached is not None and now - cached[0] < METADATA_CACHE_SECONDS:
+            return cached[1]
+        rows = await self.get_rows(view_id, {"$select": f"max({column}) AS value"})
+        raw = rows[0].get("value") if rows else None
+        value = raw if isinstance(raw, str) else None
+        _column_max_cache[key] = (now, value)
         return value

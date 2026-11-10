@@ -1,0 +1,1535 @@
+[
+ {
+  "document_id": "2010060701256001",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CAPITAL ONE, N.A.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256001",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SOVEREIGN BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256002",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CAPITAL ONE, N.A.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256002",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256004",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256004",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SOVEREIGN BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256005",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2010060701256005",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SOVEREIGN BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2015112301397001",
+  "good_through_date": "2015-12-31T00:00:00.000",
+  "name": "LLOPIZ, MIA",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2015112301397001",
+  "good_through_date": "2015-12-31T00:00:00.000",
+  "name": "LLOPIZ, RAFAEL",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2015112301397001",
+  "good_through_date": "2015-12-31T00:00:00.000",
+  "name": "CITIZENS ICON HOLDINGS, LLC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2016041401258001",
+  "good_through_date": "2016-04-30T00:00:00.000",
+  "name": "ROYAL ABSTRACT OF NEW YORK LLC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2016041401258002",
+  "good_through_date": "2016-04-30T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017033101027001",
+  "good_through_date": "2017-04-30T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017033101027001",
+  "good_through_date": "2017-04-30T00:00:00.000",
+  "name": "NEW IG 79TH LLC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310001",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "SANTANDER BANK, N.A. F/K/A",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310001",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "SOVEREIGN BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310001",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "SOVEREIGN BANK, N.A. F/K/A",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310001",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "STATE FARM REALTY MORTGAGE, L.L.C.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310002",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "NEW IG 79TH, LLC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310002",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "STATE FARM REALTY MORTGAGE, L.L.C.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310003",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "NEW IG 79TH, LLC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310003",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "STATE FARM REALTY MORTGAGE, L.L.C.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310004",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "NEW IG 79TH, LLC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2017060601310004",
+  "good_through_date": "2017-06-30T00:00:00.000",
+  "name": "STATE FARM REALTY MORTGAGE, L.L.C.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "BLDG ASSOCIATES, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "BLDG FUNDING CORP.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "GOLDMAN, DORIAN S",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "GOLDMAN, KATJA B",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "GOLDMAN, LLOYD",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "LKD BLDG ABI ENTERPRISES, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "2024011100236004",
+  "good_through_date": "2024-01-31T00:00:00.000",
+  "name": "BLDG HOLDINGS II LLC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "OXFORD ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "YORK ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADOLF, NORMAN L.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CONSTRUCTION MTGE CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "DORFMAN, SAMUEL W.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "KEMPER, NORMAN",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SOLSEG REALTY CO",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000000157700",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000008454600",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1000008454600",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "JAMAICA SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010000060701",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010000060701",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010008454601",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IMPERIAL REALTY CO INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010008454601",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "JAMAICA SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010008825101",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010008825101",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PHILLIPS & HUYLER ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1010008825101",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1020000058202",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "METROPOLITAN SV BK FSB",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1020000058202",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1020008454602",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1020008454602",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "JAMAICA SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1030000058203",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1030000058203",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1040000058204",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1040000058204",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1040008643304",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1040008643304",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1050008643305",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1050008643305",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ROCKVILLE EQUITIES INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1060008643306",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ROCKVILLE EQUITIES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1060008643306",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1060008643306",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "DEWARS MANAGEMENT COINC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1080008825108",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1080008825108",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PHILLIPS & HUYLER ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1080008825108",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1140008825114",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1140008825114",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PARTNERSHIP 91, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1140008825114",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1160008571916",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "MONTAGUE REALTY CO INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1160008571916",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNON REALTY INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240000380924",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240000380924",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825124",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825124",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PARTNERSHIP 92 WEST,L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825124",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825424",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "I BLDG CO., INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825424",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IG SECOND GENERATIONPARTNERS, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825424",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1240008825424",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1250000380925",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1250000380925",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1310008825131",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING L/W/T/",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1310008825131",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, LLOYD AS TRUSTEE",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1310008825131",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "KITRIDGE REALTY CO.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1310008825131",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1310008825131",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SURSIDE INVESTMENT COMPANY",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1310008825131",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1330006201133",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "MANUFACTURERS AND TRADERS TRUST COMPANY",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1330006201133",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "M&T REAL ESTATE, INC.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1330008497833",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "LAKE EQUITIES CORP",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1330008497833",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, SOL",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1340008497834",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "LAKE EQUITIES CORP",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1340008497834",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, SOL",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1350008497835",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1350008497835",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1350008533735",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1350008533735",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "BROOKLYN SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1360008497836",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1360008497836",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1360008533736",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "JAMAICA SAVINGS BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1360008533736",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "BROOKLYN SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1370008497837",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CHATHAM ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1370008497837",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATED INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1370008533737",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1370008533737",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1370008533737",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "BROOKLYN SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1380008497838",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, SOL",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1380008497838",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1380008533738",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1380008533738",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "BROOKLYN SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1390000402539",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1390008497839",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, SOL",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1390008497839",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1400000402540",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1400000402540",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SVGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1400006201140",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING L/W/T",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1400006201140",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, LLOYD AS TRUSTEE",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1400006201140",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SURFSIDE INVESTMENTCOMPANY",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1400006201140",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "M&T REAL ESTATE, INC.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1410000402541",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1410000402541",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SVGS BK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1420000402542",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1420000402542",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SVGS BK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1420004544942",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SAVINGS BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1420004544942",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1430000402543",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1430000402543",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SVGS BK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1440008686244",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IMPERIAL REALTY CO INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1440008686244",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450000311345",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BANK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450000311345",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450006201145",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING L/W/T",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450006201145",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, LLOYD AS TRUSTEE",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450006201145",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SURFSIDE INVESTMENTCOMPANY",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450006201145",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "M&T REAL ESTATE, INC.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1450008671545",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1460008671546",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IMPERIAL REALTY CO INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1460008671546",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "JAMAICA SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1470008825147",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1470008825147",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PARTNERSHIP 91, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1470008825147",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1490008825049",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1490008825049",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1500000058550",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ROCKVILLE EQUITIES,INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1500000058550",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY, INC.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1500008825450",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1500008825450",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1510006201151",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "MANUFACTURERS AND TRADERS TRUST COMPANY",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1550000058555",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ROCKVILLE EQUITIES,INC.,",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1550000058555",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY,INC.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1570000058557",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ROCKVILLE EQUITIES INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1570000058557",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SEAMEN'S BANK/SAVINGS",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1570008825757",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PARTNERSHIP 98 IG, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1570008825757",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SURFSIDE INVESTMENTCOMPANY",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1570008825757",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "56-79 IG ASSOCIATES,LP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1580008825058",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCAITES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1580008825058",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1610008557161",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1610008557161",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1610008658261",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IMPERIAL REALTY CO INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1610008658261",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "YORK ASSOCIATES INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1620004593062",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1620004593062",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SURFSIDE INVESTMENTCOMPANY",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1620008557162",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1620008557162",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SAFIER,DORIS S ASSTSECT",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1620008658262",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "YORK ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1620008658262",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IMPERIAL REALTY CO INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1660008504566",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CHATHAM ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1660008504566",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1670008534067",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1670008534067",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1700008487370",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1700008487370",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "LAKE EQUITIES CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1700008825070",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "M&T REAL ESTATE, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1720008497972",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1720008497972",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "PRECISION DYNAMICS CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1740008558674",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "AVON ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1740008558674",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "MONTAGUE REALTY CO INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760000349176",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EMIGRANT SAVINGS BK",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760000349176",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNCM REALTY INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760007111576",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN IRVING ESTATE OF",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760007111576",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN LLOYD MICHAEL EXECUTOR",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760007111576",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ISRAELOW, GOLDMAN DORIAN EXECUTRIX",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760007111576",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "SONNENFELDT, KATJA B. EXECUTRIX",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760007111576",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EDEN ROC HOTEL LTD.",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760008824876",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "M&T REAL ESTATE, INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1760008824876",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1790000418879",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ROYAL ABSTRACT CORP",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1800000418880",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNON REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1840008605984",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOW REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1840008605984",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "BROOKLYN SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1850004552285",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1850004552285",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1850008497385",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1850008497385",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "LAKE EQUITIES CORP",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860000429086",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860000429086",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SAVINGS BK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860004552286",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860004552286",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "EAST NEW YORK SAVINGS BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860008825086",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "DEWARS MANAGEMENT CO. INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860008825086",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1860008825086",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1880008483288",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "IMPERIAL REALTY CO INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1880008483288",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "DI LORENZO, ALEX JR",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1880008483288",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1880008483288",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, SOL",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1890008483289",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "DI LORENZO, ALEX JR",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1890008483289",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1890008483289",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, SOL",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1890008483289",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CHATHAM ASSOCIATES INC",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1900008483290",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "CHATHAM ASSOCIATES INC",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1900008483290",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "STEIN, BENJAMIN R",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1930008825093",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "MECOX PARTNERS, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1930008825093",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NEW 56-79 IG ASSOCIATES, L.P.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1930008825093",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "NORTH FORK BANK",
+  "party_type": "2",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1980004586098",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "ADNOM REALTY INC.",
+  "party_type": "1",
+  "record_type": "P"
+ },
+ {
+  "document_id": "FT_1980004586098",
+  "good_through_date": "2015-07-31T00:00:00.000",
+  "name": "GOLDMAN, IRVING INDV/",
+  "party_type": "2",
+  "record_type": "P"
+ }
+]

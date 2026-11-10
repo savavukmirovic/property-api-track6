@@ -122,7 +122,10 @@ class Sale(BaseModel):
         examples=["DEED"],
     )
     class_code_description: str = Field(
-        description="ACRIS document class. Only conveyances are returned as sales.",
+        description="ACRIS document class. Sales are documents of class DEEDS AND OTHER "
+        "CONVEYANCES, plus entire-lot transfer-tax returns (doc_type RPTT, RETT or RPTT&RET, "
+        "class OTHER DOCUMENTS) with an amount and no deed recorded the same day, such as an "
+        "entity-interest transfer. Mortgages are never sales.",
         examples=["DEEDS AND OTHER CONVEYANCES"],
     )
     document_date: date | None = Field(

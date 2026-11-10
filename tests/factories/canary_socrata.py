@@ -19,6 +19,7 @@ ROWS_UPDATED_AT = 1_794_130_746  # epoch seconds, as Socrata sends it (2026-11-0
 
 # Every per-lot dataset names its columns block and lot (see LotColumns in the registry).
 _LOT = re.compile(r"\bblock = '(\d+)' AND lot = '(\d+)'")
+_MAX = re.compile(r"max\((\w+)\) AS value")
 _BINS = re.compile(r"(\w+) IN \(([^)]*)\)\s*$")
 
 
@@ -71,6 +72,10 @@ def canary_socrata_transport(
             return httpx.Response(200, json={"rowsUpdatedAt": ROWS_UPDATED_AT})
         if path.startswith("/resource/") and dataset in known:
             params = dict(request.url.params)
+            aggregate = _MAX.fullmatch(params.get("$select", ""))
+            if aggregate is not None:  # column_max: a dataset-wide max(column)
+                values = [str(r[aggregate[1]]) for r in canary_rows(dataset) if r.get(aggregate[1])]
+                return httpx.Response(200, json=[{"value": max(values)}] if values else [{}])
             assert params["$order"] == ":id"
             matched = [r for r in canary_rows(dataset) if _matches(r, params["$where"])]
             if drop and dataset in drop:
