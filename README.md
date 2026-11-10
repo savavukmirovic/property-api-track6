@@ -20,7 +20,13 @@ make ingest-pluto ARGS="--limit 1000" # quick local check
 make ingest-pluto-dry ARGS="--limit 1000" # dry run, no writes
 # or, equivalently:
 docker compose --profile ingest up
+
+make ingest-footprints               # BBL<->BIN crosswalk, ~1.08M rows
+make ingest-acris-codes              # ACRIS document control codes (party role labels)
+make ingest-all                      # all three bulk jobs; each has a -dry twin
 ```
+
+Every job defaults to `--dry-run`, takes `--limit N`, upserts on its business key, and logs rows fetched, upserted and skipped plus the source freshness date.
 
 Setting `SOCRATA_APP_TOKEN` in `.env` avoids Socrata throttling. These targets only talk to the compose `db`.
 

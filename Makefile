@@ -1,5 +1,7 @@
 .DEFAULT_GOAL := help
-.PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry revision test test-data lint fmt psql
+.PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
+	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
+	revision test test-data lint fmt psql
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -21,6 +23,22 @@ ingest-pluto: ## Load PLUTO into the compose db (writes). Pass ARGS="--limit 100
 
 ingest-pluto-dry: ## Dry-run PLUTO ingest against the compose db (no writes)
 	docker compose run --rm ingest python -m pipelines.ingest_pluto --dry-run $(ARGS)
+
+ingest-footprints: ## Load Building Footprints (BBL<->BIN crosswalk, ~1.08M rows; writes)
+	docker compose run --rm ingest python -m pipelines.ingest_footprints --no-dry-run $(ARGS)
+
+ingest-footprints-dry: ## Dry-run Building Footprints ingest (no writes)
+	docker compose run --rm ingest python -m pipelines.ingest_footprints --dry-run $(ARGS)
+
+ingest-acris-codes: ## Load ACRIS document control codes (126 rows; writes)
+	docker compose run --rm ingest python -m pipelines.ingest_acris_codes --no-dry-run $(ARGS)
+
+ingest-acris-codes-dry: ## Dry-run ACRIS control codes ingest (no writes)
+	docker compose run --rm ingest python -m pipelines.ingest_acris_codes --dry-run $(ARGS)
+
+ingest-all: ingest-pluto ingest-footprints ingest-acris-codes ## Load every bulk dataset (writes)
+
+ingest-all-dry: ingest-pluto-dry ingest-footprints-dry ingest-acris-codes-dry ## Dry-run every bulk ingest
 
 revision: ## New migration: make revision m="add pluto table"
 	uv run alembic revision -m "$(m)"

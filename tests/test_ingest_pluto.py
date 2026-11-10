@@ -73,6 +73,17 @@ def test_parse_rows_updated_at_epoch_ms() -> None:
     assert dt.year == 2023
 
 
+def test_parse_rows_updated_at_epoch_seconds_as_socrata_sends_it() -> None:
+    """Live /api/views/5zhs-2jue.json value; read as ms it was 1970-01-21."""
+    dt = parse_rows_updated_at({"rowsUpdatedAt": 1794130746})
+    assert dt == datetime(2026, 11, 8, 9, 39, 6, tzinfo=UTC)
+
+
+@pytest.mark.parametrize("raw", [None, True, 0, -5, "abc", 1.5e3j])
+def test_parse_rows_updated_at_rejects_junk(raw: object) -> None:
+    assert parse_rows_updated_at({"rowsUpdatedAt": raw}) is None
+
+
 def test_pluto_row_from_socrata_normalises_bbl_and_far() -> None:
     mapped, far_unparsed = pluto_row_from_socrata(
         pluto_socrata_row(), ingested_at=datetime.now(tz=UTC)
