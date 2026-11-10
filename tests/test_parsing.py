@@ -54,7 +54,17 @@ def test_parse_utc_is_timezone_aware() -> None:
     )
 
 
-@pytest.mark.parametrize("raw", ["1850-01-01T00:00:00", "2999-01-01T00:00:00", "nope", None])
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "1850-01-01T00:00:00",
+        "2999-01-01T00:00:00",
+        "0001-01-01T00:00:00+01:00",  # astimezone overflows
+        "9999-12-31T23:30:00-01:00",
+        "nope",
+        None,
+    ],
+)
 def test_parse_utc_rejects_out_of_range_and_junk(raw: object) -> None:
     assert parse_utc(raw, today=TODAY) is None
 
@@ -76,7 +86,15 @@ def test_parse_decimal(raw: object, expected: Decimal) -> None:
     assert isinstance(value, Decimal)
 
 
-@pytest.mark.parametrize("raw", ["", "abc", "NaN", "Infinity", "1e12", 1.5, True, None])
+def test_parse_decimal_rounds_to_cents_like_the_column() -> None:
+    assert parse_decimal("2500.005") == Decimal("2500.01")
+    assert parse_decimal("999999999999.99") == Decimal("999999999999.99")
+
+
+@pytest.mark.parametrize(
+    "raw",
+    ["", "abc", "NaN", "Infinity", "1e12", "999999999999.995", "1e30", 1.5, True, None],
+)
 def test_parse_decimal_rejects_floats_junk_and_overflow(raw: object) -> None:
     assert parse_decimal(raw) is None
 
