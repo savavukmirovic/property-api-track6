@@ -44,7 +44,7 @@ def _configs() -> dict[str, DatasetConfig]:
             Dataset.DOB_VIOLATIONS.value, "3h2n-5cm9", "bis5", per_bbl, bulk=False
         ),
         DOB_SAFETY_VIOLATIONS_KEY: DatasetConfig(
-            DOB_SAFETY_VIOLATIONS_KEY, "855j-jady", "bis5", per_bbl, bulk=False
+            DOB_SAFETY_VIOLATIONS_KEY, "855j-jady", "unpadded", per_bbl, bulk=False
         ),
         Dataset.ECB_VIOLATIONS.value: DatasetConfig(
             Dataset.ECB_VIOLATIONS.value, "6bgk-3dad", "bis5", per_bbl, bulk=False
@@ -56,7 +56,7 @@ def _configs() -> dict[str, DatasetConfig]:
             Dataset.DOB_PERMITS_BIS.value, "ipu4-2q9a", "bis5", per_bbl, bulk=False
         ),
         Dataset.DOB_PERMITS_NOW.value: DatasetConfig(
-            Dataset.DOB_PERMITS_NOW.value, "rbx6-tga4", "bis5", per_bbl, bulk=False
+            Dataset.DOB_PERMITS_NOW.value, "rbx6-tga4", "unpadded", per_bbl, bulk=False
         ),
     }
 
