@@ -85,8 +85,39 @@ async def test_refetch_replaces_the_set_without_duplicating(
 ) -> None:
     await refresh_lot(db_session, socrata, CANARY, list(VIOLATION_FETCHERS))
     first = await _sections(db_session)
-    await refresh_lot(db_session, socrata, CANARY, list(VIOLATION_FETCHERS), force=True)
+    outcomes = await refresh_lot(db_session, socrata, CANARY, list(VIOLATION_FETCHERS), force=True)
+    # The second write must succeed (a plain INSERT would hit the key and fail).
+    assert {o.status for o in outcomes.values()} == {SourceStatus.OK}
+    assert all(o.refreshed for o in outcomes.values())
     assert await _sections(db_session) == first
+
+
+@pytest.mark.usefixtures("clean")
+async def test_records_removed_upstream_leave_the_lot_on_refetch(
+    db_session: AsyncSession,
+) -> None:
+    """Replace-the-set, not upsert-only: a record gone from the source goes from the lot."""
+    clear_metadata_cache()
+    async with httpx.AsyncClient(transport=canary_socrata_transport()) as http:
+        await refresh_lot(
+            db_session, SocrataClient(http, make_settings()), CANARY, list(VIOLATION_FETCHERS)
+        )
+    dob, ecb, hpd = await _sections(db_session)
+
+    clear_metadata_cache()
+    transport = canary_socrata_transport(drop={"6bgk-3dad": 2, "wvxf-dwi5": 1})
+    async with httpx.AsyncClient(transport=transport) as http:
+        outcomes = await refresh_lot(
+            db_session,
+            SocrataClient(http, make_settings()),
+            CANARY,
+            list(VIOLATION_FETCHERS),
+            force=True,
+        )
+    clear_metadata_cache()
+
+    assert {o.status for o in outcomes.values()} == {SourceStatus.OK}
+    assert await _sections(db_session) == (dob, ecb - 2, hpd - 1)
 
 
 @pytest.mark.usefixtures("clean")

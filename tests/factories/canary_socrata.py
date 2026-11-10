@@ -45,9 +45,15 @@ def _matches(row: dict[str, Any], where: str) -> bool:
 
 
 def canary_socrata_transport(
-    *, fail: set[str] | None = None, calls: list[str] | None = None
+    *,
+    fail: set[str] | None = None,
+    calls: list[str] | None = None,
+    drop: dict[str, int] | None = None,
 ) -> httpx.MockTransport:
-    """Serve every recorded canary dataset; datasets in ``fail`` answer 503."""
+    """Serve every recorded canary dataset; datasets in ``fail`` answer 503.
+
+    ``drop`` removes the first N matching rows of a dataset, as if upstream deleted them.
+    """
     known = {
         c.socrata_id
         for c in REGISTRY.values()
@@ -67,6 +73,8 @@ def canary_socrata_transport(
             params = dict(request.url.params)
             assert params["$order"] == ":id"
             matched = [r for r in canary_rows(dataset) if _matches(r, params["$where"])]
+            if drop and dataset in drop:
+                matched = matched[drop[dataset] :]
             offset, limit = int(params["$offset"]), int(params["$limit"])
             return httpx.Response(200, json=matched[offset : offset + limit])
         raise AssertionError(f"unexpected request {request.url}")
