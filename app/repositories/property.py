@@ -6,7 +6,10 @@ the sources. Step 7 replaces this with queries against Postgres.
 
 from typing import Any
 
-from app.schemas.property import PropertyProfile
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.schemas.property import Dataset, PropertyProfile
 
 CANARY_BBL = "1015590019"
 
@@ -103,6 +106,24 @@ def _canary_data() -> dict[str, Any]:
 
 
 class PropertyRepository:
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def pluto_loaded(self) -> bool:
+        """True once a non-dry-run PLUTO ingest has succeeded."""
+        result = await self._session.execute(
+            text(
+                """
+                SELECT EXISTS (
+                    SELECT 1 FROM ingest_runs
+                    WHERE dataset = :dataset AND dry_run = false AND status = 'succeeded'
+                )
+                """
+            ),
+            {"dataset": Dataset.PLUTO.value},
+        )
+        return bool(result.scalar_one())
+
     async def get_profile(self, bbl: str) -> PropertyProfile | None:
         if bbl != CANARY_BBL:
             return None

@@ -53,5 +53,17 @@ services:
       timeout: 3s
       retries: 3
 
+  # Opt-in: only starts with `--profile ingest` or `docker compose run ingest`.
+  # Plain `docker compose up` never creates this container.
+  ingest:
+    build: .
+    command: ["python", "-m", "pipelines.ingest_pluto", "--no-dry-run"]
+    environment: *app-env
+    profiles: ["ingest"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
 volumes:
   pgdata:

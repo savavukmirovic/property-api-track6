@@ -12,6 +12,18 @@ docker compose up --build # db -> migrate (alembic upgrade head) -> api
 curl localhost:8000/ready # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
 ```
 
+A fresh stack has an empty `pluto` table, and `GET /properties/{bbl}` answers `503 data_not_loaded` until PLUTO is loaded. `docker compose up` never ingests; loading is an explicit step:
+
+```sh
+make ingest-pluto                    # full load, ~850k rows, slow
+make ingest-pluto ARGS="--limit 1000" # quick local check
+make ingest-pluto-dry ARGS="--limit 1000" # dry run, no writes
+# or, equivalently:
+docker compose --profile ingest up
+```
+
+Setting `SOCRATA_APP_TOKEN` in `.env` avoids Socrata throttling. These targets only talk to the compose `db`.
+
 API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
 
 ## Local development

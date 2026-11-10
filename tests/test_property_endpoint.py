@@ -1,9 +1,11 @@
 import httpx
+import pytest
 
 from app.schemas.property import PropertyProfile
 from tests.factories.property import CANARY_BBL
 
 
+@pytest.mark.usefixtures("pluto_loaded")
 async def test_returns_profile_for_canary_bbl(client: httpx.AsyncClient) -> None:
     response = await client.get(f"/properties/{CANARY_BBL}")
 
@@ -11,6 +13,7 @@ async def test_returns_profile_for_canary_bbl(client: httpx.AsyncClient) -> None
     assert PropertyProfile.model_validate(response.json()).bbl == CANARY_BBL
 
 
+@pytest.mark.usefixtures("pluto_loaded")
 async def test_returns_404_not_found_for_unknown_bbl(client: httpx.AsyncClient) -> None:
     response = await client.get("/properties/1000010001")
 
@@ -33,5 +36,8 @@ async def test_openapi_documents_property_endpoint(client: httpx.AsyncClient) ->
         "/PropertyProfile"
     )
     assert responses["404"]["content"]["application/json"]["schema"]["$ref"].endswith(
+        "/ErrorResponse"
+    )
+    assert responses["503"]["content"]["application/json"]["schema"]["$ref"].endswith(
         "/ErrorResponse"
     )

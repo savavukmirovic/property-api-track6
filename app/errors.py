@@ -12,6 +12,7 @@ _STATUS_BY_CODE: dict[ErrorCode, int] = {
     ErrorCode.DB_UNAVAILABLE: 503,
     ErrorCode.UPSTREAM_UNAVAILABLE: 502,
     ErrorCode.NOT_FOUND: 404,
+    ErrorCode.DATA_NOT_LOADED: 503,
     ErrorCode.VALIDATION_FAILED: 422,
     ErrorCode.INTERNAL: 500,
 }
