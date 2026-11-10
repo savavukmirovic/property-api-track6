@@ -1,7 +1,9 @@
+from datetime import UTC, datetime
+
 import httpx
 import pytest
 
-from app.clients.socrata import SocrataClient
+from app.clients.socrata import SocrataClient, clear_metadata_cache
 from app.errors import AppError
 from app.schemas.errors import ErrorCode
 from tests.conftest import make_settings
@@ -56,6 +58,23 @@ async def test_socrata_client_raises_upstream_error_when_status_is_not_ok() -> N
 
     assert raised.value.code is ErrorCode.UPSTREAM_UNAVAILABLE
     assert isinstance(raised.value.__cause__, httpx.HTTPStatusError)
+
+
+async def test_rows_updated_at_is_captured_once_per_cache_window() -> None:
+    clear_metadata_cache()
+    calls: list[str] = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        return httpx.Response(200, json={"rowsUpdatedAt": 1794130746})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        first = await SocrataClient(http, make_settings()).rows_updated_at("5zhs-2jue")
+        second = await SocrataClient(http, make_settings()).rows_updated_at("5zhs-2jue")
+    clear_metadata_cache()
+
+    assert first == second == datetime(2026, 11, 8, 9, 39, 6, tzinfo=UTC)
+    assert calls == ["/api/views/5zhs-2jue.json"]
 
 
 async def test_socrata_client_fetches_view_metadata() -> None:
