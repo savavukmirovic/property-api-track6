@@ -93,20 +93,32 @@ async def iter_pages(
         offset += len(page)
 
 
+# Epoch values above this are milliseconds (10**11 s is the year 5138).
+_EPOCH_MS_THRESHOLD = 10**11
+
+
 def parse_rows_updated_at(metadata: dict[str, Any]) -> datetime | None:
-    """Socrata view metadata ``rowsUpdatedAt`` (epoch ms) → timezone-aware UTC."""
+    """Socrata view metadata ``rowsUpdatedAt`` → timezone-aware UTC.
+
+    Socrata sends epoch **seconds** (``/api/views/5zhs-2jue.json`` had 1794130746, i.e.
+    2026-11-08). Reading it as milliseconds gave 1970-01-21. Millisecond values are still
+    accepted so a source that switches unit cannot silently do that again.
+    """
     raw = metadata.get("rowsUpdatedAt")
     if raw is None:
         return None
     if isinstance(raw, bool):
         return None
     if isinstance(raw, (int, float)):
-        ms = int(raw)
+        epoch = int(raw)
     elif isinstance(raw, str) and raw.strip().isdigit():
-        ms = int(raw.strip())
+        epoch = int(raw.strip())
     else:
         return None
-    return datetime.fromtimestamp(ms / 1000.0, tz=UTC)
+    if epoch <= 0:
+        return None
+    seconds = epoch / 1000.0 if epoch > _EPOCH_MS_THRESHOLD else float(epoch)
+    return datetime.fromtimestamp(seconds, tz=UTC)
 
 
 async def start_ingest_run(
