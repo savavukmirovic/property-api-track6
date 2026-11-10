@@ -1,16 +1,22 @@
 from typing import Any
 
+from app.canary import CANARY_ADDRESS, CANARY_BBL, CANARY_BIN
 from app.schemas.property import PropertyProfile
 
-CANARY_BBL = "1015590019"
+__all__ = [
+    "CANARY_BBL",
+    "canary_profile_data",
+    "make_canary_profile",
+    "unknown_risk_data",
+]
 
 
 def canary_profile_data(**overrides: Any) -> dict[str, Any]:
     """Raw payload for the canary lot. Values are illustrative, not captured from the source."""
     data: dict[str, Any] = {
         "bbl": CANARY_BBL,
-        "bin_list": ["1048300"],
-        "address": "1 EAST 79 STREET",
+        "bin_list": [CANARY_BIN],
+        "address": CANARY_ADDRESS,
         "borough": "manhattan",
         "zoning": {
             "district": "R10A",
@@ -39,7 +45,7 @@ def canary_profile_data(**overrides: Any) -> dict[str, Any]:
             {
                 "source": "dob_now",
                 "permit_id": "M00123456-I1",
-                "bin": "1048300",
+                "bin": CANARY_BIN,
                 "work_type": "ALTERATION",
                 "status": "ISSUED",
                 "issued_date": "2025-09-02",
@@ -50,7 +56,7 @@ def canary_profile_data(**overrides: Any) -> dict[str, Any]:
             "dob": [
                 {
                     "violation_id": "V091524LL1100001",
-                    "bin": "1048300",
+                    "bin": CANARY_BIN,
                     "issued_date": "2024-09-15",
                     "status": "open",
                     "description": "Failure to file facade inspection report",
@@ -60,7 +66,7 @@ def canary_profile_data(**overrides: Any) -> dict[str, Any]:
             "ecb": [
                 {
                     "violation_id": "35512345X",
-                    "bin": "1048300",
+                    "bin": CANARY_BIN,
                     "issued_date": "2023-06-01",
                     "status": "closed",
                     "description": "Work without a permit",
@@ -71,7 +77,7 @@ def canary_profile_data(**overrides: Any) -> dict[str, Any]:
             "hpd": [
                 {
                     "violation_id": "15012345",
-                    "bin": "1048300",
+                    "bin": CANARY_BIN,
                     "issued_date": "2025-01-20",
                     "status": "open",
                     "description": "Repair broken window",
@@ -101,6 +107,22 @@ def canary_profile_data(**overrides: Any) -> dict[str, Any]:
         ],
     }
     return {**data, **overrides}
+
+
+def unknown_risk_data(*, score: int = 0, contribution: int = 0) -> dict[str, Any]:
+    """Raw payload for a risk block that could not be scored (band unknown)."""
+    return {
+        "score": score,
+        "band": "unknown",
+        "drivers": [
+            {
+                "label": "HPD violations unavailable",
+                "evidence": "hpd_violations source failed",
+                "source": "hpd_violations",
+                "contribution": contribution,
+            }
+        ],
+    }
 
 
 def make_canary_profile(**overrides: Any) -> PropertyProfile:

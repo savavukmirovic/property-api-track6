@@ -9,16 +9,15 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.canary import CANARY_ADDRESS, CANARY_BBL, CANARY_BIN
 from app.schemas.property import Dataset, PropertyProfile
-
-CANARY_BBL = "1015590019"
 
 
 def _canary_data() -> dict[str, Any]:
     return {
         "bbl": CANARY_BBL,
-        "bin_list": ["1048300"],
-        "address": "1 EAST 79 STREET",
+        "bin_list": [CANARY_BIN],
+        "address": CANARY_ADDRESS,
         "borough": "manhattan",
         "zoning": {"district": "R10A", "overlay": "C1-5", "far_built": 8.92, "far_max": 10.0},
         "ownership": {
@@ -42,7 +41,7 @@ def _canary_data() -> dict[str, Any]:
             {
                 "source": "dob_now",
                 "permit_id": "M00123456-I1",
-                "bin": "1048300",
+                "bin": CANARY_BIN,
                 "work_type": "ALTERATION",
                 "status": "ISSUED",
                 "issued_date": "2025-09-02",
@@ -53,7 +52,7 @@ def _canary_data() -> dict[str, Any]:
             "dob": [
                 {
                     "violation_id": "V091524LL1100001",
-                    "bin": "1048300",
+                    "bin": CANARY_BIN,
                     "issued_date": "2024-09-15",
                     "status": "open",
                     "description": "Failure to file facade inspection report",
@@ -63,7 +62,7 @@ def _canary_data() -> dict[str, Any]:
             "ecb": [
                 {
                     "violation_id": "35512345X",
-                    "bin": "1048300",
+                    "bin": CANARY_BIN,
                     "issued_date": "2023-06-01",
                     "status": "closed",
                     "description": "Work without a permit",
@@ -74,7 +73,7 @@ def _canary_data() -> dict[str, Any]:
             "hpd": [
                 {
                     "violation_id": "15012345",
-                    "bin": "1048300",
+                    "bin": CANARY_BIN,
                     "issued_date": "2025-01-20",
                     "status": "open",
                     "description": "Repair broken window",

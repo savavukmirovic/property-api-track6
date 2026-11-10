@@ -5,14 +5,14 @@ from tests.factories.search import make_search_result
 
 
 async def test_returns_canary_for_canary_address(client: httpx.AsyncClient) -> None:
-    response = await client.get("/search", params={"q": "1 East 79 Street"})
+    response = await client.get("/search", params={"q": "1493 York Avenue"})
 
     assert response.status_code == 200
     assert response.json() == {"results": [make_search_result().model_dump(mode="json")]}
 
 
 async def test_matches_abbreviated_address(client: httpx.AsyncClient) -> None:
-    response = await client.get("/search", params={"q": "1 e 79 st"})
+    response = await client.get("/search", params={"q": "1493 York Ave"})
 
     assert response.status_code == 200
     assert [r["bbl"] for r in response.json()["results"]] == [make_search_result().bbl]
@@ -41,7 +41,7 @@ async def test_rejects_q_too_short_after_trimming(client: httpx.AsyncClient) -> 
 
 @pytest.mark.parametrize("limit", [0, 11])
 async def test_rejects_limit_out_of_range(client: httpx.AsyncClient, limit: int) -> None:
-    response = await client.get("/search", params={"q": "1 East 79 Street", "limit": limit})
+    response = await client.get("/search", params={"q": "1493 York Avenue", "limit": limit})
 
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "validation_failed"

@@ -5,6 +5,8 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
+from app.canary import CANARY_ADDRESS, CANARY_BBL, CANARY_BIN
+
 Bbl = Annotated[str, StringConstraints(pattern=r"^[1-5][0-9]{9}$")]
 Bin = Annotated[str, StringConstraints(pattern=r"^[1-5][0-9]{6}$")]
 
@@ -55,6 +57,7 @@ class RiskBand(StrEnum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+    UNKNOWN = "unknown"
 
 
 class ViolationStatus(StrEnum):
@@ -145,7 +148,7 @@ class Sale(BaseModel):
 class Permit(BaseModel):
     source: PermitSource = Field(description="Permit system the record came from.")
     permit_id: str = Field(description="Permit or job number in the source system.")
-    bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=["1048300"])
+    bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=[CANARY_BIN])
     work_type: str | None = Field(
         description="Work type as written by the source.", examples=["ALTERATION"]
     )
@@ -159,7 +162,7 @@ class Permit(BaseModel):
 
 class ViolationBase(BaseModel):
     violation_id: str = Field(description="Violation number in the source system.")
-    bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=["1048300"])
+    bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=[CANARY_BIN])
     issued_date: date | None = Field(description="Date the violation was issued.")
     status: ViolationStatus | None = Field(
         description="Normalised open/closed status. Null when the source cannot tell."
@@ -204,6 +207,12 @@ class Violations(BaseModel):
 
 
 class RiskDriver(BaseModel):
+    """One reason behind the risk score.
+
+    A driver that reports an unavailable source uses source = that dataset and
+    contribution = 0.
+    """
+
     label: str = Field(
         description="What this driver is.", examples=["3 open HPD class C violations"]
     )
@@ -218,6 +227,20 @@ class Risk(BaseModel):
     drivers: list[RiskDriver] = Field(
         min_length=1, description="Why the score is what it is. Never empty."
     )
+
+    @model_validator(mode="after")
+    def check_band_is_consistent_with_score(self) -> Self:
+        if self.band is RiskBand.UNKNOWN:
+            if self.score != 0:
+                raise ValueError(f"band 'unknown' requires score 0, got {self.score}")
+            scored = [d.label for d in self.drivers if d.contribution != 0]
+            if scored:
+                raise ValueError(
+                    f"band 'unknown' requires every driver contribution to be 0, got {scored}"
+                )
+        elif self.score == 0 and self.band is not RiskBand.LOW:
+            raise ValueError(f"score 0 cannot have band {self.band.value!r}")
+        return self
 
 
 class SourceInfo(BaseModel):
@@ -240,16 +263,16 @@ class PropertyProfile(BaseModel):
     bbl: Bbl = Field(
         description="Tax lot ID: borough (1 digit) + block (5 digits) + lot (4 digits). "
         "Lots 7501+ are condo billing lots; 1001-6999 are condo unit lots.",
-        examples=["1015590019"],
+        examples=[CANARY_BBL],
     )
     bin_list: list[Bin] = Field(
         description="Buildings on this lot, as 7-digit BINs. Empty for a vacant lot; several "
         "for a multi-building lot. Placeholder BINs are never returned.",
-        examples=[["1048300"]],
+        examples=[[CANARY_BIN]],
     )
     address: str | None = Field(
         description="PLUTO primary address, for display. Null when PLUTO has none.",
-        examples=["1 EAST 79 STREET"],
+        examples=[CANARY_ADDRESS],
     )
     borough: Borough = Field(description="Borough, always consistent with the first BBL digit.")
     zoning: Zoning | None = Field(description="Null when PLUTO has no row for this lot.")
@@ -263,7 +286,10 @@ class PropertyProfile(BaseModel):
         "empty when none were found."
     )
     violations: Violations
-    risk: Risk | None = Field(description="Null when the score cannot be computed.")
+    risk: Risk = Field(
+        description="Always present. Band unknown (score 0) when the score cannot be "
+        "computed; the drivers then name the unavailable sources."
+    )
     sources: list[SourceInfo] = Field(
         description="Freshness and status of every dataset behind this profile."
     )

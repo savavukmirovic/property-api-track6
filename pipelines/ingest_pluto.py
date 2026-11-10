@@ -9,7 +9,7 @@ import logging
 import sys
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 import httpx
 from sqlalchemy import text
@@ -22,6 +22,9 @@ from app.identity import normalise_bbl_string
 from app.schemas.property import Dataset
 from app.settings import Settings, get_settings
 from pipelines.ingest_common import finish_ingest_run, parse_rows_updated_at, start_ingest_run
+
+if TYPE_CHECKING:
+    from sqlalchemy.engine import CursorResult
 
 logger = logging.getLogger(__name__)
 
@@ -330,7 +333,7 @@ async def run_ingest(
 
             if not dry_run:
                 if staged:
-                    promoted = await session.execute(PROMOTE_STAGING_SQL)
+                    promoted = cast("CursorResult[Any]", await session.execute(PROMOTE_STAGING_SQL))
                     rows_upserted = int(promoted.rowcount)
                 await session.commit()
 

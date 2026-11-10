@@ -2,11 +2,13 @@ import re
 
 import httpx
 
+from app.canary import CANARY_BBL, CANARY_BIN, CANARY_LABEL
 from app.schemas.search import SearchResult
 from app.settings import Settings
 
-CANARY_LABEL = "1 East 79 Street, Manhattan, New York, NY, USA"
-_ABBREVIATIONS = {"e": "east", "st": "street"}
+_ABBREVIATIONS = {"av": "avenue", "ave": "avenue"}
+# A query must name the building (house number and street), not just share a word with it.
+_CANARY_REQUIRED_TOKENS = frozenset({"1493", "york"})
 
 
 def _tokens(text: str) -> set[str]:
@@ -14,7 +16,7 @@ def _tokens(text: str) -> set[str]:
 
 
 def _canary_result() -> SearchResult:
-    return SearchResult(bbl="1015590019", bin="1048300", label=CANARY_LABEL, confidence=1.0)
+    return SearchResult(bbl=CANARY_BBL, bin=CANARY_BIN, label=CANARY_LABEL, confidence=1.0)
 
 
 class GeoSearchClient:
@@ -34,6 +36,6 @@ class GeoSearchClient:
         Step 7 replaces this body with a real GeoSearch v2 call; the signature stays.
         """
         query_tokens = _tokens(q)
-        if not query_tokens or not query_tokens <= _tokens(CANARY_LABEL):
+        if not query_tokens >= _CANARY_REQUIRED_TOKENS or not query_tokens <= _tokens(CANARY_LABEL):
             return []
         return [_canary_result()][:limit]

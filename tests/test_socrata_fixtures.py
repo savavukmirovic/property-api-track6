@@ -23,7 +23,7 @@ REQUIRED: dict[str, list[str]] = {
         "latitude",
         "longitude",
     ],
-    "5zhs-2jue": ["bin", "base_bbl", "mpluto_bbl", "doitt_id"],
+    "5zhs-2jue": ["bin", "base_bbl", "mappluto_bbl", "doitt_id"],
     "7isb-wh4c": [
         "doc__type",
         "class_code_description",
