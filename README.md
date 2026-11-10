@@ -28,6 +28,13 @@ make ingest-all                      # all three bulk jobs; each has a -dry twin
 
 Every job defaults to `--dry-run`, takes `--limit N`, upserts on its business key, and logs rows fetched, upserted and skipped plus the source freshness date.
 
+Violations (and, later, permits and ACRIS) are fetched per lot, on demand, when a lot's cached copy is older than its TTL in `app/datasets/registry.py`. To load or check one lot ahead of time:
+
+```sh
+docker compose run --rm ingest python -m pipelines.fetch_bbl --bbl 1015590019              # dry run: counts only
+docker compose run --rm ingest python -m pipelines.fetch_bbl --bbl 1015590019 --no-dry-run # writes
+```
+
 Setting `SOCRATA_APP_TOKEN` in `.env` avoids Socrata throttling. These targets only talk to the compose `db`.
 
 API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
@@ -41,7 +48,7 @@ make test                 # needs the compose db running (uses property_api_test
 make lint
 ```
 
-Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.data` checks against the dev database; they need real ingested data, so they are excluded from `make test` and CI.
+Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.data` checks against the dev database; they need real ingested data, so they are excluded from `make test` and CI. `make test-live` runs read-only `@pytest.mark.live` canary checks against live NYC Open Data (network, no database), also excluded from `make test` and CI.
 
 ## Layout
 

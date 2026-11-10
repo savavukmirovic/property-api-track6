@@ -43,9 +43,10 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
 testpaths = ["tests"]
-addopts = "-m 'not data' --strict-markers"
+addopts = "-m 'not data and not live' --strict-markers"
 markers = [
     "data: read-only checks against the dev database with real ingested data (run with `make test-data`)",
+    "live: read-only checks against live NYC Open Data over the network (run with `make test-live`)",
 ]
 
 [dependency-groups]

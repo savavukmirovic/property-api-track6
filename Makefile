@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
-	revision test test-data lint fmt psql
+	revision test test-data test-live lint fmt psql
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -48,6 +48,9 @@ test: ## Unit and API tests against property_api_test
 
 test-data: ## Read-only checks against the dev db with real ingested data
 	uv run pytest -m data
+
+test-live: ## Read-only canary checks against live NYC Open Data (network)
+	uv run pytest -m live
 
 lint: ## ruff + mypy
 	uv run ruff check .
