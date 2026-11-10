@@ -17,11 +17,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.clients.socrata import SocrataClient
 from app.db import create_engine, create_sessionmaker
-from app.errors import AppError
 from app.identity import normalise_bbl_string
 from app.schemas.property import Dataset
 from app.settings import Settings, get_settings
-from pipelines.ingest_common import finish_ingest_run, parse_rows_updated_at, start_ingest_run
+from pipelines.ingest_common import PAGE_SIZE as DEFAULT_PAGE_SIZE
+from pipelines.ingest_common import (
+    finish_ingest_run,
+    iter_pages,
+    parse_rows_updated_at,
+    start_ingest_run,
+)
 
 if TYPE_CHECKING:
     from sqlalchemy.engine import CursorResult
@@ -29,9 +34,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 SOCRATA_DATASET_ID = "64uk-42ks"
-PAGE_SIZE = 50_000
-MAX_GET_ROWS_RETRIES = 5
-INITIAL_BACKOFF_SECONDS = 1.0
+PAGE_SIZE = DEFAULT_PAGE_SIZE
 
 FAR_FIELDS = ("builtfar", "residfar", "commfar", "facilfar")
 
@@ -106,63 +109,13 @@ def pluto_row_from_socrata(
     )
 
 
-async def _get_rows_with_retry(
-    client: SocrataClient,
-    dataset_id: str,
-    params: dict[str, str],
-) -> list[dict[str, Any]]:
-    backoff = INITIAL_BACKOFF_SECONDS
-    last_exc: BaseException | None = None
-    for attempt in range(MAX_GET_ROWS_RETRIES):
-        try:
-            return await client.get_rows(dataset_id, params)
-        except AppError as exc:
-            last_exc = exc
-            if attempt + 1 >= MAX_GET_ROWS_RETRIES:
-                raise
-            logger.warning(
-                "socrata page fetch failed attempt=%s/%s; retry in %ss",
-                attempt + 1,
-                MAX_GET_ROWS_RETRIES,
-                backoff,
-            )
-            await asyncio.sleep(backoff)
-            backoff = min(backoff * 2, 30.0)
-    if last_exc is not None:
-        raise last_exc
-    return []
-
-
-async def iter_pluto_pages(
+def iter_pluto_pages(
     client: SocrataClient,
     *,
     limit: int | None,
 ) -> AsyncIterator[list[dict[str, Any]]]:
     """Yield PLUTO pages with mandatory ``$order=:id``."""
-    offset = 0
-    fetched = 0
-    while True:
-        remaining = None if limit is None else max(limit - fetched, 0)
-        if limit is not None and remaining == 0:
-            return
-        page_limit = PAGE_SIZE if remaining is None else min(PAGE_SIZE, remaining)
-        params = {
-            "$limit": str(page_limit),
-            "$offset": str(offset),
-            "$order": ":id",
-        }
-        page = await _get_rows_with_retry(client, SOCRATA_DATASET_ID, params)
-        if not page:
-            return
-        if limit is not None and fetched + len(page) > limit:
-            page = page[: limit - fetched]
-        yield page
-        fetched += len(page)
-        if limit is not None and fetched >= limit:
-            return
-        if len(page) < page_limit:
-            return
-        offset += len(page)
+    return iter_pages(client, SOCRATA_DATASET_ID, limit=limit, page_size=PAGE_SIZE)
 
 
 INSERT_STAGING_SQL = text(
