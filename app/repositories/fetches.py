@@ -100,6 +100,7 @@ class FetchRepository:
                     source_as_of = EXCLUDED.source_as_of,
                     row_count = EXCLUDED.row_count,
                     error = NULL
+                WHERE bbl_fetches.last_attempt_at <= EXCLUDED.last_attempt_at
                 """
             ),
             {
@@ -123,6 +124,7 @@ class FetchRepository:
                     status = 'unavailable',
                     last_attempt_at = EXCLUDED.last_attempt_at,
                     error = EXCLUDED.error
+                WHERE bbl_fetches.last_attempt_at <= EXCLUDED.last_attempt_at
                 """
             ),
             {"bbl": bbl, "fetch_key": fetch_key, "at": at, "error": error[:1000]},

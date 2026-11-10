@@ -26,6 +26,17 @@ OTHER_KEY = Dataset.ECB_VIOLATIONS.value
 NOW = datetime(2026, 11, 10, 12, tzinfo=UTC)
 AS_OF = datetime(2026, 11, 9, tzinfo=UTC)
 LOT = Lot(bbl=CANARY_BBL, bins=(CANARY_BIN,))
+MARKER = "test_lot_fetch_marker"
+
+
+async def _marker_written(session: AsyncSession) -> bool:
+    found = (
+        await session.execute(
+            text("SELECT count(*) FROM dataset_freshness WHERE dataset = :d"), {"d": MARKER}
+        )
+    ).scalar_one()
+    await session.commit()
+    return bool(found)
 
 
 @dataclass
@@ -47,7 +58,14 @@ class FakeFetcher:
         return FetchResult(rows=list(self.rows), source_as_of=AS_OF, status=self.status)
 
     async def replace(self, session: AsyncSession, bbl: str, rows: list[dict[str, Any]]) -> None:
-        await session.execute(text("SELECT 1"))
+        # A real write in the same transaction, so a missing rollback is observable.
+        await session.execute(
+            text(
+                "INSERT INTO dataset_freshness (dataset, checked_at) VALUES (:d, now()) "
+                "ON CONFLICT (dataset) DO UPDATE SET checked_at = now()"
+            ),
+            {"d": MARKER},
+        )
         if self.fail_replace is not None:
             raise self.fail_replace
         self.stored = list(rows)
@@ -66,6 +84,9 @@ async def socrata() -> AsyncIterator[SocrataClient]:
 async def clean(db_session: AsyncSession) -> AsyncIterator[None]:
     async def wipe() -> None:
         await db_session.execute(text("DELETE FROM bbl_fetches WHERE bbl = :b"), {"b": CANARY_BBL})
+        await db_session.execute(
+            text("DELETE FROM dataset_freshness WHERE dataset = :d"), {"d": MARKER}
+        )
         await db_session.commit()
 
     await wipe()
@@ -147,6 +168,8 @@ async def test_failed_refetch_marks_only_that_source_unavailable(
     assert record.last_success_at == NOW
     assert record.source_as_of == AS_OF
     assert record.last_attempt_at == later
+    # The outcome reports the retained capture too, so sources[] can still date it.
+    assert (outcomes[KEY].source_as_of, outcomes[KEY].row_count) == (AS_OF, 2)
 
 
 @pytest.mark.usefixtures("clean")
@@ -173,7 +196,77 @@ async def test_failed_write_rolls_back_and_reports_unavailable(
 
     assert outcomes[KEY].status is SourceStatus.UNAVAILABLE
     assert fetcher.stored is None
+    assert not await _marker_written(db_session), "the partial write was not rolled back"
     assert (await _record(db_session)).status is SourceStatus.UNAVAILABLE
+
+
+@pytest.mark.usefixtures("clean")
+async def test_suspect_empty_result_does_not_wipe_a_dirty_lot(
+    db_session: AsyncSession, socrata: SocrataClient
+) -> None:
+    fetcher = FakeFetcher(KEY)
+    await refresh_lot(db_session, socrata, LOT, [fetcher], now=NOW)
+    fetcher.rows = []  # e.g. the source renamed a column; the query now matches nothing
+    later = NOW + cache_ttl(KEY)
+    outcomes = await refresh_lot(db_session, socrata, LOT, [fetcher], now=later)
+
+    assert outcomes[KEY].status is SourceStatus.UNAVAILABLE
+    assert "suspect empty result" in (outcomes[KEY].error or "")
+    assert fetcher.stored == [{"id": "a"}, {"id": "b"}]
+    record = await _record(db_session)
+    assert (record.status, record.row_count) == (SourceStatus.UNAVAILABLE, 2)
+
+
+@pytest.mark.usefixtures("clean")
+async def test_first_ever_empty_result_is_accepted(
+    db_session: AsyncSession, socrata: SocrataClient
+) -> None:
+    outcomes = await refresh_lot(db_session, socrata, LOT, [FakeFetcher(KEY, rows=[])], now=NOW)
+
+    assert outcomes[KEY].status is SourceStatus.OK
+    assert (await _record(db_session)).row_count == 0
+
+
+@pytest.mark.usefixtures("clean")
+async def test_fetcher_reporting_unavailable_keeps_the_last_capture(
+    db_session: AsyncSession, socrata: SocrataClient
+) -> None:
+    fetcher = FakeFetcher(KEY)
+    await refresh_lot(db_session, socrata, LOT, [fetcher], now=NOW)
+    fetcher.status = SourceStatus.UNAVAILABLE
+    fetcher.rows = [{"id": "z"}]
+    outcomes = await refresh_lot(db_session, socrata, LOT, [fetcher], now=NOW + cache_ttl(KEY))
+
+    assert outcomes[KEY].status is SourceStatus.UNAVAILABLE
+    assert fetcher.stored == [{"id": "a"}, {"id": "b"}]
+    assert (await _record(db_session)).last_success_at == NOW
+
+
+@pytest.mark.usefixtures("clean")
+async def test_older_request_finishing_last_does_not_overwrite_a_newer_success(
+    db_session: AsyncSession, socrata: SocrataClient
+) -> None:
+    """A starts at NOW, B at NOW+1s. B commits first; A's late result must not win."""
+    newer = FakeFetcher(KEY, rows=[{"id": "from_b"}])
+    await refresh_lot(db_session, socrata, LOT, [newer], now=NOW + timedelta(seconds=1))
+
+    late_success = FakeFetcher(KEY, rows=[{"id": "from_a"}])
+    outcome = (await refresh_lot(db_session, socrata, LOT, [late_success], force=True, now=NOW))[
+        KEY
+    ]
+    assert late_success.stored is None
+    assert (outcome.status, outcome.row_count) == (SourceStatus.OK, 1)
+
+    late_failure = FakeFetcher(KEY, fail_fetch=AppError(ErrorCode.UPSTREAM_UNAVAILABLE, "timeout"))
+    outcome = (await refresh_lot(db_session, socrata, LOT, [late_failure], force=True, now=NOW))[
+        KEY
+    ]
+    assert outcome.status is SourceStatus.OK
+    record = await _record(db_session)
+    assert (record.status, record.last_success_at) == (
+        SourceStatus.OK,
+        NOW + timedelta(seconds=1),
+    )
 
 
 @pytest.mark.usefixtures("clean")

@@ -6,11 +6,12 @@ malformed or out-of-range input instead of raising, so one bad record never abor
 
 import re
 from datetime import UTC, date, datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 EARLIEST_SOURCE_DATE = date(1900, 1, 1)
 # numeric(14, 2): at most 12 digits before the decimal point.
 _MAX_MONEY = Decimal("1e12")
+_CENTS = Decimal("0.01")
 
 _YYYYMMDD = re.compile(r"^(\d{4})(\d{2})(\d{2})$")
 _MM_DD_YYYY = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
@@ -59,9 +60,10 @@ def parse_utc(raw: object, *, today: date | None = None) -> datetime | None:
         return None
     try:
         value = datetime.fromisoformat(raw.strip())
-    except ValueError:
+        # astimezone overflows at the ends of the calendar ('0001-01-01T00:00:00+01:00').
+        value = value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+    except (ValueError, OverflowError):
         return None
-    value = value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
     if not EARLIEST_SOURCE_DATE <= value.date() <= latest_source_date(today):
         return None
     return value
@@ -87,6 +89,10 @@ def parse_decimal(raw: object) -> Decimal | None:
     else:
         return None
     if not value.is_finite() or abs(value) >= _MAX_MONEY:
+        return None
+    # Round as numeric(14, 2) will, then bound again: 999999999999.995 rounds up to 1e12.
+    value = value.quantize(_CENTS, rounding=ROUND_HALF_UP)  # Postgres rounds half away from 0
+    if abs(value) >= _MAX_MONEY:
         return None
     return value
 
