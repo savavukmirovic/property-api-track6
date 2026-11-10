@@ -1,6 +1,8 @@
 """dob_permits for one lot: replace-the-set per source, and the combined section read.
 
-Business key: (source, permit_id). See app/fetchers/permits.py for how permit_id is formed.
+Business key: (bbl, source, permit_id), per lot since migration 0010, so a permit matched by
+two lots (shared BINs) is kept for both. See app/fetchers/permits.py for how permit_id is
+formed.
 """
 
 from typing import Any
@@ -20,8 +22,7 @@ _UPSERT = text(
         :source, :permit_id, :bbl, :bin, :work_type, :status, :issued_date, :description,
         CAST(:raw AS jsonb), :fetched_at
     )
-    ON CONFLICT (source, permit_id) DO UPDATE SET
-        bbl = EXCLUDED.bbl,
+    ON CONFLICT (bbl, source, permit_id) DO UPDATE SET
         bin = EXCLUDED.bin,
         work_type = EXCLUDED.work_type,
         status = EXCLUDED.status,

@@ -28,6 +28,7 @@ from tests.factories.canary_socrata import canary_rows, canary_socrata_transport
 
 NOW = datetime(2026, 11, 10, tzinfo=UTC)
 CANARY = Lot(bbl=CANARY_BBL, bins=(CANARY_BIN,))
+SHARED_BIN_LOT = Lot(bbl="1015597501", bins=(CANARY_BIN,))  # e.g. a condo's billing lot
 SWAPPED: dict[str | None, PaddingStyle] = {"bis5": "unpadded", "unpadded": "bis5"}
 
 
@@ -42,8 +43,9 @@ async def socrata() -> AsyncIterator[SocrataClient]:
 @pytest.fixture
 async def clean(db_session: AsyncSession) -> AsyncIterator[None]:
     async def wipe() -> None:
-        await db_session.execute(text("DELETE FROM dob_permits WHERE bbl = :b"), {"b": CANARY_BBL})
-        await db_session.execute(text("DELETE FROM bbl_fetches WHERE bbl = :b"), {"b": CANARY_BBL})
+        lots = {"b": [CANARY_BBL, SHARED_BIN_LOT.bbl]}
+        await db_session.execute(text("DELETE FROM dob_permits WHERE bbl = ANY(:b)"), lots)
+        await db_session.execute(text("DELETE FROM bbl_fetches WHERE bbl = ANY(:b)"), lots)
         await db_session.commit()
 
     await wipe()
@@ -104,6 +106,20 @@ async def test_canary_permits_union_both_systems_and_work_continues_after_2019(
     assert latest_now.year > 2019, "only BIS would make work look as if it stopped in 2019"
     dated = [p.issued_date for p in permits if p.issued_date is not None]
     assert dated == sorted(dated, reverse=True), "newest first across both systems"
+
+
+@pytest.mark.usefixtures("clean")
+async def test_two_lots_sharing_a_bin_both_keep_their_permits(
+    db_session: AsyncSession, socrata: SocrataClient
+) -> None:
+    repo = PermitsRepository(db_session)
+    await refresh_lot(db_session, socrata, CANARY, list(PERMIT_FETCHERS))
+    canary = len(await repo.for_lot(CANARY_BBL))
+    await refresh_lot(db_session, socrata, SHARED_BIN_LOT, list(PERMIT_FETCHERS))
+
+    assert len(await repo.for_lot(CANARY_BBL)) == canary, "the second lot took the permits"
+    assert len(await repo.for_lot(SHARED_BIN_LOT.bbl)) > 0
+    await db_session.commit()
 
 
 @pytest.mark.usefixtures("clean")

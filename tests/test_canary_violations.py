@@ -25,6 +25,10 @@ from tests.conftest import make_settings
 from tests.factories.canary_socrata import canary_rows, canary_socrata_transport
 
 CANARY = Lot(bbl=CANARY_BBL, bins=(CANARY_BIN,))
+# A second lot resolving to the canary's BIN, as a condo's billing lot does for its tax lot
+# (bins_for_bbl matches base_bbl OR mappluto_bbl). Its own block/lot matches nothing, so
+# every record reaches it through the BIN.
+SHARED_BIN_LOT = Lot(bbl="1015597501", bins=(CANARY_BIN,))
 SWAPPED: dict[str | None, PaddingStyle] = {"bis5": "unpadded", "unpadded": "bis5"}
 
 
@@ -41,8 +45,8 @@ async def clean(db_session: AsyncSession) -> AsyncIterator[None]:
     async def wipe() -> None:
         for table in ("dob_violations", "ecb_violations", "hpd_violations", "bbl_fetches"):
             await db_session.execute(
-                text(f"DELETE FROM {table} WHERE bbl = :bbl"),  # noqa: S608 - fixed names
-                {"bbl": CANARY_BBL},
+                text(f"DELETE FROM {table} WHERE bbl = ANY(:bbls)"),  # noqa: S608 - fixed names
+                {"bbls": [CANARY_BBL, SHARED_BIN_LOT.bbl]},
             )
         await db_session.commit()
 
@@ -90,6 +94,31 @@ async def test_refetch_replaces_the_set_without_duplicating(
     assert {o.status for o in outcomes.values()} == {SourceStatus.OK}
     assert all(o.refreshed for o in outcomes.values())
     assert await _sections(db_session) == first
+
+
+@pytest.mark.usefixtures("clean")
+async def test_two_lots_sharing_a_bin_both_keep_their_violations(
+    db_session: AsyncSession, socrata: SocrataClient
+) -> None:
+    """A record matched by two lots is stored for each; fetching one never empties the other."""
+    await refresh_lot(db_session, socrata, CANARY, list(VIOLATION_FETCHERS))
+    canary_counts = await _sections(db_session)
+    await refresh_lot(db_session, socrata, SHARED_BIN_LOT, list(VIOLATION_FETCHERS))
+
+    assert await _sections(db_session) == canary_counts, "the second lot took the canary's rows"
+    repo = ViolationsRepository(db_session)
+    shared = (
+        len(await repo.dob(SHARED_BIN_LOT.bbl)),
+        len(await repo.ecb(SHARED_BIN_LOT.bbl)),
+        len(await repo.hpd(SHARED_BIN_LOT.bbl)),
+    )
+    await db_session.commit()
+    assert all(n > 0 for n in shared)
+
+    # And back: refetching the canary must not empty the second lot.
+    await refresh_lot(db_session, socrata, CANARY, list(VIOLATION_FETCHERS), force=True)
+    assert len(await repo.hpd(SHARED_BIN_LOT.bbl)) == shared[2]
+    await db_session.commit()
 
 
 @pytest.mark.usefixtures("clean")

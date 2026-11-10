@@ -1,8 +1,11 @@
 """DOB, ECB and HPD violations for one lot: replace-the-set writes and section reads.
 
-Business keys: dob_violations (source, violation_id); ecb_violations ecb_violation_number;
-hpd_violations violationid. A refetch deletes the lot's previous set for that source and
-upserts the new one, so re-fetching never duplicates and resolved-then-removed records go.
+Business keys are per lot (migration 0010): dob_violations (bbl, source, violation_id);
+ecb_violations (bbl, ecb_violation_number); hpd_violations (bbl, violationid). A record that
+two lots both match (a condo's tax and billing lot share BINs) is stored once for each, so
+fetching one lot never takes rows from another. A refetch deletes the lot's previous set
+for that source and upserts the new one, so re-fetching never duplicates and records that
+are gone upstream leave the lot.
 """
 
 from typing import Any
@@ -22,8 +25,7 @@ _DOB_UPSERT = text(
         :source, :violation_id, :bbl, :bin, :issued_date, :status_raw, :status,
         :violation_type, :description, CAST(:raw AS jsonb), :fetched_at
     )
-    ON CONFLICT (source, violation_id) DO UPDATE SET
-        bbl = EXCLUDED.bbl,
+    ON CONFLICT (bbl, source, violation_id) DO UPDATE SET
         bin = EXCLUDED.bin,
         issued_date = EXCLUDED.issued_date,
         status_raw = EXCLUDED.status_raw,
@@ -45,8 +47,7 @@ _ECB_UPSERT = text(
         :ecb_violation_number, :bbl, :bin, :issued_date, :status_raw, :status, :description,
         :penalty_imposed, :balance_due, CAST(:raw AS jsonb), :fetched_at
     )
-    ON CONFLICT (ecb_violation_number) DO UPDATE SET
-        bbl = EXCLUDED.bbl,
+    ON CONFLICT (bbl, ecb_violation_number) DO UPDATE SET
         bin = EXCLUDED.bin,
         issued_date = EXCLUDED.issued_date,
         status_raw = EXCLUDED.status_raw,
@@ -69,8 +70,7 @@ _HPD_UPSERT = text(
         :violationid, :bbl, :bin, :violation_class, :issued_date, :status_raw, :status,
         :description, CAST(:raw AS jsonb), :fetched_at
     )
-    ON CONFLICT (violationid) DO UPDATE SET
-        bbl = EXCLUDED.bbl,
+    ON CONFLICT (bbl, violationid) DO UPDATE SET
         bin = EXCLUDED.bin,
         violation_class = EXCLUDED.violation_class,
         issued_date = EXCLUDED.issued_date,
