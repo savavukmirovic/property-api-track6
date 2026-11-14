@@ -66,6 +66,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build --tag property-api:ci apps/api
+      - run: docker build --target bff --tag property-bff:ci --file docker/node.Dockerfile .
+      - run: docker build --target web --tag property-web:ci --file docker/node.Dockerfile .
 
   workspace:
     runs-on: ubuntu-latest

@@ -1,5 +1,14 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+const appDirectory = path.dirname(fileURLToPath(import.meta.url));
+
+const nextConfig: NextConfig = {
+  // Standalone output is what the Compose image runs. The tracing root is the
+  // monorepo, so workspace packages are included in that server.
+  output: "standalone",
+  outputFileTracingRoot: path.join(appDirectory, "../.."),
+};
 
 export default nextConfig;

@@ -55,6 +55,61 @@ services:
       timeout: 3s
       retries: 3
 
+  bff:
+    build:
+      context: .
+      dockerfile: docker/node.Dockerfile
+      target: bff
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3001"
+      # Inside the compose network. The browser still uses the published port.
+      API_BASE_URL: http://api:8000
+    ports:
+      - "${BFF_HOST_PORT:-3001}:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/node.Dockerfile
+      target: web
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      BFF_URL: http://bff:3001
+    ports:
+      - "${WEB_HOST_PORT:-3000}:3000"
+    depends_on:
+      bff:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 20s
+      retries: 12
+      start_period: 30s
+
   # Opt-in: only starts with `--profile ingest` or `docker compose run ingest`.
   # Plain `docker compose up` never creates this container.
   ingest:

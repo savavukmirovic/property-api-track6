@@ -10,8 +10,10 @@ Requires Docker and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 cp .env.example .env      # set POSTGRES_PASSWORD; SOCRATA_APP_TOKEN is optional
-docker compose up --build # db -> migrate (alembic upgrade head) -> api
+docker compose up --build # db -> migrate -> api, then the bff and the web app
 curl localhost:8000/ready # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
+curl localhost:3001/health # {"status":"ok"}
+# web app: http://localhost:3000
 ```
 
 A fresh stack has an empty `pluto` table, and `GET /properties/{bbl}` answers `503 data_not_loaded` until PLUTO is loaded. A complete profile needs all three bulk loads (PLUTO, building footprints and the ACRIS control codes), so run `make ingest-all`: without the footprints a lot has no BINs, and without the ACRIS codes `sales` is `null` and the ACRIS sources report `unavailable`. `docker compose up` never ingests; loading is an explicit step:

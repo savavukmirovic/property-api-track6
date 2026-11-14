@@ -6,7 +6,7 @@ The API lives in `apps/api`. The commands below run from the repository root. `m
 
 ```sh
 cp .env.example .env       # set POSTGRES_PASSWORD
-docker compose up --build  # db -> migrate -> api on localhost:8000
+docker compose up --build  # db -> migrate -> api :8000, bff :3001, web :3000
 make ingest-all            # PLUTO, building footprints, ACRIS codes; required, slow
 curl localhost:8000/properties/1015590019   # the canary: 1493 York Avenue
 curl 'localhost:8000/search?q=1493%20York%20Avenue'

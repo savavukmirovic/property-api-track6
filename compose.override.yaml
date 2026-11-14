@@ -17,3 +17,18 @@ services:
       - ./apps/api/app:/app/app:ro
       - ./apps/api/migrations:/app/migrations:ro
       - ./apps/api/pipelines:/app/pipelines:ro
+
+  bff:
+    build:
+      target: dev
+    command: ["pnpm", "--filter", "@property/bff", "dev"]
+    volumes:
+      - ./apps/bff/src:/app/apps/bff/src:ro
+
+  web:
+    build:
+      target: dev
+    command: ["pnpm", "--filter", "@property/web", "dev"]
+    volumes:
+      - ./apps/web/src:/app/apps/web/src:ro
+      - ./apps/web/next.config.ts:/app/apps/web/next.config.ts:ro

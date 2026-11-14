@@ -7,7 +7,7 @@ API := apps/api
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
-up: ## Start db, run migrations, start api (with reload)
+up: ## Start db, migrations, api, bff and web (with reload)
 	docker compose up --build -d
 
 down: ## Stop the stack (keeps the db volume)
