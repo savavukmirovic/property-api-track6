@@ -94,3 +94,27 @@ export function RiskUnavailable({ onRetry }: { onRetry: () => void }): ReactNode
     </Callout>
   );
 }
+
+/** BBL is valid but there is no warehouse profile yet (or this lot is not in PLUTO). */
+export function ProfileNotFound({
+  bbl,
+  onBack,
+}: {
+  bbl: string;
+  onBack: () => void;
+}): ReactNode {
+  return (
+    <Callout
+      variant="alert"
+      title={`No property profile for BBL ${bbl}.`}
+      action={
+        <Button variant="secondary" onClick={onBack}>
+          Back to search
+        </Button>
+      }
+    >
+      GeoSearch may know this lot, but we do not have a due-diligence profile in the warehouse yet. Sections
+      below are empty on purpose — not because the API is down.
+    </Callout>
+  );
+}

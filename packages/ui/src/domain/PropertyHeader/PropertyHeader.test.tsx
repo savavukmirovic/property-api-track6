@@ -29,4 +29,19 @@ describe("PropertyHeader", () => {
     await userEvent.click(screen.getByRole("button", { name: "Save to watchlist" }));
     expect(onSave).toHaveBeenCalledOnce();
   });
+
+  it("hides match quality when matchType is omitted", () => {
+    render(
+      <PropertyHeader
+        address="BBL 1008350041"
+        borough="New York City"
+        bbl="1008350041"
+        backHref="/"
+        reportHref="/properties/1008350041/report"
+        onSave={() => {}}
+      />,
+    );
+    expect(screen.queryByText("Exact match")).not.toBeInTheDocument();
+    expect(screen.queryByText("Fallback match")).not.toBeInTheDocument();
+  });
 });

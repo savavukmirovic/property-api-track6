@@ -2,10 +2,21 @@ import type { AuthUser, BffSearchResult, PropertySummary, ShapedPropertyProfile 
 
 export class ApiError extends Error {
   readonly status: number;
+  readonly kind?: string;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, kind?: string) {
     super(message);
     this.status = status;
+    this.kind = kind;
+  }
+}
+
+async function errorFromResponse(response: Response, fallback: string): Promise<ApiError> {
+  try {
+    const body = (await response.json()) as { message?: string; kind?: string };
+    return new ApiError(response.status, body.message ?? fallback, body.kind);
+  } catch {
+    return new ApiError(response.status, fallback);
   }
 }
 
@@ -63,7 +74,7 @@ export async function searchAddresses(
   url.searchParams.set("mode", mode);
   const response = await apiFetch(url.pathname + url.search, { signal });
   if (!response.ok) {
-    throw new ApiError(response.status, "Search failed");
+    throw await errorFromResponse(response, "Search failed");
   }
   return (await response.json()) as BffSearchResult[];
 }
@@ -71,7 +82,7 @@ export async function searchAddresses(
 export async function fetchProperty(bbl: string, signal?: AbortSignal): Promise<ShapedPropertyProfile> {
   const response = await apiFetch(`/api/properties/${bbl}`, { signal });
   if (!response.ok) {
-    throw new ApiError(response.status, "Profile failed");
+    throw await errorFromResponse(response, "Profile failed");
   }
   return (await response.json()) as ShapedPropertyProfile;
 }

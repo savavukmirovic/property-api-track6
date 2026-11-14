@@ -30,6 +30,13 @@ services:
       target: dev
     entrypoint: ["/app/docker/node-dev-entrypoint.sh"]
     command: ["pnpm", "--filter", "@property/web", "dev"]
+    develop:
+      watch:
+        # Manifests are bind-mounted; restart re-runs node-dev-entrypoint.sh (pnpm install).
+        - path: ./pnpm-lock.yaml
+          action: restart
+        - path: ./apps/web/package.json
+          action: restart
     volumes:
       - ./package.json:/app/package.json:ro
       - ./pnpm-lock.yaml:/app/pnpm-lock.yaml:ro

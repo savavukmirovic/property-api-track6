@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useId, useMemo, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 
+import { parseQueryBbl } from "@/lib/bbl";
 import { pushRecentSearch, readRecentSearches, type RecentSearch } from "@/lib/recentSearches";
 
 import { useAddressSearch } from "./useAddressSearch";
@@ -70,6 +71,20 @@ export function SearchExperience({ initialQuery }: { initialQuery: string }): Re
 
   const onSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
+    const queryBbl = parseQueryBbl(query);
+    if (queryBbl) {
+      setRecent(
+        pushRecentSearch({
+          q: query,
+          bbl: queryBbl,
+          label: `BBL ${queryBbl}`,
+          at: new Date().toISOString(),
+        }),
+      );
+      const params = new URLSearchParams({ q: `BBL ${queryBbl}`, match: "exact" });
+      router.push(`/properties/${queryBbl}?${params.toString()}`);
+      return;
+    }
     setSubmitted(true);
     setSelectedIndex(0);
   };
@@ -127,7 +142,10 @@ export function SearchExperience({ initialQuery }: { initialQuery: string }): Re
         selectedIndex={selectedIndex}
         onSelect={openProfile}
         onSuggestBorough={(borough) => setQuery((current) => `${current} ${borough}`.trim())}
-        onBblSubmit={(bbl) => router.push(`/properties/${bbl}`)}
+        onBblSubmit={(bbl) => {
+          const params = new URLSearchParams({ q: `BBL ${bbl}`, match: "exact" });
+          router.push(`/properties/${bbl}?${params.toString()}`);
+        }}
       />
       {recent.length > 0 && (
         <div className={styles["recent"]}>

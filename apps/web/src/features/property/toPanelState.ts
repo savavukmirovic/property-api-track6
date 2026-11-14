@@ -1,9 +1,10 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { PanelState } from "@property/ui";
 
+import { ApiError } from "@/lib/api";
 import type { PanelKey, ShapedPropertyProfile } from "@/lib/bff";
 
-import { emptyPanelCopy, failedApiCopy, failedPanelCopy } from "./copy";
+import { emptyPanelCopy, failedApiCopy, failedPanelCopy, profileNotFoundCopy } from "./copy";
 
 type PanelConfig<T> = {
   thing: string;
@@ -23,9 +24,12 @@ export function toPanelState<T>(
     return { status: "loading" };
   }
   if (query.isError) {
+    const notFound =
+      query.error instanceof ApiError &&
+      (query.error.kind === "not_found" || query.error.status === 404);
     return {
       status: "failed",
-      message: failedApiCopy(config.thing),
+      message: notFound ? profileNotFoundCopy(config.thing) : failedApiCopy(config.thing),
       onRetry: refetch,
     };
   }

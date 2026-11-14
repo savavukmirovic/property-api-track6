@@ -33,7 +33,11 @@ export { MatchPill, MatchRow } from "./domain/MatchRow/MatchRow";
 export type { MatchRowProps, MatchType } from "./domain/MatchRow/MatchRow";
 export { PropertyHeader } from "./domain/PropertyHeader/PropertyHeader";
 export type { PropertyHeaderProps } from "./domain/PropertyHeader/PropertyHeader";
-export { RiskScoreCard, RiskUnavailable } from "./domain/RiskScoreCard/RiskScoreCard";
+export {
+  ProfileNotFound,
+  RiskScoreCard,
+  RiskUnavailable,
+} from "./domain/RiskScoreCard/RiskScoreCard";
 export type { RiskScoreCardProps } from "./domain/RiskScoreCard/RiskScoreCard";
 export { BOROUGHS, SearchResults } from "./domain/SearchResults/SearchResults";
 export type { Borough, Match, SearchResultsProps, SearchState } from "./domain/SearchResults/SearchResults";

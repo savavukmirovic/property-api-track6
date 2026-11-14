@@ -6,6 +6,7 @@ import {
   Meta,
   PageContainer,
   PanelGrid,
+  ProfileNotFound,
   PropertyHeader,
   RiskScoreCard,
   RiskUnavailable,
@@ -49,7 +50,16 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
   const params = useSearchParams();
   const { user } = useAuth();
 
-  const matchType = (params.get("match") === "fallback" ? "fallback" : "exact") satisfies MatchType;
+  const matchParam = params.get("match");
+  const matchType =
+    matchParam === "exact" || matchParam === "fallback"
+      ? (matchParam satisfies MatchType)
+      : undefined;
+
+  const isNotFound =
+    query.isError &&
+    query.error instanceof ApiError &&
+    (query.error.kind === "not_found" || query.error.status === 404);
 
   const drivers = useMemo((): [string, ...string[]] | undefined => {
     const labels = query.data?.risk.drivers.map((driver) => driver.label) ?? [];
@@ -94,7 +104,9 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
           reportHref={`/properties/${bbl}/report`}
           onSave={onSave}
         />
-        {query.isError ? (
+        {isNotFound ? (
+          <ProfileNotFound bbl={bbl} onBack={() => router.push("/")} />
+        ) : query.isError ? (
           <RiskUnavailable onRetry={refetch} />
         ) : drivers ? (
           <RiskScoreCard score={query.data?.risk.score ?? 0} drivers={drivers} asOf={riskAsOf} />

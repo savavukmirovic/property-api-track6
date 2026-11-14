@@ -1,6 +1,7 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 
+import { ApiError } from "@/lib/api";
 import type { ShapedPropertyProfile } from "@/lib/bff";
 
 import { toPanelState } from "./toPanelState";
@@ -47,5 +48,22 @@ describe("toPanelState", () => {
       () => undefined,
     );
     expect(state.status).toBe("failed");
+  });
+
+  it("uses not-found copy for missing profiles", () => {
+    const state = toPanelState(
+      queryOf({ isError: true, error: new ApiError(404, "No property profile", "not_found") }),
+      {
+        thing: "sales",
+        sourceLabel: "ACRIS",
+        panel: "sales",
+        pickData: (p) => p,
+        isUnavailable: () => false,
+        isEmpty: () => false,
+      },
+      () => undefined,
+    );
+    expect(state.status).toBe("failed");
+    expect(state.status === "failed" && state.message).toContain("No property profile for this BBL");
   });
 });

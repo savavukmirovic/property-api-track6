@@ -1,6 +1,7 @@
 import { config } from "./config.js";
 import type { BffSearchResult } from "./contract.js";
 import { BffError } from "./errors.js";
+import { deriveMatchType } from "./matchType.js";
 
 type GeoFeature = {
   properties?: {
@@ -65,11 +66,7 @@ function toResult(feature: GeoFeature, matchType: "exact" | "fallback"): BffSear
   return { bbl, bin, label, confidence, matchType, detail };
 }
 
-function deriveMatchType(confidence: number): "exact" | "fallback" {
-  return confidence >= config.exactMatchConfidence ? "exact" : "fallback";
-}
-
-function parseCollection(body: unknown): BffSearchResult[] {
+function parseCollection(query: string, body: unknown): BffSearchResult[] {
   const features = (body as { features?: GeoFeature[] }).features;
   if (!Array.isArray(features)) {
     throw new BffError(502, {
@@ -82,7 +79,12 @@ function parseCollection(body: unknown): BffSearchResult[] {
   const seen = new Set<string>();
   for (const feature of features) {
     const confidence = feature.properties?.confidence;
-    const matchType = typeof confidence === "number" ? deriveMatchType(confidence) : "fallback";
+    const rawBbl = feature.properties?.addendum?.pad?.bbl;
+    const normalised = typeof rawBbl === "string" ? normaliseBbl(rawBbl) : undefined;
+    const matchType =
+      typeof confidence === "number" && normalised
+        ? deriveMatchType(query, normalised, confidence)
+        : "fallback";
     const result = toResult(feature, matchType);
     if (!result || seen.has(result.bbl)) {
       continue;
@@ -104,7 +106,7 @@ async function fetchGeoSearch(path: string, q: string, size: number): Promise<Bf
     if (!response.ok) {
       throw new Error(`status ${response.status}`);
     }
-    return parseCollection(await response.json());
+    return parseCollection(q, await response.json());
   } catch {
     throw new BffError(502, {
       error: "upstream_unavailable",

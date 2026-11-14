@@ -9,3 +9,7 @@ export function failedPanelCopy(thing: string): string {
 export function failedApiCopy(thing: string): string {
   return `We could not load ${thing} — the Property API is unreachable. This is not an empty record.`;
 }
+
+export function profileNotFoundCopy(thing: string): string {
+  return `No property profile for this BBL — we have no ${thing} on record here. This is not the same as an empty section.`;
+}

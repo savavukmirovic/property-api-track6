@@ -13,7 +13,7 @@ export type PropertyHeaderProps = {
   borough: string;
   bbl: string;
   bin?: string;
-  matchType: MatchType;
+  matchType?: MatchType;
   backHref: string;
   reportHref: string;
   onSave: () => void;
@@ -43,8 +43,13 @@ export function PropertyHeader({
         <PageTitle>{address}</PageTitle>
         <p className={s["meta"]}>
           {borough} · BBL {bbl}
-          {bin && ` · BIN ${bin}`} ·{" "}
-          <span className={cx(s["quality"], s[matchType])}>{QUALITY[matchType]}</span>
+          {bin && ` · BIN ${bin}`}
+          {matchType && (
+            <>
+              {" · "}
+              <span className={cx(s["quality"], s[matchType])}>{QUALITY[matchType]}</span>
+            </>
+          )}
         </p>
       </div>
       <div className={s["actions"]}>

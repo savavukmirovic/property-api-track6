@@ -6,6 +6,7 @@ import { config } from "./config.js";
 import type { BffSearchResult } from "./contract.js";
 import { BffError } from "./errors.js";
 import { geosearchAutocomplete } from "./geosearch.js";
+import { deriveMatchType, parseQueryBbl } from "./matchType.js";
 import {
   clearCookie,
   handleRouteError,
@@ -19,11 +20,8 @@ import { checkRateLimit } from "./rateLimit.js";
 import { getPropertyProfile, proxyPythonSearch } from "./upstream.js";
 import { addToWatchlist, listWatchlist } from "./watchlist.js";
 
-function deriveMatchType(confidence: number): "exact" | "fallback" {
-  return confidence >= config.exactMatchConfidence ? "exact" : "fallback";
-}
-
 function fromPythonResults(
+  query: string,
   results: readonly {
     bbl: string;
     bin: string | null;
@@ -32,7 +30,7 @@ function fromPythonResults(
   }[],
 ): BffSearchResult[] {
   return results.map((result) => {
-    const matchType = deriveMatchType(result.confidence);
+    const matchType = deriveMatchType(query, result.bbl, result.confidence);
     const detail =
       matchType === "fallback"
         ? `Fallback match — street matched, house number guessed · BBL ${result.bbl}${
@@ -54,8 +52,25 @@ async function handleSearch(url: URL): Promise<BffSearchResult[]> {
   if (cached) {
     return cached;
   }
-  const results =
-    mode === "autocomplete" ? await geosearchAutocomplete(q) : fromPythonResults(await proxyPythonSearch(q, 5));
+  let results =
+    mode === "autocomplete"
+      ? await geosearchAutocomplete(q)
+      : fromPythonResults(q, await proxyPythonSearch(q, 5));
+  if (results.length === 0 && mode === "search") {
+    const queryBbl = parseQueryBbl(q);
+    if (queryBbl) {
+      results = [
+        {
+          bbl: queryBbl,
+          bin: null,
+          label: `BBL ${queryBbl}`,
+          confidence: 1,
+          matchType: "exact",
+          detail: `BBL ${queryBbl}`,
+        },
+      ];
+    }
+  }
   cacheSet(cacheKey, results, searchTtlMs());
   return results;
 }

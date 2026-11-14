@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { RiskScoreCard, RiskUnavailable } from "./RiskScoreCard";
+import { ProfileNotFound, RiskScoreCard, RiskUnavailable } from "./RiskScoreCard";
 
 const drivers = ["3 open ECB", "1 HPD class C", "permit expired 2024"] as const;
 
@@ -31,5 +31,15 @@ describe("RiskUnavailable", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Risk score unavailable");
     await userEvent.click(screen.getByRole("button", { name: "Retry all" }));
     expect(onRetry).toHaveBeenCalledOnce();
+  });
+});
+
+describe("ProfileNotFound", () => {
+  it("names the BBL and offers back to search", async () => {
+    const onBack = vi.fn();
+    render(<ProfileNotFound bbl="1008350041" onBack={onBack} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("No property profile for BBL 1008350041");
+    await userEvent.click(screen.getByRole("button", { name: "Back to search" }));
+    expect(onBack).toHaveBeenCalledOnce();
   });
 });
