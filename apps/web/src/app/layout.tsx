@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 
+import { AuthProvider } from "@/features/auth/AuthProvider";
+import { QueryProvider } from "@/lib/QueryProvider";
+
 import "@property/design-tokens/tokens.css";
 import "./globals.css";
 
@@ -19,7 +22,11 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }): React.ReactElement {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <QueryProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </QueryProvider>
+      </body>
     </html>
   );
 }

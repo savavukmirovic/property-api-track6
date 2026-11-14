@@ -1,0 +1,24 @@
+---
+description: Next.js and BFF conventions for the copilot
+globs: apps/web/**/*.tsx, apps/bff/**/*.ts
+alwaysApply: false
+---
+## Every data panel handles four states
+- loaded, with its own as-of date
+- empty  — 'no records found', stated positively
+- stale  — loaded, but the source is behind
+- failed — we could not load this. Never render this
+  the same as empty. A user must not mistake a broken
+  fetch for a clean record.
+## Types
+- API types are generated into packages/shared from
+  the Python OpenAPI schema. Never hand-write or edit
+  a generated type. No `any`.
+## The BFF is thin
+- It composes, caches, shapes and guards secrets.
+- No domain logic. The risk score is computed once,
+  in the Python service, and never recomputed here.
+## Components
+- Named exports. Under 200 lines. Real buttons and
+  links. Every input has a label.
+Follow the patterns in @apps/web/src/features/property/

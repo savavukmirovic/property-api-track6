@@ -1,11 +1,13 @@
-import { AppHeader, Card, Meta, PageContainer, PageTitle, SectionTitle } from "@property/ui";
+import { AppHeader, Card, Meta, PageContainer, PageTitle } from "@property/ui";
 
-import { PanelPattern } from "@/features/property/PanelPattern";
-import { SearchBox } from "@/features/search/SearchBox";
+import { SearchExperience } from "@/features/search/SearchExperience";
 
 import styles from "./page.module.css";
 
-const NAV = [{ key: "search", href: "/", label: "Search" }] as const;
+const NAV = [
+  { key: "search", href: "/", label: "Search" },
+  { key: "watchlist", href: "/watchlist", label: "Watchlist" },
+] as const;
 
 type HomePageProps = {
   searchParams: Promise<{ q?: string | string[] }>;
@@ -22,19 +24,14 @@ export default async function HomePage({
       <AppHeader container="search" links={NAV} active="search" />
       <PageContainer width="search">
         <section aria-labelledby="find-title" className={styles["section"]}>
-          <PageTitle id="find-title">Find a property</PageTitle>
+          <PageTitle id="find-title">NYC Due Diligence</PageTitle>
           <Meta>
-            Match confidence is visible before you click. Due diligence on the wrong building is
-            the expensive mistake.
+            Match confidence is visible before you click. Due diligence on the wrong building is the
+            expensive mistake.
           </Meta>
           <Card elevated>
-            <SearchBox query={query} />
+            <SearchExperience initialQuery={query} />
           </Card>
-        </section>
-        <section aria-labelledby="pattern-title" className={styles["section"]}>
-          <SectionTitle id="pattern-title">Panel pattern</SectionTitle>
-          <Meta>Reference for the panel states. These are not a property.</Meta>
-          <PanelPattern />
         </section>
       </PageContainer>
     </>

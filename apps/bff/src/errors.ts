@@ -1,0 +1,16 @@
+export type ErrorBody = {
+  error: string;
+  message: string;
+  kind?: "upstream_down" | "not_found" | "partial_data" | "unauthorized" | "rate_limited";
+};
+
+export class BffError extends Error {
+  readonly status: number;
+  readonly body: ErrorBody;
+
+  constructor(status: number, body: ErrorBody) {
+    super(body.message);
+    this.status = status;
+    this.body = body;
+  }
+}

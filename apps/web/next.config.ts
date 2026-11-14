@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 
 const appDirectory = path.dirname(fileURLToPath(import.meta.url));
 
+const bffUrl = process.env["BFF_URL"] ?? "http://localhost:3001";
+
 const nextConfig: NextConfig = {
   // Standalone output is what the Compose image runs. The tracing root is the
   // monorepo, so workspace packages are included in that server.
@@ -11,6 +13,14 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(appDirectory, "../.."),
   // @property/ui ships TypeScript and CSS Modules source, not a build.
   transpilePackages: ["@property/ui", "@property/design-tokens"],
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${bffUrl}/api/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

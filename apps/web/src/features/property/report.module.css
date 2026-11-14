@@ -1,0 +1,47 @@
+.report {
+  gap: var(--space-5);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.section {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.claims {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+}
+
+.failed {
+  margin: 0;
+  color: var(--color-state-failed-text);
+}
+
+@media print {
+  .report {
+    background: var(--color-surface-page);
+    box-shadow: none;
+  }
+
+  .claims {
+    font-size: var(--font-size-body);
+  }
+}
