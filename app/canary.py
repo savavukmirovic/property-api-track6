@@ -10,4 +10,4 @@ from typing import Final
 CANARY_BBL: Final = "1015590019"
 CANARY_BIN: Final = "1050350"
 CANARY_ADDRESS: Final = "1493 YORK AVENUE"
-CANARY_LABEL: Final = "1493 York Avenue, Manhattan, New York, NY, USA"
+CANARY_LABEL: Final = "1493 YORK AVENUE, New York, NY, USA"  # as recorded from GeoSearch v2

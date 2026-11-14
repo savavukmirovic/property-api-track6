@@ -5,31 +5,38 @@ alwaysApply: false
 ---
 
 ## Ingestion
-- Every job is idempotent. Upsert on the stated business key, never blind append.
-- Always paginate with an explicit `$order=:id`. Without it, paging silently drops and
-  repeats rows.
-- Socrata omits null fields entirely. Use `.get()`, never `[]`.
-- Jobs default to `--dry-run` and take a `--limit`. Never process a whole dataset
-  without an explicit flag.
+- Bulk jobs stage, then promote with an upsert on the business key. Never blind append.
+- Always page with an explicit `$order=:id`, or paging drops and repeats rows. `iter_pages` and `fetch_rows` do.
+- Socrata omits null fields. Read with `.get()` and the `app/parsing.py` helpers, never `[]`.
+- Jobs default to `--dry-run` and take `--limit`. Make a whole-dataset write explicit.
+- `rowsUpdatedAt` is epoch **seconds**, not milliseconds. Use `parse_rows_updated_at`.
+- A `--limit` run must not record dataset freshness (`ingest_runs.source_as_of`): the profile's
+  `sources[].as_of` reads it. `run_bulk_ingest` enforces this; `ingest_pluto.py` does not yet.
 
 ## Identity
-- All BBL handling goes through `normalise_bbl()`. Never format a BBL inline.
-- Padding differs by agency: ACRIS and HPD unpadded, DOB and ECB padded to five.
-- **An empty result from a lot query is a suspected bug, not a finding.** Assert
-  non-empty against a known dirty building before believing it.
-- Resolve a BBL to a set of BINs. Filter placeholder BINs and block/lot 99999.
+- All BBL handling goes through `app/identity.py` (`normalise_bbl`, `normalise_bbl_string`). Never format a BBL inline.
+- Padding style is per dataset in `app/datasets/registry.py`: `bis5` (DOB BIS, ECB, BIS permits) or
+  `unpadded` (HPD, ACRIS, DOB NOW permits and safety). It only matters on text columns; number columns cast.
+- Borough is written three ways: a digit, a digit or letter (DOB BIS; `B` is ambiguous, so match those rows by BIN only), a mixed-case name (DOB NOW; compare with `upper()`).
+- Match a lot by block/lot **or** any of its BINs. Store each record against the lot's BBL, even when matched only by BIN.
+- Replace a lot's set as a whole. Reject an empty result for a lot that had rows: **an empty
+  lot query is a suspected bug, not a finding.** Assert non-empty against the canary building.
+- BINs come from the footprints crosswalk. Drop placeholder BINs (`X000000`) and block/lot 99999.
+- The DOB NOW permit key is `work_permit/sequence_number`; `work_permit` alone repeats on renewals.
 
 ## ACRIS
-- Never hardcode party roles. Resolve `party_type` through the document control codes —
-  `1` is the grantor on a deed and the borrower on a mortgage.
-- Filter to conveyances by `class_code_description`, not by the presence of an amount.
-- Deduplicate by `document_id` before summing; one deed can cover many lots.
+- Never hardcode party roles. Resolve `party_type` through the control codes: `1` is the grantor on a deed and the borrower on a mortgage.
+- Sales are the `DEEDS AND OTHER CONVEYANCES` class plus entire-lot transfer-tax returns (RPTT, RETT, RPTT&RET) with an amount and no deed recorded the same day. Never use the presence of an amount alone; a mortgage amount is a loan.
+- A deed can cover many lots. Store master and parties once per document, and replace parties per document, not per lot.
+- Freshness is the dataset-wide `max(good_through_date)`, not the minimum over a lot's rows.
+- Condo billing lots are 7501-7599 (or PLUTO `condono` set). Query the block's unit range 1001-6999 for them; PLUTO owner, not ACRIS, names the owner.
 
 ## Types and time
-- Timestamps are timezone-aware UTC. Money is DECIMAL, never FLOAT.
-- Source date columns are text and often malformed. Bound to [1900, today+1y] on ingest.
+- Timestamps are timezone-aware UTC. Money is `Decimal` (`numeric(14,2)`), never float.
+- Source dates are text and often malformed. `parse_source_date` bounds them to [1900, today+1y] and returns `None` otherwise.
 
 ## Environments
-- Never connect to production. Ask which environment to use.
+- Never connect to production. Ingest targets and `docker compose` act on the local compose stack only: confirm that first.
+- Tests never call NYC Open Data. Recorded fixtures only; `make test-live` is the only network path.
 
 Reference: @pipelines/ingest_pluto.py

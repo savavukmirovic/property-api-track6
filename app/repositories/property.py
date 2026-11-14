@@ -1,107 +1,27 @@
-"""Stub property repository.
+"""PLUTO lot reads and the bulk-load freshness the profile is built on."""
 
-Step 1 of track1-plan.md: the data below is hardcoded and illustrative, not captured from
-the sources. Step 7 replaces this with queries against Postgres.
-"""
-
-from typing import Any
+from dataclasses import dataclass
+from datetime import datetime
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.canary import CANARY_ADDRESS, CANARY_BBL, CANARY_BIN
-from app.schemas.property import Dataset, PropertyProfile
+from app.schemas.property import Dataset
 
 
-def _canary_data() -> dict[str, Any]:
-    return {
-        "bbl": CANARY_BBL,
-        "bin_list": [CANARY_BIN],
-        "address": CANARY_ADDRESS,
-        "borough": "manhattan",
-        "zoning": {"district": "R10A", "overlay": "C1-5", "far_built": 8.92, "far_max": 10.0},
-        "ownership": {
-            "source": "acris_parties",
-            "name": "NEW IG 79TH LLC",
-            "as_of": "2024-04-10",
-        },
-        "sales": [
-            {
-                "document_id": "2024041500123001",
-                "doc_type": "DEED",
-                "class_code_description": "DEEDS AND OTHER CONVEYANCES",
-                "document_date": "2024-04-10",
-                "amount": "18500000.00",
-                "percent_trans": 100,
-                "grantors": [{"name": "OLD OWNER LLC"}],
-                "grantees": [{"name": "NEW IG 79TH LLC"}],
-            }
-        ],
-        "permits": [
-            {
-                "source": "dob_now",
-                "permit_id": "M00123456-I1",
-                "bin": CANARY_BIN,
-                "work_type": "ALTERATION",
-                "status": "ISSUED",
-                "issued_date": "2025-09-02",
-                "description": "Interior renovation",
-            }
-        ],
-        "violations": {
-            "dob": [
-                {
-                    "violation_id": "V091524LL1100001",
-                    "bin": CANARY_BIN,
-                    "issued_date": "2024-09-15",
-                    "status": "open",
-                    "description": "Failure to file facade inspection report",
-                    "violation_type": "LL11/98-FACADE",
-                }
-            ],
-            "ecb": [
-                {
-                    "violation_id": "35512345X",
-                    "bin": CANARY_BIN,
-                    "issued_date": "2023-06-01",
-                    "status": "closed",
-                    "description": "Work without a permit",
-                    "penalty_imposed": "2500.00",
-                    "balance_due": "0.00",
-                }
-            ],
-            "hpd": [
-                {
-                    "violation_id": "15012345",
-                    "bin": CANARY_BIN,
-                    "issued_date": "2025-01-20",
-                    "status": "open",
-                    "description": "Repair broken window",
-                    "violation_class": "B",
-                }
-            ],
-        },
-        "risk": {
-            "score": 42,
-            "band": "medium",
-            "drivers": [
-                {
-                    "label": "1 open HPD class B violation",
-                    "evidence": "HPD violation 15012345",
-                    "source": "hpd_violations",
-                    "contribution": 15,
-                }
-            ],
-        },
-        "sources": [
-            {"dataset": "pluto", "as_of": "2026-08-01", "status": "ok"},
-            {"dataset": "acris_master", "as_of": "2026-10-09", "status": "ok"},
-            {"dataset": "dob_permits_now", "as_of": "2026-11-03", "status": "ok"},
-            {"dataset": "dob_violations", "as_of": "2026-11-04", "status": "ok"},
-            {"dataset": "ecb_violations", "as_of": "2026-11-04", "status": "ok"},
-            {"dataset": "hpd_violations", "as_of": "2026-11-05", "status": "ok"},
-        ],
-    }
+@dataclass(frozen=True, slots=True)
+class PlutoLot:
+    """The PLUTO columns a profile reads for one lot."""
+
+    address: str | None
+    zonedist1: str | None
+    overlay1: str | None
+    builtfar: float | None
+    residfar: float | None
+    commfar: float | None
+    facilfar: float | None
+    ownername: str | None
+    condono: str | None
 
 
 class PropertyRepository:
@@ -123,7 +43,48 @@ class PropertyRepository:
         )
         return bool(result.scalar_one())
 
-    async def get_profile(self, bbl: str) -> PropertyProfile | None:
-        if bbl != CANARY_BBL:
+    async def get_lot(self, bbl: str) -> PlutoLot | None:
+        """The lot's PLUTO row, or None when PLUTO has no row for this BBL."""
+        result = await self._session.execute(
+            text(
+                """
+                SELECT address, zonedist1, overlay1, builtfar, residfar, commfar, facilfar,
+                       ownername, condono
+                FROM pluto WHERE bbl = :bbl
+                """
+            ),
+            {"bbl": bbl},
+        )
+        row = result.mappings().first()
+        if row is None:
             return None
-        return PropertyProfile.model_validate(_canary_data())
+        return PlutoLot(
+            address=row["address"],
+            zonedist1=row["zonedist1"],
+            overlay1=row["overlay1"],
+            builtfar=row["builtfar"],
+            residfar=row["residfar"],
+            commfar=row["commfar"],
+            facilfar=row["facilfar"],
+            ownername=row["ownername"],
+            condono=row["condono"],
+        )
+
+    async def bulk_as_of(self) -> dict[str, datetime | None]:
+        """Per dataset, ``source_as_of`` of its latest full, succeeded, dated ingest run.
+
+        Dry runs, runs that did not succeed and runs without a ``source_as_of`` are ignored,
+        so a dataset that has never loaded is absent from the mapping (``build_sources``
+        counts an absent key as not loaded). Keys are ``Dataset`` values.
+        """
+        result = await self._session.execute(
+            text(
+                """
+                SELECT DISTINCT ON (dataset) dataset, source_as_of
+                FROM ingest_runs
+                WHERE dry_run = false AND status = 'succeeded' AND source_as_of IS NOT NULL
+                ORDER BY dataset, started_at DESC, id DESC
+                """
+            )
+        )
+        return {str(row.dataset): row.source_as_of for row in result}

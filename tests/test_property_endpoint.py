@@ -5,7 +5,7 @@ from app.schemas.property import PropertyProfile
 from tests.factories.property import CANARY_BBL
 
 
-@pytest.mark.usefixtures("pluto_loaded")
+@pytest.mark.usefixtures("canary_loaded")
 async def test_returns_profile_for_canary_bbl(client: httpx.AsyncClient) -> None:
     response = await client.get(f"/properties/{CANARY_BBL}")
 

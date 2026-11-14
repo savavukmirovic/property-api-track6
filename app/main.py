@@ -16,7 +16,12 @@ from app.settings import Settings, get_settings
 logger = logging.getLogger(__name__)
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    http_transport: httpx.AsyncBaseTransport | None = None,
+) -> FastAPI:
+    """Build the app. ``http_transport`` replaces the network for every upstream call
+    (Socrata, GeoSearch); tests pass a mock so none of them can reach a live service."""
     settings = settings or get_settings()
     configure_logging(settings.log_level)
 
@@ -27,7 +32,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine = create_engine(settings)
         app.state.settings = settings
         app.state.sessionmaker = create_sessionmaker(engine)
-        async with httpx.AsyncClient(timeout=settings.http_timeout_seconds) as http_client:
+        async with httpx.AsyncClient(
+            timeout=settings.http_timeout_seconds, transport=http_transport
+        ) as http_client:
             app.state.http_client = http_client
             try:
                 yield

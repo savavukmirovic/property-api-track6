@@ -17,6 +17,9 @@ BIN_DESCRIPTION = (
 
 
 class Borough(StrEnum):
+    """Borough of the lot, derived from the first digit of the BBL (1 = manhattan ... 5 =
+    staten_island)."""
+
     MANHATTAN = "manhattan"
     BRONX = "bronx"
     BROOKLYN = "brooklyn"
@@ -34,6 +37,10 @@ _BOROUGH_BY_DIGIT = {
 
 
 class Dataset(StrEnum):
+    """An upstream NYC Open Data dataset behind a profile. Every profile lists each member
+    exactly once in sources[], in this order. dob_violations covers two Socrata datasets
+    (DOB BIS and DOB NOW Safety)."""
+
     PLUTO = "pluto"
     BUILDING_FOOTPRINTS = "building_footprints"
     ACRIS_LEGALS = "acris_legals"
@@ -48,12 +55,18 @@ class Dataset(StrEnum):
 
 
 class SourceStatus(StrEnum):
+    """Whether a dataset's data is in the profile: ok, unavailable (failed or not loaded) or
+    not_covered (no data by design; reserved, the API does not emit it today)."""
+
     OK = "ok"
     UNAVAILABLE = "unavailable"
     NOT_COVERED = "not_covered"
 
 
 class RiskBand(StrEnum):
+    """Risk band: low (score 0-24), medium (25-59), high (60-100), or unknown when a
+    violation source is unavailable and no score can be given (score is then 0)."""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
@@ -61,11 +74,16 @@ class RiskBand(StrEnum):
 
 
 class ViolationStatus(StrEnum):
+    """Normalised violation state. A violation whose source state is ambiguous is null, not
+    open or closed."""
+
     OPEN = "open"
     CLOSED = "closed"
 
 
 class PermitSource(StrEnum):
+    """DOB permit system: bis (legacy, until about 2016-2019) or dob_now (DOB NOW: Build)."""
+
     BIS = "bis"
     DOB_NOW = "dob_now"
 
@@ -83,13 +101,15 @@ class Zoning(BaseModel):
     )
     far_built: float | None = Field(
         ge=0,
-        description="Floor area ratio actually built (PLUTO builtfar).",
+        description="Floor area ratio actually built (PLUTO builtfar), a JSON number "
+        "(floating point; a ratio, not money).",
         examples=[8.92],
     )
     far_max: float | None = Field(
         ge=0,
         description="Maximum floor area ratio zoning allows. Derived from PLUTO's "
-        "residential, commercial and community facility FAR columns, not read directly.",
+        "residential, commercial and community facility FAR columns (the largest non-null "
+        "one), not read directly. A JSON number (floating point).",
         examples=[10.0],
     )
 
@@ -102,8 +122,8 @@ class Ownership(BaseModel):
     )
     name: str = Field(description="Owner of record.", examples=["NEW IG 79TH LLC"])
     as_of: date = Field(
-        description="Date this ownership fact is valid from: the deed date (ACRIS) or "
-        "the dataset version (PLUTO).",
+        description="Date this ownership fact is valid from: the document date of the deed "
+        "(ACRIS), or the as-of date of the PLUTO load (PLUTO), which can be months old.",
         examples=["2024-04-10"],
     )
 
@@ -141,7 +161,8 @@ class Sale(BaseModel):
     percent_trans: float | None = Field(
         ge=0,
         le=100,
-        description="Percentage of the property transferred.",
+        description="Percentage of the property transferred, 0 to 100. Null when the source "
+        "omitted it or sent a value outside that range.",
         examples=[100],
     )
     grantors: list[Party] = Field(description="Sellers. May be empty.")
@@ -149,32 +170,62 @@ class Sale(BaseModel):
 
 
 class Permit(BaseModel):
-    source: PermitSource = Field(description="Permit system the record came from.")
-    permit_id: str = Field(description="Permit or job number in the source system.")
+    source: PermitSource = Field(
+        description="Permit system the record came from.", examples=["dob_now"]
+    )
+    permit_id: str = Field(
+        description="Permit number in the source system. BIS: the permit_si_no. DOB NOW: "
+        "work_permit and sequence_number joined with a slash, because a renewal keeps the "
+        "work permit number and gets a new sequence number.",
+        examples=["M00622248-I1-GC-CX/2"],
+    )
     bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=[CANARY_BIN])
     work_type: str | None = Field(
-        description="Work type as written by the source.", examples=["ALTERATION"]
+        description="Work type as written by the source (free text; BIS falls back to its "
+        "permit_type code when work_type is missing).",
+        examples=["Sidewalk Shed"],
     )
     status: str | None = Field(
-        description="Permit status as written by the source. BIS and DOB NOW use "
-        "different vocabularies."
+        description="Permit status as written by the source (free text). BIS and DOB NOW use "
+        "different vocabularies.",
+        examples=["Signed-off"],
     )
-    issued_date: date | None = Field(description="Date the permit was issued.")
-    description: str | None = Field(description="Job description from the source.")
+    issued_date: date | None = Field(
+        description="Date the permit was issued. Null when the source date is missing or "
+        "malformed.",
+        examples=["2023-05-17"],
+    )
+    description: str | None = Field(
+        description="Job description from the source. Always null for BIS, which publishes none."
+    )
 
 
 class ViolationBase(BaseModel):
-    violation_id: str = Field(description="Violation number in the source system.")
+    violation_id: str = Field(
+        description="Violation number in the source system: DOB BIS or DOB NOW Safety number, "
+        "ECB violation number, or HPD violation ID.",
+        examples=["10007921"],
+    )
     bin: Bin | None = Field(description=BIN_DESCRIPTION, examples=[CANARY_BIN])
-    issued_date: date | None = Field(description="Date the violation was issued.")
+    issued_date: date | None = Field(
+        description="Date the violation was issued. Null when the source date is missing or "
+        "malformed.",
+        examples=["2024-03-18"],
+    )
     status: ViolationStatus | None = Field(
         description="Normalised open/closed status. Null when the source cannot tell."
     )
-    description: str | None = Field(description="Violation description from the source.")
+    description: str | None = Field(
+        description="Violation description from the source, whitespace collapsed."
+    )
 
 
 class DobViolation(ViolationBase):
-    violation_type: str | None = Field(description="DOB violation type as written by DOB.")
+    violation_type: str | None = Field(
+        description="DOB violation type as written by DOB (free text, whitespace collapsed). "
+        "BIS and DOB NOW Safety use different vocabularies.",
+        examples=["C-CONSTRUCTION"],
+    )
 
 
 class EcbViolation(ViolationBase):
@@ -190,7 +241,8 @@ class EcbViolation(ViolationBase):
 class HpdViolation(ViolationBase):
     violation_class: Literal["A", "B", "C", "I"] | None = Field(
         description="HPD hazard class: A non-hazardous, B hazardous, C immediately "
-        "hazardous, I information order."
+        "hazardous, I information order. Null when the source gives no recognised class.",
+        examples=["B"],
     )
 
 
@@ -226,7 +278,10 @@ class RiskDriver(BaseModel):
 
 class Risk(BaseModel):
     score: int = Field(ge=0, le=100, description="Risk score from 0 (lowest) to 100.")
-    band: RiskBand
+    band: RiskBand = Field(
+        description="Band for the score: low 0-24, medium 25-59, high 60-100. unknown (score "
+        "0) when a violation source is unavailable."
+    )
     drivers: list[RiskDriver] = Field(
         min_length=1, description="Why the score is what it is. Never empty."
     )
@@ -247,18 +302,20 @@ class Risk(BaseModel):
 
 
 class SourceInfo(BaseModel):
-    dataset: Dataset
+    dataset: Dataset = Field(description="The dataset this entry describes.")
     as_of: date | None = Field(
         description="Payload as-of date captured at ingest or per-BBL fetch time "
         "(ingest_runs.source_as_of or bbl_fetches.source_as_of). For ACRIS, "
-        "good_through_date when present. Not live Socrata rowsUpdatedAt alone. Null when "
-        "the source is unavailable and no capture timestamp exists.",
+        "the dataset-wide max(good_through_date), about six weeks behind today. An "
+        "unavailable source keeps the as-of of its last good capture. Null when the source "
+        "is unavailable and no capture exists.",
         examples=["2026-11-03"],
     )
     status: SourceStatus = Field(
-        description="ok: data loaded. unavailable: the source failed, so its section is "
-        "null. not_covered: the source has no data for this lot by design (for example "
-        "ACRIS and Staten Island), so its section is null."
+        description="ok: data loaded. unavailable: the source failed or its bulk load is "
+        "missing, so its section is null. not_covered: the source has no data for this lot "
+        "by design, so its section is null; the API does not emit this value today (Staten "
+        "Island and condo billing lots report ok)."
     )
 
 
@@ -281,8 +338,9 @@ class PropertyProfile(BaseModel):
     zoning: Zoning | None = Field(description="Null when PLUTO has no row for this lot.")
     ownership: Ownership | None = Field(description="Null when no owner is known.")
     sales: list[Sale] | None = Field(
-        description="ACRIS conveyances, newest first. Null when ACRIS is unavailable or "
-        "does not cover the lot (see sources[].status); empty when none were found."
+        description="ACRIS conveyances, newest first. Null when ACRIS is unavailable: the "
+        "fetch failed or the ACRIS control codes are not loaded (see sources[].status); "
+        "empty when none were found."
     )
     permits: list[Permit] | None = Field(
         description="DOB permits, newest first. Null when the source is unavailable; "

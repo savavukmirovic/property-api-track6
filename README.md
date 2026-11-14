@@ -12,7 +12,7 @@ docker compose up --build # db -> migrate (alembic upgrade head) -> api
 curl localhost:8000/ready # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
 ```
 
-A fresh stack has an empty `pluto` table, and `GET /properties/{bbl}` answers `503 data_not_loaded` until PLUTO is loaded. `docker compose up` never ingests; loading is an explicit step:
+A fresh stack has an empty `pluto` table, and `GET /properties/{bbl}` answers `503 data_not_loaded` until PLUTO is loaded. A complete profile needs all three bulk loads (PLUTO, building footprints and the ACRIS control codes), so run `make ingest-all`: without the footprints a lot has no BINs, and without the ACRIS codes `sales` is `null` and the ACRIS sources report `unavailable`. `docker compose up` never ingests; loading is an explicit step:
 
 ```sh
 make ingest-pluto                    # full load, ~850k rows, slow
@@ -28,7 +28,7 @@ make ingest-all                      # all three bulk jobs; each has a -dry twin
 
 Every job defaults to `--dry-run`, takes `--limit N`, upserts on its business key, and logs rows fetched, upserted and skipped plus the source freshness date.
 
-Violations (and, later, permits and ACRIS) are fetched per lot, on demand, when a lot's cached copy is older than its TTL in `app/datasets/registry.py`. To load or check one lot ahead of time:
+Violations (DOB, ECB, HPD), permits (DOB BIS and DOB NOW) and ACRIS sales are fetched per lot, on demand, when a lot's cached copy is older than its TTL in `app/datasets/registry.py` (1 day, ACRIS 7 days). The first request for a lot takes seconds; a source that fails comes back as `null` with status `unavailable` in `sources[]`. To load or check one lot ahead of time:
 
 ```sh
 docker compose run --rm ingest python -m pipelines.fetch_bbl --bbl 1015590019              # dry run: counts only

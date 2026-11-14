@@ -2,8 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Path
 
-from app.deps import SessionDep
-from app.repositories.property import PropertyRepository
+from app.deps import SessionDep, SocrataDep
 from app.schemas.errors import ErrorResponse
 from app.schemas.property import Bbl, PropertyProfile
 from app.services.property import get_property_profile
@@ -27,5 +26,6 @@ router = APIRouter(tags=["properties"])
 async def read_property(
     bbl: Annotated[Bbl, Path(description="10-digit BBL, e.g. 1015590019")],
     session: SessionDep,
+    socrata: SocrataDep,
 ) -> PropertyProfile:
-    return await get_property_profile(PropertyRepository(session), bbl)
+    return await get_property_profile(session, socrata, bbl)
