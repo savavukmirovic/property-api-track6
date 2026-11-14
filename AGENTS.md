@@ -6,33 +6,36 @@
 
 ## What this is
 
-<!-- One paragraph. What the system does, who uses it, and what it must never do.
-     Replace this. -->
-
-A REST API and ingestion pipeline serving order data to a web client and a mobile app.
+The NYC Property Due Diligence Copilot. Track 1 (`apps/api`) is the FastAPI property
+API and the ingestion pipeline. Track 2 (`apps/bff`, `apps/web`) is the BFF and the
+web app. Clients call the BFF, never the Python API. The risk score is computed once,
+in the Python service.
 
 ## Layout
 
-    app/          FastAPI service — routers, services, repositories
-    pipelines/    Ingestion jobs
-    models/       Warehouse SQL models
-    src/          React web client
-    mobile/       React Native app
-    infra/        Terraform and Kubernetes manifests
-    tests/        pytest suites
-    e2e/          Playwright specs
+    apps/api/                 Track 1 — FastAPI, pipelines, migrations, tests (uv)
+    apps/bff/                 Track 2 — Node BFF
+    apps/web/                 Track 2 — Next.js
+    apps/mobile/              Track 3 — placeholder, not started
+    packages/shared/          Types generated from the API OpenAPI schema
+    packages/design-tokens/   Tokens shared by web and, later, Expo
+    .cursor/rules/            Per-track rules, globbed by path
 
 ## Commands
 
-    make dev          Start Postgres, the API and the client locally
-    make test         Full test suite. This is what "the tests pass" means
-    make lint         Ruff, mypy, eslint, tsc
-    make migrate      Apply Alembic migrations to the local database
-    make seed         Populate the local database with deterministic sample data
+    make up          Start Postgres, migrations and the API
+    make test        API test suite. This is what "the tests pass" means for Track 1
+    make lint        API ruff + mypy, then the TypeScript workspace
+    make build       TypeScript workspace (turbo)
+    make generate    Regenerate packages/shared from the API schema
+    make migrate     Apply Alembic migrations to the local database
+
+`make test` and `make lint-api` run inside `apps/api`. The repo-root `.env` is linked
+there for local runs. Compose reads the root `.env` itself.
 
 ## Conventions that apply everywhere
 
-- Python 3.12, typed. TypeScript strict, no `any`.
+- Python 3.13, typed. TypeScript strict, no `any`.
 - Conventional commits.
 - Branches are `type/short-description`. PRs are small enough to read in ten minutes.
 - Discipline-specific conventions live in `.cursor/rules/`. Read the one matching the
@@ -41,6 +44,7 @@ A REST API and ingestion pipeline serving order data to a web client and a mobil
 ## Boundaries
 
 - Never modify generated files, lockfiles, or committed migration versions.
+  `packages/shared/src/api.d.ts` is generated. Run `make generate`; do not edit it.
 - Never commit secrets or customer data.
 - Never run a command against an environment you did not create in this session.
 - Never edit a failing test to make it pass. Report it instead.

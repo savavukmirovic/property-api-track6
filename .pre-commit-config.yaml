@@ -3,23 +3,26 @@ repos:
     hooks:
       - id: ruff-check
         name: ruff check
-        entry: uv run ruff check --fix
+        entry: uv run --project apps/api ruff check --fix
         language: system
         types: [python]
+        files: ^apps/api/
       - id: ruff-format
         name: ruff format
-        entry: uv run ruff format
+        entry: uv run --project apps/api ruff format
         language: system
         types: [python]
+        files: ^apps/api/
       - id: mypy
         name: mypy
-        entry: uv run mypy
+        entry: bash -c 'cd apps/api && uv run mypy'
         language: system
         types: [python]
+        files: ^apps/api/
         pass_filenames: false
       - id: uv-lock-check
         name: uv lock is up to date
-        entry: uv lock --check
+        entry: bash -c 'cd apps/api && uv lock --check'
         language: system
-        files: ^(pyproject\.toml|uv\.lock)$
+        files: ^apps/api/(pyproject\.toml|uv\.lock)$
         pass_filenames: false

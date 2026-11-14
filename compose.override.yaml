@@ -1,19 +1,19 @@
 services:
   migrate:
     volumes:
-      - ./migrations:/app/migrations:ro
-      - ./app:/app/app:ro
+      - ./apps/api/migrations:/app/migrations:ro
+      - ./apps/api/app:/app/app:ro
 
   ingest:
     volumes:
-      - ./app:/app/app:ro
-      - ./pipelines:/app/pipelines:ro
+      - ./apps/api/app:/app/app:ro
+      - ./apps/api/pipelines:/app/pipelines:ro
 
   api:
     command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     environment:
       LOG_LEVEL: DEBUG
     volumes:
-      - ./app:/app/app:ro
-      - ./migrations:/app/migrations:ro
-      - ./pipelines:/app/pipelines:ro
+      - ./apps/api/app:/app/app:ro
+      - ./apps/api/migrations:/app/migrations:ro
+      - ./apps/api/pipelines:/app/pipelines:ro

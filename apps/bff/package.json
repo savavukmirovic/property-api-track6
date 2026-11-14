@@ -1,0 +1,19 @@
+{
+  "name": "@property/bff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@property/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}

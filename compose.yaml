@@ -31,7 +31,8 @@ services:
       start_period: 5s
 
   migrate:
-    build: .
+    build:
+      context: ./apps/api
     command: ["alembic", "upgrade", "head"]
     environment: *app-env
     depends_on:
@@ -40,7 +41,8 @@ services:
     restart: "no"
 
   api:
-    build: .
+    build:
+      context: ./apps/api
     environment: *app-env
     ports:
       - "${API_HOST_PORT:-8000}:8000"
@@ -56,7 +58,8 @@ services:
   # Opt-in: only starts with `--profile ingest` or `docker compose run ingest`.
   # Plain `docker compose up` never creates this container.
   ingest:
-    build: .
+    build:
+      context: ./apps/api
     command: ["python", "-m", "pipelines.ingest_pluto", "--no-dry-run"]
     environment: *app-env
     profiles: ["ingest"]

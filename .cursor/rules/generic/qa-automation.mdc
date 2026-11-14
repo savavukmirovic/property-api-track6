@@ -1,6 +1,6 @@
 ---
 description: Test authoring standards for pytest and Playwright
-globs: tests/**/*.py, e2e/**/*.spec.ts
+globs: apps/api/tests/**/*.py, e2e/**/*.spec.ts
 alwaysApply: false
 ---
 
@@ -33,4 +33,4 @@ alwaysApply: false
 - Do not write tests for third-party library behaviour or for generated code.
 - Do not chase a coverage percentage by testing getters.
 
-Reference: @tests/api/test_orders.py
+Reference: @apps/api/tests/api/test_orders.py

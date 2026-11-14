@@ -9,7 +9,7 @@ context on every single request. If something is only relevant to one kind of fi
 it belongs in a globbed rule instead.
 
 - Never modify generated files. In this repo that means `**/migrations/versions/*` once
-  committed, `*.lock`, and anything under `dist/` or `.next/`.
+  committed, `*.lock`, `packages/shared/src/api.d.ts`, and anything under `dist/` or `.next/`.
 - Never commit secrets, tokens, connection strings or customer data. If a task appears
   to need a real credential, stop and ask.
 - Never run a command against an environment you did not create in this session.

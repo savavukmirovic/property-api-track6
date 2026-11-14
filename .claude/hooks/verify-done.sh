@@ -18,8 +18,8 @@ fi
 fail() { echo "$1" >&2; exit 2; }
 
 # 1. A test must never be weakened in the same change as the code it covers.
-if git diff --name-only | grep -qE '^(tests|e2e)/' \
-   && git diff --name-only | grep -qvE '^(tests|e2e)/'; then
+if git diff --name-only | grep -qE '^(apps/api/tests|e2e)/' \
+   && git diff --name-only | grep -qvE '^(apps/api/tests|e2e)/'; then
   echo "note: tests and source changed together - the reviewer will check the assertions" >&2
 fi
 

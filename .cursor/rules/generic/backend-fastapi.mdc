@@ -1,6 +1,6 @@
 ---
 description: FastAPI service and Postgres conventions for the API layer
-globs: app/**/*.py, migrations/**/*.py
+globs: apps/api/app/**/*.py, apps/api/migrations/**/*.py
 alwaysApply: false
 ---
 
@@ -43,4 +43,4 @@ alwaysApply: false
 - Every new endpoint gets a happy-path test and at least one failure-path test.
 - Tests use the factories in `tests/factories`, not hand-written literals.
 
-Reference implementation: @app/routers/orders.py
+Reference implementation: @apps/api/app/routers/orders.py

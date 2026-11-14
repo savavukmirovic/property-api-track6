@@ -1,6 +1,6 @@
 ---
 description: Test authoring standards for the copilot
-globs: tests/**/*.py, e2e/**/*.spec.ts
+globs: apps/api/tests/**/*.py, e2e/**/*.spec.ts
 alwaysApply: false
 ---
 
@@ -24,4 +24,4 @@ alwaysApply: false
   canary building.
 - Test `failed` separately from `empty`. They must not render the same way.
 
-Reference: @tests/data_quality/test_canary.py
+Reference: @apps/api/tests/data_quality/test_canary.py

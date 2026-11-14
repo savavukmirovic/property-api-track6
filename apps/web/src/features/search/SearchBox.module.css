@@ -1,0 +1,15 @@
+.form {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.input,
+.button {
+  font-size: var(--font-body);
+  min-height: var(--touch-min);
+}
+
+.help {
+  margin: 0;
+  color: var(--color-text-muted);
+}

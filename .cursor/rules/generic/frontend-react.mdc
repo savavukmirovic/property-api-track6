@@ -1,6 +1,6 @@
 ---
 description: React and TypeScript component conventions for the web client
-globs: src/**/*.tsx, src/**/*.ts
+globs: apps/web/src/**/*.tsx, apps/web/src/**/*.ts
 alwaysApply: false
 ---
 
@@ -38,4 +38,4 @@ No exceptions. A view that only handles the happy path is not finished.
 - Use the existing design tokens. Do not introduce new colour or spacing values.
 - No inline style objects except for genuinely dynamic values.
 
-Follow the patterns in @src/features/orders/
+Follow the patterns in @apps/web/src/features/property/

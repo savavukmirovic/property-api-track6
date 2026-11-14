@@ -1,10 +1,11 @@
 .DEFAULT_GOAL := help
+API := apps/api
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
-	revision test test-data test-live lint fmt psql
+	revision test test-data test-live lint lint-api lint-js fmt psql build generate
 
 help: ## List targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
 up: ## Start db, run migrations, start api (with reload)
 	docker compose up --build -d
@@ -41,25 +42,42 @@ ingest-all: ingest-pluto ingest-footprints ingest-acris-codes ## Load every bulk
 ingest-all-dry: ingest-pluto-dry ingest-footprints-dry ingest-acris-codes-dry ## Dry-run every bulk ingest
 
 revision: ## New migration: make revision m="add pluto table"
-	uv run alembic revision -m "$(m)"
+	cd $(API) && uv run alembic revision -m "$(m)"
 
-test: ## Unit and API tests against property_api_test
-	uv run pytest
+# Local uv commands run in apps/api. Compose still reads the repo-root .env, so link it
+# where Settings looks (the working directory).
+$(API)/.env: .env
+	ln -sfn ../../.env $(API)/.env
 
-test-data: ## Read-only checks against the dev db with real ingested data
-	uv run pytest -m data
+test: $(API)/.env ## Unit and API tests against a throwaway database
+	cd $(API) && uv run pytest
 
-test-live: ## Read-only canary checks against live NYC Open Data (network)
-	uv run pytest -m live
+test-data: $(API)/.env ## Read-only checks against the dev db with real ingested data
+	cd $(API) && uv run pytest -m data
 
-lint: ## ruff + mypy
-	uv run ruff check .
-	uv run ruff format --check .
-	uv run mypy
+test-live: $(API)/.env ## Read-only canary checks against live NYC Open Data (network)
+	cd $(API) && uv run pytest -m live
 
-fmt: ## Auto-format and fix
-	uv run ruff format .
-	uv run ruff check --fix .
+lint: lint-api lint-js ## API (ruff, mypy) and the TypeScript workspace
+
+lint-api: ## ruff + mypy
+	cd $(API) && uv run ruff check .
+	cd $(API) && uv run ruff format --check .
+	cd $(API) && uv run mypy
+
+lint-js: ## Typecheck the TypeScript workspace
+	pnpm lint
+
+fmt: ## Auto-format and fix the API
+	cd $(API) && uv run ruff format .
+	cd $(API) && uv run ruff check --fix .
 
 psql: ## psql shell in the compose db
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+
+generate: ## Regenerate packages/shared from the API OpenAPI schema
+	cd $(API) && uv run python -m scripts.export_openapi > $(CURDIR)/packages/shared/.openapi.json
+	pnpm --filter @property/shared generate
+
+build: ## Build the TypeScript workspace
+	pnpm build

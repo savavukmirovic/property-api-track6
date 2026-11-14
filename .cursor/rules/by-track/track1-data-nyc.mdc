@@ -1,6 +1,6 @@
 ---
 description: NYC open-data ingestion and warehouse rules
-globs: pipelines/**/*.py, app/repositories/**/*.py
+globs: apps/api/pipelines/**/*.py, apps/api/app/repositories/**/*.py
 alwaysApply: false
 ---
 
@@ -39,4 +39,4 @@ alwaysApply: false
 - Never connect to production. Ingest targets and `docker compose` act on the local compose stack only: confirm that first.
 - Tests never call NYC Open Data. Recorded fixtures only; `make test-live` is the only network path.
 
-Reference: @pipelines/ingest_pluto.py
+Reference: @apps/api/pipelines/ingest_pluto.py

@@ -1,5 +1,7 @@
 # Track 1 handover note for Track 2
 
+The API lives in `apps/api`. The commands below run from the repository root. `make generate` writes `packages/shared` from this service's OpenAPI schema.
+
 ## Run it
 
 ```sh

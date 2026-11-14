@@ -2,6 +2,8 @@
 
 Track 1 of the NYC Property Due Diligence Copilot: FastAPI, Pydantic v2, httpx, Postgres + PostGIS. See [track1-plan.md](track1-plan.md) for the build plan.
 
+The repo is a monorepo. This API lives in `apps/api`; the commands below run from the repository root. The BFF and the web app are `apps/bff` and `apps/web` (`pnpm build`). Generated API types live in `packages/shared` (`make generate`).
+
 ## Quickstart
 
 Requires Docker and [uv](https://docs.astral.sh/uv/).
@@ -42,8 +44,8 @@ API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
 ## Local development
 
 ```sh
-uv sync                   # creates .venv with Python 3.13
-uv run pre-commit install
+cd apps/api && uv sync      # creates apps/api/.venv with Python 3.13
+uv run --project apps/api pre-commit install
 make test                 # needs the compose db running (uses property_api_test)
 make lint
 ```
@@ -54,12 +56,16 @@ Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.d
 
 | Path | Purpose |
 |---|---|
-| `app/routers/` | HTTP layer: parse input, declare `response_model` |
-| `app/services/` | Business logic; raises `AppError(code, message)` |
-| `app/repositories/` | The only layer that runs SQL |
-| `app/clients/` | Socrata and GeoSearch clients on the shared `httpx.AsyncClient` |
-| `migrations/` | Alembic revisions (never edit one once committed) |
-| `pipelines/` | Ingestion jobs (Step 2 onwards); open their own httpx client |
+| `apps/api/app/routers/` | HTTP layer: parse input, declare `response_model` |
+| `apps/api/app/services/` | Business logic; raises `AppError(code, message)` |
+| `apps/api/app/repositories/` | The only layer that runs SQL |
+| `apps/api/app/clients/` | Socrata and GeoSearch clients on the shared `httpx.AsyncClient` |
+| `apps/api/migrations/` | Alembic revisions (never edit one once committed) |
+| `apps/api/pipelines/` | Ingestion jobs; open their own httpx client |
+| `apps/bff/` | Node BFF. Clients call this, not the Python API |
+| `apps/web/` | Next.js app |
+| `packages/shared/` | Types generated from the API OpenAPI schema |
+| `packages/design-tokens/` | Colour, type and touch-target tokens |
 
 ## Repository settings (manual)
 

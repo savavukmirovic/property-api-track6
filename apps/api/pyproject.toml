@@ -32,7 +32,7 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PTH"]
 python_version = "3.13"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["app", "pipelines", "migrations", "tests"]
+files = ["app", "pipelines", "migrations", "tests", "scripts"]
 
 [[tool.mypy.overrides]]
 module = ["asyncpg", "asyncpg.*"]

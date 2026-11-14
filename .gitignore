@@ -8,3 +8,10 @@ __pycache__/
 .coverage
 htmlcov/
 .DS_Store
+
+node_modules/
+.turbo/
+.next/
+dist/
+*.tsbuildinfo
+packages/shared/.openapi.json
