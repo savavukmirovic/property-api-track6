@@ -1,24 +1,21 @@
+import { Button, SearchField } from "@property/ui";
+
 import styles from "./SearchBox.module.css";
 
 export function SearchBox({ query }: { query: string }): React.ReactElement {
   return (
-    <form role="search" method="get" className={styles.form}>
-      <label htmlFor="address">Search an address or BBL</label>
-      <input
+    <form role="search" method="get" className={styles["form"]}>
+      <SearchField
+        label="Search an address or BBL"
         id="address"
         name="q"
-        type="text"
-        autoComplete="off"
         defaultValue={query}
-        className={styles.input}
+        placeholder="e.g. 350 5th Ave, Manhattan"
+        className={styles["field"]}
       />
-      <button type="submit" className={styles.button}>
+      <Button type="submit" variant="primary" size="lg">
         Search
-      </button>
-      <p className={styles.help}>
-        Match confidence is visible before you click. Due diligence on the wrong building is the
-        expensive mistake.
-      </p>
+      </Button>
     </form>
   );
 }

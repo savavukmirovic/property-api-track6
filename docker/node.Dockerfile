@@ -10,6 +10,8 @@ WORKDIR /app
 # src/, dependencies and the built workspace packages stay in the image.
 FROM base AS dev
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+COPY docker/node-dev-entrypoint.sh ./docker/node-dev-entrypoint.sh
+RUN chmod +x ./docker/node-dev-entrypoint.sh
 COPY apps ./apps
 COPY packages ./packages
 RUN --mount=type=cache,target=/pnpm/store \

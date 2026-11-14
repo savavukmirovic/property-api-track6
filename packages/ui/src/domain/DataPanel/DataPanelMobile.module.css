@@ -1,0 +1,89 @@
+.panel {
+  border: var(--border-width) solid;
+  border-radius: var(--radius-lg);
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.row {
+  composes: focusRing from "../../lib/focus.module.css";
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-panel-row-mobile);
+  padding: 0 var(--space-3-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  text-align: left;
+}
+
+button.row {
+  cursor: pointer;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-semibold);
+}
+
+.loadingText {
+  color: var(--color-text-secondary);
+}
+
+.loadedText {
+  color: var(--color-state-loaded-text);
+}
+
+.staleText {
+  color: var(--color-state-stale-text);
+}
+
+.emptyText {
+  color: var(--color-state-empty-text);
+}
+
+.failedText {
+  color: var(--color-state-failed-text);
+}
+
+.chevron {
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--color-text-secondary);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-3-5) var(--space-3-5);
+}
+
+.body[hidden] {
+  display: none;
+}

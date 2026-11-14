@@ -1,0 +1,1 @@
+._grid_1jcal_1{gap:var(--space-4);margin:0;padding:0;list-style:none;display:grid}._panels_1jcal_10{grid-template-columns:repeat(auto-fit, minmax(min(var(--layout-panel-min), 100%), 1fr))}._stateCards_1jcal_14{grid-template-columns:repeat(auto-fit, minmax(min(var(--layout-state-card-min), 100%), 1fr))}

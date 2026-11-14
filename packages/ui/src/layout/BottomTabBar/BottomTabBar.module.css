@@ -1,0 +1,37 @@
+.bar {
+  border-top: var(--border-width) solid var(--color-border-default);
+  background: var(--color-surface-card);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: var(--space-1-5) var(--space-2) calc(var(--space-6) + var(--space-0-5));
+  list-style: none;
+}
+
+.item {
+  composes: focusRing from "../../lib/focus.module.css";
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-0-5);
+  min-height: var(--size-control-lg);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.item svg {
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+}
+
+.active {
+  color: var(--color-brand-solid);
+  font-weight: var(--font-weight-semibold);
+}

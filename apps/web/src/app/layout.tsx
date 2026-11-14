@@ -1,8 +1,15 @@
 import type { ReactNode } from "react";
+import { Inter } from "next/font/google";
 
-import { cssVariables } from "@property/design-tokens";
-
+import "@property/design-tokens/tokens.css";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata = {
   title: "NYC Due Diligence",
@@ -11,11 +18,8 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }): React.ReactElement {
   return (
-    <html lang="en">
-      <body>
-        <style>{cssVariables()}</style>
-        {children}
-      </body>
+    <html lang="en" className={inter.variable}>
+      <body>{children}</body>
     </html>
   );
 }

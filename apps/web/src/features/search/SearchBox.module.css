@@ -1,15 +1,10 @@
 .form {
-  display: grid;
-  gap: var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
 }
 
-.input,
-.button {
-  font-size: var(--font-body);
-  min-height: var(--touch-min);
-}
-
-.help {
-  margin: 0;
-  color: var(--color-text-muted);
+.field {
+  flex: 1 1 var(--layout-state-card-min);
 }

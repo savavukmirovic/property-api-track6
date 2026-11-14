@@ -28,7 +28,13 @@ services:
   web:
     build:
       target: dev
+    entrypoint: ["/app/docker/node-dev-entrypoint.sh"]
     command: ["pnpm", "--filter", "@property/web", "dev"]
     volumes:
+      - ./package.json:/app/package.json:ro
+      - ./pnpm-lock.yaml:/app/pnpm-lock.yaml:ro
+      - ./pnpm-workspace.yaml:/app/pnpm-workspace.yaml:ro
+      - ./apps/web/package.json:/app/apps/web/package.json:ro
+      - ./packages/ui:/app/packages/ui:ro
       - ./apps/web/src:/app/apps/web/src:ro
       - ./apps/web/next.config.ts:/app/apps/web/next.config.ts:ro
