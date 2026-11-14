@@ -1,0 +1,17 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-card);
+}
+
+.mobile {
+  border-radius: var(--radius-lg);
+}
+
+.elevated {
+  box-shadow: var(--shadow-card);
+}

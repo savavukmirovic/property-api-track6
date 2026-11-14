@@ -1,0 +1,21 @@
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-1-5) var(--space-4);
+  margin: 0;
+  font-size: var(--font-size-small);
+}
+
+.pair {
+  display: contents;
+}
+
+.term {
+  color: var(--color-text-secondary);
+}
+
+.value {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}

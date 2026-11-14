@@ -1,0 +1,28 @@
+.base {
+  composes: focusRing from "../../lib/focus.module.css";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: var(--border-width) solid;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  cursor: pointer;
+}
+
+.base svg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+.brand {
+  border-color: var(--color-brand-solid);
+  color: var(--color-brand-solid);
+}
+
+.failed {
+  border-color: var(--color-state-failed-solid);
+  color: var(--color-state-failed-solid);
+}

@@ -1,0 +1,42 @@
+.eyebrow {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--font-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.brand {
+  color: var(--color-brand-solid);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-tight);
+  letter-spacing: var(--font-tracking-title);
+  color: var(--color-text-primary);
+}
+
+.pageTitleMobile {
+  font-size: var(--font-size-title-mobile);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--font-size-meta);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,16 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* min(…, 100%) stops overflow at phone width. */
+.panels {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--layout-panel-min), 100%), 1fr));
+}
+
+.stateCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--layout-state-card-min), 100%), 1fr));
+}

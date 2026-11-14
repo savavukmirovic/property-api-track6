@@ -1,0 +1,8 @@
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+}

@@ -1,0 +1,4 @@
+.focusRing:focus-visible {
+  outline: var(--border-focus-ring) solid var(--color-brand-focus);
+  outline-offset: var(--border-focus-offset);
+}

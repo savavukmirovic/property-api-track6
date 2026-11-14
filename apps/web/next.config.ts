@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // monorepo, so workspace packages are included in that server.
   output: "standalone",
   outputFileTracingRoot: path.join(appDirectory, "../.."),
+  // @property/ui ships TypeScript and CSS Modules source, not a build.
+  transpilePackages: ["@property/ui", "@property/design-tokens"],
 };
 
 export default nextConfig;

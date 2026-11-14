@@ -1,13 +1,21 @@
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: var(--font-body);
-  line-height: 1.5;
-  color: var(--color-text);
-  background: var(--color-surface);
+  font-family: var(--font-sans), var(--font-family-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-height-body);
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+}
+
+a {
+  color: var(--color-brand-solid);
+}
+
+a:hover {
+  color: var(--color-brand-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
+  outline: var(--border-focus-ring) solid var(--color-brand-focus);
+  outline-offset: var(--border-focus-offset);
 }

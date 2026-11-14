@@ -1,0 +1,23 @@
+.dot {
+  display: inline-block;
+  flex: none;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-pill);
+}
+
+.loaded {
+  background: var(--color-state-loaded-solid);
+}
+
+.empty {
+  background: var(--color-state-empty-solid);
+}
+
+.stale {
+  background: var(--color-state-stale-solid);
+}
+
+.failed {
+  background: var(--color-state-failed-solid);
+}
