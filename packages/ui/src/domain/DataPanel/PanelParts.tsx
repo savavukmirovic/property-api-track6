@@ -25,7 +25,12 @@ export function PanelBadge<T>({ state }: { state: PanelState<T> }): ReactNode {
         />
       );
     case "empty":
-      return <FreshnessBadge status="empty" label={`as of ${formatAsOf(state.asOf)}`} />;
+      return (
+        <FreshnessBadge
+          status="empty"
+          label={state.asOf ? `as of ${formatAsOf(state.asOf)}` : "no records"}
+        />
+      );
     case "failed":
       return <FreshnessBadge status="failed" label="could not load" />;
     default: {
@@ -60,10 +65,13 @@ export function PanelBody<T>({
       );
     case "empty":
       return (
-        <p className={cx(s["message"], s["emptyMessage"])}>
-          <CircleCheck aria-hidden />
-          <span>{state.message}</span>
-        </p>
+        <div className={s["data"]}>
+          <p className={cx(s["message"], s["emptyMessage"])}>
+            <CircleCheck aria-hidden />
+            <span>{state.message}</span>
+          </p>
+          {caveat && <Callout variant="caveat">{caveat}</Callout>}
+        </div>
       );
     case "failed":
       return (

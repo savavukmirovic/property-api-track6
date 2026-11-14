@@ -33,6 +33,7 @@ RUN groupadd --system app && useradd --system --gid app --home-dir /app app
 WORKDIR /app
 COPY --from=bff-build --chown=app:app /app/apps/bff/package.json apps/bff/package.json
 COPY --from=bff-build --chown=app:app /app/apps/bff/dist apps/bff/dist
+RUN mkdir -p /app/apps/bff/data && chown -R app:app /app/apps/bff/data
 USER app
 WORKDIR /app/apps/bff
 EXPOSE 3001

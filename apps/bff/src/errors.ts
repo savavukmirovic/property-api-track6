@@ -1,7 +1,13 @@
 export type ErrorBody = {
   error: string;
   message: string;
-  kind?: "upstream_down" | "not_found" | "partial_data" | "unauthorized" | "rate_limited";
+  kind?:
+    | "upstream_down"
+    | "not_found"
+    | "partial_data"
+    | "unauthorized"
+    | "rate_limited"
+    | "validation_error";
 };
 
 export class BffError extends Error {

@@ -26,9 +26,11 @@ export async function readJsonBody<T>(req: IncomingMessage): Promise<T | undefin
 }
 
 export function getClientIp(req: IncomingMessage): string {
-  const forwarded = req.headers["x-forwarded-for"];
-  if (typeof forwarded === "string" && forwarded.length > 0) {
-    return forwarded.split(",")[0]?.trim() ?? "unknown";
+  if (process.env["TRUST_PROXY"] === "1") {
+    const forwarded = req.headers["x-forwarded-for"];
+    if (typeof forwarded === "string" && forwarded.length > 0) {
+      return forwarded.split(",")[0]?.trim() ?? "unknown";
+    }
   }
   return req.socket.remoteAddress ?? "unknown";
 }

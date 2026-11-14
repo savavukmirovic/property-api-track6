@@ -70,6 +70,8 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    volumes:
+      - bff-watchlist:/app/apps/bff/data
     healthcheck:
       test:
         [
@@ -125,3 +127,4 @@ services:
 
 volumes:
   pgdata:
+  bff-watchlist:

@@ -1,5 +1,8 @@
-export function emptyPanelCopy(thing: string, source: string, asOf: string): string {
-  return `No ${thing} on record for this BBL. Checked against ${source} as of ${asOf}.`;
+export function emptyPanelCopy(thing: string, source: string, asOf: string | null): string {
+  if (asOf) {
+    return `No ${thing} on record for this BBL. Checked against ${source} as of ${asOf}.`;
+  }
+  return `No ${thing} on record for this BBL. Checked against ${source} (source did not report an as-of date).`;
 }
 
 export function failedPanelCopy(thing: string): string {

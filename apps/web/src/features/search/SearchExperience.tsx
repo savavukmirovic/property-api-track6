@@ -127,7 +127,7 @@ export function SearchExperience({ initialQuery }: { initialQuery: string }): Re
           onKeyDown={onKeyDown}
           placeholder="e.g. 350 5th Ave, Manhattan"
           className={styles["field"]}
-          aria-controls={listboxId}
+          aria-controls={searchState.status === "results" ? listboxId : undefined}
           aria-activedescendant={
             searchState.status === "results" ? `${listboxId}-${searchState.matches[selectedIndex]?.id}` : undefined
           }

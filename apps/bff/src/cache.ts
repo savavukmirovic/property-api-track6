@@ -18,6 +18,10 @@ export function cacheSet<T>(key: string, value: T, ttlMs: number): void {
   store.set(key, { value, expiresAt: Date.now() + ttlMs });
 }
 
+export function cacheDelete(key: string): void {
+  store.delete(key);
+}
+
 export const SOURCE_TTL_MS: Record<string, number> = {
   pluto: 180 * 24 * 60 * 60 * 1000,
   building_footprints: 30 * 24 * 60 * 60 * 1000,

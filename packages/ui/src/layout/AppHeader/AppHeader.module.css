@@ -23,6 +23,13 @@
   max-width: var(--layout-container-profile);
 }
 
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .brand {
   composes: focusRing from "../../lib/focus.module.css";
   display: inline-flex;

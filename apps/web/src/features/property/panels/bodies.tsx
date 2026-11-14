@@ -1,7 +1,11 @@
 import type { KeyValueItem } from "@property/ui";
-import { KeyValueList } from "@property/ui";
+import { KeyValueList, Meta } from "@property/ui";
 
 import type { ShapedPropertyProfile } from "@/lib/bff";
+
+const SALES_LIMIT = 8;
+const PERMITS_LIMIT = 8;
+const VIOLATIONS_LIMIT = 12;
 
 export function ownershipRows(profile: ShapedPropertyProfile): KeyValueItem[] {
   if (!profile.ownership) {
@@ -26,9 +30,10 @@ export function zoningRows(profile: ShapedPropertyProfile): KeyValueItem[] {
 }
 
 export function salesRows(profile: ShapedPropertyProfile): KeyValueItem[] {
-  return (profile.sales ?? []).slice(0, 8).map((sale) => ({
-    term: sale.doc_type,
+  return (profile.sales ?? []).slice(0, SALES_LIMIT).map((sale) => ({
+    term: sale.document_id,
     value: [
+      sale.doc_type,
       sale.document_date ?? "undated",
       sale.amount ? `$${sale.amount}` : "amount omitted",
       `grantors: ${sale.grantors.map((g) => g.name).join(", ") || "—"}`,
@@ -37,7 +42,7 @@ export function salesRows(profile: ShapedPropertyProfile): KeyValueItem[] {
 }
 
 export function permitsRows(profile: ShapedPropertyProfile): KeyValueItem[] {
-  return (profile.permits ?? []).slice(0, 8).map((permit) => ({
+  return (profile.permits ?? []).slice(0, PERMITS_LIMIT).map((permit) => ({
     term: permit.permit_id,
     value: [permit.work_type ?? "work type omitted", permit.status ?? "status omitted", permit.issued_date ?? "undated"].join(
       " · ",
@@ -65,7 +70,15 @@ export function violationsRows(profile: ShapedPropertyProfile): KeyValueItem[] {
       value: [item.status ?? "unknown", item.violation_class ?? "—", item.description ?? "—"].join(" · "),
     });
   }
-  return rows.slice(0, 12);
+  return rows.slice(0, VIOLATIONS_LIMIT);
+}
+
+function violationCount(profile: ShapedPropertyProfile): number {
+  return (
+    (profile.violations.dob?.length ?? 0) +
+    (profile.violations.ecb?.length ?? 0) +
+    (profile.violations.hpd?.length ?? 0)
+  );
 }
 
 export function OwnershipBody({ profile }: { profile: ShapedPropertyProfile }): React.ReactElement {
@@ -77,13 +90,32 @@ export function ZoningBody({ profile }: { profile: ShapedPropertyProfile }): Rea
 }
 
 export function SalesBody({ profile }: { profile: ShapedPropertyProfile }): React.ReactElement {
-  return <KeyValueList items={salesRows(profile)} />;
+  const total = profile.sales?.length ?? 0;
+  return (
+    <>
+      <KeyValueList items={salesRows(profile)} />
+      {total > SALES_LIMIT ? <Meta>Showing {SALES_LIMIT} of {total} sales.</Meta> : null}
+    </>
+  );
 }
 
 export function PermitsBody({ profile }: { profile: ShapedPropertyProfile }): React.ReactElement {
-  return <KeyValueList items={permitsRows(profile)} />;
+  const total = profile.permits?.length ?? 0;
+  return (
+    <>
+      <KeyValueList items={permitsRows(profile)} />
+      {total > PERMITS_LIMIT ? <Meta>Showing {PERMITS_LIMIT} of {total} permits.</Meta> : null}
+    </>
+  );
 }
 
 export function ViolationsBody({ profile }: { profile: ShapedPropertyProfile }): React.ReactElement {
-  return <KeyValueList items={violationsRows(profile)} />;
+  const total = violationCount(profile);
+  const shown = violationsRows(profile).length;
+  return (
+    <>
+      <KeyValueList items={violationsRows(profile)} />
+      {total > shown ? <Meta>Showing {shown} of {total} violations.</Meta> : null}
+    </>
+  );
 }

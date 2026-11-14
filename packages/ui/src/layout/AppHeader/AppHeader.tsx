@@ -13,11 +13,13 @@ export type AppHeaderProps = {
   links: readonly NavLink[];
   /** `key` of the current page's link, if any. */
   active?: string;
+  /** Auth actions, e.g. Sign in / Sign out. */
+  actions?: ReactNode;
 };
 
-export function AppHeader({ container, links, active }: AppHeaderProps): ReactNode {
+export function AppHeader({ container, links, active, actions }: AppHeaderProps): ReactNode {
   return (
-    <header className={s["header"]}>
+    <header className={s["header"]} data-app-chrome>
       <div className={cx(s["inner"], s[container])}>
         <Link href="/" className={s["brand"]}>
           <span aria-hidden className={s["logo"]}>
@@ -25,26 +27,29 @@ export function AppHeader({ container, links, active }: AppHeaderProps): ReactNo
           </span>
           NYC Due Diligence
         </Link>
-        {links.length > 0 && (
-          <nav aria-label="Main">
-            <ul className={s["nav"]}>
-              {links.map((link) => {
-                const current = link.key === active;
-                return (
-                  <li key={link.key}>
-                    <Link
-                      href={link.href}
-                      aria-current={current ? "page" : undefined}
-                      className={cx(s["link"], current && s["active"])}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        )}
+        <div className={s["end"]}>
+          {links.length > 0 && (
+            <nav aria-label="Main">
+              <ul className={s["nav"]}>
+                {links.map((link) => {
+                  const current = link.key === active;
+                  return (
+                    <li key={link.key}>
+                      <Link
+                        href={link.href}
+                        aria-current={current ? "page" : undefined}
+                        className={cx(s["link"], current && s["active"])}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
+          {actions}
+        </div>
       </div>
     </header>
   );

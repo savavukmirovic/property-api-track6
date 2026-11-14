@@ -11,6 +11,8 @@ type TokenPayload = {
   exp: number;
 };
 
+const revokedRefreshTokens = new Set<string>();
+
 const USERS = new Map<string, AuthUser>([
   [
     config.demoEmail.toLowerCase(),
@@ -84,8 +86,15 @@ export function verifyRefresh(token: string | undefined): AuthUser {
   if (!token) {
     throw new BffError(401, { error: "unauthorized", message: "Missing refresh token", kind: "unauthorized" });
   }
+  if (revokedRefreshTokens.has(token)) {
+    throw new BffError(401, { error: "unauthorized", message: "Session ended", kind: "unauthorized" });
+  }
   const payload = decodeToken(token, "refresh");
   return { id: payload.sub, email: payload.email };
+}
+
+export function revokeRefreshToken(token: string): void {
+  revokedRefreshTokens.add(token);
 }
 
 export function optionalUser(authHeader: string | undefined): AuthUser | undefined {

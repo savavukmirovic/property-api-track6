@@ -1,12 +1,12 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 
-import { authenticate, issueTokens, verifyAccess, verifyRefresh } from "./auth.js";
+import { authenticate, issueTokens, revokeRefreshToken, verifyAccess, verifyRefresh } from "./auth.js";
 import { cacheGet, cacheSet, searchCacheKey, searchTtlMs } from "./cache.js";
 import { config } from "./config.js";
 import type { BffSearchResult } from "./contract.js";
 import { BffError } from "./errors.js";
-import { geosearchAutocomplete } from "./geosearch.js";
-import { deriveMatchType, parseQueryBbl } from "./matchType.js";
+import { geosearchAutocomplete, geosearchSearch } from "./geosearch.js";
+import { parseQueryBbl } from "./matchType.js";
 import {
   clearCookie,
   handleRouteError,
@@ -17,29 +17,8 @@ import {
   writeJson,
 } from "./http.js";
 import { checkRateLimit } from "./rateLimit.js";
-import { getPropertyProfile, proxyPythonSearch } from "./upstream.js";
+import { getPropertyProfile } from "./upstream.js";
 import { addToWatchlist, listWatchlist } from "./watchlist.js";
-
-function fromPythonResults(
-  query: string,
-  results: readonly {
-    bbl: string;
-    bin: string | null;
-    label: string;
-    confidence: number;
-  }[],
-): BffSearchResult[] {
-  return results.map((result) => {
-    const matchType = deriveMatchType(query, result.bbl, result.confidence);
-    const detail =
-      matchType === "fallback"
-        ? `Fallback match — street matched, house number guessed · BBL ${result.bbl}${
-            result.bin ? ` · BIN ${result.bin}` : ""
-          }`
-        : `BBL ${result.bbl}${result.bin ? ` · BIN ${result.bin}` : ""}`;
-    return { ...result, matchType, detail };
-  });
-}
 
 async function handleSearch(url: URL): Promise<BffSearchResult[]> {
   const q = url.searchParams.get("q")?.trim() ?? "";
@@ -52,10 +31,7 @@ async function handleSearch(url: URL): Promise<BffSearchResult[]> {
   if (cached) {
     return cached;
   }
-  let results =
-    mode === "autocomplete"
-      ? await geosearchAutocomplete(q)
-      : fromPythonResults(q, await proxyPythonSearch(q, 5));
+  let results = mode === "autocomplete" ? await geosearchAutocomplete(q) : await geosearchSearch(q, 5);
   if (results.length === 0 && mode === "search") {
     const queryBbl = parseQueryBbl(q);
     if (queryBbl) {
@@ -98,7 +74,8 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const propertyMatch = url.pathname.match(/^\/api\/properties\/(\d{10})$/);
   if (req.method === "GET" && propertyMatch) {
     const bbl = propertyMatch[1] ?? "";
-    const profile = await getPropertyProfile(bbl);
+    const refresh = url.searchParams.get("refresh") === "1";
+    const profile = await getPropertyProfile(bbl, { refresh });
     writeJson(res, 200, profile);
     return;
   }
@@ -133,6 +110,10 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   }
 
   if (req.method === "POST" && url.pathname === "/api/auth/logout") {
+    const refresh = readCookie(req, "refresh_token");
+    if (refresh) {
+      revokeRefreshToken(refresh);
+    }
     clearCookie(res, "refresh_token");
     writeJson(res, 200, { ok: true });
     return;

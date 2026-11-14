@@ -19,7 +19,7 @@ export type PanelState<T> =
       /** From the BFF, e.g. "lagging 21 mo". */
       lagLabel: string;
     }
-  | { status: "empty"; asOf: string; message: string }
+  | { status: "empty"; asOf: string | null; message: string }
   | { status: "failed"; message: string; onRetry: () => void };
 
 export type PanelStatus = PanelState<unknown>["status"];

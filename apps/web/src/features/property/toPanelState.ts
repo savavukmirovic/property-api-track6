@@ -35,7 +35,7 @@ export function toPanelState<T>(
   }
   const profile = query.data;
   const panel = profile.panels[config.panel];
-  if (config.isUnavailable(profile) || panel.unavailable) {
+  if (panel.unavailable || config.isUnavailable(profile)) {
     return {
       status: "failed",
       message: failedPanelCopy(config.thing),
@@ -43,7 +43,7 @@ export function toPanelState<T>(
     };
   }
   if (config.isEmpty(profile)) {
-    const asOf = panel.asOf ?? profile.composedAt.slice(0, 10);
+    const asOf = panel.asOf;
     return {
       status: "empty",
       asOf,
@@ -58,7 +58,14 @@ export function toPanelState<T>(
       onRetry: refetch,
     };
   }
-  const asOf = panel.asOf ?? profile.composedAt.slice(0, 10);
+  const asOf = panel.asOf ?? "";
+  if (!asOf) {
+    return {
+      status: "failed",
+      message: failedPanelCopy(config.thing),
+      onRetry: refetch,
+    };
+  }
   if (panel.freshness !== "fresh" && panel.lagLabel) {
     return {
       status: "stale",

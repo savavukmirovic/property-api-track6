@@ -78,6 +78,42 @@ export function RiskScoreCard({
   );
 }
 
+/** Risk band is `unknown` — show drivers, not “0 of 100”. */
+export function RiskNotScorable({
+  drivers,
+  asOf,
+  onRetry,
+}: {
+  drivers: readonly string[];
+  asOf?: string | null;
+  onRetry: () => void;
+}): ReactNode {
+  return (
+    <Callout
+      variant="alert"
+      title="Risk score not available for this building."
+      action={
+        <Button variant="danger" onClick={onRetry}>
+          Retry
+        </Button>
+      }
+    >
+      {drivers.length > 0 ? (
+        <ul className={s["list"]}>
+          {drivers.map((driver) => (
+            <li key={driver}>{driver}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>One or more violation sources did not load, so the score cannot be computed.</p>
+      )}
+      {asOf ? (
+        <p className={s["footnote"]}>Violation sources as of {formatAsOf(asOf)}.</p>
+      ) : null}
+    </Callout>
+  );
+}
+
 /** Rendered instead of `RiskScoreCard` whenever the profile query failed. */
 export function RiskUnavailable({ onRetry }: { onRetry: () => void }): ReactNode {
   return (

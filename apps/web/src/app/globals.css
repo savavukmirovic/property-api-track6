@@ -19,3 +19,17 @@ a:hover {
   outline: var(--border-focus-ring) solid var(--color-brand-focus);
   outline-offset: var(--border-focus-offset);
 }
+
+@media print {
+  [data-app-chrome],
+  form,
+  button {
+    display: none !important;
+  }
+
+  body {
+    font-size: var(--font-size-body);
+    color: var(--color-text-primary);
+    background: var(--color-surface-page);
+  }
+}

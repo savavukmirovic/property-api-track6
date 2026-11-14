@@ -79,8 +79,14 @@ export async function searchAddresses(
   return (await response.json()) as BffSearchResult[];
 }
 
-export async function fetchProperty(bbl: string, signal?: AbortSignal): Promise<ShapedPropertyProfile> {
-  const response = await apiFetch(`/api/properties/${bbl}`, { signal });
+export async function fetchProperty(
+  bbl: string,
+  signal?: AbortSignal,
+  options?: { refresh?: boolean },
+): Promise<ShapedPropertyProfile> {
+  const path =
+    options?.refresh === true ? `/api/properties/${bbl}?refresh=1` : `/api/properties/${bbl}`;
+  const response = await apiFetch(path, { signal });
   if (!response.ok) {
     throw await errorFromResponse(response, "Profile failed");
   }

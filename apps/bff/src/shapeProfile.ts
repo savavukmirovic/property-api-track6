@@ -1,6 +1,6 @@
 import type { components } from "@property/shared";
 
-import { SOURCE_TTL_MS, cacheGet, cacheSet } from "./cache.js";
+import { SOURCE_TTL_MS, cacheDelete, cacheGet, cacheSet } from "./cache.js";
 import type { PanelKey, PanelMeta, ShapedPropertyProfile } from "./contract.js";
 import { freshnessFromSource, pickSource } from "./freshness.js";
 
@@ -22,7 +22,7 @@ function violationsCount(violations: PropertyProfile["violations"]): number | nu
 }
 
 function violationsUnavailable(violations: PropertyProfile["violations"]): boolean {
-  return violations.dob === null && violations.ecb === null && violations.hpd === null;
+  return violations.dob === null || violations.ecb === null || violations.hpd === null;
 }
 
 function panelMeta(
@@ -46,9 +46,22 @@ function panelMeta(
 
 function cacheSources(bbl: string, profile: PropertyProfile): void {
   for (const source of profile.sources) {
+    if (source.status !== "ok") {
+      continue;
+    }
     const ttl = SOURCE_TTL_MS[source.dataset] ?? 24 * 60 * 60 * 1000;
     cacheSet(`source:${bbl}:${source.dataset}`, source, ttl);
   }
+}
+
+function mergeCachedSources(bbl: string, sources: PropertyProfile["sources"]): PropertyProfile["sources"] {
+  return sources.map((source) => {
+    if (source.status === "ok" && source.as_of) {
+      return source;
+    }
+    const cached = cacheGet<PropertyProfile["sources"][number]>(`source:${bbl}:${source.dataset}`);
+    return cached?.status === "ok" && cached.as_of ? cached : source;
+  });
 }
 
 function coverageCaveats(profile: PropertyProfile): string[] {
@@ -69,33 +82,34 @@ function coverageCaveats(profile: PropertyProfile): string[] {
 
 export function shapeProfile(profile: PropertyProfile): ShapedPropertyProfile {
   cacheSources(profile.bbl, profile);
+  const sources = mergeCachedSources(profile.bbl, profile.sources);
   const panels: Record<PanelKey, PanelMeta> = {
     ownership: panelMeta(
-      profile.sources,
+      sources,
       ["pluto", "acris_parties"],
       profile.ownership === null,
       profile.ownership ? 1 : 0,
     ),
     zoning: panelMeta(
-      profile.sources,
+      sources,
       ["pluto"],
       profile.zoning === null,
       profile.zoning ? 1 : 0,
     ),
     sales: panelMeta(
-      profile.sources,
+      sources,
       ["acris_master", "acris_legals"],
       profile.sales === null,
       recordCount(profile.sales),
     ),
     permits: panelMeta(
-      profile.sources,
+      sources,
       ["dob_permits_bis", "dob_permits_now"],
       profile.permits === null,
       recordCount(profile.permits),
     ),
     violations: panelMeta(
-      profile.sources,
+      sources,
       ["dob_violations", "ecb_violations", "hpd_violations"],
       violationsUnavailable(profile.violations),
       violationsCount(profile.violations),
@@ -116,6 +130,13 @@ export function cachedProfileSnapshot(bbl: string): ShapedPropertyProfile | unde
 }
 
 export function cacheProfile(bbl: string, profile: ShapedPropertyProfile): void {
+  if (profile.partial) {
+    return;
+  }
   const ttl = Math.min(...Object.values(SOURCE_TTL_MS));
   cacheSet(`profile:${bbl}`, profile, ttl);
+}
+
+export function invalidateProfileCache(bbl: string): void {
+  cacheDelete(`profile:${bbl}`);
 }

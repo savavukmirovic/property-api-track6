@@ -3,7 +3,12 @@ import type { components } from "@property/shared";
 import { config } from "./config.js";
 import { coalesce } from "./coalesce.js";
 import { BffError } from "./errors.js";
-import { cacheProfile, cachedProfileSnapshot, shapeProfile } from "./shapeProfile.js";
+import {
+  cacheProfile,
+  cachedProfileSnapshot,
+  invalidateProfileCache,
+  shapeProfile,
+} from "./shapeProfile.js";
 import type { ShapedPropertyProfile } from "./contract.js";
 
 type PropertyProfile = components["schemas"]["PropertyProfile"];
@@ -27,6 +32,13 @@ async function fetchProperty(bbl: string): Promise<PropertyProfile> {
       kind: "not_found",
     });
   }
+  if (response.status === 422) {
+    throw new BffError(422, {
+      error: "validation_error",
+      message: "Property API rejected the request",
+      kind: "validation_error",
+    });
+  }
   if (!response.ok) {
     throw new BffError(503, {
       error: "upstream_unavailable",
@@ -37,14 +49,24 @@ async function fetchProperty(bbl: string): Promise<PropertyProfile> {
   return (await response.json()) as PropertyProfile;
 }
 
-export async function getPropertyProfile(bbl: string): Promise<ShapedPropertyProfile> {
+export type GetPropertyOptions = {
+  refresh?: boolean;
+};
+
+export async function getPropertyProfile(
+  bbl: string,
+  options: GetPropertyOptions = {},
+): Promise<ShapedPropertyProfile> {
+  if (options.refresh) {
+    invalidateProfileCache(bbl);
+  }
   const cached = cachedProfileSnapshot(bbl);
-  if (cached) {
+  if (cached && !options.refresh) {
     return cached;
   }
   return coalesce(`property:${bbl}`, async () => {
     const again = cachedProfileSnapshot(bbl);
-    if (again) {
+    if (again && !options.refresh) {
       return again;
     }
     const profile = await fetchProperty(bbl);

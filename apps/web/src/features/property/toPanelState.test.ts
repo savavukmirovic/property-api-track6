@@ -50,6 +50,33 @@ describe("toPanelState", () => {
     expect(state.status).toBe("failed");
   });
 
+  it("does not invent as-of dates for empty panels", () => {
+    const profile = {
+      composedAt: "2026-11-14T12:00:00.000Z",
+      panels: {
+        sales: { asOf: null, unavailable: false, freshness: "fresh", lagLabel: null, escalated: false, sourceStatus: "ok", recordCount: 0 },
+      },
+      sales: [],
+    } as unknown as ShapedPropertyProfile;
+    const state = toPanelState(
+      queryOf({ data: profile }),
+      {
+        thing: "sales",
+        sourceLabel: "ACRIS",
+        panel: "sales",
+        pickData: (p) => p,
+        isUnavailable: () => false,
+        isEmpty: () => true,
+      },
+      () => undefined,
+    );
+    expect(state.status).toBe("empty");
+    if (state.status === "empty") {
+      expect(state.asOf).toBeNull();
+      expect(state.message).not.toContain("2026-11-14");
+    }
+  });
+
   it("uses not-found copy for missing profiles", () => {
     const state = toPanelState(
       queryOf({ isError: true, error: new ApiError(404, "No property profile", "not_found") }),

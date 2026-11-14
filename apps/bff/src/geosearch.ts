@@ -8,9 +8,13 @@ type GeoFeature = {
     label?: string;
     name?: string;
     confidence?: number;
+    match_type?: string;
     addendum?: { pad?: { bbl?: string; bin?: string } };
   };
 };
+
+/** GeoSearch autocomplete often omits confidence; use a provisional value for the pill. */
+const AUTOCOMPLETE_CONFIDENCE = 0.8;
 
 function labelOf(feature: GeoFeature): string | undefined {
   const props = feature.properties;
@@ -46,7 +50,22 @@ function normaliseBin(raw: unknown): string | null {
   return digits;
 }
 
-function toResult(feature: GeoFeature, matchType: "exact" | "fallback"): BffSearchResult | undefined {
+function confidenceOf(properties: GeoFeature["properties"], autocomplete: boolean): number | undefined {
+  const raw = properties?.confidence;
+  if (typeof raw === "number" && raw >= 0 && raw <= 1) {
+    return raw;
+  }
+  if (autocomplete) {
+    return AUTOCOMPLETE_CONFIDENCE;
+  }
+  return undefined;
+}
+
+function toResult(
+  feature: GeoFeature,
+  query: string,
+  autocomplete: boolean,
+): BffSearchResult | undefined {
   const pad = feature.properties?.addendum?.pad;
   const rawBbl = pad?.bbl;
   if (typeof rawBbl !== "string") {
@@ -54,10 +73,12 @@ function toResult(feature: GeoFeature, matchType: "exact" | "fallback"): BffSear
   }
   const bbl = normaliseBbl(rawBbl);
   const label = labelOf(feature);
-  const confidence = feature.properties?.confidence;
-  if (!bbl || !label || typeof confidence !== "number" || confidence < 0 || confidence > 1) {
+  const confidence = confidenceOf(feature.properties, autocomplete);
+  const geosearchMatchType = feature.properties?.match_type;
+  if (!bbl || !label || confidence === undefined) {
     return undefined;
   }
+  const matchType = deriveMatchType(query, bbl, confidence, geosearchMatchType);
   const bin = normaliseBin(pad?.bin);
   const detail =
     matchType === "fallback"
@@ -66,7 +87,7 @@ function toResult(feature: GeoFeature, matchType: "exact" | "fallback"): BffSear
   return { bbl, bin, label, confidence, matchType, detail };
 }
 
-function parseCollection(query: string, body: unknown): BffSearchResult[] {
+function parseCollection(query: string, body: unknown, autocomplete: boolean): BffSearchResult[] {
   const features = (body as { features?: GeoFeature[] }).features;
   if (!Array.isArray(features)) {
     throw new BffError(502, {
@@ -78,14 +99,7 @@ function parseCollection(query: string, body: unknown): BffSearchResult[] {
   const out: BffSearchResult[] = [];
   const seen = new Set<string>();
   for (const feature of features) {
-    const confidence = feature.properties?.confidence;
-    const rawBbl = feature.properties?.addendum?.pad?.bbl;
-    const normalised = typeof rawBbl === "string" ? normaliseBbl(rawBbl) : undefined;
-    const matchType =
-      typeof confidence === "number" && normalised
-        ? deriveMatchType(query, normalised, confidence)
-        : "fallback";
-    const result = toResult(feature, matchType);
+    const result = toResult(feature, query, autocomplete);
     if (!result || seen.has(result.bbl)) {
       continue;
     }
@@ -95,7 +109,12 @@ function parseCollection(query: string, body: unknown): BffSearchResult[] {
   return out;
 }
 
-async function fetchGeoSearch(path: string, q: string, size: number): Promise<BffSearchResult[]> {
+async function fetchGeoSearch(
+  path: string,
+  q: string,
+  size: number,
+  autocomplete: boolean,
+): Promise<BffSearchResult[]> {
   const url = new URL(`${config.geosearchBaseUrl}${path}`);
   url.searchParams.set("text", q);
   if (path.endsWith("/search")) {
@@ -106,7 +125,7 @@ async function fetchGeoSearch(path: string, q: string, size: number): Promise<Bf
     if (!response.ok) {
       throw new Error(`status ${response.status}`);
     }
-    return parseCollection(q, await response.json());
+    return parseCollection(q, await response.json(), autocomplete);
   } catch {
     throw new BffError(502, {
       error: "upstream_unavailable",
@@ -117,5 +136,9 @@ async function fetchGeoSearch(path: string, q: string, size: number): Promise<Bf
 }
 
 export async function geosearchAutocomplete(q: string): Promise<BffSearchResult[]> {
-  return fetchGeoSearch("/v2/autocomplete", q, 5);
+  return fetchGeoSearch("/v2/autocomplete", q, 5, true);
+}
+
+export async function geosearchSearch(q: string, size: number): Promise<BffSearchResult[]> {
+  return fetchGeoSearch("/v2/search", q, size, false);
 }

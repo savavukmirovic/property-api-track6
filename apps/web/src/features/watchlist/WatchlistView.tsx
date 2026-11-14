@@ -16,7 +16,11 @@ import {
 import { formatAsOf } from "@property/ui";
 import Link from "next/link";
 
-import { fetchWatchlist } from "@/lib/api";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+import { ApiError, fetchWatchlist } from "@/lib/api";
+import { AuthHeaderActions } from "@/features/auth/AuthHeaderActions";
 
 import styles from "./watchlist.module.css";
 
@@ -26,14 +30,22 @@ const NAV = [
 ] as const;
 
 export function WatchlistView(): React.ReactElement {
+  const router = useRouter();
   const watchlist = useQuery({
     queryKey: ["watchlist"],
     queryFn: () => fetchWatchlist(),
+    retry: (count, error) => !(error instanceof ApiError && error.status === 401) && count < 2,
   });
+
+  useEffect(() => {
+    if (watchlist.error instanceof ApiError && watchlist.error.status === 401) {
+      router.replace(`/login?returnTo=${encodeURIComponent("/watchlist")}`);
+    }
+  }, [watchlist.error, router]);
 
   return (
     <>
-      <AppHeader container="search" links={NAV} active="watchlist" />
+      <AppHeader container="search" links={NAV} active="watchlist" actions={<AuthHeaderActions />} />
       <PageContainer width="search">
         <PageTitle>Watchlist</PageTitle>
         {watchlist.isPending && <Skeleton label="Loading watchlist" rows={3} />}

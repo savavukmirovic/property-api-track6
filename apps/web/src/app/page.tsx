@@ -1,13 +1,9 @@
-import { AppHeader, Card, Meta, PageContainer, PageTitle } from "@property/ui";
+import { Card, Meta, PageContainer, PageTitle } from "@property/ui";
 
 import { SearchExperience } from "@/features/search/SearchExperience";
+import { SearchPageHeader } from "@/features/search/SearchPageHeader";
 
 import styles from "./page.module.css";
-
-const NAV = [
-  { key: "search", href: "/", label: "Search" },
-  { key: "watchlist", href: "/watchlist", label: "Watchlist" },
-] as const;
 
 type HomePageProps = {
   searchParams: Promise<{ q?: string | string[] }>;
@@ -21,7 +17,7 @@ export default async function HomePage({
 
   return (
     <>
-      <AppHeader container="search" links={NAV} active="search" />
+      <SearchPageHeader />
       <PageContainer width="search">
         <section aria-labelledby="find-title" className={styles["section"]}>
           <PageTitle id="find-title">NYC Due Diligence</PageTitle>

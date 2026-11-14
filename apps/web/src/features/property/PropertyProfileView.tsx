@@ -2,12 +2,14 @@
 
 import {
   AppHeader,
+  Callout,
   DataPanel,
   Meta,
   PageContainer,
   PanelGrid,
   ProfileNotFound,
   PropertyHeader,
+  RiskNotScorable,
   RiskScoreCard,
   RiskUnavailable,
 } from "@property/ui";
@@ -15,6 +17,7 @@ import type { MatchType } from "@property/ui";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
+import { AuthHeaderActions } from "@/features/auth/AuthHeaderActions";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { ApiError, saveWatchlist } from "@/lib/api";
 
@@ -25,8 +28,13 @@ import {
   ViolationsBody,
   ZoningBody,
 } from "./panels/bodies";
+import type { UseQueryResult } from "@tanstack/react-query";
+
+import type { ShapedPropertyProfile } from "@/lib/bff";
+
 import { toPanelState } from "./toPanelState";
 import { useProperty } from "./useProperty";
+import { violationsSourcesEmpty, violationsSourcesFailed } from "./violationsState";
 
 const NAV = [
   { key: "search", href: "/", label: "Search" },
@@ -45,7 +53,7 @@ const BOROUGH_LABEL: Record<string, string> = {
 };
 
 export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElement {
-  const query = useProperty(bbl);
+  const { data: profile, isError, isPending, error, refetchFresh } = useProperty(bbl);
   const router = useRouter();
   const params = useSearchParams();
   const { user } = useAuth();
@@ -57,21 +65,22 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
       : undefined;
 
   const isNotFound =
-    query.isError &&
-    query.error instanceof ApiError &&
-    (query.error.kind === "not_found" || query.error.status === 404);
+    isError && error instanceof ApiError && (error.kind === "not_found" || error.status === 404);
 
-  const drivers = useMemo((): [string, ...string[]] | undefined => {
-    const labels = query.data?.risk.drivers.map((driver) => driver.label) ?? [];
-    return labels[0] ? [labels[0], ...labels.slice(1)] : undefined;
-  }, [query.data?.risk.drivers]);
+  const riskDriverLabels = useMemo(
+    () => profile?.risk.drivers.map((driver) => driver.label) ?? [],
+    [profile?.risk.drivers],
+  );
+
+  const scorableDrivers = useMemo((): [string, ...string[]] | undefined => {
+    return riskDriverLabels[0] ? [riskDriverLabels[0], ...riskDriverLabels.slice(1)] : undefined;
+  }, [riskDriverLabels]);
 
   const refetch = (): void => {
-    void query.refetch();
+    refetchFresh();
   };
 
-  const profile = query.data;
-  const riskAsOf = profile?.panels.violations.asOf ?? profile?.composedAt.slice(0, 10) ?? new Date().toISOString();
+  const riskAsOf = profile?.panels.violations.asOf ?? null;
 
   const onSave = (): void => {
     if (!user) {
@@ -90,9 +99,11 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
     })();
   };
 
+  const queryShim = { isPending, isError, error, data: profile } as UseQueryResult<ShapedPropertyProfile>;
+
   return (
     <>
-      <AppHeader container="profile" links={NAV} active="search" />
+      <AppHeader container="profile" links={NAV} active="search" actions={<AuthHeaderActions />} />
       <PageContainer width="profile">
         <PropertyHeader
           address={profile?.address ?? `BBL ${bbl}`}
@@ -106,17 +117,19 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
         />
         {isNotFound ? (
           <ProfileNotFound bbl={bbl} onBack={() => router.push("/")} />
-        ) : query.isError ? (
+        ) : isError ? (
           <RiskUnavailable onRetry={refetch} />
-        ) : drivers ? (
-          <RiskScoreCard score={query.data?.risk.score ?? 0} drivers={drivers} asOf={riskAsOf} />
+        ) : profile?.risk.band === "unknown" ? (
+          <RiskNotScorable drivers={riskDriverLabels} asOf={riskAsOf} onRetry={refetch} />
+        ) : scorableDrivers && profile ? (
+          <RiskScoreCard score={profile.risk.score} drivers={scorableDrivers} asOf={riskAsOf ?? ""} />
         ) : null}
         <PanelGrid>
           <DataPanel
             title="Ownership"
             source="PLUTO · ACRIS"
             state={toPanelState(
-              query,
+              queryShim,
               {
                 thing: "ownership",
                 sourceLabel: "PLUTO / ACRIS",
@@ -133,7 +146,7 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
             title="Zoning"
             source="PLUTO"
             state={toPanelState(
-              query,
+              queryShim,
               {
                 thing: "zoning",
                 sourceLabel: "PLUTO",
@@ -151,7 +164,7 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
             source="ACRIS"
             caveat={SALE_CAVEAT}
             state={toPanelState(
-              query,
+              queryShim,
               {
                 thing: "sales",
                 sourceLabel: "ACRIS",
@@ -168,7 +181,7 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
             title="Permits"
             source="DOB"
             state={toPanelState(
-              query,
+              queryShim,
               {
                 thing: "permits",
                 sourceLabel: "DOB",
@@ -185,25 +198,32 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
             title="Violations"
             source="ECB · HPD · DOB"
             state={toPanelState(
-              query,
+              queryShim,
               {
                 thing: "violations",
                 sourceLabel: "ECB · HPD · DOB",
                 panel: "violations",
                 pickData: (p) => p,
-                isUnavailable: (p) =>
-                  p.violations.dob === null && p.violations.ecb === null && p.violations.hpd === null,
-                isEmpty: (p) =>
-                  (p.violations.dob?.length ?? 0) +
-                    (p.violations.ecb?.length ?? 0) +
-                    (p.violations.hpd?.length ?? 0) ===
-                  0,
+                isUnavailable: (p) => violationsSourcesFailed(p.violations),
+                isEmpty: (p) => violationsSourcesEmpty(p.violations),
               },
               refetch,
             )}
             renderData={(p) => <ViolationsBody profile={p} />}
           />
         </PanelGrid>
+        {profile && profile.coverageCaveats.length > 0 ? (
+          <Callout variant="caveat">
+            <p>
+              <strong>Coverage notes.</strong>
+            </p>
+            <ul>
+              {profile.coverageCaveats.map((caveat) => (
+                <li key={caveat}>{caveat}</li>
+              ))}
+            </ul>
+          </Callout>
+        ) : null}
         <Meta>Five panels, four different truths. Every section is dated by its own source.</Meta>
       </PageContainer>
     </>

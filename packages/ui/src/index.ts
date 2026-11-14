@@ -35,6 +35,7 @@ export { PropertyHeader } from "./domain/PropertyHeader/PropertyHeader";
 export type { PropertyHeaderProps } from "./domain/PropertyHeader/PropertyHeader";
 export {
   ProfileNotFound,
+  RiskNotScorable,
   RiskScoreCard,
   RiskUnavailable,
 } from "./domain/RiskScoreCard/RiskScoreCard";
