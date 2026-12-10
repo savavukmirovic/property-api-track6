@@ -48,6 +48,11 @@ auth of its own and clients call the BFF, so neither port belongs on the network
 (3001) and the web app (3000) stay on all interfaces. To reach the API from another
 machine, use an SSH tunnel rather than widening the binding.
 
+On Linux, loopback-only publishing needs Docker Engine 28 or later. Older engines let
+other hosts on the same network segment reach ports published on 127.0.0.1
+([moby#45610](https://github.com/moby/moby/issues/45610)). `docker version` shows the
+engine.
+
 ## Local development
 
 ```sh
