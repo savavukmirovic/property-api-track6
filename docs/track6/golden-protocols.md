@@ -25,13 +25,23 @@ scored, so a number means the same thing every time it is reported.
   files anywhere, and a misplaced `data/deeds/` or `data/golden/` folder at
   any depth. `make lint` fails if any of them is tracked.
 - AI development tools work from metadata only: page counts, ppi, hashes and
-  scores. They never open deed images, OCR output or transcriptions.
-  `.cursorignore` and a deny rule in `.claude/settings.json` keep `data/` away
-  from Cursor and from Claude Code's file tools, when Claude Code starts at the
-  repository root. Neither reliably stops a shell command, so the rule in
-  AGENTS.md is the one every tool follows, Codex included.
-  `.cursor/mcp.NOTES.md` keeps the Postgres MCP server away from a database
-  that holds deed text.
+  scores. They never open deed images, OCR output or transcriptions. The
+  safeguards below differ in how far they reach:
+  - AGENTS.md states the rule. Claude Code, Cursor and Codex all read it,
+    but it is an instruction: nothing enforces it.
+  - Deny rules in `.claude/settings.json` cover `data/` at the repository
+    root and any `data/deeds/` or `data/golden/` folder. They stop Claude
+    Code's Read tool, and its Grep and Glob tools as a best effort. They
+    load only when Claude Code starts at the repository root, and a `cd`
+    during the session does not move them.
+  - `.cursorignore` lists the same folders, and PDF and TIFF files
+    anywhere. Cursor applies it to its editor agent, Tab and @-mentions as
+    a best effort. Cursor's terminal and MCP tools do not honour it.
+  - Nothing stops a shell command, in any tool, from reading `data/`.
+  - The Postgres MCP server in `.cursor/mcp.json` reads the database that
+    `LOCAL_DATABASE_URI` names. `.cursor/mcp.NOTES.md` asks you to leave it
+    off, or point it at a database without deed text, once deed OCR is in
+    the database.
 
 ### Transcribing
 

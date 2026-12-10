@@ -198,7 +198,7 @@ because they are not pushed.
 | # | Branch | Delivers |
 |---|---|---|
 | 1 | `docs/track6-plan` | this plan, the rubric, the golden-set protocols, the rule file, the guard against committing deeds |
-| 1b | `fix/bind-localhost` | database and API published on 127.0.0.1 only |
+| 1b | `fix/bind-localhost` | every port published on 127.0.0.1 by default; `PUBLISH_ADDRESS` can open the web app and the BFF to a LAN |
 | 1c | `fix/dev-web-offline` | dev web container that starts offline and on a fresh clone |
 | 2 | `build/db-pgvector` | pgvector image, volume migration runbook, parity checks |
 | 3 | `build/agents-project` | `apps/agents` skeleton, egress guard, lint and tests wired in |

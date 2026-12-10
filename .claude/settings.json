@@ -2,7 +2,11 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
 
   "permissions": {
-    "deny": ["Read(./data/**)"]
+    "deny": [
+      "Read(/data/**)",
+      "Read(/**/data/deeds/**)",
+      "Read(/**/data/golden/**)"
+    ]
   },
 
   "hooks": {
