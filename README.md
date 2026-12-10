@@ -43,19 +43,38 @@ Setting `SOCRATA_APP_TOKEN` in `.env` avoids Socrata throttling. These targets o
 
 API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
 
-The database (5432) and the API (8000) are published on 127.0.0.1 only. The API has no
-auth of its own and clients call the BFF, so neither port belongs on the network. To reach
-the API from another machine, use an SSH tunnel rather than widening the binding.
+### Ports
 
-The web app (3000) and the BFF (3001) are on 127.0.0.1 too, unless `PUBLISH_ADDRESS` in
-`.env` says otherwise. Set it to `0.0.0.0` to open them to your network, for example to
-try the app from a phone. The dev BFF runs with a default `AUTH_SECRET` and a demo login,
-so do that only on a network you trust.
+Compose publishes the database (5432) and the API (8000) on 127.0.0.1 only. The API has
+no auth of its own and clients call the BFF, so neither port belongs on the network. To
+reach the API from another machine, use an SSH tunnel rather than widening the binding.
 
-On Linux, loopback-only publishing needs Docker Engine 28 or later. Older engines let
-other hosts on the same network segment reach ports published on 127.0.0.1
-([moby#45610](https://github.com/moby/moby/issues/45610)). `docker version` shows the
-engine.
+The web app (3000) and the BFF (3001) are on 127.0.0.1 too, unless `PUBLISH_ADDRESS` says
+otherwise. Compose reads it from `.env`, and a `PUBLISH_ADDRESS` exported in your shell
+overrides `.env`. Before you change it:
+
+- Anyone who can reach port 3000 or 3001 can sign in. The dev BFF signs tokens with a
+  public default `AUTH_SECRET`, which `.env` cannot change yet, and accepts the demo
+  login. The web app forwards `/api/*` to the BFF, so opening 3000 alone is no safer.
+  Open the ports only on a network you trust.
+- Prefer this machine's LAN address, for example `PUBLISH_ADDRESS=192.168.1.20`, to
+  `0.0.0.0`. `0.0.0.0` publishes on every IPv4 interface, a VPN or a cloud VM's public
+  interface included, and ufw does not filter ports that Docker publishes.
+- In dev mode (a plain `docker compose up`, which loads `compose.override.yaml`), the
+  Next dev server takes its live-reload connection only from `localhost`. A browser on
+  another device, such as a phone, keeps reloading the page unless `allowedDevOrigins`
+  in `apps/web/next.config.ts` lists the address it opens. On this machine, open
+  http://localhost:3000, not 127.0.0.1.
+
+`PUBLISH_ADDRESS` applies only to compose. `pnpm dev` on the host starts the web app and
+the BFF on every interface.
+
+On Linux, loopback-only publishing needs Docker Engine 28.3.3 or later. Engines before 28
+let other hosts on the same network segment reach ports published on 127.0.0.1
+([moby#45610](https://github.com/moby/moby/issues/45610)). From 28.2.0 to 28.3.2, a
+firewalld reload removes that protection until dockerd restarts
+([CVE-2025-54388](https://github.com/moby/moby/security/advisories/GHSA-x4rx-4gw3-53p4)).
+`docker version` shows the engine.
 
 ## Local development
 
