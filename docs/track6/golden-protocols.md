@@ -26,6 +26,12 @@ scored, so a number means the same thing every time it is reported.
   any depth. `make lint` fails if any of them is tracked.
 - AI development tools work from metadata only: page counts, ppi, hashes and
   scores. They never open deed images, OCR output or transcriptions.
+  `.cursorignore` and a deny rule in `.claude/settings.json` keep `data/` away
+  from Cursor and from Claude Code's file tools, when Claude Code starts at the
+  repository root. Neither reliably stops a shell command, so the rule in
+  AGENTS.md is the one every tool follows, Codex included.
+  `.cursor/mcp.NOTES.md` keeps the Postgres MCP server away from a database
+  that holds deed text.
 
 ### Transcribing
 

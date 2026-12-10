@@ -1,0 +1,8 @@
+# Deeds, their OCR text and the hand transcriptions never enter an AI tool's context
+# (AGENTS.md, Boundaries). These are the deed paths from .gitignore.
+/data/
+**/data/deeds/
+**/data/golden/
+*.[Pp][Dd][Ff]
+*.[Tt][Ii][Ff]
+*.[Tt][Ii][Ff][Ff]

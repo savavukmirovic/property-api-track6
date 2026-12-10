@@ -19,6 +19,10 @@ it**, regardless of what a tutorial says.
 read/write and belongs only on a local database you can afford to drop. Never point an
 unrestricted server at a shared or production database.
 
+Track 6 keeps the OCR text of property deeds in the local database (from the
+`feat/deed-ocr` branch on). Do not point an MCP server, restricted or not, at a database
+that holds it: whatever the server reads goes to a hosted model. AGENTS.md has the rule.
+
 ## aws
 
 The AWS Labs servers are the official ones (github.com/awslabs/mcp). The API server

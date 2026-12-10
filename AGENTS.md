@@ -48,6 +48,9 @@ there for local runs. Compose reads the root `.env` itself.
 - Never commit secrets or customer data.
 - Never run a command against an environment you did not create in this session.
 - Never edit a failing test to make it pass. Report it instead.
+- Never read a deed (PDF or image), its OCR text or a hand transcription, from `data/`
+  or from the database. Work from metadata only: page counts, ppi, hashes and scores,
+  as the Track 6 scripts print them. Deeds stay out of every AI tool's context.
 
 ## Working style
 
