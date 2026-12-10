@@ -37,20 +37,6 @@ jobs:
     defaults:
       run:
         working-directory: apps/api
-    services:
-      db:
-        image: postgis/postgis:17-3.5
-        env:
-          POSTGRES_DB: property_api_test
-          POSTGRES_USER: property_api
-          POSTGRES_HOST_AUTH_METHOD: trust
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U property_api -d property_api_test"
-          --health-interval 2s
-          --health-timeout 3s
-          --health-retries 30
     env:
       POSTGRES_HOST: localhost
       POSTGRES_PORT: "5432"
@@ -58,6 +44,23 @@ jobs:
       POSTGRES_PASSWORD: ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The database image is built from docker/db (pgvector and PostGIS), and a job's
+      # `services:` can only pull from a registry, so Postgres starts in a step.
+      - name: Start Postgres from docker/db
+        working-directory: .
+        run: |
+          docker build --tag property-api-db:ci docker/db
+          docker run --detach --name db --publish 127.0.0.1:5432:5432 \
+            --env POSTGRES_DB=property_api_test --env POSTGRES_USER=property_api \
+            --env POSTGRES_HOST_AUTH_METHOD=trust property-api-db:ci
+          for _ in $(seq 1 60); do
+            if docker exec db pg_isready -h 127.0.0.1 -U property_api -d property_api_test; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs db
+          exit 1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       - run: uv sync --frozen
       - run: uv run pytest

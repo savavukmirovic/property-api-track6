@@ -11,9 +11,9 @@ x-app-env: &app-env
 
 services:
   db:
-    image: postgis/postgis:17-3.5
-    # postgis/postgis publishes amd64 only; Apple Silicon runs it under emulation.
-    platform: linux/amd64
+    # Postgres 17 with pgvector and PostGIS on Debian trixie, built for the host's
+    # architecture (docker/db/Dockerfile).
+    build: ./docker/db
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-property_api}
       POSTGRES_USER: ${POSTGRES_USER:-property_api}
@@ -23,7 +23,10 @@ services:
       # this machine needs it; clients go through the BFF.
       - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # The trixie image needs a fresh data directory; `make db-migrate-volume` moves an
+      # existing database here (docs/track6/db-migration.md). The old `pgdata` volume is
+      # the rollback, and it is no longer declared, so `docker compose down -v` keeps it.
+      - pgdata-trixie:/var/lib/postgresql/data
       - ./docker/initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -131,5 +134,5 @@ services:
     restart: "no"
 
 volumes:
-  pgdata:
+  pgdata-trixie:
   bff-watchlist:

@@ -1,0 +1,45 @@
+# Used only by scripts/db/migrate-volume.sh, which sets every variable below: the old and
+# the new database server side by side, neither of them on a network. The dump streams
+# from one to the other through `docker compose exec`.
+
+services:
+  old:
+    image: ${OLD_IMAGE:?}
+    # postgis/postgis publishes amd64 only; other hosts run it under emulation.
+    platform: linux/amd64
+    network_mode: none
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-property_api}
+      POSTGRES_USER: ${POSTGRES_USER:-property_api}
+    volumes:
+      - old:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  new:
+    image: ${NEW_IMAGE:?}
+    network_mode: none
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-property_api}
+      POSTGRES_USER: ${POSTGRES_USER:-property_api}
+      POSTGRES_PASSWORD: ${NEW_POSTGRES_PASSWORD:?}
+    volumes:
+      - new:/var/lib/postgresql/data
+      - ../../docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # initdb runs a socket-only server first; TCP answers once the real server is up.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 90
+
+volumes:
+  old:
+    external: true
+    name: ${OLD_VOLUME:?}
+  new:
+    external: true
+    name: ${NEW_VOLUME:?}

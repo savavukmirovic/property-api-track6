@@ -2,7 +2,8 @@
 API := apps/api
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
-	revision test test-data test-live lint lint-repo lint-api lint-js fmt psql build generate
+	revision test test-data test-live lint lint-repo lint-api lint-js fmt psql build generate \
+	db-migrate-volume db-parity
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -83,6 +84,12 @@ fmt: ## Auto-format and fix the API
 
 psql: ## psql shell in the compose db
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+
+db-migrate-volume: ## Once per clone: move the db to the pgvector image (docs/track6/db-migration.md)
+	scripts/db/migrate-volume.sh
+
+db-parity: ## Check the running db: Postgres 17, PostGIS and pgvector as built, collation
+	scripts/db/parity.sh
 
 generate: ## Regenerate packages/shared from the API OpenAPI schema
 	cd $(API) && uv run python -m scripts.export_openapi > $(CURDIR)/packages/shared/.openapi.json
