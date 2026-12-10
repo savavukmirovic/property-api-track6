@@ -44,9 +44,12 @@ the page, and without a network.
 ## Version
 
 `rubric_version` is `rubric-v1+<12 hex digits>`: this document's version, plus
-the first 12 hex digits of the sha256 of the prompt constants. Changing either
-the rubric or the prompts changes the version. Each stored report keeps the
-version it was generated under.
+the first 12 hex digits of the sha256 of the prompt constants. The prompt
+constants carry the criteria table above word for word, both columns, and a
+test fails when the two differ. So a change to a criterion or to a prompt
+changes the version by itself. Any other change to this document, such as how
+a review is recorded, needs a new document version (v2), set by hand. Each
+stored report keeps the version it was generated under.
 
 ## How we learn whether the rubric is any good
 

@@ -240,11 +240,13 @@ because they are not pushed.
 | Self-hosted tracing (extension) | Tracing off; `corrective_action_run_steps` is the trace | It records every model call, attempt and guardrail verdict in our own database, with nothing to host. | 12, 13 |
 | 30 hand-transcribed deed pages | Target 30, minimum 10 | Transcription is manual and slow. The CER is always reported with its page and character counts. | 11, 19 |
 | A retrieval tool that returns text plus section and page | The tool exists and is tested, but by default the candidates go into the task text | Ollama tool calling has open bugs for these models, and each tool call is another CPU round trip. | 10, 13 |
-| What the deed says about who is responsible | Deeds are OCR'd, persisted, measured and linked to the BBL, but not used in the report | Extracting the responsible party needs its own golden set. It is the next step. | 11 |
-| "The NYC code PDFs" | Housing Maintenance Code, and Admin Code Title 28, Chapters 1 to 3 | HPD violations cite the first and DOB NOW violations the second. Citations of the 1968 Building Code or the MDL are reported as not in the corpus. | 9 |
+| What the deed says about who is responsible | Deeds are OCR'd, persisted, measured and linked to the BBL by `acris_document_id`, but not used in the report | Extracting the responsible party needs its own golden set. It is the next step. | 11 |
+| "The NYC code PDFs" | Housing Maintenance Code, and Admin Code Title 28, Chapters 1 to 3; not the Building Code (Chapter 33 included) or the MDL | HPD violations cite the first and DOB NOW violations the second. Citations of the 1968 Building Code, the current Building Code or the MDL are reported as not in the corpus. | 9 |
 | Done when (Module 1): network disconnected | First an `internal: true` network, then a scripted window with the host network off, then the cable pulled | Each level can be repeated. The cable pull is the final proof. | 4, 18, 19 |
 | `force_full_page_ocr=True` | The full-page OCR option of the pinned Docling 2.158, with RapidOCR on onnxruntime | The option name follows the pinned Docling release. | 11 |
 | Build the golden set from real deeds before writing agent code | The retrieval golden set lands before any agent code. The OCR set lands before the OCR branch. | Deeds are downloaded and transcribed by hand, in parallel with the code. | 7, 11 |
+| `findings[{ violation_id, … }]`, and Layer 1 checks that every `violation_id` exists in the input | Each finding names its violation by source and id (`violation_ref`) | A violation id is unique only within its source (DOB BIS, DOB NOW, ECB, HPD). Layer-1 check 2 checks the pair against the input snapshot. | 12, 13 |
+| `review_status: draft \| approved` | Kept. A reviewer can also reject a whole report: it stays `draft`, its review records `rejected`, and nothing from it is published | A rejected draft must not look like one still waiting for review, and its reject reasons feed `make review-stats`. | 12, 14 |
 
 ## Manual steps
 

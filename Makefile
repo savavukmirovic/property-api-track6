@@ -61,7 +61,8 @@ test-live: $(API)/.env ## Read-only canary checks against live NYC Open Data (ne
 lint: lint-repo lint-api lint-js ## Tracked-file guard, API (ruff, mypy), TypeScript workspace
 
 lint-repo: ## Fail if a PDF, a TIFF or anything under data/ is tracked (deeds stay local)
-	@tracked="$$(git ls-files -- ':(icase)*.pdf' ':(icase)*.tif' ':(icase)*.tiff' 'data/*')"; \
+	@tracked="$$(git ls-files -z | tr '\0' '\n' \
+		| grep -iE '\.(pdf|tiff?)$$|^data/|(^|/)data/(deeds|golden)/' || true)"; \
 	if [ -n "$$tracked" ]; then \
 		echo "Never commit these (deeds, OCR text and corpus PDFs stay local):" >&2; \
 		echo "$$tracked" >&2; \

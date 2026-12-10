@@ -10,7 +10,9 @@ scored, so a number means the same thing every time it is reported.
 
 - Deeds are saved by hand from ACRIS, because its terms forbid automated
   download. Use Print, then Save as PDF, with no headers or footers and 100%
-  scale. Save the file as `data/deeds/<document_id>.pdf`.
+  scale. Save the file as `data/deeds/<document_id>.pdf`, where `data/` is the
+  folder at the repository root. Code resolves `data/` from the repository
+  root, never from an app's own folder.
 - Each PDF's metadata goes into the OCR manifest before anyone transcribes it:
   - page count;
   - whether it has a text layer;
@@ -19,8 +21,9 @@ scored, so a number means the same thing every time it is reported.
 
   A transcription belongs to that sha256. Saving the PDF again can change the
   page numbering, and then the transcription no longer applies.
-- Nothing under `data/` is committed. `make lint` fails if a PDF, a TIFF or
-  anything under `data/` is tracked.
+- Nothing under `data/` is committed. `.gitignore` covers it, PDF and TIFF
+  files anywhere, and a misplaced `data/deeds/` or `data/golden/` folder at
+  any depth. `make lint` fails if any of them is tracked.
 - AI development tools work from metadata only: page counts, ppi, hashes and
   scores. They never open deed images, OCR output or transcriptions.
 
@@ -34,29 +37,44 @@ page index in the PDF, starting at 01.
   in the original stay.
 - Lines: one line on the page is one line in the file.
 - Illegible words: write `[?]`.
-- Handwriting, signatures and stamps: do not transcribe them. Write `[HW]` on
-  that line instead.
+- Handwriting, signatures, initials and stamps: do not transcribe them. Write
+  one `[HW]` in place of each handwritten span. Typed text on the same line is
+  transcribed as usual, for example `By: [HW] Title: President`.
 - Page choice: mix clean typed pages, weak scans and forms.
 
 The target is 30 pages. A CER is not reported on fewer than 10.
 
 ### Scoring
 
-CER is the character edit distance divided by the length of the reference.
-Both texts are normalised the same way first:
+CER compares the OCR text of a page with its transcription, the reference.
+Both are normalised the same way first:
 
 1. Unicode NFKC.
-2. Each run of whitespace inside a line becomes one space, and lines are
-   trimmed.
-3. Casefold.
+2. Casefold.
+3. Every run of whitespace, line breaks included, becomes one space, and the
+   text is trimmed. Line breaks matter when transcribing, not when scoring.
 
-Then:
+The edit distance is counted in characters, with unit costs. The two markers
+in the reference score like this:
 
-- `[HW]` lines are aligned to the OCR lines and removed from both sides. CER
-  is reported both with and without those lines.
-- `[?]` matches any single OCR token at that position, at no cost.
-- Every CER is reported with its number of pages and reference characters, per
-  document and overall.
+- `[?]` is one illegible word. It matches any run of OCR characters without a
+  space, or nothing, at no cost.
+- `[HW]` is a handwritten span. It matches any run of OCR characters, or
+  nothing, at no cost.
+- When a marker matches nothing, the space next to it is not an edit either.
+
+Reference characters are counted after normalisation, with each marker and
+one space next to it removed. Two numbers come from the same alignment:
+
+- **CER** is edits divided by reference characters. OCR output on handwriting
+  is neither rewarded nor penalised. This is the number quoted.
+- **CER with handwriting noise** also counts the OCR characters matched by
+  `[HW]` as edits. It shows how much text OCR produces on signatures and
+  stamps.
+
+Every CER is reported with its pages, its reference characters and its number
+of `[?]` and `[HW]` markers, per document and overall. The overall figure sums
+edits and reference characters over all pages; it is not a mean of page CERs.
 
 ## Retrieval: questions with known sections
 
