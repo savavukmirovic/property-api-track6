@@ -69,7 +69,8 @@ services:
       # Inside the compose network. The browser still uses the published port.
       API_BASE_URL: http://api:8000
     ports:
-      - "${BFF_HOST_PORT:-3001}:3001"
+      # 127.0.0.1 unless PUBLISH_ADDRESS in .env opens it to the network (see README).
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${BFF_HOST_PORT:-3001}:3001"
     depends_on:
       api:
         condition: service_healthy
@@ -98,7 +99,8 @@ services:
       PORT: "3000"
       BFF_URL: http://bff:3001
     ports:
-      - "${WEB_HOST_PORT:-3000}:3000"
+      # 127.0.0.1 unless PUBLISH_ADDRESS in .env opens it to the network (see README).
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${WEB_HOST_PORT:-3000}:3000"
     depends_on:
       bff:
         condition: service_healthy
