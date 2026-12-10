@@ -38,6 +38,8 @@ services:
           action: restart
         - path: ./apps/web/package.json
           action: restart
+        - path: ./packages/ui/package.json
+          action: restart
     volumes:
       - ./package.json:/app/package.json:ro
       - ./pnpm-lock.yaml:/app/pnpm-lock.yaml:ro
