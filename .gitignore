@@ -16,3 +16,6 @@ dist/
 *.tsbuildinfo
 packages/shared/.openapi.json
 apps/bff/data/
+
+# Track 6: deeds, OCR text and transcriptions stay local
+/data/

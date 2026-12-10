@@ -25,7 +25,7 @@ in the Python service.
 
     make up          Start Postgres, migrations and the API
     make test        API test suite. This is what "the tests pass" means for Track 1
-    make lint        API ruff + mypy, then the TypeScript workspace
+    make lint        Tracked-file guard, API ruff + mypy, then the TypeScript workspace
     make build       TypeScript workspace (turbo)
     make generate    Regenerate packages/shared from the API schema
     make migrate     Apply Alembic migrations to the local database

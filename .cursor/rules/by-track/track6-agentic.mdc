@@ -1,15 +1,21 @@
 ---
 description: CrewAI, Ollama and retrieval conventions
-globs: agents/**/*.py, pipelines/corpus/**/*.py
+globs: apps/agents/**/*.py
 alwaysApply: false
 ---
 
 ## Local only
-- Every model call goes to our Ollama endpoint.
+- Every model call goes to our Ollama endpoint, through `agents/llm.py`, the one
+  factory for LLMs and embedders.
 - Setting `llm=` is not sufficient. Memory and knowledge embedders default to a cloud
-  provider and must be overridden explicitly.
+  provider and must be overridden explicitly. Every `Crew(...)` gets the Ollama
+  embedder; a test fails for a Crew without one.
 - Never enable `Crew(tracing=True)` — it sends full prompts and responses to a hosted
-  service. Use the self-hosted tracer.
+  service. Tracing stays off; the `corrective_action_run_steps` table is our trace.
+- `agents/local_only.py` installs the egress guard before `crewai` is imported, in the
+  app and in tests. Never import `crewai` ahead of it.
+- No `OPENAI_API_KEY`, and no model tag ending in `-cloud`. Settings refuse both.
+- Never use `crewai test` — it is OpenAI-only.
 
 ## Architecture
 - Deterministic work goes in a Flow or plain Python. Agents make judgements, not
@@ -18,6 +24,7 @@ alwaysApply: false
   persisted.
 - Retrieval tools return text **plus** section and page. A tool returning bare text makes
   citation impossible downstream.
+- Prompts are Python constants. Their hash is part of `rubric_version`.
 
 ## Output
 - Every claim carries section, page and source. A finding without a citation is dropped,
@@ -25,9 +32,16 @@ alwaysApply: false
 - Always null-check `result.pydantic` — structured output can silently fall back to raw
   text on local models.
 - Guardrails exact-match every cited section against the corpus before a finding is
-  returned. This turns "is it hallucinating?" into a string comparison.
+  returned. This turns "is it hallucinating?" into a string comparison. There is no
+  parent fallback: `AC 28-301.1.9` is not `AC 28-301.1`.
+- The model never writes `violation_ref`, the section key handed to the drafter, the
+  page, the URL or the confidence. Code does.
+
+## Data
+- Deed PDFs, OCR output and transcriptions never enter git, a prompt to a hosted tool,
+  or an AI dev tool's context. Work from metadata: pages, ppi, sha256, CER.
 
 ## Versions
 - CrewAI is pinned. It ships several releases a week; do not upgrade mid-project.
 
-Reference: @agents/flows/due_diligence.py
+Reference: @apps/agents/agents/flows/due_diligence.py

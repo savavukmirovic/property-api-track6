@@ -2,7 +2,7 @@
 API := apps/api
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
-	revision test test-data test-live lint lint-api lint-js fmt psql build generate
+	revision test test-data test-live lint lint-repo lint-api lint-js fmt psql build generate
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -58,7 +58,15 @@ test-data: $(API)/.env ## Read-only checks against the dev db with real ingested
 test-live: $(API)/.env ## Read-only canary checks against live NYC Open Data (network)
 	cd $(API) && uv run pytest -m live
 
-lint: lint-api lint-js ## API (ruff, mypy) and the TypeScript workspace
+lint: lint-repo lint-api lint-js ## Tracked-file guard, API (ruff, mypy), TypeScript workspace
+
+lint-repo: ## Fail if a PDF, a TIFF or anything under data/ is tracked (deeds stay local)
+	@tracked="$$(git ls-files -- ':(icase)*.pdf' ':(icase)*.tif' ':(icase)*.tiff' 'data/*')"; \
+	if [ -n "$$tracked" ]; then \
+		echo "Never commit these (deeds, OCR text and corpus PDFs stay local):" >&2; \
+		echo "$$tracked" >&2; \
+		exit 1; \
+	fi
 
 lint-api: ## ruff + mypy
 	cd $(API) && uv run ruff check .
