@@ -5,6 +5,8 @@
 services:
   old:
     image: ${OLD_IMAGE:?}
+    # The script checks that both images are on this machine; compose never pulls one.
+    pull_policy: never
     # postgis/postgis publishes amd64 only; other hosts run it under emulation.
     platform: linux/amd64
     network_mode: none
@@ -21,6 +23,7 @@ services:
 
   new:
     image: ${NEW_IMAGE:?}
+    pull_policy: never
     network_mode: none
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-property_api}

@@ -85,7 +85,7 @@ fmt: ## Auto-format and fix the API
 psql: ## psql shell in the compose db
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
 
-db-migrate-volume: ## Once per clone: move the db to the pgvector image (docs/track6/db-migration.md)
+db-migrate-volume: ## Once per machine: move the db to the pgvector image (docs/track6/db-migration.md)
 	scripts/db/migrate-volume.sh
 
 db-parity: ## Check the running db: Postgres 17, PostGIS and pgvector as built, collation

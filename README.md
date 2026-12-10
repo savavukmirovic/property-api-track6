@@ -86,9 +86,10 @@ make lint
 ```
 
 The database image is built from `docker/db` (Postgres 17 with pgvector and PostGIS). A
-clone that ran the stack before Track 6 has its data in the old `pgdata` volume: run
-`make db-migrate-volume` once, as [docs/track6/db-migration.md](docs/track6/db-migration.md)
-describes. A fresh clone has nothing to move.
+machine that ran the stack before Track 6 has its data in the old `pgdata` volume, which
+every clone on the machine shares: run `make db-migrate-volume` once, as
+[docs/track6/db-migration.md](docs/track6/db-migration.md) describes. On a machine that
+never ran the stack there is nothing to move.
 
 Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.data` checks against the dev database; they need real ingested data, so they are excluded from `make test` and CI. `make test-live` runs read-only `@pytest.mark.live` canary checks against live NYC Open Data (network, no database), also excluded from `make test` and CI.
 
