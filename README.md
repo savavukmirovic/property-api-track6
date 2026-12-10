@@ -43,6 +43,11 @@ Setting `SOCRATA_APP_TOKEN` in `.env` avoids Socrata throttling. These targets o
 
 API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
 
+The database (5432) and the API (8000) are published on 127.0.0.1 only. The API has no
+auth of its own and clients call the BFF, so neither port belongs on the network. The BFF
+(3001) and the web app (3000) stay on all interfaces. To reach the API from another
+machine, use an SSH tunnel rather than widening the binding.
+
 ## Local development
 
 ```sh

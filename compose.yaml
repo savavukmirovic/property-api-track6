@@ -19,7 +19,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-property_api}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     ports:
-      - "${POSTGRES_HOST_PORT:-5432}:5432"
+      # Loopback only: the database holds a superuser login. Nothing outside
+      # this machine needs it; clients go through the BFF.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./docker/initdb:/docker-entrypoint-initdb.d:ro
@@ -45,7 +47,8 @@ services:
       context: ./apps/api
     environment: *app-env
     ports:
-      - "${API_HOST_PORT:-8000}:8000"
+      # Loopback only: the API has no auth of its own. Clients call the BFF.
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
     depends_on:
       migrate:
         condition: service_completed_successfully
