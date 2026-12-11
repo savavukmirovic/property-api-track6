@@ -1,8 +1,10 @@
 """docker/ollama/pull-models.sh, run under bash with a fake ``ollama`` on PATH.
 
 The fake records each command. Its ``pull`` either fails as it does with no network, or
-copies a model from a folder laid out like Ollama's own (manifests/ and blobs/), so the
-script's digest checks run on real files.
+copies a model from a folder laid out like Ollama's own, so the script's digest checks
+run on real files. Two layouts: the older one (manifests/ and blobs/), and Ollama 0.40's,
+where manifests-v2/ links each tag to its manifest's blob and manifests/ holds a
+rewritten copy whose bytes hash to something else.
 """
 
 import hashlib
@@ -43,12 +45,21 @@ class Model:
     def digest(self) -> str:
         return hashlib.sha256(self.manifest).hexdigest()
 
-    def write(self, root: Path, *, skip_blob: bool = False) -> None:
+    def write(self, root: Path, *, skip_blob: bool = False, v2: bool = False) -> None:
         name, _, version = self.tag.partition(":")
         path = root / "manifests" / "registry.ollama.ai" / "library" / name / version
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(self.manifest)
         (root / "blobs").mkdir(exist_ok=True)
+        if v2:
+            # As Ollama 0.40 writes it: the manifest as a blob, a link to it, and a copy
+            # in the older place with other bytes.
+            (root / "blobs" / f"sha256-{self.digest}").write_bytes(self.manifest)
+            link = root / "manifests-v2" / "ollama.com" / "library" / name / version
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(Path("../../../..") / "blobs" / f"sha256-{self.digest}")
+            path.write_bytes(json.dumps(json.loads(self.manifest), indent=1).encode())
+        else:
+            path.write_bytes(self.manifest)
         for index, (digest, data) in enumerate(self.blobs.items()):
             if not (skip_blob and index == 0):
                 (root / "blobs" / f"sha256-{digest}").write_bytes(data)
@@ -134,6 +145,37 @@ def test_models_on_disk_as_pinned_need_no_server_and_no_network(rig: Rig) -> Non
     assert f"ollama-pull: {LLM.tag} is present ({LLM.digest[:12]})" in result.stdout
     assert rig.commands() == []
     assert rig.status().startswith("complete ")
+
+
+def test_models_in_ollamas_v2_layout_are_found_as_pinned(rig: Rig) -> None:
+    rig.pin((LLM.tag, "llm", LLM.digest), (EMBED.tag, "embedding", EMBED.digest))
+    LLM.write(rig.models, v2=True)
+    EMBED.write(rig.models, v2=True)
+    result = rig.run(LLM.tag, EMBED.tag)
+    assert result.returncode == 0, result.stderr
+    assert f"ollama-pull: {LLM.tag} is present ({LLM.digest[:12]})" in result.stdout
+    assert rig.commands() == []
+    assert rig.status().startswith("complete ")
+
+
+def test_a_pull_in_the_v2_layout_is_checked_against_the_pin(rig: Rig) -> None:
+    rig.pin((LLM.tag, "llm", LLM.digest), (EMBED.tag, "embedding", EMBED.digest))
+    LLM.write(rig.registry, v2=True)
+    EMBED.write(rig.models, v2=True)
+    result = rig.run(LLM.tag, EMBED.tag, FAKE_PULL="ok", PULL_STRICT="1")
+    assert result.returncode == 0, result.stdout
+    assert f"{LLM.tag} pulled and verified" in result.stdout
+    assert rig.status().startswith("complete ")
+
+
+def test_a_tag_that_moved_is_not_accepted_in_the_v2_layout(rig: Rig) -> None:
+    moved = model("chat:4b-reuploaded")
+    rig.pin((LLM.tag, "llm", moved.digest), (EMBED.tag, "embedding", EMBED.digest))
+    LLM.write(rig.registry, v2=True)
+    EMBED.write(rig.models, v2=True)
+    result = rig.run(LLM.tag, EMBED.tag, FAKE_PULL="ok", PULL_STRICT="1")
+    assert result.returncode == 1
+    assert f"{LLM.tag} arrived as {LLM.digest[:12]}" in result.stdout
 
 
 def test_offline_with_a_model_missing_still_exits_0_and_says_so(rig: Rig) -> None:

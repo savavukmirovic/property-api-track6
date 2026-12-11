@@ -10,6 +10,13 @@
 #   digest of what arrived (a library tag can be re-pushed with other weights).
 # A tag that models.json does not pin is never pulled.
 #
+# The digest is the manifest's own sha256, as Ollama reports it. Ollama 0.40 keeps each
+# tag as manifests-v2/ollama.com/library/<name>/<tag>, a link to the manifest stored as
+# a blob under that digest, and also writes a rewritten copy under
+# manifests/registry.ollama.ai/, whose bytes hash to something else. So the v2 entry is
+# read when there is one, and the older layout only when there is not (models pulled by
+# an older Ollama).
+#
 # A missing model must not stop `docker compose up`, so unless PULL_STRICT=1 it exits 0
 # and says what is missing: a line "ollama-pull: setup incomplete: ..." in its log and
 # the same text in $OLLAMA_MODELS/.pull-status. The agents then report the setup as
@@ -35,9 +42,14 @@ pinned_digest() {
 }
 
 manifest_file() {
-  local name=${1%%:*} tag=latest
+  local name=${1%%:*} tag=latest v2
   if [[ $1 == *:* ]]; then tag=${1#*:}; fi
-  printf '%s/manifests/registry.ollama.ai/library/%s/%s' "$models_dir" "$name" "$tag"
+  v2="$models_dir/manifests-v2/ollama.com/library/$name/$tag"
+  if [[ -e $v2 ]]; then
+    printf '%s' "$v2"
+  else
+    printf '%s/manifests/registry.ollama.ai/library/%s/%s' "$models_dir" "$name" "$tag"
+  fi
 }
 
 # The digest of the tag's manifest on disk, if every blob it names is there too.
