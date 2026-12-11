@@ -80,10 +80,16 @@ firewalld reload removes that protection until dockerd restarts
 
 ```sh
 cd apps/api && uv sync      # creates apps/api/.venv with Python 3.13
+uv sync --directory apps/agents   # Track 6, its own environment: about 2 GB, CPU-only torch
 uv run --project apps/api pre-commit install
-make test                 # needs the compose db running (uses property_api_test)
+make test                 # API and agents; needs the compose db running (throwaway databases)
 make lint
+make ci-local             # every CI job's commands, on this machine (CI runs only after a push)
 ```
+
+`apps/agents` is its own uv project: CrewAI needs an older pydantic than the API, so the
+two cannot share a lock. Importing its `agents` package installs a guard that refuses
+any connection beyond this machine and the stack's own services; its tests run with it.
 
 The database image is built from `docker/db` (Postgres 17 with pgvector and PostGIS). A
 machine that ran the stack before Track 6 has its data in the old `pgdata` volume, which
@@ -105,6 +111,7 @@ Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.d
 | `apps/api/pipelines/` | Ingestion jobs; open their own httpx client |
 | `apps/bff/` | Node BFF. Clients call this, not the Python API |
 | `apps/web/` | Next.js app |
+| `apps/agents/` | Track 6: CrewAI agents, corpus pipelines and evals. Own uv project; never imports `app` |
 | `packages/shared/` | Types generated from the API OpenAPI schema |
 | `packages/design-tokens/` | Colour, type and touch-target tokens |
 
@@ -112,6 +119,6 @@ Run `make help` for all targets. `make test-data` runs read-only `@pytest.mark.d
 
 Configure branch protection on `main`:
 
-- Required checks: `checks`, `test` and `docker`
+- Required checks: `checks`, `test`, `agents` and `docker`
 - One human approval
 - The AI review is never a required check

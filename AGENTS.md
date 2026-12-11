@@ -17,6 +17,7 @@ in the Python service.
     apps/bff/                 Track 2 — Node BFF
     apps/web/                 Track 2 — Next.js
     apps/mobile/              Track 3 — placeholder, not started
+    apps/agents/              Track 6 — CrewAI agents, corpus, evals (own uv project and lock)
     packages/shared/          Types generated from the API OpenAPI schema
     packages/design-tokens/   Tokens shared by web and, later, Expo
     .cursor/rules/            Per-track rules, globbed by path
@@ -24,14 +25,18 @@ in the Python service.
 ## Commands
 
     make up          Start Postgres, migrations and the API
-    make test        API test suite. This is what "the tests pass" means for Track 1
-    make lint        Tracked-file guard, API ruff + mypy, then the TypeScript workspace
+    make test        API and agents test suites. This is what "the tests pass" means
+    make lint        Tracked-file guard, API and agents ruff + mypy, then TypeScript
     make build       TypeScript workspace (turbo)
     make generate    Regenerate packages/shared from the API schema
     make migrate     Apply Alembic migrations to the local database
+    make ci-local    Every CI job's commands, on this machine
 
-`make test` and `make lint-api` run inside `apps/api`. The repo-root `.env` is linked
-there for local runs. Compose reads the root `.env` itself.
+`make test-api` and `make lint-api` run inside `apps/api`, `make test-agents` and
+`make lint-agents` inside `apps/agents`. The repo-root `.env` is linked into both for
+local runs. Compose reads the root `.env` itself. `apps/agents` never imports `app`:
+it talks to the API over HTTP and to the database through the schema, whose one
+migration history stays in `apps/api`.
 
 ## Conventions that apply everywhere
 

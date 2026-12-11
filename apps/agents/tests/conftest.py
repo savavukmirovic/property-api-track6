@@ -1,0 +1,96 @@
+"""Shared setup for the agents tests.
+
+The environment is set before ``agents`` is imported. CrewAI writes under HOME when it
+is imported and into CREWAI_STORAGE_DIR when it runs, so both point into a temporary
+folder that is removed at the end, and the tests never write into your home directory.
+Importing ``agents`` then installs the local-only guard for the whole session: a test
+that tries to reach beyond this machine fails.
+"""
+
+import atexit
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+from sqlalchemy import create_engine, text
+
+AGENTS_DIR = Path(__file__).resolve().parents[1]
+API_DIR = AGENTS_DIR.parent / "api"
+
+# The environment as the shell gave it. The API's migrations run with it, so uv finds
+# its cache and its Python under the real home.
+ORIGINAL_ENVIRONMENT = dict(os.environ)
+
+_SANDBOX = Path(tempfile.mkdtemp(prefix="agents-tests-"))
+atexit.register(shutil.rmtree, _SANDBOX, ignore_errors=True)
+for _variable, _folder in {
+    "HOME": "home",
+    "XDG_CACHE_HOME": "home/.cache",
+    "XDG_CONFIG_HOME": "home/.config",
+    "XDG_DATA_HOME": "home/.local/share",
+    "CREWAI_STORAGE_DIR": "crewai",
+}.items():
+    (_SANDBOX / _folder).mkdir(parents=True, exist_ok=True)
+    os.environ[_variable] = str(_SANDBOX / _folder)
+
+# The guard goes in only now, after the environment above is set.
+import agents  # noqa: E402, F401
+from agents.settings import Settings  # noqa: E402
+
+
+def uv_executable() -> str:
+    """The uv running these tests, not the copy that crewai-cli puts into .venv/bin."""
+    if found := ORIGINAL_ENVIRONMENT.get("UV"):
+        return found
+    venv_bin = (Path(sys.prefix) / "bin").resolve()
+    for entry in ORIGINAL_ENVIRONMENT.get("PATH", "").split(os.pathsep):
+        candidate = Path(entry) / "uv"
+        if entry and Path(entry).resolve() != venv_bin and candidate.is_file():
+            return str(candidate)
+    raise RuntimeError("uv is not on PATH")
+
+
+def api_alembic(*args: str, database: str | None = None) -> str:
+    """Run Alembic in apps/api, the one migration history, and return its output."""
+    environment = dict(ORIGINAL_ENVIRONMENT)
+    if database is not None:
+        environment["POSTGRES_DB"] = database
+    command = [uv_executable(), "run", "--frozen", "--directory", str(API_DIR), "alembic"]
+    result = subprocess.run(  # noqa: S603 - fixed command; arguments come from the tests
+        [*command, *args],
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    if result.returncode != 0:
+        pytest.fail(f"alembic {' '.join(args)} failed in apps/api:\n{result.stderr[-4000:]}")
+    return result.stdout
+
+
+@pytest.fixture(scope="session")
+def migrated_db() -> Iterator[Settings]:
+    """A throwaway database at the API's Alembic head, created for this session.
+
+    The agents never migrate a database themselves: the schema has one history, in
+    apps/api, and the agents tests run it the way the API tests do.
+    """
+    base = Settings()
+    name = f"property_api_agents_test_{uuid.uuid4().hex[:8]}"
+    admin = create_engine(base.for_database("postgres").database_url, isolation_level="AUTOCOMMIT")
+    with admin.connect() as connection:
+        connection.execute(text(f'CREATE DATABASE "{name}"'))
+    try:
+        api_alembic("upgrade", "head", database=name)
+        yield base.for_database(name)
+    finally:
+        with admin.connect() as connection:
+            connection.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
+        admin.dispose()

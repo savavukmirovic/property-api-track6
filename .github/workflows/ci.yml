@@ -48,22 +48,38 @@ jobs:
       # `services:` can only pull from a registry, so Postgres starts in a step.
       - name: Start Postgres from docker/db
         working-directory: .
-        run: |
-          docker build --tag property-api-db:ci docker/db
-          docker run --detach --name db --publish 127.0.0.1:5432:5432 \
-            --env POSTGRES_DB=property_api_test --env POSTGRES_USER=property_api \
-            --env POSTGRES_HOST_AUTH_METHOD=trust property-api-db:ci
-          for _ in $(seq 1 60); do
-            if docker exec db pg_isready -h 127.0.0.1 -U property_api -d property_api_test; then
-              exit 0
-            fi
-            sleep 2
-          done
-          docker logs db
-          exit 1
+        run: scripts/ci/start-db.sh
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       - run: uv sync --frozen
       - run: uv run pytest
+
+  agents:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: apps/agents
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: property_api
+      POSTGRES_PASSWORD: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Start Postgres from docker/db
+        working-directory: .
+        run: scripts/ci/start-db.sh
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      # The tests migrate a throwaway database with the API's Alembic history.
+      - name: The API environment, for its migrations
+        working-directory: apps/api
+        run: uv sync --frozen
+      - run: uv sync --locked
+      - name: ruff, mypy, and only the headless OpenCV in the lock
+        working-directory: .
+        run: make lint-agents
+      - run: uv run --locked pytest
 
   docker:
     runs-on: ubuntu-latest
@@ -74,6 +90,9 @@ jobs:
       - run: docker build --tag property-api:ci apps/api
       - run: docker build --target bff --tag property-bff:ci --file docker/node.Dockerfile .
       - run: docker build --target web --tag property-web:ci --file docker/node.Dockerfile .
+      - run: docker build --tag property-agents:ci apps/agents
+      - name: The agents image imports its stack offline, and its libraries resolve
+        run: scripts/ci/check-agents-image.sh property-agents:ci
 
   workspace:
     runs-on: ubuntu-latest

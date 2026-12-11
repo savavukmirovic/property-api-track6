@@ -1,9 +1,10 @@
 .DEFAULT_GOAL := help
 API := apps/api
+AGENTS := apps/agents
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
-	revision test test-data test-live lint lint-repo lint-api lint-js fmt psql build generate \
-	db-migrate-volume db-parity
+	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
+	lint-js fmt psql build generate db-migrate-volume db-parity ci-local
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -45,13 +46,23 @@ ingest-all-dry: ingest-pluto-dry ingest-footprints-dry ingest-acris-codes-dry ##
 revision: ## New migration: make revision m="add pluto table"
 	cd $(API) && uv run alembic revision -m "$(m)"
 
-# Local uv commands run in apps/api. Compose still reads the repo-root .env, so link it
-# where Settings looks (the working directory).
+# Local uv commands run in apps/api and apps/agents. Compose still reads the repo-root
+# .env, so link it where each Settings looks (the working directory).
 $(API)/.env: .env
 	ln -sfn ../../.env $(API)/.env
 
-test: $(API)/.env ## Unit and API tests against a throwaway database
+$(AGENTS)/.env: .env
+	ln -sfn ../../.env $(AGENTS)/.env
+
+test: test-api test-agents ## API and agents tests, each against a throwaway database
+
+test-api: $(API)/.env ## Unit and API tests against a throwaway database
 	cd $(API) && uv run pytest
+
+# The agents run from their own project folder, so `agents` is the package beside the
+# tests. Tests that need Ollama or downloaded models are marked and skipped here.
+test-agents: $(API)/.env $(AGENTS)/.env ## Agents tests: guard, settings, a migrated throwaway database
+	cd $(AGENTS) && uv run --locked pytest
 
 test-data: $(API)/.env ## Read-only checks against the dev db with real ingested data
 	cd $(API) && uv run pytest -m data
@@ -59,7 +70,7 @@ test-data: $(API)/.env ## Read-only checks against the dev db with real ingested
 test-live: $(API)/.env ## Read-only canary checks against live NYC Open Data (network)
 	cd $(API) && uv run pytest -m live
 
-lint: lint-repo lint-api lint-js ## Tracked-file guard, API (ruff, mypy), TypeScript workspace
+lint: lint-repo lint-api lint-agents lint-js ## Tracked-file guard, API and agents (ruff, mypy), TypeScript
 
 lint-repo: ## Fail if a PDF, a TIFF or anything under data/ is tracked (deeds stay local)
 	@tracked="$$(git ls-files -z | tr '\0' '\n' \
@@ -75,12 +86,26 @@ lint-api: ## ruff + mypy
 	cd $(API) && uv run ruff format --check .
 	cd $(API) && uv run mypy
 
+# The agents image is python:3.13-slim without GUI libraries, which opencv-python needs.
+lint-agents: ## ruff + mypy for the agents, and only the headless OpenCV in their lock
+	cd $(AGENTS) && uv run --locked ruff check .
+	cd $(AGENTS) && uv run --locked ruff format --check .
+	cd $(AGENTS) && uv run --locked mypy
+	@extra="$$(grep -E '^name = "opencv' $(AGENTS)/uv.lock | grep -vx 'name = "opencv-python-headless"' || true)"; \
+	if [ -n "$$extra" ]; then \
+		echo "$(AGENTS)/uv.lock may hold only opencv-python-headless:" >&2; \
+		echo "$$extra" >&2; \
+		exit 1; \
+	fi
+
 lint-js: ## Typecheck the TypeScript workspace
 	pnpm lint
 
-fmt: ## Auto-format and fix the API
+fmt: ## Auto-format and fix the API and the agents
 	cd $(API) && uv run ruff format .
 	cd $(API) && uv run ruff check --fix .
+	cd $(AGENTS) && uv run --locked ruff format .
+	cd $(AGENTS) && uv run --locked ruff check --fix .
 
 psql: ## psql shell in the compose db
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
@@ -97,3 +122,6 @@ generate: ## Regenerate packages/shared from the API OpenAPI schema
 
 build: ## Build the TypeScript workspace
 	pnpm build
+
+ci-local: ## Every CI job here: images, lint, tests on a throwaway db, generated types, actionlint
+	scripts/ci/local.sh

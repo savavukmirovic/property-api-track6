@@ -26,6 +26,31 @@ repos:
         language: system
         files: ^apps/api/(pyproject\.toml|uv\.lock)$
         pass_filenames: false
+      - id: ruff-check-agents
+        name: ruff check (agents)
+        entry: uv run --project apps/agents --locked ruff check --fix
+        language: system
+        types: [python]
+        files: ^apps/agents/
+      - id: ruff-format-agents
+        name: ruff format (agents)
+        entry: uv run --project apps/agents --locked ruff format
+        language: system
+        types: [python]
+        files: ^apps/agents/
+      - id: mypy-agents
+        name: mypy (agents)
+        entry: bash -c 'cd apps/agents && uv run --locked mypy'
+        language: system
+        types: [python]
+        files: ^apps/agents/
+        pass_filenames: false
+      - id: uv-lock-check-agents
+        name: uv lock is up to date (agents)
+        entry: bash -c 'cd apps/agents && uv lock --check'
+        language: system
+        files: ^apps/agents/(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
       - id: no-tracked-documents
         name: no deeds, PDFs or scans tracked
         entry: make lint-repo

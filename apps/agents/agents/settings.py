@@ -1,0 +1,100 @@
+"""Settings for the agents: the database, the local Ollama server and the model tags.
+
+Read from the environment, and for local runs from ``.env`` in the working directory
+(the Makefile links the repository's ``.env`` there, as it does for apps/api). Errors
+never echo a value (``hide_input_in_errors``).
+"""
+
+import os
+from typing import Any, Self
+from urllib.parse import urlsplit
+
+from pydantic import SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL
+
+from agents import local_only
+
+
+def is_cloud_model(tag: str) -> bool:
+    """True for an Ollama cloud model, such as ``gpt-oss:120b-cloud`` or ``glm-4.6:cloud``.
+
+    Ollama runs those on ollama.com, so every prompt would leave this machine.
+    """
+    name, _, variant = tag.strip().lower().partition(":")
+    return variant == "cloud" or variant.endswith("-cloud") or name.endswith("-cloud")
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_db: str = "property_api"
+    postgres_user: str = "property_api"
+    postgres_password: SecretStr
+
+    # The stack's own Ollama server. Names that CrewAI or the OpenAI SDK read themselves
+    # (MODEL, BASE_URL, OPENAI_*) are refused by the guard, so these carry a prefix.
+    agents_ollama_url: str = "http://ollama:11434"
+    agents_llm_model: str = "qwen3.5:4b-q4_K_M"
+    agents_embed_model: str = "qwen3-embedding:0.6b"
+
+    @model_validator(mode="before")
+    @classmethod
+    def _no_hosted_service(cls, data: Any) -> Any:
+        """Refuse what the guard refuses, in the environment and in ``.env`` alike."""
+        found = dict(os.environ)
+        if isinstance(data, dict):
+            found.update({str(k).upper(): str(v) for k, v in data.items() if v is not None})
+        names = local_only.hosted_variables(found)
+        if names:
+            raise ValueError(
+                f"{', '.join(names)} set, in the environment or in .env. Track 6 never "
+                "uses a hosted model or service; unset it"
+            )
+        return data
+
+    @field_validator("agents_llm_model", "agents_embed_model")
+    @classmethod
+    def _local_model(cls, tag: str) -> str:
+        if not tag.strip():
+            raise ValueError("a model tag is required")
+        if is_cloud_model(tag):
+            raise ValueError(
+                f"{tag} is an Ollama cloud model: its prompts would go to ollama.com. "
+                "Use a local tag"
+            )
+        return tag.strip()
+
+    @field_validator("agents_ollama_url")
+    @classmethod
+    def _local_ollama(cls, url: str) -> str:
+        parts = urlsplit(url.strip())
+        host = parts.hostname or ""
+        if parts.scheme != "http" or not host or not local_only.is_allowed_host(host):
+            raise ValueError(
+                "AGENTS_OLLAMA_URL must be http:// on this machine or the stack's own "
+                f"server ({', '.join(sorted(local_only.ALLOWED_HOSTS))})"
+            )
+        return url.strip().rstrip("/")
+
+    @property
+    def database_url(self) -> URL:
+        return URL.create(
+            drivername="postgresql+psycopg",
+            username=self.postgres_user,
+            password=self.postgres_password.get_secret_value(),
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
+        )
+
+    def for_database(self, name: str) -> Self:
+        """The same settings, pointed at another database on the same server."""
+        return self.model_copy(update={"postgres_db": name})
