@@ -2,8 +2,9 @@
 
 Track 6 cites the law a violation breaches from a corpus of NYC code PDFs, kept in
 Postgres with pgvector. This page covers what is in the corpus, how it gets loaded, how
-to check it, and how to move to a new edition. Module 2 of the deck starts here; deed OCR
-and retrieval come in the next branches.
+to check it, and how to move to a new edition. Module 2 of the deck starts here; the
+search over the corpus and its measurement are in [evaluation.md](evaluation.md), and deed
+OCR comes in the next branch.
 
 ## What is in it
 
@@ -56,6 +57,8 @@ targets below are strict: they fail instead.
 | `make corpus-load` | Load what is not loaded yet. Fails if the setup is incomplete or another job holds the lock. `ARGS="--only hmc"` loads one document. |
 | `make corpus-verify` | Check the loaded corpus against the PDFs, with the stack up. |
 | `make corpus-repin` | Accept a new edition of the PDFs into the manifest (online, on this machine). |
+| `make corpus-search Q="..."` | Search the loaded corpus by section number, meaning and words, with the stack up ([evaluation.md](evaluation.md)). |
+| `make eval-retrieval` | Recall@k and MRR of that search on the golden set, with the stack up ([evaluation.md](evaluation.md)). |
 
 A dry run converts, walks and chunks without embedding or writing anything:
 `docker compose run --rm corpus-load python -m pipelines.corpus.load_code`.
@@ -179,7 +182,9 @@ missing, and the edition already in the corpus tables stays in use.
    the server, or the URL in `manifest.json`), and run it again.
 2. `docker compose build agents-setup corpus-load`: the images carry the manifest.
 3. `make corpus-setup`, `make corpus-load`, `make corpus-verify`. A new edition can add,
-   move or drop sections and change its running heads, which corpus-verify shows.
+   move or drop sections and change its running heads, which corpus-verify shows. Then
+   `make eval-retrieval`: the golden set's numbers on the new edition, and the expected
+   keys it no longer holds in force.
 4. Read the diff of `manifest.json`, and commit it.
 
 The new edition replaces the old one in one transaction: each section keeps its key and

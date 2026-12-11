@@ -26,7 +26,8 @@ if grep -q 'LOCAL-ONLY BLOCKED' <<<"$selfcheck"; then
   exit 1
 fi
 
-for module in pipelines.corpus.load_code pipelines.corpus.download; do
+for module in pipelines.corpus.load_code pipelines.corpus.download agents.retrieval \
+  evals.retrieval; do
   if ! docker run --rm --network none "$image" python -m "$module" --help >/dev/null; then
     echo "agents image: python -m $module does not start" >&2
     exit 1

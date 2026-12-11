@@ -59,6 +59,7 @@ Next, online:
 Then, offline or not:
   make corpus-load
   make corpus-verify
+  make eval-retrieval                             (the search on the new edition)
   git diff apps/agents/pipelines/corpus/manifest.json, and commit it"""
 
 

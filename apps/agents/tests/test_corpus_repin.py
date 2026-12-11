@@ -170,6 +170,7 @@ def test_main_writes_the_manifest_only_when_something_changed(
     out = capsys.readouterr().out
     assert "manifest.json: corpus version 1 -> 2" in out
     assert "make corpus-verify" in out
+    assert "make eval-retrieval" in out
     assert load_manifest(path).corpus_version == 2
     assert sorted(item.name for item in tmp_path.iterdir()) == ["manifest.json"]
 

@@ -42,5 +42,6 @@ WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY agents ./agents
 COPY pipelines ./pipelines
+COPY evals ./evals
 USER app
 CMD ["python", "-m", "agents"]

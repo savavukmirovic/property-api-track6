@@ -6,7 +6,7 @@ AGENTS := apps/agents
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
-	corpus-repin
+	corpus-repin corpus-search eval-retrieval
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -181,3 +181,14 @@ corpus-verify: ## Check the loaded corpus against the PDFs, read again with PDFi
 
 corpus-repin: ## Accept a new edition of the code PDFs into manifest.json (online, on this machine)
 	cd $(AGENTS) && uv run --locked python -m pipelines.corpus.repin
+
+# The query reaches the container as one argument, whatever it holds: the shell reads it
+# from the environment ($$Q), never from the recipe's text.
+corpus-search: ## Search the loaded corpus by number, meaning and words (stack up). Q="28-301.1"
+	@test -n "$$Q" || { echo 'usage: make corpus-search Q="28-301.1"' >&2; exit 2; }
+	docker compose up -d --wait ollama
+	docker compose run --rm --no-deps corpus-load python -m agents.retrieval "$$Q" $(ARGS)
+
+eval-retrieval: ## Recall@1/5/10 and MRR of the search on the golden set (stack up, corpus loaded)
+	docker compose up -d --wait ollama
+	docker compose run --rm --no-deps corpus-load python -m evals.retrieval
