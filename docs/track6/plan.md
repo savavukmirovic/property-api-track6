@@ -66,12 +66,13 @@ viewers and the print page see approved findings only
 ### Inference
 
 - Ollama 0.40.21, reached through CrewAI's native `ollama/<tag>` provider and
-  created in one factory, `agents/llm.py`. If the native provider misbehaves,
-  the factory switches to the deck's Path B (`openai/<tag>` with `/v1`), and
-  nothing else changes.
+  created in one factory, `agents/llm.py`. In CrewAI 1.15.51 that provider is
+  an OpenAI-compatible client on Ollama's `/v1`, so it sends what the deck's
+  Path B (`openai/<tag>` with `/v1`) would. [local-inference.md](local-inference.md)
+  lists the settings and why.
 - The context is 16384 tokens, set on the server (`OLLAMA_CONTEXT_LENGTH`) and
-  in the client (`context_window_size`). On CPU the server default of 4096
-  truncates prompts silently.
+  in the client (`context_window_size`). On CPU the server default is 4096,
+  too small for our prompts.
 - Embeddings use `qwen3-embedding:0.6b` at 1024 dimensions. The HNSW index caps
   `vector` at 2000.
 - The chat model is chosen by matcher accuracy in `feat/due-diligence-flow`.
@@ -95,8 +96,10 @@ viewers and the print page see approved findings only
 - Telemetry, tracing and version checks are switched off through the
   environment. Settings refuse `OPENAI_API_KEY` and model tags ending in
   `-cloud`.
-- `make offline-check` greps the logs for external hosts and for Ollama's
-  `truncating input prompt`. A negative control proves the grep can fail.
+- `make offline-check` reads the Track 6 logs for the guard's refusals and for
+  Ollama refusing a prompt longer than the context (a 400: Ollama does not cut
+  prompts for the pinned models), and checks both networks. A negative control
+  proves the check can fail.
 
 ### Corpus and retrieval
 
@@ -235,8 +238,8 @@ because they are not pushed.
 
 | The deck says | We do | Why | Branch |
 |---|---|---|---|
-| `OLLAMA_CONTEXT_LENGTH=32768` | 16384, on server and client | A 32k KV cache costs memory and prompt time on a CPU laptop, and our prompts are about 2.5k tokens. Both ends are set, and the logs are checked for truncation. | 4 |
-| Path A (LiteLLM) or Path B (`openai/` with `/v1`) | CrewAI's native `ollama/` provider, with Path B as the fallback in the same factory | It needs no LiteLLM dependency and no `OPENAI_API_KEY`. One factory keeps the choice consistent. | 4 |
+| `OLLAMA_CONTEXT_LENGTH=32768` | 16384, on server and client | A 32k KV cache costs memory and prompt time on a CPU laptop, and our prompts are about 2.5k tokens. Both ends are set, and `make offline-check` counts prompts Ollama refused as too long. | 4 |
+| Path A (LiteLLM) or Path B (`openai/` with `/v1`) | CrewAI's native `ollama/` provider, built in one factory | In CrewAI 1.15.51 it is an OpenAI-compatible client on `/v1`, so the request is Path B's, with no LiteLLM and no `OPENAI_API_KEY`. The factory checks every model, agent and crew it builds. | 4 |
 | Self-hosted tracing (extension) | Tracing off; `corrective_action_run_steps` is the trace | It records every model call, attempt and guardrail verdict in our own database, with nothing to host. | 12, 13 |
 | 30 hand-transcribed deed pages | Target 30, minimum 10 | Transcription is manual and slow. The CER is always reported with its page and character counts. | 11, 19 |
 | A retrieval tool that returns text plus section and page | The tool exists and is tested, but by default the candidates go into the task text | Ollama tool calling has open bugs for these models, and each tool call is another CPU round trip. | 10, 13 |
