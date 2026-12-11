@@ -5,7 +5,8 @@ AGENTS := apps/agents
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
-	agents-bench offline-check up-offline offline-drill env
+	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
+	corpus-repin
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -142,8 +143,11 @@ models-pull: ## Download the pinned Ollama models (online). MODELS="tag ..." add
 	if [ -n "$$running" ]; then docker compose start ollama; fi; \
 	exit $$status
 
+# Ollama (and ollama-pull before it) only: the agents service waits for corpus-load,
+# which these do not need.
 agents-smoke: ## M1: a crew on the local model, in the airgap network (models pulled)
-	docker compose run --rm agents python -m agents.smoke
+	docker compose up -d --wait ollama
+	docker compose run --rm --no-deps agents python -m agents.smoke
 
 # Alone on the machine and plugged in: the numbers are the point. systemd-inhibit keeps
 # the laptop awake where there is one.
@@ -152,7 +156,8 @@ agents-bench: ## Bench part 1: seconds, tokens/s, parse rate per model and threa
 	if command -v systemd-inhibit >/dev/null 2>&1; then \
 		inhibit="systemd-inhibit --what=sleep:idle --who=property-api --why=agents-bench"; \
 	fi; \
-	$$inhibit docker compose run --rm agents python -m agents.bench $(ARGS)
+	docker compose up -d --wait ollama && \
+	$$inhibit docker compose run --rm --no-deps agents python -m agents.bench $(ARGS)
 
 offline-check: ## Track 6 logs: no refused egress, no Ollama 400; network isolation; a control
 	scripts/offline-check.sh $(FILES)
@@ -162,3 +167,17 @@ up-offline: ## Start the stack from what is on this machine: no build, no image 
 
 offline-drill: ## Network OFF for up to 15 min: stack up, M1 smoke, offline-check (announce it)
 	scripts/offline-drill.sh
+
+# Track 6, the code corpus (docs/track6/corpus.md). `docker compose up` runs agents-setup and
+# corpus-load as init services, which exit 0 when something is missing; these fail instead.
+corpus-setup: ## Download the pinned code PDFs and Docling artifacts (online); fails if any is missing
+	docker compose run --rm agents-setup python -m pipelines.corpus.download --strict
+
+corpus-load: ## Load the code PDFs into the corpus tables (offline). ARGS="--only hmc"
+	docker compose run --rm corpus-load python -m pipelines.corpus.load_code --no-dry-run --strict $(ARGS)
+
+corpus-verify: ## Check the loaded corpus against the PDFs, read again with PDFium (stack up)
+	docker compose run --rm --no-deps corpus-load python -m pipelines.corpus.verify
+
+corpus-repin: ## Accept a new edition of the code PDFs into manifest.json (online, on this machine)
+	cd $(AGENTS) && uv run --locked python -m pipelines.corpus.repin

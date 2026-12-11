@@ -3,12 +3,17 @@
 #
 # It turns networking off for at most DRILL_MINUTES (default 15), so announce it first.
 # A user timer turns it back on at the deadline even if this script dies; the script
-# itself turns it back on as soon as it is done. In between it
+# itself turns it back on as soon as it is done. Before that, online, it loads the corpus
+# (corpus-load, strict): `up` waits for corpus-load, and a first load would take most of
+# the window. Then, offline, it
 # 1. records `ip route` and an outside probe that must fail;
-# 2. starts the stack from what is on this machine (no build, no image pull) and records
-#    each service's state and each init service's exit code;
-# 3. waits for ollama to be healthy and runs the M1 smoke test (`python -m agents.smoke`);
-# 4. runs scripts/offline-check.sh over the logs and the smoke transcript.
+# 2. starts the stack from what is on this machine (no build, no image pull);
+# 3. waits for ollama to be healthy, records each service's state and each init service's
+#    exit code, whether `up` succeeded or not, and runs the M1 smoke test
+#    (`python -m agents.smoke`);
+# 4. runs scripts/offline-check.sh over the logs and the smoke transcript;
+# 5. checks that networking is still off before it turns it back on: if it came back
+#    during the drill, the drill proves nothing and fails.
 # It refuses to start unless the outside probe works first, so that "off" is seen to
 # change something.
 #
@@ -69,6 +74,10 @@ for image in $(docker compose config --images); do
     fail "image $image is not on this machine: run make up online first"
 done
 
+echo "offline-drill: loading the corpus first, while online (corpus-load --strict)"
+docker compose run --rm corpus-load python -m pipelines.corpus.load_code --no-dry-run --strict ||
+  fail "the corpus is not ready; corpus-load must end with 'ready' before the drill"
+
 if [[ ${DRILL_CONFIRM:-} != yes ]]; then
   printf 'This turns networking OFF for up to %s minutes. Type yes to go on: ' "$minutes"
   read -r answer
@@ -99,7 +108,9 @@ fi
 echo "unreachable, as it should be"
 
 say "docker compose up -d --no-build --pull never"
-docker compose up -d --no-build --pull never
+up_status=0
+docker compose up -d --no-build --pull never || up_status=$?
+echo "exit $up_status"
 
 say "waiting for ollama to be healthy"
 ollama_ok=0
@@ -112,31 +123,44 @@ for _ in $(seq 1 60); do
   fi
   sleep 5
 done
-((ollama_ok)) || fail "ollama did not become healthy"
-echo "healthy"
+if ((ollama_ok)); then echo "healthy"; else echo "NOT healthy"; fi
 
 say "services and init exit codes"
 docker compose ps --all --format 'table {{.Service}}\t{{.State}}\t{{.Status}}'
-docker compose logs --no-color --no-log-prefix ollama-pull | grep '^ollama-pull:' || true
+docker compose logs --no-color --no-log-prefix ollama-pull agents-setup corpus-load |
+  grep -E '^(ollama-pull|agents-setup|corpus-load):' || true
 
 say "M1 smoke (python -m agents.smoke)"
-status=0
-docker compose run --rm --no-deps -T agents python -m agents.smoke |
-  tee "$evidence/.smoke-$stamp.tmp" || status=$?
+status=1
+if ((ollama_ok)); then
+  status=0
+  docker compose run --rm --no-deps -T agents python -m agents.smoke |
+    tee "$evidence/.smoke-$stamp.tmp" || status=$?
+else
+  echo "skipped: ollama is not healthy" | tee "$evidence/.smoke-$stamp.tmp"
+fi
 say "offline-check"
 check=0
 scripts/offline-check.sh "$evidence/.smoke-$stamp.tmp" || check=$?
 rm -f "$evidence/.smoke-$stamp.tmp"
 
+say "networking at the end of the drill"
+networking=$(nmcli networking || true)
+echo "$networking"
 restore
 trap - EXIT
 sleep 5
 say "networking back on"
 if probe; then echo "outside probe reaches $probe_url again"; else echo "outside probe still fails; check the connection"; fi
 
-if ((status == 0 && check == 0)); then
+if [[ $networking != disabled ]]; then
+  say "offline drill FAILED: networking was '$networking' before the drill turned it on"
+  exit 1
+fi
+if ((up_status == 0 && ollama_ok && status == 0 && check == 0)); then
   say "offline drill passed: M1 with the network off"
 else
-  say "offline drill FAILED (smoke exit $status, offline-check exit $check)"
+  say "offline drill FAILED (up exit $up_status, ollama healthy $ollama_ok," \
+    "smoke exit $status, offline-check exit $check)"
   exit 1
 fi

@@ -13,11 +13,19 @@ import yaml  # type: ignore[import-untyped]  # PyYAML comes with CrewAI, without
 from agents import local_only
 from agents.llm import CONTEXT_LENGTH
 from agents.settings import ModelSettings
+from pipelines.corpus import manifest
 
 REPO = Path(__file__).resolve().parents[3]
-TRACK6 = ("ollama-pull", "ollama", "agents")
-DOWNLOADERS = ("ollama-pull",)
+TRACK6 = ("ollama-pull", "ollama", "agents-setup", "corpus-load", "agents")
+# Each init service that downloads, and the volumes it downloads into.
+DOWNLOADERS = {
+    "ollama-pull": {"ollama-models"},
+    "agents-setup": {"corpus-files", "docling-artifacts"},
+}
+AIRGAPPED = ("ollama", "corpus-load", "agents")
 V1 = ("migrate", "bff", "web")
+DB_LOGIN = {"POSTGRES_HOST", "POSTGRES_PORT", "POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD"}
+SECRET = re.compile(r"POSTGRES|PASSWORD|SECRET|TOKEN|KEY|HASH")
 
 
 def load(name: str) -> dict[str, Any]:
@@ -36,6 +44,17 @@ def networks(service: str) -> set[str]:
 
 def environment(service: str) -> dict[str, str]:
     return {str(k): str(v) for k, v in SERVICES[service].get("environment", {}).items()}
+
+
+def volumes(service: str) -> list[str]:
+    found = SERVICES[service].get("volumes", [])
+    assert all(isinstance(volume, str) for volume in found), "short syntax only"
+    return list(found)
+
+
+def depends(service: str, on: str) -> str:
+    """The condition ``service`` waits for ``on`` with."""
+    return str(SERVICES[service]["depends_on"][on]["condition"])
 
 
 def default_of(value: str) -> str:
@@ -57,17 +76,69 @@ def test_only_the_downloaders_reach_the_internet_and_they_see_nothing_else() -> 
 
 
 def test_the_downloaders_get_no_credentials_and_no_data() -> None:
-    secret = re.compile(r"POSTGRES|PASSWORD|SECRET|TOKEN|KEY|HASH")
-    for name in DOWNLOADERS:
-        assert not [key for key in environment(name) if secret.search(key)]
-        for volume in SERVICES[name].get("volumes", []):
-            assert volume.startswith("ollama-models:") or volume.endswith(":ro"), volume
+    for name, own in DOWNLOADERS.items():
+        assert not [key for key in environment(name) if SECRET.search(key)]
+        for volume in volumes(name):
+            source = volume.split(":")[0]
+            assert source in own or volume.endswith(":ro"), volume
+            # Not even read-only: ./data holds the deeds.
+            assert source.removeprefix("./").split("/")[0] != "data", volume
+
+
+def test_only_its_downloader_writes_a_download_volume() -> None:
+    for name in SERVICES:
+        for volume in volumes(name):
+            for downloader, own in DOWNLOADERS.items():
+                if volume.split(":")[0] in own and name != downloader:
+                    assert volume.endswith(":ro"), (name, volume)
 
 
 def test_track6_runs_on_airgap_only_and_publishes_nothing() -> None:
-    for name in ("ollama", "agents"):
+    for name in AIRGAPPED:
         assert networks(name) == {"airgap"}
         assert "ports" not in SERVICES[name]
+
+
+def test_every_track6_service_has_a_memory_limit() -> None:
+    for name in TRACK6:
+        assert SERVICES[name].get("mem_limit"), name
+
+
+def test_corpus_load_gets_the_database_login_and_no_other_secret() -> None:
+    env = environment("corpus-load")
+    assert set(env) == DB_LOGIN | {
+        "AGENTS_LLM_MODEL",
+        "AGENTS_EMBED_MODEL",
+        "AGENTS_OLLAMA_URL",
+        "CORPUS_DIR",
+        "DOCLING_ARTIFACTS_PATH",
+        "HF_HUB_OFFLINE",
+    }
+    assert env["HF_HUB_OFFLINE"] == "1"
+
+
+def test_agents_setup_fills_the_corpus_volumes_and_corpus_load_only_reads_them() -> None:
+    assert volumes("agents-setup") == [
+        f"corpus-files:{manifest.CORPUS_DIR}",
+        f"docling-artifacts:{manifest.ARTIFACTS_DIR}",
+    ]
+    assert volumes("corpus-load") == [
+        f"corpus-files:{manifest.CORPUS_DIR}:ro",
+        f"docling-artifacts:{manifest.ARTIFACTS_DIR}:ro",
+    ]
+    for name in ("agents-setup", "corpus-load"):
+        env = environment(name)
+        assert env["CORPUS_DIR"] == str(manifest.CORPUS_DIR)
+        assert env["DOCLING_ARTIFACTS_PATH"] == str(manifest.ARTIFACTS_DIR)
+
+
+def test_up_downloads_then_loads_and_neither_stops_it() -> None:
+    assert SERVICES["agents-setup"]["command"] == ["python", "-m", "pipelines.corpus.download"]
+    command = SERVICES["corpus-load"]["command"]
+    assert command[:3] == ["python", "-m", "pipelines.corpus.load_code"]
+    # It writes, and an incomplete setup or a busy worker exits 0 (no --strict).
+    assert "--no-dry-run" in command
+    assert "--strict" not in command
 
 
 def test_the_database_and_the_api_are_reachable_from_airgap() -> None:
@@ -99,17 +170,21 @@ def test_both_ollama_services_share_one_pinned_image_and_never_prune_or_go_cloud
 
 def test_the_model_defaults_match_the_settings() -> None:
     fields = ModelSettings.model_fields
-    for name in ("ollama-pull", "agents"):
+    for name in ("ollama-pull", "corpus-load", "agents"):
         env = environment(name)
         assert default_of(env["AGENTS_LLM_MODEL"]) == fields["agents_llm_model"].default
         assert default_of(env["AGENTS_EMBED_MODEL"]) == fields["agents_embed_model"].default
-    assert environment("agents")["AGENTS_OLLAMA_URL"] == fields["agents_ollama_url"].default
+    for name in ("corpus-load", "agents"):
+        assert environment(name)["AGENTS_OLLAMA_URL"] == fields["agents_ollama_url"].default
 
 
-def test_the_order_is_pull_then_serve_then_agents() -> None:
-    pull = SERVICES["ollama"]["depends_on"]["ollama-pull"]["condition"]
-    assert pull == "service_completed_successfully"
-    assert SERVICES["agents"]["depends_on"]["ollama"]["condition"] == "service_healthy"
+def test_the_order_is_download_then_serve_then_load_then_agents() -> None:
+    assert depends("ollama", "ollama-pull") == "service_completed_successfully"
+    assert depends("corpus-load", "agents-setup") == "service_completed_successfully"
+    assert depends("corpus-load", "migrate") == "service_completed_successfully"
+    assert depends("corpus-load", "ollama") == "service_healthy"
+    assert depends("agents", "ollama") == "service_healthy"
+    assert depends("agents", "corpus-load") == "service_completed_successfully"
     for name in ("api", "bff", "web"):
         assert not set(SERVICES[name].get("depends_on", {})) & set(TRACK6)
 

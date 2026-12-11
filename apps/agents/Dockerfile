@@ -32,12 +32,15 @@ ENV PATH="/app/.venv/bin:$PATH" \
     ORT_DISABLE_TELEMETRY=1 \
     OTEL_SDK_DISABLED=true \
     PYTHON_DOTENV_DISABLED=1
+# The corpus folders belong to app: a new volume mounted there starts as the image has it.
 RUN groupadd --system app \
     && useradd --system --gid app --home-dir /home/app --create-home app \
-    && install -d -o app -g app /var/lib/agents /var/lib/agents/crewai
+    && install -d -o app -g app /var/lib/agents /var/lib/agents/crewai \
+        /var/lib/agents/corpus /var/lib/agents/docling
 WORKDIR /app
 # The environment and the code belong to root: the app user can read them, not change them.
 COPY --from=builder /app/.venv /app/.venv
 COPY agents ./agents
+COPY pipelines ./pipelines
 USER app
 CMD ["python", "-m", "agents"]

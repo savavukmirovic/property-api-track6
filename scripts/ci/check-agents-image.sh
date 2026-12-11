@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Check an agents image, as CI's docker job and `make ci-local` do:
 # - its default command, `python -m agents`, imports the whole stack with no network;
+# - the corpus entry points start with no network: corpus-load reads manifest.json and
+#   imports Docling under the guard; agents-setup imports its module, and the Hub client
+#   it loads only when it downloads;
 # - every shared library in its environment finds the libraries it links against
 #   (OpenCV and onnxruntime on a slim base are the usual suspects).
 #
-# Two adjustments keep the second check to what a process loads:
+# Two adjustments keep the library check (the last one) to what a process loads:
 # - torchvision's extensions find libtorch and libc10 only once torch is imported, which
 #   always comes first, so torch's library folder is on the search path here;
 # - torch ships a libgfortran that nothing links (scipy and OpenCV bring their own),
@@ -22,6 +25,19 @@ if grep -q 'LOCAL-ONLY BLOCKED' <<<"$selfcheck"; then
   echo "agents image: the self-check reached for the network" >&2
   exit 1
 fi
+
+for module in pipelines.corpus.load_code pipelines.corpus.download; do
+  if ! docker run --rm --network none "$image" python -m "$module" --help >/dev/null; then
+    echo "agents image: python -m $module does not start" >&2
+    exit 1
+  fi
+done
+if ! docker run --rm --network none "$image" python -c \
+  'from huggingface_hub import snapshot_download' >/dev/null; then
+  echo "agents image: agents-setup's Hub client does not import" >&2
+  exit 1
+fi
+echo "agents image: the corpus entry points start"
 
 missing=$(docker run --rm --network none --entrypoint sh "$image" -c '
   torch_lib=$(echo /app/.venv/lib/python3*/site-packages/torch/lib)

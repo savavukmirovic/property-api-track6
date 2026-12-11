@@ -12,7 +12,7 @@ runs it with the network off.
 |---|---|---|---|
 | `ollama-pull` | Ollama image. Downloads the pinned models into the `ollama-models` volume and checks each digest. If they are already there, it does not touch the network. | `egress` | init |
 | `ollama` | The chat and embedding server, 16384-token context. Reads the models read-only, publishes no port. | `airgap` | stays up |
-| `agents` | The agents image. `docker compose up` runs its self-check (`python -m agents`: the stack imports with the guard on), which exits. `make agents-smoke` and `make agents-bench` run in it. The worker replaces the self-check in `feat/due-diligence-flow`. | `airgap` | one-shot |
+| `agents` | The agents image. `docker compose up` runs its self-check (`python -m agents`: the stack imports with the guard on), which exits. `make agents-smoke` and `make agents-bench` run in it after starting `ollama` (and `ollama-pull` before it): they need neither the database nor the corpus. The worker replaces the self-check in `feat/due-diligence-flow`. | `airgap` | one-shot |
 | `db`, `api` | As before. They also join `airgap`, so Track 6 reaches them with no route out. | `default`, `airgap` | existing |
 
 - `airgap` is `internal: true`: it has no route beyond this machine.
@@ -20,8 +20,10 @@ runs it with the network off.
   Only downloaders join it, and they get no database credentials, tokens or deeds.
 - `default` serves V1 as before.
 
-The order is `ollama-pull` → `ollama` (healthy) → `agents`. `api`, `bff` and `web` depend
-on none of them, so a Track 6 problem never stops V1.
+The order is `ollama-pull` → `ollama` (healthy) → `agents`, with the corpus services in
+between ([corpus.md](corpus.md)). `api`, `bff` and `web` depend on none of them, and a
+Track 6 init service that is not ready (offline, a model or file missing) exits 0, so V1
+starts without Track 6.
 
 ## The models
 
@@ -149,8 +151,9 @@ the crew fails at once instead of falling back to OpenAI's embedder.
 
 Three layers:
 
-1. **The network.** `ollama` and `agents` are only on `airgap`. The downloaders are only
-   on `egress`, which cannot see the database or the API.
+1. **The network.** `ollama`, `corpus-load` and `agents` are only on `airgap`. The
+   downloaders (`ollama-pull`, `agents-setup`) are only on `egress`, which cannot see the
+   database or the API.
 2. **The guard.** [`apps/agents/agents/local_only.py`](../../apps/agents/agents/local_only.py)
    is installed when the `agents` package is imported, before CrewAI. It switches
    telemetry, tracing and version checks off through the environment, removes proxy
@@ -162,7 +165,8 @@ Three layers:
 
 ## Checks
 
-**Preflight** (`docker compose run --rm agents python -m agents.preflight`) answers "can
+**Preflight** (`docker compose up -d --wait ollama`, then
+`docker compose run --rm --no-deps agents python -m agents.preflight`) answers "can
 the agents run now?" Ollama answers and is at least 0.31.2 (the release that fixed a JSON
 schema with thinking off). Each configured model is pinned with the right role and is on
 disk with the pinned digest. It prints `preflight: ready (…)`, or
@@ -191,8 +195,8 @@ machine, plugged in; `systemd-inhibit` keeps the laptop awake. `ARGS` passes `--
 `--threads`, `--runs` and `--timeout`. Its `bench-json:` lines are the numbers
 `evaluation.md` reports.
 
-**`make offline-check`** reads the logs of `ollama-pull`, `ollama` and `agents`, and any
-transcript named in `FILES`, and fails on any of:
+**`make offline-check`** reads the logs of `ollama-pull`, `ollama`, `agents-setup`,
+`corpus-load` and `agents`, and any transcript named in `FILES`, and fails on any of:
 
 - `LOCAL-ONLY BLOCKED`, the guard's refusal;
 - a 400 from Ollama on a chat or embedding route, in its request log;
@@ -202,8 +206,9 @@ transcript named in `FILES`, and fails on any of:
 The plan first said to grep for `truncating input prompt` alone. For the pinned models
 Ollama never writes that line, so the 400 is the check that matters.
 
-Then it checks the networks: `ollama-pull` must fail to resolve `db`, and a container on
-`airgap` must fail to connect outside, without the guard's help. Last, a control proves
+Then it checks the networks: the downloaders (`ollama-pull`, `agents-setup`) must fail to
+resolve `db`, and a container on `airgap` must fail to connect outside, without the
+guard's help. Last, a control proves
 the check can fail: a throwaway agents container makes one connection that the guard
 refuses, a 400 line and a truncation line in Ollama's format are added, and each pattern
 must match its line.
@@ -220,10 +225,12 @@ count wins clearly, the bench results say how to set it.
 - `OLLAMA_MAX_LOADED_MODELS=2`: the chat model and the embedder stay loaded together.
 - `OLLAMA_KEEP_ALIVE=30m`: a model stays loaded for 30 minutes after its last call.
 - `mem_limit`: `ollama` 12 GB (`OLLAMA_MEM_LIMIT`), for the largest pinned model, its
-  16384-token cache and the embedder; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `ollama-pull`
-  1 GB. Ollama does not check, on a CPU, that a second model fits, so the limit must
-  hold both. The peak use per service is measured with the bench and recorded in
-  `evaluation.md`.
+  16384-token cache and the embedder; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
+  6 GB (`CORPUS_MEM_LIMIT`), for Docling; `ollama-pull` and `agents-setup` 1 GB. Ollama
+  does not check, on a CPU, that a second model fits, so the limit must hold both.
+  corpus-load's peak was measured converting the four PDFs (about 3.7 GiB,
+  [corpus.md](corpus.md)). The peak of each service, in its container, is measured in
+  the verification phase and recorded in `evaluation.md`.
 
 ## Offline
 
@@ -243,10 +250,13 @@ Three levels, each repeatable:
    ([`scripts/offline-drill.sh`](../../scripts/offline-drill.sh)) turns the host's
    networking off with `nmcli` for at most 15 minutes. A `systemd-run --user` timer turns
    it back on at the deadline even if the script dies. It refuses to start unless an
-   outside probe works first, and unless every image is on this machine. With the network
-   off it records `ip route` and a failed probe, starts the stack with `make up-offline`'s
-   flags (no build, no pull), waits for `ollama`, runs the smoke test and
-   `offline-check`, then turns the network back on. The transcript goes to
+   outside probe works first, and unless every image is on this machine. Still online,
+   it loads the corpus (`corpus-load --strict`): `up` waits for `corpus-load`, and a first
+   load would take most of the window. With the network off it records `ip route` and a
+   failed probe, starts the stack with `make up-offline`'s flags (no build, no pull),
+   waits for `ollama`, records each service's state and each init service's exit code,
+   runs the smoke test and `offline-check`, checks that networking is still off, then
+   turns the network back on. The transcript goes to
    `docs/track6/evidence/offline-<UTC time>.log`, with the values of secret keys from
    `.env` masked. Announce it first: the machine is offline for the whole window.
 3. **The cable.** The last proof, after `build/compose-up`: a plain `docker compose up`
@@ -265,7 +275,7 @@ COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.gpu.yaml
 ## Run it
 
 ```sh
-docker compose up -d            # online the first time: images and about 4 GB of models
+docker compose up -d            # online the first time: images, about 4 GB of models, the corpus
 make agents-smoke               # M1
 make offline-check
 make models-pull MODELS="qwen3.5:9b-q4_K_M gemma4:12b-it-qat"     # online, for the bench

@@ -1,11 +1,15 @@
 name: property-api
 
-x-app-env: &app-env
+# The database login: the only secret a Track 6 loader is given.
+x-db-env: &db-env
   POSTGRES_HOST: db
   POSTGRES_PORT: "5432"
   POSTGRES_DB: ${POSTGRES_DB:-property_api}
   POSTGRES_USER: ${POSTGRES_USER:-property_api}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+
+x-app-env: &app-env
+  <<: *db-env
   SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
 
@@ -23,6 +27,12 @@ x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f
 x-downloader: &downloader
   networks: [egress]
   restart: "no"
+
+# Where agents-setup puts the code PDFs and the Docling artifacts, and corpus-load reads
+# them (apps/agents/pipelines/corpus).
+x-corpus-paths: &corpus-paths
+  CORPUS_DIR: /var/lib/agents/corpus
+  DOCLING_ARTIFACTS_PATH: /var/lib/agents/docling
 
 # Track 6 processes. The `airgap` network reaches ollama, db and api and nothing beyond
 # this machine; agents/local_only.py refuses anything else again, from inside, and logs
@@ -220,6 +230,49 @@ services:
       retries: 6
       start_period: 10s
 
+  # Track 6, init: downloads the code PDFs, the Docling models and the embedding tokenizer
+  # that apps/agents/pipelines/corpus/manifest.json pins, each checked by sha256, into two
+  # volumes. Quick and offline once they are there. Without the network it exits 0 all
+  # the same, with "setup incomplete" in its log and in setup.json. It runs the agents
+  # image, but never imports the agents package, whose guard refuses the internet.
+  agents-setup:
+    <<: *downloader
+    build:
+      context: ./apps/agents
+    command: ["python", "-m", "pipelines.corpus.download"]
+    environment: *corpus-paths
+    volumes:
+      - corpus-files:/var/lib/agents/corpus
+      - docling-artifacts:/var/lib/agents/docling
+    mem_limit: 1g
+
+  # Track 6, init: the code PDFs into the corpus tables (Docling, sections, chunks,
+  # embeddings), offline, with the database login and no other secret. A document already
+  # loaded is skipped, so after the first run (about 15 minutes on a CPU) it takes
+  # seconds. It exits 0 when the setup is incomplete or the worker holds the lock, so that
+  # `up` goes on; `make corpus-load` is strict.
+  corpus-load:
+    <<: *agents
+    command: ["python", "-m", "pipelines.corpus.load_code", "--no-dry-run"]
+    environment:
+      <<: [*db-env, *models, *corpus-paths]
+      AGENTS_OLLAMA_URL: http://ollama:11434
+      # The guard sets it too. Docling and the tokenizer load from the volume, never the Hub.
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - corpus-files:/var/lib/agents/corpus:ro
+      - docling-artifacts:/var/lib/agents/docling:ro
+    # Docling peaks at about 3.7 GiB, on Title 28 Chapter 1 and its tables (the Housing
+    # Maintenance Code takes 2.5 GiB).
+    mem_limit: ${CORPUS_MEM_LIMIT:-6g}
+    depends_on:
+      agents-setup:
+        condition: service_completed_successfully
+      migrate:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+
   # Track 6: the agents image. `up` runs its self-check (`python -m agents`: the stack
   # imports with the guard in place), which exits. `make agents-smoke` and
   # `make agents-bench` run here too.
@@ -232,6 +285,8 @@ services:
     depends_on:
       ollama:
         condition: service_healthy
+      corpus-load:
+        condition: service_completed_successfully
 
 networks:
   # Track 6: no route beyond this machine (`default` keeps serving V1, as before).
@@ -244,3 +299,5 @@ volumes:
   pgdata-trixie:
   bff-watchlist:
   ollama-models:
+  corpus-files:
+  docling-artifacts:

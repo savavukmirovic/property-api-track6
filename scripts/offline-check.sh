@@ -8,16 +8,17 @@
 #   prompt longer than the context, which Ollama refuses instead of cutting it;
 # - "truncating input", which Ollama logs when it does cut a prompt (a text-only model
 #   would; none is pinned today).
-# Any hit fails the check. Then it checks the networks: ollama-pull, on `egress`, cannot
-# see the database, and a container on `airgap` has no route out. Last, a control shows
-# the check can fail: a throwaway agents container makes one connection that the guard
-# must refuse, and each pattern must find its line in that output.
+# Any hit fails the check. Then it checks the networks: the downloaders on `egress`
+# (ollama-pull, agents-setup) cannot see the database, and a container on `airgap` has no
+# route out. Last, a control shows the check can fail: a throwaway agents container makes
+# one connection that the guard must refuse, and each pattern must find its line in that
+# output.
 #
 # usage: scripts/offline-check.sh [FILE...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-services=(ollama-pull ollama agents)
+services=(ollama-pull ollama agents-setup corpus-load agents)
 blocked='LOCAL-ONLY BLOCKED'
 refused='\| 400 \|.*POST +"/(api/(chat|embed|generate)|v1/(chat/completions|embeddings))"'
 truncated='truncating input'
@@ -48,14 +49,17 @@ for check in "guard refusals:$blocked" "Ollama 400 answers:$refused" "truncated 
 done
 
 # getent exits 2 for a name it cannot find. Any other failure means the check did not run.
-status=0
-docker compose run --rm --no-deps -T --entrypoint getent ollama-pull hosts db \
-  >"$work/egress" 2>&1 || status=$?
-case $status in
-  2) say "egress: ollama-pull cannot resolve db, as intended" ;;
-  0) say "egress: ollama-pull resolves db; the downloaders must not see the stack"; failed=1 ;;
-  *) say "egress: the check did not run (exit $status)"; sed 's/^/  /' "$work/egress"; failed=1 ;;
-esac
+for downloader in ollama-pull agents-setup; do
+  status=0
+  docker compose run --rm --no-deps -T --entrypoint getent "$downloader" hosts db \
+    >"$work/egress" 2>&1 || status=$?
+  case $status in
+    2) say "egress: $downloader cannot resolve db, as intended" ;;
+    0) say "egress: $downloader resolves db; the downloaders must not see the stack"; failed=1 ;;
+    *) say "egress: the $downloader check did not run (exit $status)"
+       sed 's/^/  /' "$work/egress"; failed=1 ;;
+  esac
+done
 
 # Without the guard (python, not the agents package): the network itself must refuse.
 reach='
