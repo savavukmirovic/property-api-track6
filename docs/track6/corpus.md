@@ -197,6 +197,19 @@ still has stay searchable until it is deleted. Until the new edition is loaded, 
 one stays in use. A document the manifest no longer pins is deleted only once every
 document it pins is loaded.
 
+A section a corrective-action report cites is never deleted, nor is its document
+(migration 0013: the finding's key on `code_sections` restricts). A report keeps its own
+copy of what it cites, so a new edition may change the section's text; but an edition at
+the same URL that drops a cited section is not loaded, and a prune that would delete one
+deletes nothing. corpus-load names it, without quoting the row:
+
+    corpus-load: hmc: not loaded: a corrective-action report cites a section this would delete; the stored edition stays (docs/track6/corpus.md)
+    corpus-load: nothing pruned: a corrective-action report cites a section this would delete; the stored edition stays (docs/track6/corpus.md)
+
+Reports are append-only, so such an edition waits for a decision this repo does not take
+for you: keep the old edition, or remove the reports that cite it by hand, as an
+operator, in a database you own.
+
 ## Deeds: `make deeds-ocr`
 
 A deed is saved by hand from ACRIS as `data/deeds/<ACRIS document ID>.pdf`, as

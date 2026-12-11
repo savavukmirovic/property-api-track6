@@ -19,7 +19,7 @@ from docling_core.types.doc import DoclingDocument
 from sqlalchemy import Connection, Engine, text
 from sqlalchemy.exc import DataError, DBAPIError, IntegrityError
 
-from agents import ollama
+from agents import checks, ollama, report_store
 from agents.locks import try_lock
 from agents.model_pins import load_pins
 from agents.settings import ModelSettings, Settings
@@ -40,6 +40,7 @@ from tests.corpus_files import (
     write_files,
 )
 from tests.fake_ollama import FakeOllama
+from tests.report_rows import draft, fetched, finding, violation
 
 EMBED_TAG = next(tag for tag, pin in load_pins().items() if pin.role == "embedding")
 LLM_TAG = next(tag for tag, pin in load_pins().items() if pin.role == "llm")
@@ -668,6 +669,57 @@ def test_a_dropped_document_goes_only_once_everything_pinned_is_loaded(
     ]
     [(body,)] = rows(connection, "SELECT text FROM code_sections WHERE section_key = 'AC 27-2005'")
     assert body.endswith("b. The owner shall comply with this code.")
+
+
+def cite(connection: Connection, key: str) -> None:
+    """A report whose one finding cites ``key``, committed."""
+    with connection.begin():
+        fetched(connection)
+        report_store.enqueue(connection, "1008370012")
+        run = report_store.claim(connection)
+        assert run is not None
+        section = checks.read_sections(connection, [key])[key]
+        words = " ".join(section.text.split()[-8:])
+        one = violation("1")
+        found = finding(connection, one.ref, key, evidence=words, action="Comply.")
+        report_store.write_report(connection, draft(run, [one], [found]))
+
+
+def test_a_cited_section_keeps_its_document_from_the_prune(
+    connection: Connection, tmp_path: Path
+) -> None:
+    three, two, documents = three_codes(tmp_path)
+    assert load(connection, tmp_path, three, FakeTools(documents))[0].complete
+    cite(connection, "AC 28-101.1")
+
+    result, said = load(connection, tmp_path, two, FakeTools(documents))
+
+    assert result.failures == [f"prune: {load_code.CITED}"]
+    assert f"corpus-load: nothing pruned: {load_code.CITED}" in said
+    assert result.summary.pruned == 0
+    assert scalars(connection, "SELECT count(*) FROM corpus_documents") == [3]
+
+
+def test_an_edition_that_drops_a_cited_section_is_not_loaded(
+    connection: Connection, tmp_path: Path
+) -> None:
+    v1 = tmp_path / "v1"
+    first, documents = small_corpus(v1)
+    assert load(connection, v1, first, FakeTools(documents))[0].complete
+    cite(connection, "AC 27-2005")
+    before = rows(connection, "SELECT section_key, document_id, text FROM code_sections ORDER BY 1")
+
+    # The new HMC, at the same URL, has no section 27-2005.
+    v2 = tmp_path / "v2"
+    second, amended = small_corpus(v2, hmc_pages=(HMC_PAGES[0][:2],), corpus_version=2)
+    result, said = load(connection, v2, second, FakeTools(amended))
+
+    assert result.failures == [f"hmc: {load_code.CITED}"]
+    assert f"corpus-load: hmc: not loaded: {load_code.CITED}" in said
+    assert not result.complete
+    assert rows(
+        connection, "SELECT section_key, document_id, text FROM code_sections ORDER BY 1"
+    ) == (before)
 
 
 def test_a_loaded_document_takes_the_citation_the_manifest_gives_it(

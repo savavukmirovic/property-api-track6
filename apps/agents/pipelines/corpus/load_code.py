@@ -348,17 +348,38 @@ def run(
         try:
             _load(connection, manifest, document, tools, result, corpus_dir, dry_run, say)
         except _DOCUMENT_ERRORS as error:
-            result.failures.append(f"{document.id}: {error}")
-            say(f"corpus-load: {document.id}: not loaded: {error}")
+            why = _why(error)
+            result.failures.append(f"{document.id}: {why}")
+            say(f"corpus-load: {document.id}: not loaded: {why}")
     if not dry_run:
-        with connection.begin():
-            result.complete = all_current(connection, manifest, tools.embed_model)
-            if result.complete:
-                pruned = store.prune(connection, manifest)
-                result.summary.pruned = len(pruned)
-                for sha256 in pruned:
-                    say(f"corpus-load: deleted the code document {sha256[:12]}: not pinned")
+        try:
+            with connection.begin():
+                result.complete = all_current(connection, manifest, tools.embed_model)
+                if result.complete:
+                    pruned = store.prune(connection, manifest)
+                    result.summary.pruned = len(pruned)
+                    for sha256 in pruned:
+                        say(f"corpus-load: deleted the code document {sha256[:12]}: not pinned")
+        except IntegrityError as error:
+            if not store.cites_section(error):
+                raise
+            result.failures.append(f"prune: {CITED}")
+            say(f"corpus-load: nothing pruned: {CITED}")
     return result
+
+
+# What a load says when a report's finding cites a section it would delete.
+CITED: Final = (
+    "a corrective-action report cites a section this would delete; the stored edition"
+    " stays (docs/track6/corpus.md)"
+)
+
+
+def _why(error: Exception) -> str:
+    """Why a document was not loaded; a cited section is named, not quoted."""
+    if isinstance(error, IntegrityError) and store.cites_section(error):
+        return CITED
+    return str(error)
 
 
 def _load(

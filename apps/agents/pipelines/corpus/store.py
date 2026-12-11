@@ -40,6 +40,7 @@ from datetime import date
 from typing import Final
 
 from sqlalchemy import Connection, text
+from sqlalchemy.exc import IntegrityError
 
 from agents.embed import EMBEDDING_DIMENSIONS
 from agents.sections import CORPUS_KEY_PATTERN
@@ -118,6 +119,17 @@ _PRUNE: Final = text(
 )
 
 _KEY: Final = re.compile(CORPUS_KEY_PATTERN)
+
+
+# A report's finding cites the section (migration 0013): the section, and its document,
+# cannot be deleted while it does.
+CITED_SECTION: Final = "corrective_action_findings_code_section_fkey"
+
+
+def cites_section(error: IntegrityError) -> bool:
+    """Whether the database refused because a report cites a section being deleted."""
+    diag = getattr(error.orig, "diag", None)
+    return getattr(diag, "constraint_name", None) == CITED_SECTION
 
 
 class StoreError(ValueError):
