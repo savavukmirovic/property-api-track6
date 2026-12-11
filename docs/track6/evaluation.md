@@ -107,6 +107,63 @@ Pending: measured in the verification phase, on the loaded corpus.
 | number_variant, no exact step | | | | | |
 | all | | | | | |
 
+## Matcher: accuracy per model
+
+This is bench part 2, the measurement the report model is chosen by (D6). Part 1, in
+[local-inference.md](local-inference.md), measures speed and parse rate.
+
+### Method
+
+The cases are the golden set's 24 `violation_text` queries: real violations that declare
+their section, with the citation removed, so the right answer is known. The retrieval
+eval's rule leaves out the expected keys the corpus cannot return, and a case left with
+none is not scored. With the PR9 corpus that leaves 21 cases (vt-11, vt-17 and vt-21
+are out).
+
+Each case is searched once, as the flow searches: `Retriever.search` on the matcher's
+violation text, top `matcher.CANDIDATES`. Every model then answers on the same
+candidates. The matcher is the production one (`agents.crews.matcher.match`), with the
+same prompt, guardrails and retries, and a fixed seed. Each answer is one of:
+
+- **right**: an expected key or one of its descendants;
+- **wrong**: another candidate;
+- **none**: the model said that no candidate fits;
+- **refused**: every attempt was refused (no structured answer, or not a candidate).
+
+A case whose candidates hold no expected key cannot be right. Accuracy is therefore
+given twice: over all cases, and over the cases whose candidates hold an expected key.
+The first number includes the search's misses; the second is the matcher's alone.
+
+Seconds are per case, with every attempt included. Each model is unloaded before the
+next one is loaded, and the load average is recorded before and after each model.
+
+### Running it
+
+With the stack up, the corpus loaded, the candidate models pulled and the worker idle:
+
+    make eval-matcher ARGS="--models qwen3.5:9b-q4_K_M gemma4:12b-it-qat"
+
+Estimated time: a 9B call takes one to two minutes on this laptop's CPU, so 21 cases and
+two models take one to one and a half hours, and longer if the models retry. It runs under
+`systemd-inhibit`, as the bench does, and nothing else should run at the same time.
+
+The eval prints a table per model, then `eval-json:` lines: one per case and model (ID,
+outcome, candidate present or not, attempts, seconds) and one per model. It never prints
+a violation's text.
+
+### Results
+
+Pending: measured in the verification phase, on the loaded corpus.
+
+| Model | Cases | Candidate present | Right | Wrong | None | Refused | Accuracy | Accuracy when present | Seconds (median) |
+|---|---|---|---|---|---|---|---|---|---|
+| `qwen3.5:9b-q4_K_M` | | | | | | | | | |
+| `gemma4:12b-it-qat` | | | | | | | | | |
+
+Proposed rule, still to be decided: the model with the higher accuracy when present
+becomes the default in `apps/agents/agents/models.json` and `.env.example`, and if the
+two are within two cases of each other, the faster one wins.
+
 ## OCR: character error rate on deeds
 
 ### Method

@@ -34,8 +34,9 @@ starts without Track 6.
 | `gemma4:12b-it-qat` | chat | 7.2 GB | candidate for the reports |
 | `qwen3-embedding:0.6b` | embedding | 0.6 GB | every embedding, 1024 dimensions |
 
-`feat/due-diligence-flow` chooses the report model by matcher accuracy and then changes
-the default. Until then the stack runs the 4b model.
+The report model is chosen by the matcher's accuracy (`make eval-matcher`, bench part 2;
+see [evaluation.md](evaluation.md#matcher-accuracy-per-model)), and then the default
+changes. Until then the stack runs the 4b model.
 
 Each tag is pinned in [`apps/agents/agents/models.json`](../../apps/agents/agents/models.json)
 with its role and the sha256 of its manifest, which is also the digest Ollama's
