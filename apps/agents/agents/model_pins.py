@@ -38,3 +38,12 @@ _PINS: Final = TypeAdapter(dict[str, Pin])
 def load_pins(path: Path = PINS_FILE) -> dict[str, Pin]:
     """Every pinned tag, read and checked."""
     return _PINS.validate_json(path.read_bytes())
+
+
+def pinned_embedding(tag: str, path: Path = PINS_FILE) -> str | None:
+    """The embedding model as the corpus records it ("tag@sha256:..."), or ``None`` when
+    ``tag`` is not pinned as an embedding model."""
+    pin = load_pins(path).get(tag)
+    if pin is None or pin.role != "embedding":
+        return None
+    return f"{tag}@{pin.digest}"

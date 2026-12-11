@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from agents.model_pins import PINS_FILE, load_pins
+from agents.model_pins import PINS_FILE, load_pins, pinned_embedding
 from agents.settings import ModelSettings
 
 
@@ -40,3 +40,13 @@ def test_a_malformed_pin_is_refused(tmp_path: Path) -> None:
     bad.write_text('{"x:1b": {"role": "vision", "digest": "sha256:' + "0" * 64 + '"}}')
     with pytest.raises(ValidationError):
         load_pins(bad)
+
+
+def test_only_an_embedding_pin_names_the_corpus_embedding_model() -> None:
+    pins = load_pins()
+
+    assert pinned_embedding("qwen3-embedding:0.6b") == (
+        f"qwen3-embedding:0.6b@{pins['qwen3-embedding:0.6b'].digest}"
+    )
+    assert pinned_embedding("qwen3.5:4b-q4_K_M") is None  # a chat model
+    assert pinned_embedding("nomic-embed-text:latest") is None  # not pinned

@@ -69,7 +69,7 @@ from sqlalchemy.exc import DataError, IntegrityError
 from agents import ollama, preflight
 from agents.embed import EMBEDDING_DIMENSIONS, Embedder
 from agents.locks import try_lock
-from agents.model_pins import load_pins
+from agents.model_pins import pinned_embedding
 from agents.settings import ModelSettings, Settings
 from pipelines.corpus import store
 from pipelines.corpus.chunks import (
@@ -164,10 +164,7 @@ def fingerprint(manifest: Manifest, document: Document) -> str:
 def pinned_embed_model(settings: ModelSettings) -> str | None:
     """The embedding model as the corpus records it ("tag@sha256:..."), or ``None`` when
     the configured tag is not pinned as an embedding model."""
-    pin = load_pins().get(settings.agents_embed_model)
-    if pin is None or pin.role != "embedding":
-        return None
-    return f"{settings.agents_embed_model}@{pin.digest}"
+    return pinned_embedding(settings.agents_embed_model)
 
 
 class Tools(Protocol):
