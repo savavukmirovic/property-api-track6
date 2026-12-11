@@ -6,7 +6,7 @@ AGENTS := apps/agents
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
-	corpus-repin corpus-search eval-retrieval
+	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -192,3 +192,15 @@ corpus-search: ## Search the loaded corpus by number, meaning and words (stack u
 eval-retrieval: ## Recall@1/5/10 and MRR of the search on the golden set (stack up, corpus loaded)
 	docker compose up -d --wait ollama
 	docker compose run --rm --no-deps corpus-load python -m evals.retrieval
+
+# Deeds (docs/track6/corpus.md). The OCR manifest is mounted over the image's copy, so a
+# deed recorded after the image was built is known; the transcriptions only reach eval-ocr.
+OCR_MANIFEST_MOUNT = -v "$(CURDIR)/$(AGENTS)/evals/golden/ocr-manifest.json:/app/evals/golden/ocr-manifest.json:ro"
+
+deeds-ocr: ## OCR the deed PDFs in data/deeds into the corpus tables (offline, stack up)
+	docker compose run --rm --no-deps $(OCR_MANIFEST_MOUNT) corpus-load \
+		python -m pipelines.corpus.ocr_deeds --no-dry-run --strict
+
+eval-ocr: ## CER of the deed OCR against data/golden/ocr (stack up, deeds OCR'd). Prints numbers only
+	docker compose run --rm --no-deps $(OCR_MANIFEST_MOUNT) \
+		-v "$(CURDIR)/data/golden/ocr:/var/lib/agents/golden-ocr:ro" corpus-load python -m evals.ocr

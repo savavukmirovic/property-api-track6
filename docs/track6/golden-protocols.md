@@ -96,6 +96,9 @@ Every CER is reported with its pages, its reference characters and its number
 of `[?]` and `[HW]` markers, per document and overall. The overall figure sums
 edits and reference characters over all pages; it is not a mean of page CERs.
 
+`make eval-ocr` computes both, from the OCR text that `make deeds-ocr` keeps in
+the database ([evaluation.md](evaluation.md)). It prints numbers only.
+
 ## Retrieval: questions with known sections
 
 ### The set

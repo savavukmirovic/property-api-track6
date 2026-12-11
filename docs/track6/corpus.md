@@ -2,9 +2,9 @@
 
 Track 6 cites the law a violation breaches from a corpus of NYC code PDFs, kept in
 Postgres with pgvector. This page covers what is in the corpus, how it gets loaded, how
-to check it, and how to move to a new edition. Module 2 of the deck starts here; the
-search over the corpus and its measurement are in [evaluation.md](evaluation.md), and deed
-OCR comes in the next branch.
+to check it, and how to move to a new edition. Module 2 of the deck starts here. The deed
+PDFs are OCR'd into the same tables ([Deeds](#deeds-make-deeds-ocr)). The search over the
+corpus and both measurements are in [evaluation.md](evaluation.md).
 
 ## What is in it
 
@@ -34,7 +34,7 @@ retrieval never offers them.
 | Service | What it does | Network | Kind |
 |---|---|---|---|
 | `agents-setup` | Downloads what the manifest pins into the `corpus-files` and `docling-artifacts` volumes, and checks every sha256. If it is all there, it does not touch the network. | `egress` | init |
-| `corpus-load` | Converts each PDF with Docling, cuts it into sections and chunks, embeds the chunks with Ollama and writes them to the corpus tables. A document already loaded is skipped. Reads both volumes read-only; gets the database login and no other secret. | `airgap` | init |
+| `corpus-load` | Converts each PDF with Docling, cuts it into sections and chunks, embeds the chunks with Ollama and writes them to the corpus tables. Then it OCRs the deed PDFs in `./data/deeds`. A document already loaded is skipped. Reads both volumes and the deeds folder read-only; gets the database login and no other secret. | `airgap` | init |
 
 The order is `agents-setup`, `migrate` and `ollama` (healthy) → `corpus-load` →
 `agents`. `api`, `bff` and `web` depend on none of them.
@@ -59,6 +59,8 @@ targets below are strict: they fail instead.
 | `make corpus-repin` | Accept a new edition of the PDFs into the manifest (online, on this machine). |
 | `make corpus-search Q="..."` | Search the loaded corpus by section number, meaning and words, with the stack up ([evaluation.md](evaluation.md)). |
 | `make eval-retrieval` | Recall@k and MRR of that search on the golden set, with the stack up ([evaluation.md](evaluation.md)). |
+| `make deeds-ocr` | OCR the deed PDFs in `data/deeds` that are not OCR'd yet, with the stack up. Fails if a deed fails, is not linked to a lot or is misnamed. |
+| `make eval-ocr` | CER of the deed OCR against the transcriptions in `data/golden/ocr`, with the stack up ([evaluation.md](evaluation.md)). Prints numbers only. |
 
 A dry run converts, walks and chunks without embedding or writing anything:
 `docker compose run --rm corpus-load python -m pipelines.corpus.load_code`.
@@ -194,3 +196,44 @@ never counts as loaded again (pinned again, it is loaded again), and the section
 still has stay searchable until it is deleted. Until the new edition is loaded, the old
 one stays in use. A document the manifest no longer pins is deleted only once every
 document it pins is loaded.
+
+## Deeds: `make deeds-ocr`
+
+A deed is saved by hand from ACRIS as `data/deeds/<ACRIS document ID>.pdf`, as
+[golden-protocols.md](golden-protocols.md) describes: ACRIS forbids automated download.
+`make env` creates the folder as your user. `corpus-load` reads it read-only after the
+code documents, under the same lock, and `make deeds-ocr` runs the same step alone
+(`pipelines/corpus/ocr_deeds.py`).
+
+- **Which file.** Each PDF in the folder whose name is an ACRIS document ID. Any other
+  PDF is left out and named.
+- **Which lot.** The one BBL that Track 1's `acris_legals` lists for the document. When
+  ACRIS lists none here (its lot was never fetched) or several, the BBL that the OCR
+  manifest records for the deed is used, unless ACRIS contradicts it. Otherwise the deed
+  is not linked and not OCR'd: open its lot in the app online, or record it with
+  `python -m evals.ocr_manifest --bbl ...`.
+- **How it is read.** Docling OCRs every page in full with RapidOCR on onnxruntime. Its
+  models come from the rapidocr wheel, so nothing is downloaded, and the layout model
+  comes from the Docling artifacts. A page's text is its text items in reading order,
+  page headers and the text inside pictures included, one per line. That is what a
+  transcription of the page holds. Tables are not structured, so no table markup enters
+  the text. Each page keeps its OCR score.
+- **What is skipped.** A deed whose row has the file's sha256 and the current
+  fingerprint (library versions, layout model, OCR options) is skipped, so a second run
+  prints `pages_ocr=0`. A PDF saved again, or a new fingerprint, replaces the row's file
+  facts and all its pages in one transaction.
+- **What stays.** A deed's row and pages stay when its PDF is removed from the folder.
+  Nothing here deletes a code document.
+- **What is printed.** Per deed: its lot, its page count, the pages without text, the
+  mean and lowest OCR score, and the time it took. Never a word of the deed. A table's
+  refusal is named only by its class, SQLSTATE and constraint, because PostgreSQL would
+  quote the row.
+
+The summary line:
+
+    deeds-ocr: deeds=3 skipped=0 ocr=3 pages_ocr=11 unlinked=0 left_out=0
+
+`make deeds-ocr` and `make eval-ocr` mount the OCR manifest from the working tree over
+the image's copy, so a deed recorded after the image was built is known. The
+`corpus-load` service under `docker compose up` reads the image's copy. Rebuild the
+image (`make up`) after recording a deed whose lot ACRIS cannot give.

@@ -106,3 +106,46 @@ Pending: measured in the verification phase, on the loaded corpus.
 | number_variant | | | | | |
 | number_variant, no exact step | | | | | |
 | all | | | | | |
+
+## OCR: character error rate on deeds
+
+### Method
+
+`make deeds-ocr` OCRs each deed saved in `data/deeds` ([corpus.md](corpus.md#deeds-make-deeds-ocr)):
+- Docling full-page OCR, with RapidOCR on onnxruntime and PP-OCRv6 small;
+- every page rendered at 216 dpi (Docling's scale of 3);
+- one OCR text and score per page, kept in `corpus_pages`.
+
+`make eval-ocr` (`apps/agents/evals/ocr.py`) compares each transcribed page with its
+OCR text, as [golden-protocols.md](golden-protocols.md) defines it:
+- NFKC, case folded, whitespace collapsed;
+- `[?]` and `[HW]` match at no cost;
+- CER sums edits and reference characters over pages; it is never a mean of page CERs.
+
+A deed is scored only when its row has the sha256 the OCR manifest pins: a transcription
+belongs to the file it was typed from. Below 10 pages, the figures are marked pending.
+
+The eval prints numbers only:
+- per deed and overall: pages, reference characters, `[?]` and `[HW]` markers, CER and
+  CER with handwriting noise;
+- per deed, the lowest image resolution of its scored pages, from the OCR manifest;
+- the same as `eval-json:` lines.
+
+It never prints a page's text.
+
+### Running it
+
+With the stack up, the deeds saved and recorded in the OCR manifest, and pages
+transcribed:
+
+    make deeds-ocr
+    make eval-ocr
+
+### Results
+
+Pending: the deeds are not saved yet. The table is filled once at least 10 pages are
+transcribed.
+
+| Deed | Pages | Reference characters | `[?]` | `[HW]` | Lowest ppi | CER | CER with handwriting noise |
+|---|---|---|---|---|---|---|---|
+| overall | | | | | | | |
