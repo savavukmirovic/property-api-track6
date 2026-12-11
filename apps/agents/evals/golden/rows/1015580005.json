@@ -1,0 +1,2452 @@
+{
+ "bbl": "1015580005",
+ "recorded_at": "2026-12-11T02:10:24+00:00",
+ "rows_per_source": 300,
+ "datasets": {
+  "hpd": "wvxf-dwi5",
+  "ecb": "6bgk-3dad",
+  "dob_bis": "3h2n-5cm9",
+  "dob_now": "855j-jady"
+ },
+ "queries": {
+  "hpd": "boroid = '1' AND block = '1558' AND lot IN ('5')",
+  "ecb": "boro = '1' AND block = '01558' AND lot IN ('00005', '0005', '5')",
+  "dob_bis": "boro IN ('1', 'M') AND block = '01558' AND lot IN ('00005', '0005', '5')",
+  "dob_now": "upper(borough) = 'MANHATTAN' AND block = '1558' AND lot IN ('5')"
+ },
+ "rows": {
+  "hpd": [
+   {
+    "violationid": "18194178",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 6A AT SOUTH 2, 6TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194179",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 6B AT WEST 1, 6TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194182",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 6J AT EAST 3, 6TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194183",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 6K AT SOUTH 1, 6TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194184",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 6C AT WEST 2, 6TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194185",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 5A AT SOUTH 2, 5TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194186",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 5B AT WEST 1, 5TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194187",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 5J AT EAST 3, 5TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194188",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 5K AT SOUTH 1, 5TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194189",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 5H AT EAST 2, 5TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194190",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 4A AT SOUTH 2, 4TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194191",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 4B AT WEST 1, 4TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194195",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 4J AT EAST 3, 4TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194196",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 4K AT SOUTH 1, 4TH STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194197",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 3A AT SOUTH 2, 3RD STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194198",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 3B AT WEST 1, 3RD STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194199",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 3J AT EAST 3, 3RD STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194200",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 3K AT SOUTH 1, 3RD STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194201",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 2A AT SOUTH 2, 2ND STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194202",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 2B AT WEST 1, 2ND STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194203",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 2J AT EAST 3, 2ND STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194204",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 2K AT SOUTH 1, 2ND STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194205",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 1A AT SOUTH 2, 1ST. STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194206",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 1B AT WEST 1, 1ST. STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18194207",
+    "class": "I",
+    "inspectiondate": "2025-08-26T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS APARTMENT# 1J AT EAST 3, 1ST. STY. ON VACATE ORDER# 259794",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18215153",
+    "class": "I",
+    "inspectiondate": "2025-09-04T00:00:00.000",
+    "novdescription": "§ 27-2142 ADM CODE APTS HAVE BEEN VACATED BY THIS DEPARTMENT AND CANNOT BE REOCCUPIED UNTIL SO ORDERED AFTER PROOF OF COMPLIANCE FOR APTS 5C, VACATE # 259820 IN THE ENTIRE APARTMENT LOCATED AT APT, 5th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "19495824",
+    "class": "C",
+    "inspectiondate": "2026-11-27T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE REMOVE THE ILLEGAL FASTENING CONSISTING OF AN UNACCEPTABLE ELECTROMAGNATIC LOCKING DEVICE INSTALLED AT BUILDING ENTRANCE DOOR",
+    "novissueddate": "2026-12-01T00:00:00.000",
+    "currentstatus": "NOV CERTIFIED ON TIME",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "19495827",
+    "class": "B",
+    "inspectiondate": "2026-11-27T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROVIDE AN ACCEPTABLE HEAVY DUTY LOCK AND LATCH SET INCASE OF POWER OUTAGE AT BUILDING ENTRANCE DOOR",
+    "novissueddate": "2026-12-01T00:00:00.000",
+    "currentstatus": "NOV CERTIFIED ON TIME",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "19054448",
+    "class": "A",
+    "inspectiondate": "2026-07-06T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE RESET, SO AS TO SECURE A PROPER AND TIGHT CONNECTION, THE WATER CLOSET BOWL IN THE BATHROOM LOCATED AT APT 6K, 6th STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2026-07-08T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "19054449",
+    "class": "A",
+    "inspectiondate": "2026-07-06T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CAULKING ON THE FLOOR BY THE MARBLE SADDLE AT THE ENTRANCE OF THE BATHROOM AT EAST IN THE PRIVATE HALLWAY LOCATED AT APT 6K, 6th STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2026-07-08T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "19054450",
+    "class": "A",
+    "inspectiondate": "2026-07-06T00:00:00.000",
+    "novdescription": "§27-2104(B) HMC POST A PROPER NOTICE REGARDING RENT STABILIZATION LAW, IN A FORM APPROVED BY THE COMMISSIONER, IN A CONSPICUOUS LOCATION WITHIN THE COMMON AREA AT THE BUILDING\u001aS ENTRANCE. FOR MORE INFORMATION ABOUT SIGNAGE REQUIREMENTS, PLEASE VISIT: HTTPS://WWW.NYC.GOV/SITE/HPD/SERVICES-AND-INFORMATION/REQUIRED-SIGNAGE.PAGE",
+    "novissueddate": "2026-07-08T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "19054451",
+    "class": "B",
+    "inspectiondate": "2026-07-06T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE GLASS PANE AT THE VESTIBULE DOOR AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2026-07-08T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18563376",
+    "class": "B",
+    "inspectiondate": "2026-01-07T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING ELECTRICAL PANEL COVER AT NORTH IN THE FOYER LOCATED AT APT 5A, 5th STORY, 2nd APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2026-01-20T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18563395",
+    "class": "B",
+    "inspectiondate": "2026-01-07T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING OUTLET COVERS AT SOUTH WALL. IN THE 1st ROOM FROM NORTH LOCATED AT APT 5H, 5th STORY",
+    "novissueddate": "2026-01-20T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173537",
+    "class": "B",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE KITCHEN LOCATED AT APT 6G, 6th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173541",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF KEY OPERATED LOCK INSTALLED ON ENTREANCE DOOR AT ROOM LEADING TO FIRE ESCAPE WINDOW IN THE 3rd ROOM FROM NORTH LOCATED AT APT 6G, 6th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179289",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RATED MATERIAL AT CEILING IN LAUNDRY ROOM AT CELLAR",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179623",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RATED MATERIAL AT CEILING AT PUBLIC HALL, 5th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179626",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RATED MATERIAL AT CEILING AT PUBLIC HALL, 4th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179630",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RATED MATERIAL AT CEILING AT PUBLIC HALL, 3rd STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179631",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RATED MATERIAL AT CEILING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179633",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE WOOD DECKING AND ASPHALT MATERIAL AT ROOF",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179648",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF UNCAPPED RADIATOR VALVE AT RADIATOR LOCATED AT INTERMEDIATE LANDING AT NORTH WALL, LEADING TO BULKHEAD AT PUBLIC HALL STAIRS, 6th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18180867",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE ..FIREPROOF DOOR AT LAUNDRY ROOM AT CELLAR",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18180868",
+    "class": "A",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING AT PUBLIC HALL, 5th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18180869",
+    "class": "A",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING AT PUBLIC HALL, 4th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18180870",
+    "class": "A",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING AT PUBLIC HALL, 3rd STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18180871",
+    "class": "A",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18186706",
+    "class": "A",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING AT PUBLIC HALL, 6th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18186709",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE THE CEILING AT PUBLIC HALL, 6th STORY",
+    "novissueddate": "2025-09-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18200581",
+    "class": "C",
+    "inspectiondate": "2025-08-27T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 5C, 5th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+    "novissueddate": "2025-09-03T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173431",
+    "class": "B",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE 1st ROOM FROM NORTH LOCATED AT APT 3C, 3rd STORY, 2nd APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173481",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE DOOR IN THE ENTRANCE LOCATED AT APT 6H, 6th STORY, 2nd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173483",
+    "class": "B",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE 1st ROOM FROM NORTH LOCATED AT APT 6H LOWER LEVEL, 6th STORY, 2nd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173485",
+    "class": "B",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE 1st ROOM FROM NORTH LOCATED AT APT 6H UPPER LEVEL, 6th STORY, 2nd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173515",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE DOOR IN THE ENTRANCE LOCATED AT APT 6F, 6th STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18173518",
+    "class": "B",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE 1st ROOM FROM NORTH LOCATED AT APT 6F UPPER LEVEL, 6th STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179149",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 6K, 6th STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179151",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179155",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 6A, 6th STORY, 2nd APARTMENT FROM EAST AT SOUTH , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179163",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 6B, 6th STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179169",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 6C, 6th STORY, 2nd APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179174",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 5A, 5th STORY, 2nd APARTMENT FROM EAST AT SOUTH , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179177",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 5B, 5th STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179188",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 5K, 5th STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179197",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 5J, 5th STORY, 3rd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179203",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 5H, 5th STORY, 2nd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179210",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 4A, 4th STORY, 2nd APARTMENT FROM EAST AT SOUTH , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179217",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 4B, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179222",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 4J, 4th STORY, 3rd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179227",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 4K, 4th STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179234",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 3A, 3rd STORY, 2nd APARTMENT FROM EAST AT SOUTH , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179241",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 3B, 3rd STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179245",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 3J, 3rd STORY, 3rd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179248",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 3K, 3rd STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179254",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 2A, 2nd STORY, 2nd APARTMENT FROM EAST AT SOUTH , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179257",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 2B, 2nd STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179259",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 2J, 2nd STORY, 3rd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179262",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 2K, 2nd STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179263",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 1A, 1st STORY, 2nd APARTMENT FROM EAST AT SOUTH , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179267",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 1B, 1st STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18179270",
+    "class": "C",
+    "inspectiondate": "2025-08-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF FIRE DAMAGE IN THE ENTIRE APARTMENT LOCATED AT APT 1J, 1st STORY, 3rd APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2025-08-22T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18015070",
+    "class": "C",
+    "inspectiondate": "2025-06-11T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE LATCH AT FIRE DOOR LEADING TO CELLAR AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2025-06-16T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18015071",
+    "class": "B",
+    "inspectiondate": "2025-06-11T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE LATCH AND ASSEMBLIES AT FIRE DOOR LEADING TO CELLAR AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2025-06-16T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "18015083",
+    "class": "C",
+    "inspectiondate": "2025-06-11T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE HINGES AT JANITOR CLOSET DOOR AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2025-06-16T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "17256962",
+    "class": "B",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2017.3 HMC: TRACE AND REPAIR THE SOURCE AND ABATE THE VISIBLE MOLD CONDITION... APPROX 1 SQ FT AT WINDOW FRAME AT EAST WALL IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST ORIGINAL VIOLATION 16968502 ISSUED 08-MAY-24 HAS BEEN UPGRADED TO CLASS B PER ADMINISTRATIVE CODE §27-2017.3a(3)(a) or (b).",
+    "novissueddate": "2024-09-09T00:00:00.000",
+    "currentstatus": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "17256963",
+    "class": "B",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2017.3 HMC: TRACE AND REPAIR THE SOURCE AND ABATE THE VISIBLE MOLD CONDITION... APPROX 2 SQ FT WINDOW FRAME AT EAST WALL IN THE 2nd ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST ORIGINAL VIOLATION 16968512 ISSUED 08-MAY-24 HAS BEEN UPGRADED TO CLASS B PER ADMINISTRATIVE CODE §27-2017.3a(3)(a) or (b).",
+    "novissueddate": "2024-09-09T00:00:00.000",
+    "currentstatus": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16968497",
+    "class": "C",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE COUNTER BALANCE LOWER SASH WINDOW AT EAST WALL IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2024-05-10T00:00:00.000",
+    "currentstatus": "NOV SENT OUT",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16968502",
+    "class": "A",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2017.3 HMC: TRACE AND REPAIR THE SOURCE AND ABATE THE VISIBLE MOLD CONDITION... APPROX 1 SQ FT AT WINDOW FRAME AT EAST WALL IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2024-05-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16968509",
+    "class": "C",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE COUNTER BALANCE LOWER SASH WINDOW AT EAST WALL IN THE 2nd ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2024-05-10T00:00:00.000",
+    "currentstatus": "NOV SENT OUT",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16968512",
+    "class": "A",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2017.3 HMC: TRACE AND REPAIR THE SOURCE AND ABATE THE VISIBLE MOLD CONDITION... APPROX 2 SQ FT WINDOW FRAME AT EAST WALL IN THE 2nd ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2024-05-10T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16968520",
+    "class": "C",
+    "inspectiondate": "2024-05-08T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF HOT WATER TEMPERATURE EXCEEDING 130 DEGRESS AT ALL PLUMBING FIXTURES IN THE ENTIRE APARTMENT LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2024-05-10T00:00:00.000",
+    "currentstatus": "NOV SENT OUT",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16178780",
+    "class": "B",
+    "inspectiondate": "2023-08-16T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES CONSISTING OF PROTRUDING A/C AT FRONT WEST FIRE ESCAPE , ALL STY. BALCONIES",
+    "novissueddate": "2023-08-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16178790",
+    "class": "B",
+    "inspectiondate": "2023-08-16T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES CONSISTING OF PROTRUDING A/C AT FRONT EAST FIRE ESCAPE, 2ND, 3RD AND 4TH BALCONIES.",
+    "novissueddate": "2023-08-21T00:00:00.000",
+    "currentstatus": "NOV SENT OUT",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16105699",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT EAST WALL IN THE 1st ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-31T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105700",
+    "class": "C",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE LOWER GLASS SASH PANE AT EAST WALL IN THE 1st ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-31T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105705",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: REFIT\u001a LOWER SASH AT NORTH WALL IN THE 2nd ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-31T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105706",
+    "class": "C",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE LOWER SASH GLASS PANE AT NORTH WALL IN THE 2nd ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-31T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105692",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CAULKING AROUND BATHTUB IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105693",
+    "class": "C",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "HMC ADM CODE: § 27-2017.4 ABATE THE INFESTATION CONSISTING OF MICE IN THE ENTIRE APARTMENT LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105694",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE ELECTRICAL SWITCH AT EAST WALL IN THE 1st ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105695",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE 1st ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105696",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR NORTH WALL IN THE 2nd ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105697",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: REFIT\u001a CLOSET DOOR IN THE 1st ROOM FROM EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16105698",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE BASE CABINET AT SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105701",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE BELL BUZZER INTRECOM SYSTEM FROM THE BUILDING ENTRANCE DOOR TO THE APARTMENT WALL PANEL. IN THE FOYER LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "16105702",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE BROKEN OR DEFECTIVE CONNECTION WASTE LINE AT SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105703",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: PROPERLY REPAIR OR REPLACE THE BROKEN OR DEFECTIVE ELECTRICAL OUTLET AT SOUTH WALL IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105704",
+    "class": "B",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE PORCELAN ENAMEL GLAZE SURFACE FINISH ON BATHTUB IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105707",
+    "class": "C",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE REMOVE DEVICE PREVENTING DOOR FROM BEING SELF-CLOSING KICK FOOT STAND INSTALLED AT VESTIBULE , 1st STORY",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "16105708",
+    "class": "C",
+    "inspectiondate": "2023-07-18T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE REMOVE DEVICE PREVENTING DOOR FROM BEING SELF-CLOSING KICK FOOT STAND AT BUILDING ENTRANCE , 1st STORY",
+    "novissueddate": "2023-07-21T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "13045994",
+    "class": "C",
+    "inspectiondate": "2019-04-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE NORTH WEST WINDOW, LOWER SASH AT NORTH WALL IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2019-05-02T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "13046010",
+    "class": "A",
+    "inspectiondate": "2019-04-30T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING AND ALL WALLS IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2019-05-02T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "13046014",
+    "class": "B",
+    "inspectiondate": "2019-04-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR AT EAST WALL, WINDOW CASING IN THE 2nd ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2019-05-02T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "13046018",
+    "class": "B",
+    "inspectiondate": "2019-04-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE VINYL FLOOR TILES IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2019-05-02T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "13046021",
+    "class": "B",
+    "inspectiondate": "2019-04-30T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE .. IN THE ENTRANCE LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2019-05-02T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12732536",
+    "class": "C",
+    "inspectiondate": "2018-10-31T00:00:00.000",
+    "novdescription": "§ 27-2033 ADM CODE POST NOTICE, IN FORM APPROVED BY THE DEPARTMENT, STATING THE NAME AND LOCATION OF THE PERSON DESIGNATED BY THE OWNER TO HAVE KEY TO BUILDINGS HEATING SYSTEM SIGN MISSING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-11-05T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12539239",
+    "class": "C",
+    "inspectiondate": "2018-08-17T00:00:00.000",
+    "novdescription": "§ 27-2033 ADM CODE POST NOTICE, IN FORM APPROVED BY THE DEPARTMENT, STATING THE NAME AND LOCATION OF THE PERSON DESIGNATED BY THE OWNER TO HAVE KEY TO BUILDINGS HEATING SYSTEM SIGN MISSING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-08-21T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12539240",
+    "class": "A",
+    "inspectiondate": "2018-08-17T00:00:00.000",
+    "novdescription": "§ 27-2046.1 HMC: POST A PROPER NOTICE OF CARBON MONOXIDE DETECTING DEVICE REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, IN A COMMON AREA OF A CLASS A MULTIPLE DWELLING NEAR INSPECTION CERTIFICATE OR PROVIDE NOTICE TO TENANTS IN A PRIVATE DWELLING. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-08-21T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12539241",
+    "class": "A",
+    "inspectiondate": "2018-08-17T00:00:00.000",
+    "novdescription": "§ 27-2045 ADM CODE POST A PROPER NOTICE OF SMOKE DETECTOR REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, AT OR NEAR THE MAIL BOX SIGN MISSING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-08-21T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12539242",
+    "class": "A",
+    "inspectiondate": "2018-08-17T00:00:00.000",
+    "novdescription": "§ 27-2053 ADM CODE POST SIGN ON WALL OF ENTRANCE STORY BEARING NAME, ADDRESS INCLUDING APARTMENT NUMBER IF ANY, AND TELEPHONE NUMBER OF SUPERINTENDENT, JANITOR OR HOUSEKEEPER. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-08-21T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12539243",
+    "class": "A",
+    "inspectiondate": "2018-08-17T00:00:00.000",
+    "novdescription": "§ 27-2005 HMC: POST, IN A FORM APPROVED BY THE COMMISSIONER, AND MAINTAIN A NOTICE IN A COMMON AREA OF THE BUILDING REGARDING THE PROCEDURES THAT SHOULD BE FOLLOWED WHEN A GAS LEAK IS SUSPECTED AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-08-21T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11994678",
+    "class": "A",
+    "inspectiondate": "2017-09-27T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REFIT DOOR IN THE ENTRANCE LOCATED AT APT 1F, 1st STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT SOUTHEAST",
+    "novissueddate": "2017-10-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325378",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE A SLOPING WOOD FLOOR IN THE 2nd ROOM FROM NORTH AT EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "11325379",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE CEILING IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325381",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE VINYL FLOOR TILES IN THE FOYER LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325382",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE VINYL FLOOR TILES IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325383",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT THE SOUTH WALL IN THE FOYER LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325384",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE BROKEN OR DEFECTIVE CONNECTION ON THE WASTELINE AT THE SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325386",
+    "class": "B",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE RUBBER GASKETS ON THE REFRIGERATOR DOORS IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325387",
+    "class": "B",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE NORTH WALL IN THE 1st ROOM FROM NORTH AT EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325388",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE EAST WALL IN THE 2nd ROOM FROM NORTH AT EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325390",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE MASONRY WINDOW SILL IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325356",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS AT THE SHOWER MIXER IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325359",
+    "class": "B",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE WINDOW GLASS LOWER SASH IN THE 1st ROOM FROM NORTH AT EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325363",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT THE CEILING IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325365",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE WALL TILES AT THE SHOWER IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325369",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REFIT THE WINDOW LOWER SASH IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325371",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE BROKEN OR DEFECTIVE CONNECTION ON THE WASTELINE AT THE WASHBASIN IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325373",
+    "class": "B",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR THE CEILING IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325374",
+    "class": "B",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS AT THE SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325375",
+    "class": "B",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE LOCK AND ASSEMBLY AT THE DOOR IN THE ENTRANCE LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325376",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REFIT THE WINDOW LOWER SASH IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11325377",
+    "class": "A",
+    "inspectiondate": "2016-07-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REFIT THE WINDOW LOWER SASH IN THE 1st ROOM FROM NORTH AT EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2016-07-26T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "11301968",
+    "class": "C",
+    "inspectiondate": "2016-07-06T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE REMOVE THE ILLEGAL FASTENING CONSISTING OF AN UNACCEPTABLE ELECTROMAGNETIC LOCKING DEVICE INSTALLED AT THE BUILDING ENTRANCE DOOR AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-07-07T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11301980",
+    "class": "B",
+    "inspectiondate": "2016-07-06T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROVIDE SECURITY IN THE EVENT OF A POWER OUTAGE BY MEANS OF AN ACCEPTABLE MECHANICAL HEAVY DUTY LOCK AND LATCH SET AT THE BUILDING ENTRANCE DOOR. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-07-07T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "11285677",
+    "class": "B",
+    "inspectiondate": "2016-06-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE VENTILATION SYSTEM AT CEILING IN THE BATHROOM LOCATED AT APT 1A, 1st STORY, 2nd APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2016-06-24T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "10773212",
+    "class": "B",
+    "inspectiondate": "2015-07-06T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE COUNTER BALANCE LOWER SASH WINDOW IN THE 3rd ROOM FROM NORTH LOCATED AT APT 1A, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2015-07-08T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "9858989",
+    "class": "B",
+    "inspectiondate": "2013-06-04T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CERAMIC FLOOR TILES IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2013-06-06T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "9858991",
+    "class": "B",
+    "inspectiondate": "2013-06-04T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE DOOR CLOSET OFF TRACK IN THE 2nd ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2013-06-06T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "9655909",
+    "class": "B",
+    "inspectiondate": "2012-11-28T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING ELECTRICAL OUTLET COVER AT EAST AND WEST WALL AT LOWER LEVEL IN THE 1st ROOM FROM NORTH LOCATED AT APT 1F, 1st STORY, APARTMENT AT WEST , SECTION AT EAST",
+    "novissueddate": "2012-11-30T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "9655911",
+    "class": "B",
+    "inspectiondate": "2012-11-28T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING DOOR AT CLOSET AT LOWER LEVEL IN THE 1st ROOM FROM NORTH LOCATED AT APT 1F, 1st STORY, 1st APARTMENT FROM SOUTH AT WEST , SECTION AT EAST",
+    "novissueddate": "2012-11-30T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "9635665",
+    "class": "B",
+    "inspectiondate": "2012-11-08T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR ALL WALLS IN THE 1st ROOM FROM NORTH LOCATED AT APT 1F LOWER LEVEL, 1st STORY, 1st APARTMENT FROM SOUTH AT WEST",
+    "novissueddate": "2012-11-13T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811386",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CAULKING AROUND BATHTUB IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811389",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE MECHANICAL VENTILATION SYSTEM AT EAST WALL IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811390",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REMOVE ALL OBSTRUCTIONS AND REPAIR ALL DEFECTS IN WASTE LINE AT SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811396",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL AT EAST WEST AND SOUTH WALL",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811400",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE VINYL FLOOR TILES IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811401",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE VINYL FLOOR TILES IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811404",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CEMENT GROUT AT BRICK JOINTS AROUND WINDOW FRAME AT OUTSIDE IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8811405",
+    "class": "B",
+    "inspectiondate": "2011-02-11T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE LEAKY AIR VALVE AT RADIATOR IN THE 1st ROOM FROM NORTH LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2011-02-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213235",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CERAMIC TILES AT NORTH WALL IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213237",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE BROKEN OR DEFECTIVE CONNECTION WASTE LINE AT WASH BASIN IN THE BATHROOM LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213241",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE BROKEN OR DEFECTIVE CONNECTION WASTE LINE AT SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213246",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE DOOR AT CABINET AT SOUTH WALL IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213254",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2046.1, 2046.2 HMC: PROVIDE AN APPROVED AND OPERATIONAL CARBON MONOXIDE DETECTING DEVICE, INSTALLED IN ACCORDANCE WITH APPLICABLE LAW AND RULES. IN THE ENTIRE APARTMENT LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213256",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213258",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE WOODEN BASE CABINET AT SINK IN THE KITCHEN LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "8213259",
+    "class": "B",
+    "inspectiondate": "2009-12-30T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPLACE THE BROKEN OR DEFECTIVE SHUT OFF VALVE AT RADIATOR IN THE 2nd ROOM FROM NORTH AT EAST LOCATED AT APT 5G, 5th STORY, 1st APARTMENT FROM NORTH AT EAST , SECTION AT EAST",
+    "novissueddate": "2010-01-04T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "6555684",
+    "class": "B",
+    "inspectiondate": "2007-01-14T00:00:00.000",
+    "novdescription": "§ 27-2018 ADM CODE ABATE THE NUISANCE CONSISTING OF VERMIN MICE, THROUGHOUT APT. IN THE ENTIRE APARTMENT LOCATED AT APT 1D, 1st STORY, 3rd APARTMENT FROM SOUTH AT WEST , SECTION AT WEST",
+    "novissueddate": "2007-01-23T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "6099755",
+    "class": "B",
+    "inspectiondate": "2006-04-10T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE .. CERAMIC TILES ON ALL WALLS (BY REGROUTING SAME) IN THE BATHROOM LOCATED AT APT 6K, 6th STORY, 1st APARTMENT FROM EAST AT SOUTH , SECTION AT NORTHEAST",
+    "novissueddate": "2006-04-12T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "6099758",
+    "class": "B",
+    "inspectiondate": "2006-04-10T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES .. AIR CONDITIONERS PROTRUDING THROUGH EAST AND WEST WINDOWS UNTO BALCONY AT FRONT WEST FIRE ESCAPE , 6th STORY",
+    "novissueddate": "2006-04-12T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "6050161",
+    "class": "B",
+    "inspectiondate": "2006-03-13T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE WOOD FLOOR IN THE 1st ROOM FROM NORTH AT CENTER LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2006-03-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "6050167",
+    "class": "B",
+    "inspectiondate": "2006-03-13T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE TO THE APT IN THE ENTRANCE LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2006-03-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "6050184",
+    "class": "B",
+    "inspectiondate": "2006-03-13T00:00:00.000",
+    "novdescription": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR DEFECTIVE IN THE ENTIRE APARTMENT LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2006-03-15T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5755579",
+    "class": "A",
+    "inspectiondate": "2005-10-05T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS AT SINK IN THE KITCHEN LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2005-10-11T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5755598",
+    "class": "A",
+    "inspectiondate": "2005-10-05T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE SLIDING DOOR AT TERRACE IN THE 1st TERRACE FROM NORTH LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2005-10-11T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5755621",
+    "class": "B",
+    "inspectiondate": "2005-10-05T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REMOVE ALL OBSTRUCTIONS AND REPAIR ALL DEFECTS IN AT SINK IN THE BATHROOM LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2005-10-11T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5682238",
+    "class": "B",
+    "inspectiondate": "2005-08-25T00:00:00.000",
+    "novdescription": "§ 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS HOT WATER, SINK IN THE KITCHEN LOCATED AT APT 6J, 6th STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2005-09-01T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5564430",
+    "class": "B",
+    "inspectiondate": "2005-06-21T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING SUPPORTING BRACKETS AT AIR CONDITIONERS FROM 2ND STY TO 6TH STY ON FRONT EAST WINDOWS.",
+    "novissueddate": "2005-06-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5564433",
+    "class": "B",
+    "inspectiondate": "2005-06-21T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING SUPPORTING BRACKETS AT AIR CONDITIONERS FROM 3RD STY TO 6TH STY ON FRONT WEST WINDOWS.",
+    "novissueddate": "2005-06-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5564437",
+    "class": "B",
+    "inspectiondate": "2005-06-21T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES AIR CONDITIONERS PROTUDING BEYOND WINDOW SILL ON FRONT EAST FROM 2ND TO 6 TH STORIES AT FIRE ESCAPE.",
+    "novissueddate": "2005-06-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5564473",
+    "class": "B",
+    "inspectiondate": "2005-06-21T00:00:00.000",
+    "novdescription": "§ 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES AIR CONDITIONERS PROTUDING BEYOND WINDOW SILL ON FRONT WEST FROM 3RD TO 6 TH STORIES AT FIRE ESCAPE.",
+    "novissueddate": "2005-06-27T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5499868",
+    "class": "B",
+    "inspectiondate": "2005-05-13T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE VENTILATION FAN IN THE BATHROOM LOCATED AT APT 1A, 1st STORY, 2nd APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2005-05-17T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5499869",
+    "class": "B",
+    "inspectiondate": "2005-05-13T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING IN THE BATHROOM LOCATED AT APT 1A, 1st STORY, 2nd APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2005-05-17T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5219904",
+    "class": "B",
+    "inspectiondate": "2004-11-26T00:00:00.000",
+    "novdescription": "§ 27-2046.1, 2046.2 HMC: PROVIDE AN APPROVED AND OPERATIONAL CARBON MONOXIDE DETECTING DEVICE, INSTALLED IN ACCORDANCE WITH APPLICABLE LAW AND RULES. IN THE ENTIRE APARTMENT LOCATED AT APT 5A, 5th STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2004-12-01T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "5219906",
+    "class": "B",
+    "inspectiondate": "2004-11-26T00:00:00.000",
+    "novdescription": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR DEFECTIVE IN THE ENTIRE APARTMENT LOCATED AT APT 5A, 5th STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2004-12-01T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4718337",
+    "class": "B",
+    "inspectiondate": "2003-09-26T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE cabinets IN THE KITCHEN LOCATED AT APT 5-G, 5th STORY, 1st APARTMENT FROM WEST AT NORTH",
+    "novissueddate": "2003-10-01T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "4691101",
+    "class": "A",
+    "inspectiondate": "2003-09-04T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE WINDOW SASHES IN THE ENTIRE APARTMENT LOCATED AT APT 1J, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2003-09-09T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4691106",
+    "class": "B",
+    "inspectiondate": "2003-09-04T00:00:00.000",
+    "novdescription": "§ 27-2018 ADM CODE ABATE THE NUISANCE CONSISTING OF VERMIN MICE IN THE ENTIRE APARTMENT LOCATED AT APT 1J, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2003-09-09T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4691114",
+    "class": "A",
+    "inspectiondate": "2003-09-04T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING AND WALLS IN THE ENTIRE APARTMENT LOCATED AT APT 1J, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2003-09-09T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4691135",
+    "class": "A",
+    "inspectiondate": "2003-09-04T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE DOOR SADDLE IN THE ENTRANCE LOCATED AT APT 1J, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2003-09-09T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4691139",
+    "class": "A",
+    "inspectiondate": "2003-09-04T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE FLOOR IN THE 3rd ROOM FROM NORTH AT EAST LOCATED AT APT 1J, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2003-09-09T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4691142",
+    "class": "B",
+    "inspectiondate": "2003-09-04T00:00:00.000",
+    "novdescription": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR INOPERATIVE LOCATED AT APT 1J, 1st STORY, 1st APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2003-09-09T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "3381270",
+    "class": "C",
+    "inspectiondate": "1999-12-29T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE COUNTER TOP AT SINK IN THE KITCHEN LOCATED AT APT 3 J, 3rd STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2000-01-13T00:00:00.000",
+    "currentstatus": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "3381588",
+    "class": "B",
+    "inspectiondate": "1999-12-29T00:00:00.000",
+    "novdescription": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR missing IN THE 3rd PRIVATE HALLWAY FROM EAST LOCATED AT APT 3 J, 3rd STORY, 3rd APARTMENT FROM NORTH AT EAST",
+    "novissueddate": "2000-01-13T00:00:00.000",
+    "currentstatus": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "3379803",
+    "class": "B",
+    "inspectiondate": "2000-01-07T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE LOCK AT ENTRANCE DOOR. IN THE FOYER LOCATED AT APT 5 G, 5th STORY, 2nd APARTMENT FROM NORTH AT NORTHEAST",
+    "novissueddate": "2000-01-12T00:00:00.000",
+    "currentstatus": "NOV CERTIFIED LATE",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "2550557",
+    "class": "B",
+    "inspectiondate": "1997-08-22T00:00:00.000",
+    "novdescription": "§ 300, 301, 302, M/D LAW FILE PLANS AND OBTAIN A CERTIFICATE OF OCCUPANCY TO LEGALIZE THE FOLLOWING ALTERATION OR RESTORE PREMISES TO PRIOR LEGAL CONDITION CONTRARY TO C OF O 81819 REC RMS LOWER DUPLEX USED AS SLEEP AREA 1 STY NORTHEAST APT 1G LOCATED AT APT 1G",
+    "novissueddate": "1997-02-25T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   },
+   {
+    "violationid": "2550558",
+    "class": "B",
+    "inspectiondate": "1997-08-22T00:00:00.000",
+    "novdescription": "§ 300, 301, 302, M/D LAW FILE PLANS AND OBTAIN A CERTIFICATE OF OCCUPANCY TO LEGALIZE THE FOLLOWING ALTERATION OR RESTORE PREMISES TO PRIOR LEGAL CONDITION LOWER DUPLEX REC RM AS SLEEP AREA 1 STY NORTHWEST APT AT EAST 1F CONTRARY TO C OF O 81819/10-28-81",
+    "novissueddate": "1997-02-25T00:00:00.000",
+    "currentstatus": "NOT COMPLIED WITH",
+    "violationstatus": "Open"
+   }
+  ],
+  "ecb": [
+   {
+    "ecb_violation_number": "39157919Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20250821",
+    "violation_type": "Construction",
+    "violation_description": "AT TIME OF INSPECTION , FAILURE TO MAINTAIN FIRST STEP LANDING, ALSO INCORRECT RISE AND RUN AT STAIRS FROM FIRE PASSAGEWAY TO STREET (RISE SHOULD BE 12\" TREAD 7\" RISE)., REPAIR AND/OR REPLACE",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "39157920L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20250821",
+    "violation_type": "Construction",
+    "violation_description": "AT TIME OF INSPECTION OBSERVED WORK WITHOUT PERMIT FOR MASONRY WORK TO SEAL WINDOW OPENING AND REMOVAL OF SOFFIT AT FIRE PASSAGEWAY THAT CONCEALED PIPES INSIDE , JOB 100% COMPLETE., OBTAIN ALL PERMITS",
+    "section_law_description1": "28-105.1                                                                    WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "39157921N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20250821",
+    "violation_type": "Construction",
+    "violation_description": "AT TIME OF INSPECTION, OBSERVED WORK WITHOUT PERMIT FOR INSTALLATION AND REMOVAL OF PIPES IN SOFFIT AT FIRE PASSAGEWAY CONNECTED TO TWO PUMPS - JOB 100% COMPLETE., OBTAIN ALL PERMITS",
+    "section_law_description1": "28-105.1                                                                    WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "39124518M",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240909",
+    "violation_type": "Construction",
+    "violation_description": "OCCUPANCY CONTRARY TO THAT ALLOWED BY CERTIFICATE OF OCCUPANCY. NOTED CELLAR LEVEL OF APT #1F IS IDENTIFIED AS RECREATION ROOM ON C/O #81181, HOWEVER AT TIME OF INSPECTION CELLAR RECREATION ROOM IS OCCUPIED AS",
+    "section_law_description1": "28-118.3.2                                                                  OCC CONTRARY TO THAT ALLOWED BY THE C OF O OR DOB RECORDS"
+   },
+   {
+    "ecb_violation_number": "39084131Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20230418",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN A CODE COMPLIANT MANNER. OBSERVED EXHAUST FAN AT ROOF ABOVE APT 6K IS NOT WORKING TO PROPERLY DISCHARGE AIR FROM BATHROOM AT 6K AND UNITS BELOW. WHICH CAN LEAD TO POSSIBLE MOLD F",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35523945J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20201120",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#39024331Y ISSUED ON 06/22/20 & TO FILE A CERT OF CORRECTION PURSUANT TO 28-201.1 & 1RCNY 102-01. FAILURE TO MAINTAIN BLDG WALLS OR APPURTENANCE(EXP#",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "39024331Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20200622",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING WALL(S) OR APPURTENANCES. AT TIME OF INSPECTION OBSERVED STEP CRACKING IN MULTIPLE LOCATIONS AT EXPOSURE #1 INCLUDING ABOVE 3RD FLOOR WINDOWS AND 4TH FLOOR WINDOWS, MULTIPLE STONE W",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "35432199N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20191009",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY: NOTED: UPON INSPECTION AT REAR OF BLDG OBSERVED THE EGRESS BEING OBSTRUCTED. THE WEST SIDE OF BLDG AT REAR HAS: A GRILL,LAWN CHAIRS,TABLES,LARGE FLOWER POTS,BUCK",
+    "section_law_description1": "27-369,BC 1020.2                                                            FAIL TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY"
+   },
+   {
+    "ecb_violation_number": "35429859M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20191001",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#35264096K ISSUED ON 12-18-17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. REMEDY: COMPLY W/COMM'S ORDER &/OR FILE A C OF C.",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35398265X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20190428",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY WITH THE COMMISSIONERS'ORDER CONTAINED IN SUMMONS/VIOLATION #35264096K ISSUED ON 12/18/2017 & TO FILE A CERT OF CORRECTIONPURSUANT TO 28-201.1 & 1RCNY 102-01.NO C OF O ON FILE.REM:COMPLY WITH",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35398264Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20190428",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY WITH THE COMMISSIONERS'ORDER CONTAINED IN SUMMONS/VIOLATION #35295025P ISSUED ON 12/18/17 & TO FILE A CERT.OF CORRECTION PURSUANT TO 28-201.1 & 1RCNY 102-01 WORK W/O A PERMIT.REM:COMPLY WITH C",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "35395215Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20190307",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/ THE COMMISSIONER'S ORDER CONTAINED IN SUMMONS/VIOLATION#35295025P ISSUED ON 12/18/17 AND TO FILE A CERTIFICATE OF CORRECTION PURSUANT TO 28-201.1 AND 1RCNY 102-01. WORK W/O PERMIT:NOTE AT C",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "35395216X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20190307",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/ THE COMMISSIONER'S ORDER CONTAINED IN SUMMONS/VIOLATION#35264096K ISSUED ON 12/18/17 AND TO FILE A CERTIFICATE OF CORRECTION PURSUANT TO 28-201.1 AND 1RCNY 102-01. FAILURE TO MAINTAIN BUILD",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35387239Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180806",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY WITH THE COMMISSIONERS ORDER CONTAINED IN SUMMONS/VIOLATION #35264096K ISSUED ON 12/18/17 AND TO FILE A CERTIFICATE OF CORRECTION PURSUANT TO 28-201.1 AND 1RCNY 102-01.FAILURE TO MAINTAIN BUIL",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35339999P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180628",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#35295025P ISSUED ON 12/18/17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. FOR WORK W/O PERMIT AT CELLAR CREATED A CLASS'A'APT.",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "35340377Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180628",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#35264096K ISSUED ON 12-18-17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. FOR C OF C,NO 2ND MEANS OF EGRESS FOR APT#1K. REMEDY: COMPLY W/",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35337761X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180512",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/ THE COMMISSIONER'S ORDER CONTAINED IN SUMMONS/VIOLATION# 35264096K ISSUED ON 12/18/17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANN",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35337762H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180512",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/ THE COMMISSIONER'S ORDER CONTAINED IN SUMMONS/VIOLATION# 35295025P ISSUED ON 12/18/17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. WORK W/OUT PERMIT: NOTE @ CELLAR LEVEL ERECTED",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "35325389K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180327",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY WITH THE COMMISSIONER'S ORDER CONTAINED IN SUMMONS/VIOLATION #35295025P ISSUED 12/18/17 AND TO FILE A CERTIFICATE OF CORRECTION PURSUANT TO 28-201.1 AND 1RCNY 102-01. WORK WITHOUT A PERMIT. (A",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "35326188Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180327",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS #35264096K ISSUED ON 12/18/17 & TO FILE A CERT OF CORRECTION PURSUANT TO 28-201.1 & RCNY 102.1 FAILURE TO TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER-FAIL",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35325387R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180327",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS #35295026R ISSUED 12/18/17 & TO FILE A CERT OF CORRECTION PURSUANT TO 28-201.1 & RCNY 102.1 OCCUPANCY CONTRARY TO THAT ALLOWED BY THE C OF O OR  BLDG DE",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35325388Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180327",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY WITH THE COMMISSIONER'S ORDER CONTAINED IN SUMMONS/VIOLATION #35264096K ISSUED 12/18/17 AND TO FILE A CERTIFICATE OF CORRECTION PURSUANT TO 28-201.1 AND 1RCNY 102-01. FAILURE TO MAINTAIN BUILD",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35326189K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180327",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDERR CONTAINED IN SUMMONS #35295025P ISSUED ON 12/18/17 & TO FILE A CERT OF CORRECTION PURSUANT TO 28-201.1 & RCNY 102-01.WORK A PERMIT (APT 1K).REM:COMPLY W/COMM'S ORDER &/OR A",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER",
+    "section_law_description2": "27-369,BC 1020.2                                                            FAIL TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY"
+   },
+   {
+    "ecb_violation_number": "35284080Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180211",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#35295026R ISSUED ON 12/18/17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. NO COMPLIANCE RECORDED FOR OCCUPANCY. REMEDY: COMPLY W/COMM'S",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35284082H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180211",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#35264096K ISSUED ON 12/18/17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. NO COMPLIANCE RECORDED. REMEDY: COMPLY W/COMM'S ORDER &/OR FILE",
+    "section_law_description1": "AC 28-204.4                                                                 FAIL TO COMPLY W/COMMISSIONER ORDER TO FILE CERT OF CORRECTION W/DOB"
+   },
+   {
+    "ecb_violation_number": "35284081X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180211",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY W/THE COMM'S ORDER CONTAINED IN SUMMONS/VIO#35295025P ISSUED ON 12/18/17 & TO FILE A C OF C PURSUANT TO 28-201.1 & 1RCNY 102-01. NO PERMIT OR APPLICATION FILED TO CORRECT VIOLATING CONDITION.",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "35295026R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20171218",
+    "violation_type": "Construction",
+    "violation_description": "OCCUPANCY CONTRARY TO THAT ALLOWED BY THE C OF O OR BLDG DEPT RECORDS. NOTED: AT THE TIME OF INSPECTION OBSERVED CLASS'A'APT AT CELLAR LEVEL CONTRARY TO C OF O ALLOWING BOILER ROOM,STORAGE,LAUNDRY ROOM,COMPACTO",
+    "section_law_description1": "28-118.3.2                                                                  OCC CONTRARY TO THAT ALLOWED BY THE C OF O OR DOB RECORDS"
+   },
+   {
+    "ecb_violation_number": "35264096K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20171218",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG IN A CODE COMPLIANT MANNER-FAILURE TO PROVIDE REQUIRED MEANS OF EGRESS FROM EVERY FLOOR PER BC1018.1;27-366. NOTED: AT CELLAR APT#1K NO 2ND MEANS OF EGRESS. REMEDY: PROVIDE EGRESS OR",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN A CODE COMPLIANT MANNER. FAILURE TO PR"
+   },
+   {
+    "ecb_violation_number": "35295025P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20171218",
+    "violation_type": "Construction",
+    "violation_description": "WORK W/O A PERMIT. NOTED: AT THE TIME OF INSPECTION,OBSERVED AT CELLARLEVEL A CLASS'A'APT. FULL HEIGHT PARTITIONS ERECTED,GAS LINE FOR OVEN,WATER & WASTE LINES FOR RESIDENTIAL SINK,3PC BATH(SHOWER,SINK,TOILET)",
+    "section_law_description1": "28-105.1                                                                    WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "35213150M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20161029",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER: AT EXP#1 ON 2ND FL AIR CONDITIONER BEING STORED ON FIRE ESCAPE. REMEDY: MAINTAIN BLDG.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "38243895N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20160706",
+    "violation_type": "Elevators",
+    "violation_description": "59U07,08V01,56Y02,56Y13,40D06,10H11. MACHINE BRAKE MAINTENANCE ARE TAGPROVIDE, CAR FLOOR TO LANDING SILL NOT LEVEL ADJUST, HOIST MACINE OIL LEAK CLEAN, HOIST MACHINE OIL LEAK SEAL, MACHINE ROOM UNSECURED PROPER",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLAINT MANNER:SERVICE EQUIPMEN"
+   },
+   {
+    "ecb_violation_number": "38243542H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20160620",
+    "violation_type": "Elevators",
+    "violation_description": "59U07,-08V01,70Z02,10H11,17H11.  BREAK MAINTENANCE TAG PROVIDE,CAR    FLOOR TO LANDING SILL NOT LEVEL ADJUST,PIT WATER LEAK CLEAN; CAR DOOR GIBS WORN REPLACE.HOISTWAY DOOR GIBS WORN REPLC.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLAINT MANNER:SERVICE EQUIPMEN"
+   },
+   {
+    "ecb_violation_number": "38242694M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20160524",
+    "violation_type": "Elevators",
+    "violation_description": "40P07,70O02,71X10. 40-MACHINE ROOM MEANS OF ACCESS; 70-PIT FILLED WITHWATER DIRTY, CLEAN OUT WATER; 71-PIT LIGHT INOPERATIVE REPAIR.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLAINT MANNER:SERVICE EQUIPMEN"
+   },
+   {
+    "ecb_violation_number": "35002351Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20121203",
+    "violation_type": "Unknown",
+    "violation_description": "ELECTRICAL WORK WITHOUT A PERMIT. NOTED:NEW ELECTRICAL FOR OUTLETS IN BASEMENT INSTALLED.APARTMENTS 1F,1G,1E,1D-NEW SWITCHES & OUTLETS.NO   PERMIT ISSUED. REMEDY: OBTAIN PERMIT.",
+    "section_law_description1": "27-3018(B)                                                                  ELECTRICAL WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "34921350H",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20110917",
+    "violation_type": "Unknown",
+    "violation_description": "SEC. 1509.9 COMBUSTIBLE ROOF DECK/TERRACE EXCEEDS 20 PERCENT OF ROOF AREA. UPON INSPECTION AT EXP 1 REAR SET BACK COMBUSTIBLE ROOF DECK IS APPROX 40 OF ROOF AREA. AT EXP 3 ROOF DECK SET BACK IS APPROX 75% OF",
+    "section_law_description1": "27-/28-/BC-MISC                                                             MISCELLANEOUS VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "34915282Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20110619",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG WALLS OR APPURTENANCES.DEFECTS NOTED:AT TIME OF INSPECTION CRACKS,MISSING/DETERRIORATED MORTAR JOINTS & GAPS OBSERVED BELOW WINDOW AT REAR BRICK FACADE OF BLDG EXP.#3.CRACKS ALSO OBSERV",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "34890417Y",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20110425",
+    "violation_type": "Unknown",
+    "violation_description": "SEC. 27-3395;28-301 COMBUSTIBLE ROOF DECK/TERRACE EXCEEDS 20% OF ROOF AREA. NOTED: 3 OF 4 (APPROX 75%) TERRACES AT EXPOSURES ARE COMBUSTIBLE WOOD. 1 OF 4 (APPROX 25%) TERRACES AT EXP 1 IS COMBUSTIBLE WOOD NOTED",
+    "section_law_description1": "27-/28-/BC-MISC                                                             MISCELLANEOUS VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "34867985R",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20101019",
+    "violation_type": "Construction",
+    "violation_description": "SEC 27-3395 MISC VIOL: COMBUSTIBLE ROOF DECK/TERRACE EXCEEDS 20% OF ROOF AREA NOTED: UPON INSPECTION AT EXP 3 COMBUSTIBLE DECK APPROX 75% OFROOF AREA. AT EXP 1 ROOF DECK MADE UP OF COMBUSTIBLE MATERIAL APPROX 4",
+    "section_law_description1": "27-/28-/BC-MISC                                                             MISCELLANEOUS VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "34867986Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20101019",
+    "violation_type": "Unknown",
+    "violation_description": "SEC 1005.3 MISC VIOL: FAIL TO MAINTAIN EGRESS CLEAR & UNOBSTRUCTED. NOTED UPON INSPECTION FIRE ESCAPE ENTRANCE WAS BLOCKED BY WOOD OBSTRUCTION. REMEDY: REMOVE OBSTRUCTION IMMEDIATELY",
+    "section_law_description1": "27-/28-/BC-MISC                                                             MISCELLANEOUS VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "34823570K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20100218",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG WALL NOTED BRICK CHIMNEY TOP CRACKED SEPERATING BRICKWORK & CERAMIC UNNDER PROJECTING APPROX 1FT ABOVE BRICK WORK IS CRACKED & EXPOSED TO DETERATION CORRODED METAL SHEATH AROUND CERAMIC",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "34823571M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20100218",
+    "violation_type": "Unknown",
+    "violation_description": "2113.9MISCFAILURE TO MAINTAIN CHIMNEY HEIGHT & TERMINALS AS PER BLDG CODE NOTED BRICK CHIMNEY TEMINATES BELOW HEIGHT POINT OF CONSTRUCTION A& APPROX 9FT FROM 2 RESIDENTIALS WINDOWS CODE REQUIRES THAT CHIMNEY TE",
+    "section_law_description1": "27-/28-/BC-MISC                                                             MISCELLANEOUS VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "34816604Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20091009",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG IN A CODE-COMPLIANT MANNER. NOTED: DEFECTIVESAT ROOF TOP LEVEL TERRACES EAST SIDE OF BLDG. PARAPET  WALLS ARE BULGING W/LOOSE BRICK & MISSING MORTAR. ALSO NOTED: PARAPET TOP FENCE IS",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "34605606H",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20070927",
+    "violation_type": "Unknown",
+    "violation_description": "FAILED TO NOTIFY THE DOB PRIOR TO THE USE OF C-HOOKS USING RIGGING EQUIPMENT W/O A SPECIAL RIGGER LICENSE. OBSERVED A SCAFFOLD SUSPENDED FROM C-HOOKS FROM PARAPET WALL.",
+    "section_law_description2": "26-172                                                                      SUPERVISION OR USE OF RIGGING EQUIP W/OUT A SPECIAL RIGGER'S LIC"
+   },
+   {
+    "ecb_violation_number": "34605607J",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20070927",
+    "violation_type": "Unknown",
+    "violation_description": "LICENSED RIGGER FAILED TO NAME A DESIGNATED FOREMAN. LICENSED RIGGER FAILED TO ENSURE THAT THE SCAFFOLD WORKERS MET MINIMUM REQUIREMENTS. NOCERTIFICATES OF FITNESS. ROPES NOT IN COMPLIANCE W/BLDG DEPT CODE",
+    "section_law_description3": "27-1046                                                                     2 POINT SUSP SCAFFOLD/ROPES NOT IN COMPL WITH BLDG CODE SPECS"
+   },
+   {
+    "ecb_violation_number": "34572481P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20070516",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN EXTERIOR BLDG WALL. DEFECTS NOTED: APPROX 1/4\" WIDE & 2'TO 3' LONG SEVERAL VERTICAL CRACKS B/W 2 &6 FL ON FRONT FACADE. LOOSE MORTOR JOINTS THRU OUT ON FRONT FACADE. REMEDY: PROVIDE",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL (HAZARDOUS)"
+   },
+   {
+    "ecb_violation_number": "38098818L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20000530",
+    "violation_type": "Elevators",
+    "violation_description": "08J01 30O02 74O02 57O02 74P07 H08-J-01 FL,B,1,2,3,4,5 LEVEL DOWN H74-O02 CLEAN CAR TO PH74 PROVIDE KEY FOR OPENING LOBBY DOOR KEY MUST BE ON PREMISES.",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "34186294Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19990105",
+    "violation_type": "Construction",
+    "violation_description": "WORK WITHOUT A PERMIT IN CELLAR FL. IN THAT\" A 2 BEDROOM APT INCLUDINGLIVING, DINING, AND BATHRM. WITH SHOWER & TUB, AS WELL AS A KITCHEN   FITTED WITH GAS RANGE AND SINK HAVE BEEN INSTALLED SO THAT THE FINISH.",
+    "section_law_description1": "27-147                                                                      WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "38049959Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19950516",
+    "violation_type": "Elevators",
+    "violation_description": "14M, 22D, 25L, 39L, 37G, 53B, 55X, 57O.  14M-CARD.  25L-SLAMMING.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   }
+  ],
+  "dob_bis": [
+   {
+    "issue_date": "20250905",
+    "description": "EMERGENCY WORK.BLDG SFFRD A 3ALARM FIRE ON 8/15/25&SUSTAIND DMG TO 6TH          FL SETBACK ROOF@FRNT&PENTHOUSE PROPS.MULT LARGE OPENINGS IN FRNT                SETBCK ROOF ON EXP4(EAST)HALF OF ROOF W/AREAS OF CHARRD ROOF JSTS               COMPLY WITH DOB VIOLATION #081525FEU10801BS IMMEDIATELY",
+    "number": "V090525CFEU10801BS",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20250815",
+    "description": "EMERGENCY WORK.BLDG SFFRD A 3-ALARM FIRE ON 8/15/25&SUSTAIND DMG TO             6THFL SETBACK ROOF@FRNT&PENTHOUSE PROPS.MULT LARGE OPENINGS INFRNT              SETBCK ROOF ON EXP4(EAST)HALF OR ROOF W/AREAS OF CHARRD ROOF JOISTS             1.IMMED INSTLL TEMP ROOF ALNG W/TEP FRAMNG &/OR SHORNG PER PE,2.ALL             WRK TO BE DRCTLT SPRVSD&DRCTD BY ONSITE NYSPE",
+    "number": "V081525CFEU10801BS",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20250815",
+    "description": "FAILURE TO MAINTAIN DUE TO FIRE.BLDG SFFRD A 3ALARM FIRE ON 8/15/25 &           SUSTAIND DMG TO 6TH STRY STBCK ROOF@FRNT&PENTHOUSE ROOFS.MULT LARGE             OPENINGS IN FRNT STBCK ROOF ON EXP4(EAST)HALF OF ROOF W/AREAS.1.NYSPE           STRCTRL ENG TO IMMED EVAL ENT BLDG&DSGN RPAIRS,2.FILE FOR RPAIRS BY             11/17/25,3.OBTN PRMT&STRT WRK BY 12/1/25",
+    "number": "V081525CFEU10802BS",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20250815",
+    "description": "STRUCTURE RENDERED NON-COMPLIANT. FIRE APPEAR TO HAVE STARTED IN APT            6K AND SPREAD TWO ADJOINING APARTMENTS 6J ,6A,6B. ROOF AND WINDOWS ARE          OPEN TO THE ELEMENTS SECTIONS OF ROOF OPEN OVER THE J,K APARTMENT OF            BUILDING. OBSERVED WOOD JOIST WITH FIRE, WATER AND SMOKE DAMAGE                 THROUGHOUT.",
+    "number": "V*081525C25-01963",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20230620",
+    "description": "VIOLATION ISSUED-FAILURE TO FILE 2019 EXTERNAL LOW PRESSURE INSPECTION",
+    "number": "V*062023LBLVIO29685",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LBLVIO-LOW PRESSURE BOILER                                             BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20210310",
+    "description": "BOROUGH COMMISSIONER STOP WORK ORDER APPLICATION #123581775 DUE TO              REVOKE PERMIT. CONSTRUCTION WORK IS 100% COMPLETE IN CELLAR.",
+    "number": "V031021C21-00223",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20200916",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "39024331Y",
+    "number": "V*091620AEUHAZ100066",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20200622",
+    "description": "INSTALL  AN APPROXIMATELY TOTAL OF 250 LINEAR FT OF SIDEWALK SHED WITH          APPROXIMATELY 140 LINEAR FT OF SIDEWALK SHED ALONG EXP#1,APPROXIMATELY          110 LINEAR FEET OF SIDEWALK SHED ALONG EXP#2, TO SAFEGUARD THE PUBLIC            AND PROPERTY",
+    "number": "V*062220EGNCY15523",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "EGNCY-EMERGENCY                                                       NONE"
+   },
+   {
+    "issue_date": "20181010",
+    "number": "V*101018E9028/640891",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20180321",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "35264096K",
+    "number": "V*032118AEUHAZ100061",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20180321",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "35295025P",
+    "number": "V*032118AEUHAZ100062",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20180321",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "35295026R",
+    "number": "V*032118AEUHAZ100063",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20170925",
+    "number": "V*092517E9028/610332",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20151014",
+    "number": "V*101415E9027/556963",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20141104",
+    "number": "V*110414E9027/527051",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20130904",
+    "number": "V*090413E9027/484552",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20120810",
+    "number": "V*081012E9027/440539",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20111214",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "34921350H",
+    "number": "V*121411AEUHAZ100051",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20110825",
+    "number": "V*082511E9027/394895",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110727",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "34890417Y",
+    "number": "V*072711AEUHAZ100086",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20110113",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "34867985R",
+    "number": "V*011311AEUHAZ100231",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20100929",
+    "number": "V*092910E9027/357887",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091116",
+    "number": "V*111609E9011/318545",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20090101",
+    "number": "V*010109LL629102040",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20090101",
+    "number": "V*010109LL629102041",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20070907",
+    "number": "V*090707E9011/215365",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20041119",
+    "number": "V*111904LL108101199",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL1081-LOCAL LAW 10/81 - ELEVATOR                                      ELEVATOROPTIONAL"
+   },
+   {
+    "issue_date": "20040518",
+    "number": "V*051804E9011/197871",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20030806",
+    "number": "V*080603E9444/180186",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20020326",
+    "number": "V*032602LL629104902",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20020326",
+    "number": "V*032602LL629104903",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19880921",
+    "description": "51-SECURE SMOKE HOLE GRATE",
+    "number": "V*092188E14478/5",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   }
+  ],
+  "dob_now": [
+   {
+    "violation_issue_date": "2023-06-20T00:00:00.000",
+    "violation_number": "062023LBLVIO29685",
+    "violation_type": "LBLVIO",
+    "violation_remarks": "VIOLATION ISSUED-FAILURE TO FILE 2019 EXTERNAL LOW PRESSURE INSPECTION",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2020-09-16T00:00:00.000",
+    "violation_number": "091620AEUHAZ100066",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2018-03-21T00:00:00.000",
+    "violation_number": "032118AEUHAZ100061",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2018-03-21T00:00:00.000",
+    "violation_number": "032118AEUHAZ100062",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2018-03-21T00:00:00.000",
+    "violation_number": "032118AEUHAZ100063",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2011-12-14T00:00:00.000",
+    "violation_number": "121411AEUHAZ100051",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2011-07-27T00:00:00.000",
+    "violation_number": "072711AEUHAZ100086",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2011-01-13T00:00:00.000",
+    "violation_number": "011311AEUHAZ100231",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2009-01-01T00:00:00.000",
+    "violation_number": "010109LL629102041",
+    "violation_type": "LL6291",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2009-01-01T00:00:00.000",
+    "violation_number": "010109LL629102040",
+    "violation_type": "LL6291",
+    "violation_status": "Dismissed"
+   }
+  ]
+ }
+}

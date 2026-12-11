@@ -9,9 +9,12 @@ dependencies = [
     "crewai==1.15.51",
     "docling[rapidocr]==2.158.0",
     "httpx>=0.28.1",
+    # The golden sets: numpy for the CER alignment, pypdfium2 to describe deed PDFs.
+    "numpy>=2.5",
     "pgvector==0.5.1",
     "psycopg[binary]>=3.2,<4",
     "pydantic-settings>=2.10",
+    "pypdfium2>=5.15",
     "sqlalchemy>=2.0,<3",
     # Docling needs torch. CPU builds, from the index in [tool.uv.sources].
     "torch",
@@ -56,7 +59,12 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PTH"]
 python_version = "3.13"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["agents", "tests"]
+files = ["agents", "evals", "tests"]
+
+[[tool.mypy.overrides]]
+# pypdfium2 ships no type information.
+module = ["pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -13,11 +13,15 @@ scored, so a number means the same thing every time it is reported.
   scale. Save the file as `data/deeds/<document_id>.pdf`, where `data/` is the
   folder at the repository root. Code resolves `data/` from the repository
   root, never from an app's own folder.
-- Each PDF's metadata goes into the OCR manifest before anyone transcribes it:
+- Each PDF's metadata goes into the OCR manifest,
+  `apps/agents/evals/golden/ocr-manifest.json`, before anyone transcribes it:
   - page count;
   - whether it has a text layer;
   - image resolution in ppi;
   - sha256.
+
+  `python -m evals.ocr_manifest` writes the entry from the PDF's structure: it
+  counts characters and sizes images, and prints no text.
 
   A transcription belongs to that sha256. Saving the PDF again can change the
   page numbering, and then the transcription no longer applies.
@@ -107,6 +111,31 @@ lists the section keys that count as correct.
 - About 15 are paraphrases, written from violation text rather than from the
   section, and reviewed by a person.
 
+A question's expected keys are every section in the corpus that its violation's
+record declares, in its text or in ECB's law texts. The recorded rows are
+public Socrata rows, cut to the fields the agents read
+(`apps/agents/evals/record.py`), so no respondent's name or address is kept.
+
+The violation texts are picked by a rule, not by hand
+(`violation_text_queries` in `apps/agents/evals/golden.py`), and a test checks
+the file against it:
+
+1. A recorded violation qualifies when its record declares a section in the
+   corpus and its text, with the citation removed, has at least five words and
+   gives nothing away: it names no section and does not write an expected
+   section's number in any form.
+2. A citation is removed only where it opens or closes the text. A text that
+   names a section anywhere else does not qualify.
+3. Qualifying violations are grouped by their expected keys. Every group of at
+   least four gives one question, from its violation that comes first in
+   sha256 order of `bbl/source/id`.
+
+Paraphrases are written in plain US English, as a tenant, buyer or inspector
+would describe the condition. Each comes from one recorded violation, keeps
+only facts its text states, names no section or code, and shares fewer than
+eight consecutive words with that text. No violation is the source of more
+than one question.
+
 ### Guards
 
 - A leakage test fails if a paraphrase or a violation-text question contains
@@ -120,7 +149,7 @@ lists the section keys that count as correct.
 
 ### Scoring
 
-- A hit is the expected section or one of its descendants.
+- A hit is an expected section or one of its descendants.
 - The report gives recall@1, recall@5, recall@10 and MRR, overall and per query
   type.
 - Number variants are scored twice: with the exact-key stage on, and with it
