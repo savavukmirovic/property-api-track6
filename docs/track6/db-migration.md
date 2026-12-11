@@ -2,8 +2,8 @@
 
 Track 6 stores embeddings with pgvector, and the platform rule for this repository is
 that Postgres runs the pgvector image. This page covers the one-time move of an existing
-database. A fresh clone has nothing to move: `docker compose up` builds the image and
-creates the new volume.
+database. On a machine that never ran the stack there is nothing to move:
+`docker compose up` builds the image and creates the new volume.
 
 ## Why the data has to move
 
@@ -47,23 +47,26 @@ make test
 `scripts/db/migrate-volume.sh --yes` skips the question.
 
 Run it once per machine: every clone on a machine shares the `property-api` volumes. Run
-again, it finds the move done and changes nothing. Another clone on the same machine has
-its own `.env`; copy the new `POSTGRES_PASSWORD` line into it.
+again, it finds its record of the move and changes nothing. Another clone on the same
+machine has its own `.env`: copy the new `POSTGRES_PASSWORD` line into it, and run
+`chmod 600 .env` there.
 
 ## What the script does
 
-1. **Checks.** No container of an interrupted run is left. The old volume exists and no
-   running container uses it. The old image is on this machine: the script reads the
-   old volume only with the image that ran it, and never pulls one. `.env` is writable
-   and has exactly one `POSTGRES_PASSWORD` line, and the rollback folder is writable.
-   The disk that holds Docker's volumes has room, measured from a container, so Docker
-   Desktop counts too. If the new volume exists already, the script stops and changes
-   nothing (see below).
+1. **Checks.** `.env` is writable and has exactly one `POSTGRES_PASSWORD` line, and the
+   rollback folder is writable. No container of an interrupted run is left. If the new
+   volume exists already, the script stops there and changes nothing (see below). The
+   old volume exists and no running container uses it. The old image is on this
+   machine: the script reads the old volume only with the image that ran it, and never
+   pulls one. The disk that holds Docker's volumes has room, measured from a container,
+   so Docker Desktop counts too.
 2. **Builds** the image from `docker/db`.
 3. **Copies** the old volume into `property-api_pgdata-bullseye-backup-<UTC time>`.
    It then compares the two file by file: type, mode, owner and sha256.
-4. **Creates** `property-api_pgdata-trixie` and starts the new image on it with a new
-   random password. initdb creates the databases, `property_api_test` included.
+4. **Creates** `property-api_pgdata-trixie`, labelled
+   `io.property-api.created-by=scripts/db/migrate-volume.sh`, and starts the new image
+   on it with a new random password. initdb creates the databases, `property_api_test`
+   included.
 5. **Starts** the old image on the old volume. Neither server has a network.
 6. **Streams** `pg_dump --format=custom` into
    `pg_restore --single-transaction --exit-on-error`. There is no dump file, and a
@@ -83,15 +86,20 @@ its own `.env`; copy the new `POSTGRES_PASSWORD` line into it.
    - each database's collation version matches the C library.
 9. **Updates** planner statistics and stops both servers.
 10. **Writes the password.** Only now does it save the old `POSTGRES_PASSWORD` line to
-    `~/track6-backups/POSTGRES_PASSWORD-before-pgvector-<UTC time>.env` (mode 600),
-    and write the new password into `.env`. `.env` then holds the password of a
-    superuser, so the script makes it readable only by you (mode 600).
+    `~/track6-backups/POSTGRES_PASSWORD-before-pgvector-<UTC time>.env` (mode 600).
+    `.env` is about to hold the password of a superuser, so the script first makes it
+    readable only by you (mode 600), then writes the new password into it.
+11. **Records the move.** Last, it writes
+    `~/track6-backups/migrate-volume-done-property-api_pgdata-trixie` (mode 600). The
+    record names the volumes and the new volume's creation time. A later run that finds
+    it, and the label, knows the move is done.
 
 If any step fails, the script stops both servers and leaves `.env` as it was. The old
 volume, and the stack on the older branches, keep working. The script lists the volumes
 that run created, the copy of the old volume and the unfinished new one; remove them
-before you try again, since the copy takes as much space as the old volume. No secret is
-printed or passed on a command line.
+before you try again, since the copy takes as much space as the old volume. If writing
+`.env` itself fails, the script keeps the complete new file, readable only by you, and
+prints how to put it in place. No secret is printed or passed on a command line.
 
 ## Roll back
 
@@ -120,13 +128,16 @@ step 4, with the stack down:
 
 ```sh
 copy=property-api_pgdata-bullseye-backup-<UTC time>
-docker volume rm property-api_pgdata
-docker volume create --label com.docker.compose.project=property-api \
-  --label com.docker.compose.volume=pgdata property-api_pgdata
-docker run --rm --pull=never --network none --platform linux/amd64 \
-  -v "$copy":/from:ro -v property-api_pgdata:/to \
-  --entrypoint sh postgis/postgis:17-3.5 -c 'cp -a /from/. /to/'
+docker volume inspect "$copy" >/dev/null &&
+  docker volume rm property-api_pgdata &&
+  docker volume create --label com.docker.compose.project=property-api \
+    --label com.docker.compose.volume=pgdata property-api_pgdata &&
+  docker run --rm --pull=never --network none --platform linux/amd64 \
+    -v "$copy":/from:ro -v property-api_pgdata:/to \
+    --entrypoint sh postgis/postgis:17-3.5 -c 'cp -a /from/. /to/'
 ```
+
+The first command checks that the copy exists, so a wrong name removes nothing.
 
 If neither can be used, `make ingest-all` loads the bulk datasets again from NYC Open
 Data (online, about an hour), and each property fetches its violations and sales again
@@ -134,21 +145,54 @@ when it is opened.
 
 ## If the new volume already exists
 
-The script stops, and changes nothing, when `property-api_pgdata-trixie` exists. It says
-which case it found:
+When `property-api_pgdata-trixie` exists, the script changes nothing. It tells three
+cases apart by two facts it controls: the label it puts on a volume it creates, and the
+record it writes after `.env`.
 
-- **The move is done.** The stack runs on the new volume, or an earlier run saved the
-  old password line under `~/track6-backups`. There is nothing to do. Do not remove the
-  volume: it holds your data. `make db-parity` checks it.
-- **Anything else.** The script prints how much the volume holds. Tens of MiB is an
-  empty cluster: an earlier run stopped before the restore, or `docker compose up` ran
-  on this branch before the move. Gigabytes are your data.
+- **The move is done.** The volume has the label, and
+  `~/track6-backups/migrate-volume-done-property-api_pgdata-trixie` records that
+  volume. The script exits 0. `make db-parity` checks the database.
+- **Compose made it.** The volume has no label: `docker compose up` ran on this branch
+  before the move and created an empty database. Your data is still in
+  `property-api_pgdata`. Stop the stack and remove the new volume, then run the move
+  again:
 
-To remove an empty cluster, stop the stack, run
-`docker volume rm property-api_pgdata-trixie`, and run the script again. A run that
-stopped also leaves its copy of the old volume, which takes as much space as the old
-volume. The script printed its name, and
-`docker volume ls --filter label=io.property-api.copy-of` lists every copy.
+  ```sh
+  docker compose down
+  docker volume rm property-api_pgdata-trixie
+  make db-migrate-volume
+  ```
+
+  Anything written to the new volume since compose made it is lost with it. On a
+  machine with no `property-api_pgdata` there is nothing to move, and the script
+  exits 0.
+- **The script made it, and nothing records that the move finished.** Either a run
+  stopped before it finished, or the move finished and its record is gone. Do not
+  remove the volume before you know which. Start the stack on this branch or a later
+  one, `docker compose up -d`:
+  - The stack comes up and your properties are there: the move finished. Write the
+    record again, and later runs find it:
+
+    ```sh
+    v=property-api_pgdata-trixie
+    created=$(docker volume inspect -f '{{ .CreatedAt }}' "$v") &&
+      (umask 077 && printf 'new_volume=%s\nvolume_created_at=%s\n' "$v" "$created" \
+        > ~/track6-backups/migrate-volume-done-"$v")
+    ```
+
+  - `db` does not become healthy, or `migrate` fails with
+    `password authentication failed`: the run stopped before it wrote `.env`, and the
+    volume holds an unfinished database. Remove it, and the copy of the old volume
+    that run made, which takes as much space as the old volume. Then run the move
+    again:
+
+    ```sh
+    docker compose down
+    docker volume rm property-api_pgdata-trixie
+    docker volume ls --filter label=io.property-api.copy-of   # every copy, by UTC time
+    docker volume rm property-api_pgdata-bullseye-backup-<UTC time of that run>
+    make db-migrate-volume
+    ```
 
 ## Clean up, once you are sure
 
@@ -160,6 +204,9 @@ docker volume ls --filter label=io.property-api.copy-of         # lists the veri
 docker volume rm property-api_pgdata-bullseye-backup-<UTC time>
 rm ~/track6-backups/POSTGRES_PASSWORD-before-pgvector-<UTC time>.env
 ```
+
+Keep `~/track6-backups/migrate-volume-done-property-api_pgdata-trixie`. It is how a
+later run of the script, from this clone or another, knows the move is done.
 
 ## Versions
 
@@ -177,4 +224,5 @@ rm ~/track6-backups/POSTGRES_PASSWORD-before-pgvector-<UTC time>.env
 
 Every name the script uses can be overridden: project, volumes, images, `.env` and the
 rollback folder. The header of `scripts/db/migrate-volume.sh` lists them. That is how it
-was rehearsed on throwaway volumes before the real move.
+was rehearsed on throwaway volumes before the real move. Set `ROLLBACK_DIR` too, so a
+rehearsal's saved line and record stay out of `~/track6-backups`.

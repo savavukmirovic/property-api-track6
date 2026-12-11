@@ -31,6 +31,6 @@ out=$(dc exec -T db sh -c \
   'psql -X -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v postgis_want="$1" -v vector_want="$2"' \
   sh "$postgis_want" "$vector_want" < scripts/db/health-checks.sql)
 printf '%s\n' "$out"
-if printf '%s\n' "$out" | grep -q '^FAIL'; then
+if grep -q '^FAIL' <<<"$out"; then
   exit 1
 fi

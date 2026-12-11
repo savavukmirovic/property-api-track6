@@ -6,9 +6,13 @@
 # Nothing here deletes a volume or a file of yours. The old volume and a verified copy of
 # it stay, and .env changes only after the restored database has matched the old one.
 # No secret is printed or put on a command line: the new password goes from
-# /dev/urandom to the new server and into .env, which then becomes readable only by
+# /dev/urandom to the new server and into .env, which first becomes readable only by
 # you, and the old POSTGRES_PASSWORD line is saved to a mode-600 file. The old image
 # is never pulled: only the image that already ran the old volume reads it.
+#
+# The script labels the new volume when it creates it, and its last step, after .env,
+# records the finished move in $ROLLBACK_DIR/migrate-volume-done-<new volume>. A later
+# run that finds both changes nothing.
 #
 # usage: scripts/db/migrate-volume.sh [--yes]
 #
@@ -22,6 +26,9 @@
 #   ENV_FILE       .env
 #   ROLLBACK_DIR   $HOME/track6-backups
 set -euo pipefail
+# Every file the script writes, the saved password line, the record and its work files,
+# is for its owner only.
+umask 077
 
 cd "$(dirname "$0")/../.."
 REPO=$PWD
@@ -37,6 +44,8 @@ NEW_IMAGE=${NEW_IMAGE:-$DEFAULT_NEW_IMAGE}
 ENV_FILE=${ENV_FILE:-.env}
 ROLLBACK_DIR=${ROLLBACK_DIR:-$HOME/track6-backups}
 MOVE_PROJECT=${PROJECT}-dbmove
+MARKER=$ROLLBACK_DIR/migrate-volume-done-$NEW_VOLUME
+CREATED_BY=scripts/db/migrate-volume.sh
 
 step=0
 say() { printf 'migrate-volume: %s\n' "$*" >&2; }
@@ -64,6 +73,8 @@ psql_in() { # psql_in old|new [psql options] < sql
     'psql -X -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At "$@"' sh "$@"
 }
 image_label() { docker image inspect -f "{{ index .Config.Labels \"$2\" }}" "$1"; }
+volume_label() { docker volume inspect -f "{{ index .Labels \"$2\" }}" "$1"; }
+volume_created() { docker volume inspect -f '{{ .CreatedAt }}' "$1"; }
 # volume_facts <volume>: two lines, its size in bytes and the bytes free on the disk that
 # holds Docker's volumes. Measured inside the old image, so it works with Docker Desktop.
 volume_facts() {
@@ -78,6 +89,8 @@ servers_up=0
 created_backup=0
 created_new=0
 writing_env=0
+env_written=0
+keep_work=0
 finished=0
 on_exit() {
   local status=$?
@@ -86,8 +99,18 @@ on_exit() {
       say "stopping the temporary servers"
       mc down >/dev/null 2>&1 || true
     fi
-    if [ "$writing_env" -eq 1 ]; then
-      say "writing $ENV_FILE failed. Its old POSTGRES_PASSWORD line is in $rollback"
+    if [ "$env_written" -eq 1 ]; then
+      say "the move finished and $ENV_FILE has the new password, but the record of the move,"
+      say "$MARKER, could not be written. Without it a later run cannot tell that the"
+      say "move finished. 'If the new volume already exists' in docs/track6/db-migration.md"
+      say "shows how to write it."
+    elif [ "$writing_env" -eq 1 ]; then
+      keep_work=1
+      say "writing $ENV_FILE failed, so it may be incomplete. The complete new file is"
+      say "$WORK/env, readable only by you. Put it in place with:"
+      say "    cat $WORK/env > $ENV_FILE"
+      say "The old POSTGRES_PASSWORD line is in $rollback. The move itself finished; then"
+      say "record it as 'If the new volume already exists' in docs/track6/db-migration.md shows."
     elif [ "$created_backup" -eq 1 ]; then
       say "$ENV_FILE and $OLD_VOLUME are unchanged. This run created volumes you can remove"
       say "before you try again:"
@@ -97,7 +120,7 @@ on_exit() {
       fi
     fi
   fi
-  if [ -n "$WORK" ] && [ -d "$WORK" ]; then
+  if [ "$keep_work" -ne 1 ] && [ -n "$WORK" ] && [ -d "$WORK" ]; then
     rm -rf -- "$WORK"
   fi
   exit "$status"
@@ -111,42 +134,54 @@ command -v docker >/dev/null || die "docker is not installed"
 [ -w "$ENV_FILE" ] || die "$ENV_FILE is not writable"
 [ "$(grep -c '^POSTGRES_PASSWORD=' "$ENV_FILE")" = 1 ] \
   || die "$ENV_FILE needs exactly one POSTGRES_PASSWORD= line"
-(umask 077 && mkdir -p "$ROLLBACK_DIR") && [ -w "$ROLLBACK_DIR" ] \
-  || die "cannot write to $ROLLBACK_DIR"
+mkdir -p "$ROLLBACK_DIR" && [ -w "$ROLLBACK_DIR" ] || die "cannot write to $ROLLBACK_DIR"
 if [ -n "$(docker ps -aq --filter "label=com.docker.compose.project=$MOVE_PROJECT")" ]; then
-  die "containers of $MOVE_PROJECT exist, so an earlier run did not finish. Remove them, then
-    run this again: docker compose -p $MOVE_PROJECT -f scripts/db/compose.migrate.yaml down"
+  die "containers of $MOVE_PROJECT exist, so an earlier run did not finish. They are its
+    temporary servers. Remove them, then run this again; named volumes stay as they are:
+      docker ps -aq --filter label=com.docker.compose.project=$MOVE_PROJECT | xargs docker rm -f -v"
 fi
-docker volume inspect "$OLD_VOLUME" >/dev/null 2>&1 || die "old volume $OLD_VOLUME not found"
+
+# The new volume exists already: after a finished move (all clones on this machine share
+# the volumes), after a run that stopped, or after 'docker compose up' on this branch.
+# Only this script labels the volume, and it writes the record last, after .env, with
+# the volume's creation time: a volume made again under the same name does not match.
+if docker volume inspect "$NEW_VOLUME" >/dev/null 2>&1; then
+  made_by=$(volume_label "$NEW_VOLUME" io.property-api.created-by)
+  recorded=
+  if [ -f "$MARKER" ]; then
+    recorded=$(sed -n 's/^volume_created_at=//p' "$MARKER")
+  fi
+  in_use=$(docker ps --filter "volume=$NEW_VOLUME" --format '{{.Names}}' | head -n 1)
+  if [ "$made_by" = "$CREATED_BY" ]; then
+    if [ -n "$recorded" ] && [ "$recorded" = "$(volume_created "$NEW_VOLUME")" ]; then
+      say "the move into $NEW_VOLUME is done: $MARKER records it."
+      say "Nothing to do. Start the stack and run make db-parity to check the database."
+      exit 0
+    fi
+    die "$NEW_VOLUME was made by an earlier run of this script, and nothing records that the
+    run finished ($MARKER).${in_use:+ $in_use uses the volume now.} That run did not change
+    $OLD_VOLUME. Do not remove $NEW_VOLUME yet: 'If the new volume already exists' in
+    docs/track6/db-migration.md shows how to tell a run that stopped from a finished
+    move whose record is missing"
+  fi
+  if ! docker volume inspect "$OLD_VOLUME" >/dev/null 2>&1; then
+    say "$NEW_VOLUME was made by docker compose, and there is no $OLD_VOLUME to move."
+    say "Nothing to do."
+    exit 0
+  fi
+  die "$NEW_VOLUME was made by docker compose, not by this script, so no move has run into
+    it, and your data is still in $OLD_VOLUME.${in_use:+ $in_use uses the volume now.} To
+    move the data, stop the stack, remove that volume and run this again:
+      docker compose down
+      docker volume rm $NEW_VOLUME
+    Anything written to $NEW_VOLUME since compose made it is lost with it"
+fi
+
+docker volume inspect "$OLD_VOLUME" >/dev/null 2>&1 || die "old volume $OLD_VOLUME not found.
+    On a machine that never ran the stack before Track 6 there is nothing to move"
 docker image inspect "$OLD_IMAGE" >/dev/null 2>&1 || die "the old image $OLD_IMAGE is not on
     this machine. The script reads the old volume only with the image that ran it, and
     never pulls one. Set OLD_IMAGE, or pull it yourself (docker pull $OLD_IMAGE) and retry"
-
-# The new volume exists already: after a finished move (all clones on this machine share
-# the volumes), after an interrupted run, or after 'docker compose up' on this branch.
-if docker volume inspect "$NEW_VOLUME" >/dev/null 2>&1; then
-  in_use=$(docker ps --filter "volume=$NEW_VOLUME" --format '{{.Names}}' | head -n 1)
-  if [ -n "$in_use" ]; then
-    say "$in_use runs on $NEW_VOLUME, so the move is done. Nothing to do; make db-parity"
-    say "checks the database."
-    exit 0
-  fi
-  saved=
-  for f in "$ROLLBACK_DIR"/POSTGRES_PASSWORD-before-pgvector-*.env; do
-    if [ -e "$f" ]; then saved=$f; fi
-  done
-  if [ -n "$saved" ]; then
-    say "an earlier run finished the move and saved $saved."
-    say "Nothing to do: start the stack and run make db-parity. If you rolled back since and"
-    say "want to move again, see 'Roll back' in docs/track6/db-migration.md."
-    exit 0
-  fi
-  new_bytes=$(volume_facts "$NEW_VOLUME" | sed -n 1p)
-  digits "$new_bytes" || die "could not read the size of $NEW_VOLUME"
-  die "$NEW_VOLUME already exists and holds $((new_bytes / 1048576)) MiB. The script fills
-    only a new volume, so it stops here and changes nothing. 'If the new volume already
-    exists' in docs/track6/db-migration.md says how to tell what it holds"
-fi
 if docker volume inspect "$BACKUP_VOLUME" >/dev/null 2>&1; then
   die "$BACKUP_VOLUME already exists"
 fi
@@ -175,7 +210,8 @@ migrate-volume: plan
      and stream pg_dump into pg_restore (no dump file)
   5. compare the two databases table by table, and check the new server
   6. only if all of that passes: save the POSTGRES_PASSWORD line of $ENV_FILE under $ROLLBACK_DIR
-     (mode 600), write the new password into $ENV_FILE and make $ENV_FILE readable only by you
+     (mode 600), make $ENV_FILE readable only by you and write the new password into it
+  7. record the finished move in $MARKER
 Nothing is deleted. $OLD_VOLUME and $BACKUP_VOLUME stay until you remove them. If a step
 fails, both servers stop, $ENV_FILE stays as it is, and the script lists the volumes it made.
 EOF
@@ -222,9 +258,10 @@ next "creating $NEW_VOLUME and starting the new server; its first start runs ini
 docker volume create \
   --label com.docker.compose.project="$PROJECT" \
   --label com.docker.compose.volume=pgdata-trixie \
-  --label io.property-api.created-by=scripts/db/migrate-volume.sh \
+  --label io.property-api.created-by="$CREATED_BY" \
   "$NEW_VOLUME" >/dev/null
 created_new=1
+new_created=$(volume_created "$NEW_VOLUME")
 servers_up=1
 mc up -d --wait --wait-timeout 300 new
 
@@ -267,7 +304,7 @@ servers_up=0
 
 next "saving the old POSTGRES_PASSWORD line, then writing the new password into $ENV_FILE"
 rollback=$ROLLBACK_DIR/POSTGRES_PASSWORD-before-pgvector-$STAMP.env
-(umask 077 && grep '^POSTGRES_PASSWORD=' "$ENV_FILE" >"$rollback")
+grep '^POSTGRES_PASSWORD=' "$ENV_FILE" >"$rollback"
 chmod 600 "$rollback"
 while IFS= read -r line || [ -n "$line" ]; do
   case $line in
@@ -275,11 +312,24 @@ while IFS= read -r line || [ -n "$line" ]; do
     *) printf '%s\n' "$line" ;;
   esac
 done <"$ENV_FILE" >"$WORK/env"
-# Rewrite in place, so the file keeps its owner and any link to it. It now holds the
-# password of a superuser, so only its owner may read it.
+# The file is about to hold the password of a superuser, so only its owner may read it,
+# from before the password is in it. Rewrite it in place, so it keeps its owner and any
+# link to it.
+chmod go-rwx "$ENV_FILE"
 writing_env=1
 cat "$WORK/env" >"$ENV_FILE"
-chmod go-rwx "$ENV_FILE"
+env_written=1
+
+next "recording the finished move in $MARKER"
+{
+  printf 'started=%s\n' "$STAMP"
+  printf 'finished=%s\n' "$(date -u +%Y%m%dT%H%M%SZ)"
+  printf 'old_volume=%s\n' "$OLD_VOLUME"
+  printf 'new_volume=%s\n' "$NEW_VOLUME"
+  printf 'volume_created_at=%s\n' "$new_created"
+  printf 'backup_volume=%s\n' "$BACKUP_VOLUME"
+  printf 'old_password_line=%s\n' "$rollback"
+} >"$MARKER"
 finished=1
 
 cat >&2 <<EOF
@@ -290,6 +340,7 @@ migrate-volume: done. The database now lives in $NEW_VOLUME.
   Old volume, for rollback: $OLD_VOLUME
   Verified copy of it:      $BACKUP_VOLUME
   Old password line:        $rollback (mode 600)
+  Record of the move:       $MARKER (keep it: a later run reads it)
   $ENV_FILE is now readable only by you.
 Rollback and cleanup: docs/track6/db-migration.md
 EOF
