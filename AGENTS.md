@@ -25,13 +25,18 @@ in the Python service.
 ## Commands
 
     make env         Create or complete .env: random secrets where missing, no value printed
-    make up          Start Postgres, migrations and the API
+    make up          Build and start the whole stack, Track 6 included
+    make up-check    Start the stack and wait until every service is healthy (OFFLINE=1: no network)
     make test        API and agents test suites. This is what "the tests pass" means
     make lint        Tracked-file guard, API and agents ruff + mypy, then TypeScript
     make build       TypeScript workspace (turbo)
     make generate    Regenerate packages/shared from the API schema
     make migrate     Apply Alembic migrations to the local database
     make ci-local    Every CI job's commands, on this machine
+
+Track 6 adds its own commands (`make reviewer`, `make agents-report`, `make eval-*`,
+`make offline-drill`, and more); `make help` lists them all, and
+[docs/track6/handover.md](docs/track6/handover.md) says where each is documented.
 
 `make test-api` and `make lint-api` run inside `apps/api`, `make test-agents` and
 `make lint-agents` inside `apps/agents`. The repo-root `.env` is linked into both for

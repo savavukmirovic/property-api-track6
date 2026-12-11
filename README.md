@@ -2,6 +2,8 @@
 
 Track 1 of the NYC Property Due Diligence Copilot: FastAPI, Pydantic v2, httpx, Postgres + PostGIS. See [track1-plan.md](track1-plan.md) for the build plan.
 
+Track 6, the local agentic layer (CrewAI, Ollama, pgvector, Docling), drafts corrective actions with code citations for a reviewer to approve. Start with [docs/track6/handover.md](docs/track6/handover.md).
+
 The repo is a monorepo. This API lives in `apps/api`; the commands below run from the repository root. The BFF and the web app are `apps/bff` and `apps/web` (`pnpm build`). Generated API types live in `packages/shared` (`make generate`).
 
 ## Quickstart
