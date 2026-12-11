@@ -231,3 +231,9 @@ def test_the_dev_override_runs_the_worker_on_this_machines_code_read_only() -> N
     assert mounts == [
         f"./apps/agents/{folder}:/app/{folder}:ro" for folder in ("agents", "pipelines", "evals")
     ]
+
+
+def test_only_the_api_holds_the_reviewers_internal_token() -> None:
+    holders = {name for name in SERVICES if "INTERNAL_API_TOKEN" in environment(name)}
+    assert holders == {"api"}
+    assert environment("api")["INTERNAL_API_TOKEN"] == "${INTERNAL_API_TOKEN:-}"

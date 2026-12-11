@@ -90,6 +90,9 @@ services:
       # The Track 6 agents' token, for their one read-only route. Empty, that route refuses
       # every caller and the rest of the API works as before. `make env` sets it.
       AGENTS_API_TOKEN: ${AGENTS_API_TOKEN:-}
+      # The BFF's token, for the reviewer's corrective-action routes. Only the api and
+      # (later) the bff have it; never the agents. Empty, those routes refuse every caller.
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
     ports:
       # Loopback only: the API has no auth of its own. Clients call the BFF.
       - "127.0.0.1:${API_HOST_PORT:-8000}:8000"

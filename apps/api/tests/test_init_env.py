@@ -11,12 +11,15 @@ import pytest
 
 SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "init-env.sh"
 RANDOM = re.compile(r"^[0-9a-f]{64}$")
+# The service tokens the script generates, in the order it appends them.
+GENERATED = ("AGENTS_API_TOKEN", "INTERNAL_API_TOKEN")
 EXAMPLE = """\
 # Copy to .env and fill in.
 POSTGRES_PASSWORD=change-me-locally
 SOCRATA_APP_TOKEN=
 
 AGENTS_API_TOKEN=
+INTERNAL_API_TOKEN=
 LOG_LEVEL=INFO
 """
 
@@ -80,20 +83,19 @@ def rig(tmp_path: Path) -> Rig:
     return rig
 
 
-def test_a_new_env_gets_its_own_database_password_and_token(rig: Rig) -> None:
+def test_a_new_env_gets_its_own_database_password_and_tokens(rig: Rig) -> None:
     run = rig.run()
 
     assert run.returncode == 0
     values = rig.values()
-    assert RANDOM.match(values["POSTGRES_PASSWORD"])
-    assert RANDOM.match(values["AGENTS_API_TOKEN"])
-    assert values["POSTGRES_PASSWORD"] != values["AGENTS_API_TOKEN"]
+    secrets = ("POSTGRES_PASSWORD", *GENERATED)
+    for key in secrets:
+        assert RANDOM.match(values[key]), key
+        assert values[key] not in run.output
+        assert key in run.output
+    assert len({values[key] for key in secrets}) == len(secrets)
     assert stat.S_IMODE(rig.env.stat().st_mode) == 0o600
-    assert_only_filled(EXAMPLE, rig.env.read_text(), {"POSTGRES_PASSWORD", "AGENTS_API_TOKEN"})
-    assert values["POSTGRES_PASSWORD"] not in run.output
-    assert values["AGENTS_API_TOKEN"] not in run.output
-    assert "POSTGRES_PASSWORD" in run.output
-    assert "AGENTS_API_TOKEN" in run.output
+    assert_only_filled(EXAMPLE, rig.env.read_text(), set(secrets))
 
 
 def test_a_second_run_changes_nothing(rig: Rig) -> None:
@@ -115,7 +117,7 @@ def test_an_existing_env_keeps_every_value_and_gets_only_what_it_lacks(rig: Rig)
     run = rig.run()
 
     assert run.returncode == 0
-    assert_only_filled(before, rig.env.read_text(), {"AGENTS_API_TOKEN"})
+    assert_only_filled(before, rig.env.read_text(), set(GENERATED))
     assert rig.values()["POSTGRES_PASSWORD"] == "change-me-locally"
     assert stat.S_IMODE(rig.env.stat().st_mode) == 0o600
     assert "POSTGRES_PASSWORD" not in run.output
@@ -134,7 +136,9 @@ def test_quotes_or_spaces_alone_are_no_value(rig: Rig, line: str) -> None:
 
 
 def test_a_set_token_is_never_replaced(rig: Rig) -> None:
-    rig.env.write_text('POSTGRES_PASSWORD=kept\nAGENTS_API_TOKEN="chosen by hand"\n')
+    rig.env.write_text(
+        'POSTGRES_PASSWORD=kept\nAGENTS_API_TOKEN="chosen by hand"\nINTERNAL_API_TOKEN=mine\n'
+    )
     before = rig.env.read_bytes()
 
     assert rig.run().returncode == 0
@@ -149,8 +153,9 @@ def test_a_missing_key_is_added_at_the_end(rig: Rig) -> None:
 
     lines = rig.env.read_text().splitlines()
     assert lines[:2] == ["POSTGRES_PASSWORD=kept", "LOG_LEVEL=DEBUG"]
-    assert len(lines) == 3
-    assert RANDOM.match(lines[2].removeprefix("AGENTS_API_TOKEN="))
+    assert len(lines) == 2 + len(GENERATED)
+    for line, key in zip(lines[2:], GENERATED, strict=True):
+        assert RANDOM.match(line.removeprefix(f"{key}="))
 
 
 def test_a_linked_env_is_written_through_its_link(rig: Rig) -> None:
@@ -179,3 +184,8 @@ def test_without_an_example_nothing_is_created(rig: Rig) -> None:
 
     assert run.returncode == 1
     assert not rig.env.exists()
+
+
+def test_the_tests_know_every_token_the_script_generates() -> None:
+    [line] = [x for x in SCRIPT.read_text().splitlines() if x.startswith("generated=(")]
+    assert tuple(line.removeprefix("generated=(").removesuffix(")").split()) == GENERATED

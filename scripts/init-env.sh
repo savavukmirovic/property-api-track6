@@ -23,7 +23,7 @@ env_file=${ENV_FILE:-.env}
 example=${ENV_EXAMPLE:-.env.example}
 data_dir=${DATA_DIR:-data}
 # The secrets this script owns. A branch that adds a service secret adds its key here.
-generated=(AGENTS_API_TOKEN)
+generated=(AGENTS_API_TOKEN INTERNAL_API_TOKEN)
 
 say() { printf 'make env: %s\n' "$*"; }
 random_value() { head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
