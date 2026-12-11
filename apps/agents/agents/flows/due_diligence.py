@@ -14,6 +14,12 @@
 5. ``write``: the Layer-1 gate and the report, with the run's end, in one transaction
    (agents/report_store.py).
 
+The run's connection holds no transaction while a model answers: each read ends its
+own at once. The report's transaction begins only when it is written, so the database
+dates the report and the run's end then, not when the run first read the corpus. A
+caller that hands over a connection already in a transaction keeps it: the fabrication
+drill rolls each variant back (agents/drill.py), and the report goes in a savepoint.
+
 A violation the flow cannot stand by is left out with its reason: ``no_match``,
 ``guardrail_failed``, ``budget``. A failure that is not the violation's (the API, a
 model call) fails the run with a code (``RunFailedError``).
@@ -136,6 +142,8 @@ class DueDiligenceFlow(Flow[ReportState]):
         self._work = _Work()
         self._model = model_name(job.settings.agents_llm_model)
         self._deadline = job.clock() + job.settings.agents_report_budget
+        # The flow ends only the transactions it opens itself, never its caller's.
+        self._ends_reads = not job.connection.in_transaction()
 
     @start()
     def load(self) -> None:
@@ -148,10 +156,12 @@ class DueDiligenceFlow(Flow[ReportState]):
     @listen(load)
     def route(self) -> None:
         records = self._records()
-        found = plan(
-            records,
-            stored_sections(self._job.connection),
-            max_violations=self._job.settings.agents_max_violations,
+        found = self._read(
+            lambda: plan(
+                records,
+                stored_sections(self._job.connection),
+                max_violations=self._job.settings.agents_max_violations,
+            )
         )
         if not any(v.status != "closed" for v in found.inputs):
             raise RunFailedError("nothing_to_analyse")
@@ -166,7 +176,7 @@ class DueDiligenceFlow(Flow[ReportState]):
     def analyse(self) -> None:
         found = self._plan()
         snapshot = [violation.ref for violation in found.inputs]
-        known = checks.known_keys(self._job.connection)
+        known = self._read(lambda: checks.known_keys(self._job.connection))
         for done, work in enumerate(found.work):
             if self._job.clock() >= self._deadline:
                 self._leave(work.ref, NotAnalysedReason.BUDGET)
@@ -195,10 +205,22 @@ class DueDiligenceFlow(Flow[ReportState]):
     @listen(assemble)
     def write(self, report: ReportDraft) -> int:
         connection = self._job.connection
+        self._end_read()
         with connection.begin_nested() if connection.in_transaction() else connection.begin():
             report_id = report_store.write_report(connection, report)
         self.state.report_id = report_id
         return report_id
+
+    def _read[T](self, read: Callable[[], T]) -> T:
+        """A read on the run's connection, its transaction ended at once."""
+        try:
+            return read()
+        finally:
+            self._end_read()
+
+    def _end_read(self) -> None:
+        if self._ends_reads and self._job.connection.in_transaction():
+            self._job.connection.rollback()
 
     def _records(self) -> ViolationRecords:
         if self._work.records is None:
@@ -221,8 +243,10 @@ class DueDiligenceFlow(Flow[ReportState]):
         score = 1.0
         key = work.section
         if work.route is Route.SEARCH:
-            hits = self._job.retriever.search(
-                matcher.violation_text(work.violation), limit=matcher.CANDIDATES
+            hits = self._read(
+                lambda: self._job.retriever.search(
+                    matcher.violation_text(work.violation), limit=matcher.CANDIDATES
+                )
             )
             chosen = matcher.match(
                 self._job.settings,
@@ -244,7 +268,8 @@ class DueDiligenceFlow(Flow[ReportState]):
         if key is None:
             raise RunFailedError("flow_incomplete", "a declared violation without its section")
         try:
-            section = checks.cited_section(key, checks.read_sections(self._job.connection, [key]))
+            stored = self._read(lambda: checks.read_sections(self._job.connection, [key]))
+            section = checks.cited_section(key, stored)
         except checks.CheckError as error:
             self._refuse(work, "route", error.refusal)
             self._leave(work.ref, NotAnalysedReason.GUARDRAIL_FAILED, error.refusal.value)

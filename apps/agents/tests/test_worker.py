@@ -106,6 +106,35 @@ def test_a_queued_run_is_taken_and_its_report_written(
     assert worker.healthy(worker.HEALTH_FILE)
 
 
+def test_the_run_ends_and_its_report_is_dated_after_its_last_step(
+    loader_engine: Engine, settings: WorkerSettings, side: Side, ready: FakeApi, fake: FakeOllama
+) -> None:
+    for body in (DRAFT_2005, MATCH_301, DRAFT_301):
+        fake.reply("/v1/chat/completions", answer(body))
+    run_id = queue(loader_engine)
+
+    worker.work_once(loader_engine, side, settings, print)
+
+    with loader_engine.connect() as connection:
+        started, finished, generated, first, last = connection.execute(
+            text(
+                """
+                SELECT r.started_at, r.finished_at, p.generated_at,
+                       min(s.created_at), max(s.created_at)
+                FROM corrective_action_runs AS r
+                JOIN corrective_action_reports AS p ON p.run_id = r.id
+                JOIN corrective_action_run_steps AS s ON s.run_id = r.id
+                WHERE r.id = :id
+                GROUP BY r.started_at, r.finished_at, p.generated_at
+                """
+            ),
+            {"id": run_id},
+        ).one()
+    assert started <= first
+    assert finished >= last
+    assert generated >= last
+
+
 def test_with_nothing_queued_the_worker_is_ready(
     loader_engine: Engine, settings: WorkerSettings, side: Side, ready: FakeApi
 ) -> None:

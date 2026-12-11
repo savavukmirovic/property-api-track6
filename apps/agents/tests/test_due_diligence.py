@@ -13,6 +13,7 @@ from agents.checks import Refusal
 from agents.crews.guardrails import ModelCallError
 from agents.flows.due_diligence import BEST_SEARCH_SCORE, RunFailedError, confidence, run_report
 from agents.prompts import RUBRIC_VERSION
+from agents.report_store import RunStep
 from agents.retrieval import Hit
 from agents.settings import Settings, WorkerSettings
 from tests.fake_ollama import FakeOllama
@@ -154,6 +155,33 @@ def test_a_report_holds_a_finding_or_a_reason_for_each_violation(
     assert set(row.violations_as_of) == {"dob_bis", "dob_now", "ecb", "hpd"}
     assert trace.progress == [(0, 2), (1, 2), (2, 2)]
     assert len(fake.calls("/v1/chat/completions")) == 3
+
+
+def test_no_transaction_is_open_while_a_model_answers(
+    loader_engine: Engine, connection: Connection, settings: WorkerSettings, fake: FakeOllama
+) -> None:
+    """A transaction held across the model calls would pin the run's reads for minutes
+    and date the report when the run first read the corpus."""
+    answers(fake, DRAFT_2005, MATCH_301, DRAFT_301)
+    trace = Trace()
+    made = job(queued_run(loader_engine), settings, connection, FakeApi().client(), trace)
+    open_at: list[tuple[str, bool]] = []
+
+    def record(step: RunStep) -> None:
+        open_at.append((step.step, connection.in_transaction()))
+        trace.steps.append(step)
+
+    made.record = record
+
+    run_report(made)
+    connection.commit()
+
+    assert open_at == [
+        ("route", False),
+        ("drafter", False),
+        ("matcher", False),
+        ("drafter", False),
+    ]
 
 
 def test_a_made_up_section_is_refused_and_only_the_valid_answer_is_written(
