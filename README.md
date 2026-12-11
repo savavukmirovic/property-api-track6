@@ -6,17 +6,85 @@ The repo is a monorepo. This API lives in `apps/api`; the commands below run fro
 
 ## Quickstart
 
-Requires Docker and [uv](https://docs.astral.sh/uv/).
+On a fresh clone, with Docker, make, git and curl:
 
 ```sh
-make env                  # .env with a random database password and tokens; prints no value
-docker compose up --build # db -> migrate -> api, then the bff and the web app
-curl localhost:8000/ready # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
-curl localhost:3001/health # {"status":"ok"}
-# web app: http://localhost:3000
+make env                     # .env with random passwords and tokens; prints no value
+docker compose up -d --build # the whole system, Track 6 included
+make up-check                # optional: waits for every service and names any that failed
 ```
 
-A fresh stack has an empty `pluto` table, and `GET /properties/{bbl}` answers `503 data_not_loaded` until PLUTO is loaded. A complete profile needs all three bulk loads (PLUTO, building footprints and the ACRIS control codes), so run `make ingest-all`: without the footprints a lot has no BINs, and without the ACRIS codes `sales` is `null` and the ACRIS sources report `unavailable`. `docker compose up` never ingests; loading is an explicit step:
+Then open http://localhost:3000. The demo login is `demo@example.com` / `demo`, a
+viewer. The demo building is http://localhost:3000/properties/1008370012.
+
+To generate and approve corrective-action reports you need the reviewer account. Run
+`make reviewer EMAIL=you@example.com NAME="Your Name"` in your own terminal: it prints
+the password once and keeps only its hash in `.env`. Then run `docker compose up -d bff`
+so the BFF picks the account up. Without pnpm on the machine, `make reviewer` runs in
+Docker. See [docs/track6/review.md](docs/track6/review.md).
+
+### The first `up`
+
+The first `docker compose up` needs the internet. It takes 45 to 120 minutes, mostly
+while the code corpus is converted and embedded on the CPU:
+
+1. It builds the images: the database (Postgres 17 with PostGIS and pgvector), the API,
+   the BFF, the web app and the agents.
+2. `migrate` creates the schema. Then `demo-seed` loads the Track 1 data for three
+   demo lots (`DEMO_BBLS`, see [docs/track6/demo-seed.md](docs/track6/demo-seed.md)).
+3. `ollama-pull` downloads the pinned models (about 4 GB). `agents-setup` downloads the
+   NYC code PDFs and Docling's models. `corpus-load` converts the code, splits it into
+   sections and embeds it.
+4. The worker (`agents`) starts once the corpus is loaded.
+
+The API, the BFF and the web app do not wait for Track 6, so the app is usable before the
+models are. Until the worker is ready, the reviewer's Generate button stays off and says
+why. Every later `docker compose up -d` is quick and needs no network;
+`make up-offline` also skips the build and image pulls.
+
+| Need | |
+|---|---|
+| Docker | Engine 28.3.3 or later (see Ports) and Compose v2 |
+| Memory | 16 GB or more. Ollama is capped at 12 GB, the corpus load at 6 GB (`.env`) |
+| Disk | About 25 GB (estimated): images, models, code corpus and the database |
+
+### Tested platform
+
+The tested machine is Linux x86_64 (Ubuntu 26.04, kernel 7.0) with 16 cores and 30 GB of
+memory, CPU only, running Docker Engine 29.10.1 and Compose 5.8.1. A report of eight
+violations is expected to take 15 to 30 minutes there;
+[docs/track6/evaluation.md](docs/track6/evaluation.md) has the measured times.
+
+- **macOS: untested.** Docker Desktop runs containers in a VM without the GPU, so the
+  models run on the CPU, slower than on Linux. Give Docker Desktop at least 16 GB.
+- **Windows (WSL 2) and arm64 Linux: untested.** The images are multi-arch, with no
+  fixed platform.
+- **NVIDIA GPU: untested.** Add `compose.gpu.yaml` through `COMPOSE_FILE` (`.env`).
+
+### Offline
+
+After the first `up`, the whole stack starts without a network.
+
+- **Track 6** works fully offline: generating a draft, reviewing it and approving it.
+  It reads the violations the API has cached and never calls NYC Open Data.
+- **Track 1** still runs, but its caches age. A lot's violations and permits are
+  fetched again after 1 day, and its ACRIS sales after 7 days, when its profile is
+  opened. Offline, such a section says it is unavailable rather than showing the old
+  copy.
+- **Search** needs NYC GeoSearch, which is online. Offline, open a lot at
+  `/properties/<bbl>` or from the watchlist.
+
+`make up-check OFFLINE=1` starts the stack with every Docker network internal, and
+`make offline-drill` turns this machine's network off for up to 15 minutes. See
+[docs/track6/local-inference.md](docs/track6/local-inference.md).
+
+### Loading more of the city
+
+`docker compose up` loads only the demo lots. Any other lot answers 404, and the PLUTO
+and footprints sources say "not loaded". A complete city needs all three bulk loads
+(PLUTO, building footprints and the ACRIS control codes), so run `make ingest-all`.
+Without the footprints a lot has no BINs, and without the ACRIS codes `sales` is `null`
+and the ACRIS sources report `unavailable`.
 
 ```sh
 make ingest-pluto                    # full load, ~850k rows, slow
@@ -28,9 +96,10 @@ docker compose --profile ingest up
 make ingest-footprints               # BBL<->BIN crosswalk, ~1.08M rows
 make ingest-acris-codes              # ACRIS document control codes (party role labels)
 make ingest-all                      # all three bulk jobs; each has a -dry twin
+make demo-seed                       # the demo lots only, as `up` does; exits 1 if any is missing
 ```
 
-Every job defaults to `--dry-run`, takes `--limit N`, upserts on its business key, and logs rows fetched, upserted and skipped plus the source freshness date.
+Every job defaults to `--dry-run`, takes `--limit N`, upserts on its business key, and logs rows fetched, upserted and skipped plus the source freshness date. PLUTO and footprints also take `--bbl` (repeatable) to load single lots.
 
 Violations (DOB, ECB, HPD), permits (DOB BIS and DOB NOW) and ACRIS sales are fetched per lot, on demand, when a lot's cached copy is older than its TTL in `app/datasets/registry.py` (1 day, ACRIS 7 days). The first request for a lot takes seconds; a source that fails comes back as `null` with status `unavailable` in `sources[]`. To load or check one lot ahead of time:
 
@@ -40,6 +109,11 @@ docker compose run --rm ingest python -m pipelines.fetch_bbl --bbl 1015590019 --
 ```
 
 Setting `SOCRATA_APP_TOKEN` in `.env` avoids Socrata throttling. These targets only talk to the compose `db`.
+
+```sh
+curl localhost:8000/ready  # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
+curl localhost:3001/health # {"status":"ok"}
+```
 
 API docs are at http://localhost:8000/docs; the schema is at `/openapi.json`.
 
@@ -53,10 +127,10 @@ The web app (3000) and the BFF (3001) are on 127.0.0.1 too, unless `PUBLISH_ADDR
 otherwise. Compose reads it from `.env`, and a `PUBLISH_ADDRESS` exported in your shell
 overrides `.env`. Before you change it:
 
-- Anyone who can reach port 3000 or 3001 can sign in. The dev BFF signs tokens with a
-  public default `AUTH_SECRET`, which `.env` cannot change yet, and accepts the demo
-  login. The web app forwards `/api/*` to the BFF, so opening 3000 alone is no safer.
-  Open the ports only on a network you trust.
+- Anyone who can reach port 3000 or 3001 can sign in: the BFF accepts the demo login.
+  Without `AUTH_SECRET` in `.env` (`make env` sets it), it also signs tokens with a
+  public default. The web app forwards `/api/*` to the BFF, so opening 3000 alone is no
+  safer. Open the ports only on a network you trust.
 - Prefer this machine's LAN address, for example `PUBLISH_ADDRESS=192.168.1.20`, to
   `0.0.0.0`. `0.0.0.0` publishes on every IPv4 interface, a VPN or a cloud VM's public
   interface included, and ufw does not filter ports that Docker publishes.

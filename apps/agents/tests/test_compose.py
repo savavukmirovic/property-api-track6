@@ -264,3 +264,15 @@ def test_the_demo_seed_gets_the_database_login_only_and_the_api_waits_for_it() -
 def test_the_dev_override_runs_the_seed_on_this_machines_code_read_only() -> None:
     mounts = load("compose.override.yaml")["services"]["demo-seed"]["volumes"]
     assert mounts == [f"./apps/api/{folder}:/app/{folder}:ro" for folder in ("app", "pipelines")]
+
+
+def test_env_example_names_every_variable_compose_reads() -> None:
+    """A fresh clone's `make env` starts from .env.example, so it names every variable
+    compose reads: set, or commented out with its default."""
+    read: set[str] = set()
+    for name in ("compose.yaml", "compose.override.yaml", "compose.offline.yaml"):
+        read |= set(re.findall(r"\$\{(\w+)", (REPO / name).read_text()))
+    read |= set(re.findall(r"\$\{(\w+)", (REPO / "compose.gpu.yaml").read_text()))
+    example = (REPO / ".env.example").read_text()
+    named = set(re.findall(r"^#? ?(\w+)=", example, flags=re.MULTILINE))
+    assert read - named == set()
