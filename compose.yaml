@@ -9,6 +9,31 @@ x-app-env: &app-env
   SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
 
+# Track 6. The models the stack runs: each must be pinned in apps/agents/agents/models.json.
+# apps/agents/agents/settings.py has the same defaults (a test keeps them equal).
+x-models: &models
+  AGENTS_LLM_MODEL: ${AGENTS_LLM_MODEL:-qwen3.5:4b-q4_K_M}
+  AGENTS_EMBED_MODEL: ${AGENTS_EMBED_MODEL:-qwen3-embedding:0.6b}
+
+x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+
+# Init services that download. Only they join the `egress` network, which reaches the
+# internet and nothing of this stack (no db, api or ollama). They get no database
+# credentials, tokens or deeds, and never import the agents package.
+x-downloader: &downloader
+  networks: [egress]
+  restart: "no"
+
+# Track 6 processes. The `airgap` network reaches ollama, db and api and nothing beyond
+# this machine; agents/local_only.py refuses anything else again, from inside, and logs
+# the caller. No hosted credential is ever passed in.
+x-agents: &agents
+  build:
+    context: ./apps/agents
+  networks: [airgap]
+  mem_limit: ${AGENTS_MEM_LIMIT:-2g}
+  restart: "no"
+
 services:
   db:
     # Postgres 17 with pgvector and PostGIS on Debian trixie, built for the host's
@@ -22,6 +47,8 @@ services:
       # Loopback only: the database holds a superuser login. Nothing outside
       # this machine needs it; clients go through the BFF.
       - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    # `airgap` lets Track 6 reach the database without a route out.
+    networks: [default, airgap]
     volumes:
       # The trixie image needs a fresh data directory; `make db-migrate-volume` moves an
       # existing database here (docs/track6/db-migration.md). The old `pgdata` volume is
@@ -52,6 +79,8 @@ services:
     ports:
       # Loopback only: the API has no auth of its own. Clients call the BFF.
       - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    # `airgap` lets Track 6 reach the API without a route out.
+    networks: [default, airgap]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -133,6 +162,81 @@ services:
         condition: service_completed_successfully
     restart: "no"
 
+  # Track 6, init: downloads the pinned models into ollama-models, once, and exits 0, even
+  # offline (then "setup incomplete" in its log). docker/ollama/pull-models.sh.
+  ollama-pull:
+    <<: *downloader
+    image: *ollama-image
+    entrypoint: ["/bin/bash", "/pull/pull-models.sh"]
+    environment:
+      <<: *models
+      OLLAMA_MODELS: /models
+      OLLAMA_PULL_EXTRA: ${OLLAMA_PULL_EXTRA:-}
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama-models:/models
+      - ./docker/ollama/pull-models.sh:/pull/pull-models.sh:ro
+      - ./apps/agents/agents/models.json:/pull/models.json:ro
+    mem_limit: 1g
+
+  # Track 6: the chat and embedding server. On `airgap` only, with no published port, so
+  # it never reaches outside this machine; it reads the models read-only.
+  ollama:
+    image: *ollama-image
+    networks: [airgap]
+    environment:
+      OLLAMA_MODELS: /models
+      # Every model starts with this context. agents/llm.py budgets the same number
+      # (CONTEXT_LENGTH): CrewAI's /v1 calls cannot send their own, and on a CPU the
+      # default is 4096.
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_NUM_PARALLEL: "1"
+      # The chat model and the embedder stay loaded together.
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_KEEP_ALIVE: 30m
+      # No blob cleanup at start: ollama-pull shares the volume, and the cleanup deletes
+      # another process's unfinished downloads (ollama#19337).
+      OLLAMA_NOPRUNE: "1"
+      # No cloud models or web search, so no prompt goes to ollama.com.
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama-models:/models:ro
+    # The largest pinned model (gemma4:12b-it-qat, 7.2 GB), its 16384-token context and
+    # the embedder, with room to spare. Docs: docs/track6/local-inference.md.
+    mem_limit: ${OLLAMA_MEM_LIMIT:-12g}
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    healthcheck:
+      # The image has no curl. `ollama list` asks the server through its API.
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  # Track 6: the agents image. `up` runs its self-check (`python -m agents`: the stack
+  # imports with the guard in place), which exits. `make agents-smoke` and
+  # `make agents-bench` run here too.
+  agents:
+    <<: *agents
+    environment:
+      <<: *models
+      AGENTS_OLLAMA_URL: http://ollama:11434
+      AGENTS_LLM_TIMEOUT: ${AGENTS_LLM_TIMEOUT:-300}
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+networks:
+  # Track 6: no route beyond this machine (`default` keeps serving V1, as before).
+  airgap:
+    internal: true
+  # Track 6 downloads, and nothing else.
+  egress: {}
+
 volumes:
   pgdata-trixie:
   bff-watchlist:
+  ollama-models:

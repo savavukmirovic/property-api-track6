@@ -1,0 +1,18 @@
+# Offline at the Docker level (D10, the first of three checks): every network is internal,
+# so no container reaches beyond this machine, and the stack must still come up and work.
+# It cannot show what happens without a network on the host (BuildKit, registries,
+# image pulls): `make offline-drill` turns the network off for that.
+#
+# A network's settings change only when it is created, so take the stack down first, and
+# again before going back to the normal networks:
+#
+#   docker compose down
+#   docker compose -f compose.yaml -f compose.override.yaml -f compose.offline.yaml \
+#     up -d --no-build --pull never
+#   ...
+#   docker compose down
+networks:
+  default:
+    internal: true
+  egress:
+    internal: true

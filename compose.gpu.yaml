@@ -1,0 +1,10 @@
+# Untested: Ollama on NVIDIA GPUs (D6). The host needs the NVIDIA Container Toolkit.
+# Add it in .env, so that every `docker compose` command picks it up:
+#
+#   COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.gpu.yaml
+#
+# With a GPU, Ollama loads the weights into its memory; OLLAMA_MEM_LIMIT still caps the
+# container's share of the host's memory.
+services:
+  ollama:
+    gpus: all
