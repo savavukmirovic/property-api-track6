@@ -128,7 +128,9 @@ same prompt, guardrails and retries, and a fixed seed. Each answer is one of:
 - **right**: an expected key or one of its descendants;
 - **wrong**: another candidate;
 - **none**: the model said that no candidate fits;
-- **refused**: every attempt was refused (no structured answer, or not a candidate).
+- **refused**: every attempt was refused (no structured answer, or not a candidate);
+- **failed**: a call to the model failed: Ollama answered with an error, or its runner
+  died. The case counts against the model and the eval goes on.
 
 A case whose candidates hold no expected key cannot be right. Accuracy is therefore
 given twice: over all cases, and over the cases whose candidates hold an expected key.
@@ -147,9 +149,10 @@ Estimated time: a 9B call takes one to two minutes on this laptop's CPU, so 21 c
 two models take one to one and a half hours, and longer if the models retry. It runs under
 `systemd-inhibit`, as the bench does, and nothing else should run at the same time.
 
-The eval prints a table per model, then `eval-json:` lines: one per case and model (ID,
-outcome, candidate present or not, attempts, seconds) and one per model. It never prints
-a violation's text.
+As soon as a model has answered every case, the eval prints its `eval-json:` lines: one
+per case (ID, outcome, candidate present or not, attempts, seconds) and one for the model.
+So a later model that fails does not lose the earlier one's results. The table of every
+model prints at the end. It never prints a violation's text.
 
 ### Results
 

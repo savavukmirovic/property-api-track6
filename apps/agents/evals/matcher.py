@@ -18,14 +18,18 @@ guardrails and retries, with a fixed seed. Its answer is
 - right: an expected key or a descendant;
 - wrong: another candidate;
 - none: it said no candidate fits;
-- refused: every attempt was refused (no structured answer, or not a candidate).
+- refused: every attempt was refused (no structured answer, or not a candidate);
+- failed: a call to the model failed (Ollama answered with an error, or its runner died).
+  The case counts against the model and the eval goes on, so one crash does not lose
+  the answers already given.
 
 A case whose candidates hold no expected key cannot be right: accuracy is given over all
 cases and over the cases whose candidates hold one. Seconds are per case, all attempts
 included. Each model is unloaded before the next is loaded.
 
-The scores print as a table, then as ``eval-json:`` lines: one per case and model (id,
-outcome, attempts, seconds) and one per model. No violation text is printed.
+Each model's ``eval-json:`` lines print as soon as it is done: one per case (id, outcome,
+attempts, seconds) and one for the model. The table of every model prints at the end. No
+violation text is printed.
 """
 
 import argparse
@@ -44,6 +48,7 @@ from sqlalchemy import create_engine
 from agents import ollama
 from agents.bench import model_problems
 from agents.crews import matcher
+from agents.crews.guardrails import ModelCallError
 from agents.embed import Embedder
 from agents.flows.due_diligence import model_name
 from agents.models import Violation
@@ -68,6 +73,7 @@ class Outcome(StrEnum):
     WRONG = "wrong"
     NONE = "none"
     REFUSED = "refused"
+    FAILED = "failed"
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,12 +102,14 @@ def cases(queries: Iterable[RetrievalQuery]) -> list[Case]:
 
 @dataclass(frozen=True, slots=True)
 class Answer:
-    """The matcher's answer to one case: the key, whether it gave up, and its trace."""
+    """The matcher's answer to one case: the key, whether it gave up, and its trace.
+    ``failed`` says a call to the model failed, so there is no answer."""
 
     key: str | None
     refused: bool
     attempts: int
     seconds: float
+    failed: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,6 +126,8 @@ Choose = Callable[[str, Case], Answer]  # (model, case) -> the matcher's answer
 
 
 def outcome(answer: Answer, expected: Sequence[str]) -> Outcome:
+    if answer.failed:
+        return Outcome.FAILED
     if answer.refused:
         return Outcome.REFUSED
     if answer.key is None:
@@ -170,9 +180,11 @@ def evaluate(
     choose: Choose,
     *,
     unload: Callable[[str], None] = lambda _model: None,
+    done: Callable[[ModelScore], None] = lambda _score: None,
 ) -> list[ModelScore]:
     """Every model on every case. ``candidates`` holds each case's keys, best first, from
-    one search that every model shares."""
+    one search that every model shares. ``done`` gets each model's score as soon as the
+    model has answered every case."""
     scores = []
     for model in models:
         score = ModelScore(model, load_before=load_average())
@@ -191,6 +203,7 @@ def evaluate(
             )
         score.load_after = load_average()
         scores.append(score)
+        done(score)
         unload(model)
     return scores
 
@@ -200,13 +213,15 @@ def lines(scores: Sequence[ModelScore], dropped: Sequence[str]) -> list[str]:
     out = [f"not scored: {case_id} (no expected key left)" for case_id in dropped]
     out.append(
         f"{'model':<22} {'cases':>5} {'cand.':>5} {'right':>5} {'wrong':>5} {'none':>5} "
-        f"{'refus.':>6} {'acc.':>6} {'acc|cand':>8} {'s med':>6} {'s max':>6}  load"
+        f"{'refus.':>6} {'failed':>6} {'acc.':>6} {'acc|cand':>8} {'s med':>6} "
+        f"{'s max':>6}  load"
     )
     for score in scores:
         row = score.summary()
         out.append(
             f"{score.model:<22} {row['cases']:>5} {row['candidate_present']:>5} "
             f"{row['right']:>5} {row['wrong']:>5} {row['none']:>5} {row['refused']:>6} "
+            f"{row['failed']:>6} "
             f"{_show(row['accuracy']):>6} {_show(row['accuracy_when_present']):>8} "
             f"{_show(row['seconds_median']):>6} {_show(row['seconds_max']):>6}  "
             f"{score.load_before} -> {score.load_after}"
@@ -241,16 +256,22 @@ def production_choose(settings: Settings, hits: Mapping[str, Sequence[Hit]]) -> 
     def choose(model: str, case: Case) -> Answer:
         steps: list[RunStep] = []
         started = time.monotonic()
-        found = matcher.match(
-            settings.model_copy(update={"agents_llm_model": model}),
-            case.violation,
-            hits[case.id],
-            seed=SEED,
-            model=model_name(model),
-            record=steps.append,
-        )
-        attempts = sum(1 for step in steps if step.verdict != "info")
-        return Answer(found.key, found.refused, attempts, time.monotonic() - started)
+
+        def attempts() -> int:
+            return sum(1 for step in steps if step.verdict != "info")
+
+        try:
+            found = matcher.match(
+                settings.model_copy(update={"agents_llm_model": model}),
+                case.violation,
+                hits[case.id],
+                seed=SEED,
+                model=model_name(model),
+                record=steps.append,
+            )
+        except ModelCallError:
+            return Answer(None, False, attempts(), time.monotonic() - started, failed=True)
+        return Answer(found.key, found.refused, attempts(), time.monotonic() - started)
 
     return choose
 
@@ -303,6 +324,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 {case_id: [hit.key for hit in found] for case_id, found in hits.items()},
                 production_choose(settings, hits),
                 unload=lambda model: ollama.unload(http, model),
+                done=print_json,
             )
     except CorpusMismatchError as error:
         print(f"eval-matcher: {error}")
@@ -317,9 +339,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     ]
     for line in lines(scores, dropped):
         print(f"eval-matcher: {line}")
-    for line in json_lines(scores):
-        print(f"eval-json: {line}")
     return 0
+
+
+def print_json(score: ModelScore) -> None:
+    for line in json_lines([score]):
+        print(f"eval-json: {line}", flush=True)
 
 
 if __name__ == "__main__":

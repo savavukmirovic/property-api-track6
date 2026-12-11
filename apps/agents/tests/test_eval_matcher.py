@@ -71,6 +71,7 @@ def test_the_golden_set_has_violation_text_cases() -> None:
         (Answer("AC 28-301.10", refused=False, attempts=1, seconds=1.0), Outcome.WRONG),
         (Answer(None, refused=False, attempts=1, seconds=1.0), Outcome.NONE),
         (Answer(None, refused=True, attempts=3, seconds=1.0), Outcome.REFUSED),
+        (Answer(None, refused=False, attempts=1, seconds=1.0, failed=True), Outcome.FAILED),
     ],
 )
 def test_an_answer_is_right_only_for_an_expected_key_or_a_descendant(
@@ -142,6 +143,42 @@ def test_the_output_names_cases_never_their_text() -> None:
     assert records[-1]["accuracy"] == 1.0
 
 
+def test_a_failed_call_is_scored_and_each_model_is_reported_when_it_is_done() -> None:
+    scored = [case("vt-01", "AC 27-2005"), case("vt-02", "AC 27-2010")]
+    candidates: dict[str, Sequence[str]] = {"vt-01": ["AC 27-2005"], "vt-02": ["AC 27-2010"]}
+    events: list[str] = []
+
+    def choose(model: str, item: Case) -> Answer:
+        events.append(f"ask {model} {item.id}")
+        if (model, item.id) == ("large", "vt-01"):
+            return Answer(None, False, 1, 110.0, failed=True)  # the runner died
+        return Answer(item.expected[0], False, 1, 5.0)
+
+    scores = evaluate(
+        ["small", "large"],
+        scored,
+        candidates,
+        choose,
+        unload=lambda model: events.append(f"unload {model}"),
+        done=lambda score: events.append(f"done {score.model}"),
+    )
+
+    assert events == [
+        "ask small vt-01",
+        "ask small vt-02",
+        "done small",
+        "unload small",
+        "ask large vt-01",
+        "ask large vt-02",
+        "done large",
+        "unload large",
+    ]
+    large = scores[1].summary()
+    assert (large["right"], large["failed"], large["accuracy"]) == (1, 1, 0.5)
+    assert scores[0].summary()["failed"] == 0
+    assert "failed" in lines(scores, [])[0]
+
+
 def hit(key: str) -> Hit:
     return Hit(
         key=key,
@@ -181,3 +218,17 @@ def test_the_production_matcher_answers_with_its_guardrails_and_a_fixed_seed(
     assert len(calls) == 5
     assert calls[0].body["seed"] == SEED
     assert all(call.body["model"] == model for call in calls)
+
+
+def test_a_model_call_that_fails_is_a_failed_answer_not_a_crash(
+    fake: FakeOllama, model_settings: ModelSettings
+) -> None:
+    settings = Settings().model_copy(update={"agents_ollama_url": fake.url})
+    model = model_settings.agents_llm_model
+    choose = production_choose(settings, {"vt-01": [hit("AC 27-2005")]})
+    fake.reply("/v1/chat/completions", {"error": "model runner crashed"}, status=500)
+
+    found = choose(model, case("vt-01", "AC 27-2005"))
+
+    assert (found.key, found.refused, found.failed) == (None, False, True)
+    assert outcome(found, ("AC 27-2005",)) is Outcome.FAILED
