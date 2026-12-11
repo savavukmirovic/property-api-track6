@@ -92,6 +92,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/properties/{bbl}/corrective-actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The lot's approved corrective-action report, for anyone
+         * @description The newest report a reviewer approved, with its accepted findings only; what it covers, how it was made, and whether it is still current. A newer draft changes nothing here until it is approved. Public: no reviewer, run or worker data.
+         */
+        get: operations["read_corrective_actions_properties__bbl__corrective_actions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/properties/{bbl}/corrective-actions/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The lot's corrective actions, for a reviewer
+         * @description The public answer, and the newest report in any state with every finding and the text of each cited section, the newest run and the worker's state. BFF only (X-Internal-Token), for a signed-in reviewer.
+         */
+        get: operations["read_corrective_actions_for_review_properties__bbl__corrective_actions_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/properties/{bbl}/corrective-actions/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask for a new draft report on the lot
+         * @description Queues a run, which the agents' worker takes. BFF only, for a signed-in reviewer, who is recorded as the requester.
+         */
+        post: operations["create_run_properties__bbl__corrective_actions_runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/properties/{bbl}/corrective-actions/reports/{report_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve or reject the newest report, deciding on every finding
+         * @description One review per report, written at once and never changed. A rejected finding names the rubric criteria it fails (R1 to R4). The reviewer cannot edit the text: reject it and ask for a new draft. BFF only, for a signed-in reviewer, whose display name signs the review.
+         */
+        post: operations["create_review_properties__bbl__corrective_actions_reports__report_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -103,6 +183,114 @@ export interface components {
          * @enum {string}
          */
         Borough: "manhattan" | "bronx" | "brooklyn" | "queens" | "staten_island";
+        /** CorrectiveActionReport */
+        CorrectiveActionReport: {
+            /** Id */
+            id: number;
+            /** Bbl */
+            bbl: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Model */
+            model: string;
+            /** Rubric Version */
+            rubric_version: string;
+            /** Seed */
+            seed: number;
+            /**
+             * Review Status
+             * @description From the review; a rejected report stays a draft.
+             * @enum {string}
+             */
+            review_status: "draft" | "approved";
+            /** Violations As Of */
+            violations_as_of: {
+                [key: string]: string | null;
+            };
+            /** Corpus Version */
+            corpus_version: number;
+            /** Supersedes Report Id */
+            supersedes_report_id: number | null;
+            /** Findings */
+            findings: components["schemas"]["Finding"][];
+            /** Not Analysed */
+            not_analysed: components["schemas"]["LeftOut"][];
+            review: components["schemas"]["Review"] | null;
+        };
+        /** CorrectiveActionsPublic */
+        CorrectiveActionsPublic: {
+            /**
+             * Bbl
+             * @example 1015590019
+             */
+            bbl: string;
+            /** @description The last approved report, or null. */
+            report: components["schemas"]["PublishedReport"] | null;
+            /**
+             * Notice
+             * @description One neutral sentence when nothing is published.
+             */
+            notice: string | null;
+            coverage: components["schemas"]["Coverage"];
+            disclosure: components["schemas"]["Disclosure"] | null;
+            /** @description Of the published report; null without one. */
+            freshness: components["schemas"]["Freshness"] | null;
+        };
+        /** CorrectiveActionsReviewer */
+        CorrectiveActionsReviewer: {
+            /**
+             * Bbl
+             * @example 1015590019
+             */
+            bbl: string;
+            /** @description The last approved report, or null. */
+            report: components["schemas"]["PublishedReport"] | null;
+            /**
+             * Notice
+             * @description One neutral sentence when nothing is published.
+             */
+            notice: string | null;
+            coverage: components["schemas"]["Coverage"];
+            disclosure: components["schemas"]["Disclosure"] | null;
+            /** @description Of the published report; null without one. */
+            freshness: components["schemas"]["Freshness"] | null;
+            /** @description The newest report, in any state. */
+            working: components["schemas"]["WorkingReport"] | null;
+            /** @description The newest run for the lot. */
+            run: components["schemas"]["RunInfo"] | null;
+            worker: components["schemas"]["WorkerInfo"];
+        };
+        /** Coverage */
+        Coverage: {
+            /**
+             * Open Violations
+             * @description Open (or unknown-status) violations cached for the lot now.
+             */
+            open_violations: number;
+            /**
+             * Approved
+             * @description Accepted findings in the published report.
+             */
+            approved: number;
+            /**
+             * Rejected In Review
+             * @description Findings the reviewer rejected in it.
+             */
+            rejected_in_review: number;
+            /** Not Analysed */
+            not_analysed: components["schemas"]["ReasonCount"][];
+        };
+        /**
+         * Criterion
+         * @description The rubric's criteria (docs/track6/rubric-v1.md): R1 the section applies to the
+         *     violation; R2 the evidence is a verbatim quote that supports R1; R3 the action is
+         *     concrete and within what the section requires; R4 no claim goes beyond the section.
+         * @enum {string}
+         */
+        Criterion: "R1" | "R2" | "R3" | "R4";
         /**
          * Dataset
          * @description An upstream NYC Open Data dataset behind a profile. Every profile lists each member
@@ -111,6 +299,25 @@ export interface components {
          * @enum {string}
          */
         Dataset: "pluto" | "building_footprints" | "acris_legals" | "acris_master" | "acris_parties" | "acris_codes" | "dob_violations" | "ecb_violations" | "hpd_violations" | "dob_permits_bis" | "dob_permits_now";
+        /** Disclosure */
+        Disclosure: {
+            /**
+             * Approved At
+             * Format: date-time
+             */
+            approved_at: string;
+            /** Model */
+            model: string;
+            /** Rubric Version */
+            rubric_version: string;
+            /** Corpus Version */
+            corpus_version: number;
+            /**
+             * Code Editions
+             * @description The editions its findings cite.
+             */
+            code_editions: string[];
+        };
         /** DobViolation */
         DobViolation: {
             /**
@@ -188,11 +395,11 @@ export interface components {
         /**
          * ErrorCode
          * @description Machine-readable error code. HTTP status: db_unavailable 503, upstream_unavailable 502,
-         *     not_found 404, data_not_loaded 503, validation_failed 422, unauthorized 401, internal
-         *     500.
+         *     not_found 404, data_not_loaded 503, validation_failed 422, unauthorized 401, conflict
+         *     409, draft_pending_review 409, nothing_to_analyse 422, internal 500.
          * @enum {string}
          */
-        ErrorCode: "db_unavailable" | "upstream_unavailable" | "not_found" | "data_not_loaded" | "validation_failed" | "unauthorized" | "internal";
+        ErrorCode: "db_unavailable" | "upstream_unavailable" | "not_found" | "data_not_loaded" | "validation_failed" | "unauthorized" | "conflict" | "draft_pending_review" | "nothing_to_analyse" | "internal";
         /** ErrorDetail */
         ErrorDetail: {
             /**
@@ -212,6 +419,118 @@ export interface components {
             /** @description What went wrong. */
             error: components["schemas"]["ErrorDetail"];
         };
+        /** Finding */
+        Finding: {
+            /** Id */
+            id: number;
+            violation: components["schemas"]["ReportViolation"];
+            /**
+             * Code Section
+             * @description The cited section's key.
+             * @example AC 28-301.1
+             */
+            code_section: string;
+            /** Section Title */
+            section_title: string;
+            /**
+             * Edition
+             * @description The edition of the code the section is from.
+             */
+            edition: string;
+            /**
+             * Page
+             * @description The PDF page the evidence starts on.
+             */
+            page: number;
+            /**
+             * Evidence
+             * @description A verbatim quote of the section. Plain text.
+             */
+            evidence: string;
+            /**
+             * Source Url
+             * @description The code PDF the section is from.
+             */
+            source_url: string;
+            /**
+             * Source As Of
+             * Format: date
+             * @description The as-of date of that edition.
+             */
+            source_as_of: string;
+            /**
+             * Confidence
+             * @description 1 when declared; else the search's agreement, 0 to 1.
+             */
+            confidence: number;
+            /**
+             * Corrective Action
+             * @description What to do, from the model. Plain text.
+             */
+            corrective_action: string;
+            match_method: components["schemas"]["MatchMethod"];
+            /**
+             * Match Method Text
+             * @description match_method in words.
+             */
+            match_method_text: string;
+            /**
+             * Section Text
+             * @description The cited section's full text, as cited.
+             */
+            section_text: string;
+        };
+        /**
+         * FindingDecision
+         * @enum {string}
+         */
+        FindingDecision: "accepted" | "rejected";
+        /** FindingReview */
+        FindingReview: {
+            /** Finding Id */
+            finding_id: number;
+            decision: components["schemas"]["FindingDecision"];
+            /**
+             * Criteria
+             * @description Rejected only: the criteria it fails.
+             */
+            criteria: components["schemas"]["Criterion"][];
+            /** Comment */
+            comment: string | null;
+        };
+        /** FindingReviewRequest */
+        FindingReviewRequest: {
+            /** Finding Id */
+            finding_id: number;
+            decision: components["schemas"]["FindingDecision"];
+            /**
+             * Criteria
+             * @description Required to reject, each once; none to accept.
+             */
+            criteria?: components["schemas"]["Criterion"][];
+            /** Comment */
+            comment?: string | null;
+        };
+        /** Freshness */
+        Freshness: {
+            verdict: components["schemas"]["FreshnessVerdict"];
+            /** Reasons */
+            reasons: components["schemas"]["FreshnessReason"][];
+        };
+        /**
+         * FreshnessReason
+         * @description new_violations: an open violation the report does not cover. violations_closed: a
+         *     violation with a finding has closed or left the source since. corpus_changed: the
+         *     code corpus has a newer version. rubric_changed: reports are now written under
+         *     another rubric or prompts.
+         * @enum {string}
+         */
+        FreshnessReason: "new_violations" | "violations_closed" | "corpus_changed" | "rubric_changed";
+        /**
+         * FreshnessVerdict
+         * @enum {string}
+         */
+        FreshnessVerdict: "current" | "stale";
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -255,6 +574,34 @@ export interface components {
              */
             violation_class: ("A" | "B" | "C" | "I") | null;
         };
+        /** LeftOut */
+        LeftOut: {
+            violation: components["schemas"]["ReportViolation"];
+            reason: components["schemas"]["NotAnalysedReason"];
+            /**
+             * Reason Text
+             * @description The reason in words.
+             */
+            reason_text: string;
+            /**
+             * Detail
+             * @description A fixed code that narrows the reason, never model text.
+             */
+            detail: string | null;
+        };
+        /**
+         * MatchMethod
+         * @description declared: the violation names the section. agent: the search and the matcher
+         *     model chose it among the candidates.
+         * @enum {string}
+         */
+        MatchMethod: "declared" | "agent";
+        /**
+         * NotAnalysedReason
+         * @description Why a violation has no finding. Each has a sentence for people (``text``).
+         * @enum {string}
+         */
+        NotAnalysedReason: "closed" | "cap" | "budget" | "law_not_in_corpus" | "law_not_in_force" | "no_match" | "no_text" | "guardrail_failed" | "source_never_fetched";
         /** Ownership */
         Ownership: {
             /**
@@ -381,6 +728,113 @@ export interface components {
              */
             sources: components["schemas"]["SourceInfo"][];
         };
+        /** PublishedFinding */
+        PublishedFinding: {
+            /** Id */
+            id: number;
+            violation: components["schemas"]["ReportViolation"];
+            /**
+             * Code Section
+             * @description The cited section's key.
+             * @example AC 28-301.1
+             */
+            code_section: string;
+            /** Section Title */
+            section_title: string;
+            /**
+             * Edition
+             * @description The edition of the code the section is from.
+             */
+            edition: string;
+            /**
+             * Page
+             * @description The PDF page the evidence starts on.
+             */
+            page: number;
+            /**
+             * Evidence
+             * @description A verbatim quote of the section. Plain text.
+             */
+            evidence: string;
+            /**
+             * Source Url
+             * @description The code PDF the section is from.
+             */
+            source_url: string;
+            /**
+             * Source As Of
+             * Format: date
+             * @description The as-of date of that edition.
+             */
+            source_as_of: string;
+            /**
+             * Confidence
+             * @description 1 when declared; else the search's agreement, 0 to 1.
+             */
+            confidence: number;
+            /**
+             * Corrective Action
+             * @description What to do, from the model. Plain text.
+             */
+            corrective_action: string;
+            match_method: components["schemas"]["MatchMethod"];
+            /**
+             * Match Method Text
+             * @description match_method in words.
+             */
+            match_method_text: string;
+        };
+        /** PublishedReport */
+        PublishedReport: {
+            /** Id */
+            id: number;
+            /** Bbl */
+            bbl: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /**
+             * Model
+             * @description ollama/<tag>@<digest> of the model that wrote it.
+             */
+            model: string;
+            /** Rubric Version */
+            rubric_version: string;
+            /**
+             * Violations As Of
+             * @description When each source's violations were fetched; null: never.
+             */
+            violations_as_of: {
+                [key: string]: string | null;
+            };
+            /** Corpus Version */
+            corpus_version: number;
+            /**
+             * Findings
+             * @description The accepted findings only.
+             */
+            findings: components["schemas"]["PublishedFinding"][];
+            /** Not Analysed */
+            not_analysed: components["schemas"]["LeftOut"][];
+            review: components["schemas"]["PublishedReview"];
+        };
+        /** PublishedReview */
+        PublishedReview: {
+            /**
+             * Decision
+             * @constant
+             */
+            decision: "approved";
+            /** Reviewer Display Name */
+            reviewer_display_name: string;
+            /**
+             * Decided At
+             * Format: date-time
+             */
+            decided_at: string;
+        };
         /** ReadyResponse */
         ReadyResponse: {
             /**
@@ -402,6 +856,79 @@ export interface components {
              */
             postgis_version: string;
         };
+        /** ReasonCount */
+        ReasonCount: {
+            reason: components["schemas"]["NotAnalysedReason"];
+            /** Text */
+            text: string;
+            /** Count */
+            count: number;
+        };
+        /**
+         * ReportDecision
+         * @enum {string}
+         */
+        ReportDecision: "approved" | "rejected";
+        /** ReportViolation */
+        ReportViolation: {
+            /** @description The system the violation was issued in. */
+            source: components["schemas"]["ViolationSource"];
+            /**
+             * Id
+             * @description Its ID in that source; unique only together with source.
+             */
+            id: string;
+            /** @description As the report saw it; null: unknown. */
+            status: components["schemas"]["ViolationStatus"] | null;
+            /**
+             * Violation Class
+             * @description HPD's hazard class, else null.
+             */
+            violation_class: string | null;
+            /**
+             * Issued On
+             * @description Issue date; null when the source has none.
+             */
+            issued_on: string | null;
+            /**
+             * Description
+             * @description The source's description, as it was.
+             */
+            description: string | null;
+        };
+        /** Review */
+        Review: {
+            decision: components["schemas"]["ReportDecision"];
+            /** Reviewer Display Name */
+            reviewer_display_name: string;
+            /**
+             * Decided At
+             * Format: date-time
+             */
+            decided_at: string;
+            /** Comment */
+            comment: string | null;
+            /** Findings */
+            findings: components["schemas"]["FindingReview"][];
+        };
+        /** ReviewRequest */
+        ReviewRequest: {
+            decision: components["schemas"]["ReportDecision"];
+            /** Comment */
+            comment?: string | null;
+            /**
+             * Findings
+             * @description A decision on every finding of the report, each once.
+             */
+            findings: components["schemas"]["FindingReviewRequest"][];
+        };
+        /**
+         * ReviewState
+         * @description awaiting_review: no decision yet. approved: published. rejected: never published;
+         *     ask for a new draft.
+         * @enum {string}
+         */
+        ReviewState: "awaiting_review" | "approved" | "rejected";
         /** Risk */
         Risk: {
             /**
@@ -451,6 +978,39 @@ export interface components {
              */
             contribution: number;
         };
+        /** RunInfo */
+        RunInfo: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["RunStatus"];
+            progress: components["schemas"]["RunProgress"];
+            /**
+             * Requested At
+             * Format: date-time
+             */
+            requested_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /**
+             * Error
+             * @description A failed run's code, e.g. worker_lost.
+             */
+            error: string | null;
+        };
+        /** RunProgress */
+        RunProgress: {
+            /** Done */
+            done: number;
+            /** Total */
+            total: number | null;
+        };
+        /**
+         * RunStatus
+         * @enum {string}
+         */
+        RunStatus: "queued" | "running" | "succeeded" | "failed";
         /** Sale */
         Sale: {
             /**
@@ -705,6 +1265,34 @@ export interface components {
              */
             hpd: components["schemas"]["HpdViolation"][] | null;
         };
+        /** WorkerInfo */
+        WorkerInfo: {
+            /**
+             * Online
+             * @description A worker beat within the last minute.
+             */
+            online: boolean;
+            /** @description The newest worker's state; null: none. */
+            state: components["schemas"]["WorkerState"] | null;
+            /**
+             * Reason
+             * @description setup_incomplete only: why, as a code.
+             */
+            reason: string | null;
+            /** Heartbeat At */
+            heartbeat_at: string | null;
+        };
+        /**
+         * WorkerState
+         * @enum {string}
+         */
+        WorkerState: "ready" | "busy" | "setup_incomplete";
+        /** WorkingReport */
+        WorkingReport: {
+            report: components["schemas"]["CorrectiveActionReport"];
+            state: components["schemas"]["ReviewState"];
+            freshness: components["schemas"]["Freshness"];
+        };
         /** Zoning */
         Zoning: {
             /**
@@ -923,6 +1511,249 @@ export interface operations {
                 };
             };
             /** @description Malformed BBL */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_corrective_actions_properties__bbl__corrective_actions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description 10-digit BBL, e.g. 1008370012 */
+                bbl: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectiveActionsPublic"];
+                };
+            };
+            /** @description Malformed BBL or body */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_corrective_actions_for_review_properties__bbl__corrective_actions_review_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description 10-digit BBL, e.g. 1008370012 */
+                bbl: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectiveActionsReviewer"];
+                };
+            };
+            /** @description No valid X-Internal-Token, or none is configured (code unauthorized) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Malformed BBL or body */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_run_properties__bbl__corrective_actions_runs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The reviewer's stable subject, from the BFF's verified session. Percent-encoded UTF-8. Trusted only with a valid X-Internal-Token. */
+                "X-Reviewer-Sub"?: string | null;
+                /** @description The reviewer's display name, which signs the review. Percent-encoded UTF-8. Trusted only with a valid X-Internal-Token. */
+                "X-Reviewer-Name"?: string | null;
+            };
+            path: {
+                /** @description 10-digit BBL, e.g. 1008370012 */
+                bbl: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunInfo"];
+                };
+            };
+            /** @description No valid X-Internal-Token, none is configured, or the reviewer's identity headers are missing (code unauthorized) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No violations were ever fetched */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A run is queued or running for the lot, or the queue is full (code conflict); the newest report awaits review (code draft_pending_review) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No open violation is cached (code nothing_to_analyse), or a malformed BBL */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_review_properties__bbl__corrective_actions_reports__report_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The reviewer's stable subject, from the BFF's verified session. Percent-encoded UTF-8. Trusted only with a valid X-Internal-Token. */
+                "X-Reviewer-Sub"?: string | null;
+                /** @description The reviewer's display name, which signs the review. Percent-encoded UTF-8. Trusted only with a valid X-Internal-Token. */
+                "X-Reviewer-Name"?: string | null;
+            };
+            path: {
+                /** @description 10-digit BBL, e.g. 1008370012 */
+                bbl: string;
+                /** @description The report's ID */
+                report_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            /** @description No valid X-Internal-Token, none is configured, or the reviewer's identity headers are missing (code unauthorized) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No such report for the lot */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Reviewed already, or a newer report exists (code conflict) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not one decision per finding, a rejection without criteria, or a malformed request */
             422: {
                 headers: {
                     [name: string]: unknown;

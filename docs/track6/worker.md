@@ -179,4 +179,5 @@ prints the variant names, what was expected and what happened, never any text.
   dev model, `qwen3.5:4b-q4_K_M`.
 - The real drill on the demo building, and `eval-reports` on its report, are done in
   the same phase.
-- Asking for a report from the UI, and the review, come in PR14 to PR16.
+- The API's routes for asking for a report and reviewing it are in
+  [review.md](review.md); the BFF and the UI come in PR15 and PR16.

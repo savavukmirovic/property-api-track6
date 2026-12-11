@@ -5,8 +5,8 @@ from pydantic import BaseModel, Field
 
 class ErrorCode(StrEnum):
     """Machine-readable error code. HTTP status: db_unavailable 503, upstream_unavailable 502,
-    not_found 404, data_not_loaded 503, validation_failed 422, unauthorized 401, internal
-    500."""
+    not_found 404, data_not_loaded 503, validation_failed 422, unauthorized 401, conflict
+    409, draft_pending_review 409, nothing_to_analyse 422, internal 500."""
 
     DB_UNAVAILABLE = "db_unavailable"
     UPSTREAM_UNAVAILABLE = "upstream_unavailable"
@@ -14,6 +14,9 @@ class ErrorCode(StrEnum):
     DATA_NOT_LOADED = "data_not_loaded"
     VALIDATION_FAILED = "validation_failed"
     UNAUTHORIZED = "unauthorized"
+    CONFLICT = "conflict"
+    DRAFT_PENDING_REVIEW = "draft_pending_review"
+    NOTHING_TO_ANALYSE = "nothing_to_analyse"
     INTERNAL = "internal"
 
 

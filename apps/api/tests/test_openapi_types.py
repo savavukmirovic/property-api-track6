@@ -117,9 +117,18 @@ def test_openapi_document_covers_every_endpoint(openapi_document: dict[str, Any]
         "/ready",
         "/properties/{bbl}",
         "/properties/{bbl}/violation-records",
+        "/properties/{bbl}/corrective-actions",
+        "/properties/{bbl}/corrective-actions/review",
+        "/properties/{bbl}/corrective-actions/runs",
+        "/properties/{bbl}/corrective-actions/reports/{report_id}/review",
         "/search",
     } <= set(openapi_document["paths"])
-    assert {"PropertyProfile", "ViolationRecords"} <= set(openapi_document["components"]["schemas"])
+    assert {
+        "PropertyProfile",
+        "ViolationRecords",
+        "CorrectiveActionsPublic",
+        "CorrectiveActionsReviewer",
+    } <= set(openapi_document["components"]["schemas"])
 
 
 def test_openapi_schemas_are_all_typed(openapi_document: dict[str, Any]) -> None:

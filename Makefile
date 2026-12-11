@@ -7,7 +7,7 @@ AGENTS := apps/agents
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
 	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr agents-report fabrication-drill \
-	eval-reports
+	eval-reports review-stats export-report
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -218,3 +218,11 @@ fabrication-drill: ## A chat model that makes things up, against the real corpus
 
 eval-reports: ## Check every stored report against its own citations (stack up); exits 1 on a problem
 	docker compose run --rm --no-deps agents python -m evals.reports
+
+# Reviews (docs/track6/review.md). They run in the API's image, on the stack's database.
+review-stats: ## Reviewers' decisions: by criterion R1-R4, first drafts against drafts asked for again
+	docker compose run --rm --no-deps api python -m app.tools.review_stats
+
+export-report: ## Print a lot's approved report as the public API serves it (JSON). BBL=1008370012
+	@test -n "$$BBL" || { echo 'usage: make export-report BBL=1008370012' >&2; exit 2; }
+	@docker compose run --rm --no-deps -T api python -m app.tools.export_report "$$BBL"

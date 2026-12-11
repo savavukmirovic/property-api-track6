@@ -4,6 +4,7 @@ A report is a draft until a reviewer approves it. This page describes what is st
 and which rules hold it. Migration 0013 (`apps/api/migrations/versions/0013_corrective_action_tables.py`)
 holds the rules in the database, so they bind the API, the worker and a terminal alike.
 How a report is made, by the flow and the worker, is in [worker.md](worker.md).
+How it is served, asked for and reviewed is in [review.md](review.md).
 
 ## Tables
 

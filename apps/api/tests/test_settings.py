@@ -37,3 +37,17 @@ def test_a_short_agents_token_is_refused_without_echoing_it() -> None:
 
     assert "agents_api_token" in str(caught.value)
     assert token not in str(caught.value)
+
+
+def test_the_internal_token_is_kept_like_the_agents_token() -> None:
+    token = "i" * MIN_TOKEN_LENGTH
+    short = "s" * (MIN_TOKEN_LENGTH - 1)
+
+    assert make_settings(internal_api_token=" ").internal_api_token is None
+    settings = make_settings(internal_api_token=token)
+    assert settings.internal_api_token == SecretStr(token)
+    assert token not in repr(settings)
+    with pytest.raises(ValidationError) as caught:
+        make_settings(internal_api_token=short)
+    assert "internal_api_token" in str(caught.value)
+    assert short not in str(caught.value)

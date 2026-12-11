@@ -35,15 +35,19 @@ class Settings(BaseSettings):
     # The Track 6 agents' token, for GET /properties/{bbl}/violation-records and nothing else.
     # Unset, that endpoint refuses every caller.
     agents_api_token: SecretStr | None = None
+    # The BFF's token, for the corrective-action routes that only a reviewer reaches: the
+    # draft, asking for a report, the review. Unset, those routes refuse every caller.
+    # Never given to the agents.
+    internal_api_token: SecretStr | None = None
 
-    @field_validator("socrata_app_token", "agents_api_token", mode="before")
+    @field_validator("socrata_app_token", "agents_api_token", "internal_api_token", mode="before")
     @classmethod
     def _blank_token_is_none(cls, value: object) -> object:
         if isinstance(value, str) and not value.strip():
             return None
         return value
 
-    @field_validator("agents_api_token")
+    @field_validator("agents_api_token", "internal_api_token")
     @classmethod
     def _token_is_long_enough(cls, value: SecretStr | None) -> SecretStr | None:
         if value is not None and len(value.get_secret_value()) < MIN_TOKEN_LENGTH:
