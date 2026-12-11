@@ -7,7 +7,7 @@ AGENTS := apps/agents
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
 	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr agents-report fabrication-drill \
-	eval-reports review-stats export-report
+	eval-reports review-stats export-report reviewer test-js
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -226,3 +226,13 @@ review-stats: ## Reviewers' decisions: by criterion R1-R4, first drafts against 
 export-report: ## Print a lot's approved report as the public API serves it (JSON). BBL=1008370012
 	@test -n "$$BBL" || { echo 'usage: make export-report BBL=1008370012' >&2; exit 2; }
 	@docker compose run --rm --no-deps -T api python -m app.tools.export_report "$$BBL"
+
+# The reviewer (docs/track6/review.md). The password is printed once, here: run it in your
+# own terminal, not through an assistant. The values reach the recipe from the
+# environment ($$EMAIL), never from the recipe's text.
+reviewer: ## Create or replace the reviewer account in .env (your terminal). EMAIL=... NAME="..."
+	@test -n "$$EMAIL" && test -n "$$NAME" || { echo 'usage: make reviewer EMAIL=reviewer@example.com NAME="Ana Reviewer"' >&2; exit 2; }
+	@pnpm --filter @property/bff exec tsx scripts/make-reviewer.ts --env-file "$(CURDIR)/.env" --email "$$EMAIL" --name "$$NAME"
+
+test-js: ## BFF and web unit tests (node:test, vitest)
+	pnpm test

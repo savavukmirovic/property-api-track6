@@ -20,9 +20,9 @@ in `packages/shared` are generated from them.
 ### Who can call what
 
 - **`X-Internal-Token`** (`INTERNAL_API_TOKEN`, written by `make env`) is the BFF's.
-  Only the `api` service has it here; the BFF gets it in its own branch. The agents
-  never have it, and their token (`X-Agents-Token`) opens none of these routes. The
-  token is compared in constant time. When it is not configured, the reviewer's routes
+  Only the `api` and `bff` services have it. The agents never have it, and their
+  token (`X-Agents-Token`) opens none of these routes. The token is compared in
+  constant time. When it is not configured, the reviewer's routes
   refuse every caller.
 - **The reviewer's identity** comes in `X-Reviewer-Sub` and `X-Reviewer-Name`
   (percent-encoded UTF-8; at most 200 and 100 characters; printable). The API trusts
@@ -123,11 +123,70 @@ at once and only once.
 
 Reviews are append-only (migration 0013).
 
+## The BFF: roles and the reviewer
+
+Clients call the BFF, never the API. The BFF has two roles:
+
+- **viewer**: the demo user, and anyone signed in who is not the reviewer;
+- **reviewer**: one account, created with `make reviewer`.
+
+The role is never read from a session token. On every request the BFF looks up the
+account by the token's subject; a token for an account that no longer exists, or
+whose email does not match, is refused (401).
+
+**The reviewer account.** Run this in your own terminal, not through an assistant:
+
+    make env                                     # AUTH_SECRET, if .env lacks one
+    make reviewer EMAIL=reviewer@example.com NAME="Ana Reviewer"
+    docker compose up -d bff
+
+`make reviewer` writes `REVIEWER_EMAIL`, `REVIEWER_NAME` and `REVIEWER_PASSWORD_HASH`
+into `.env`. The hash is scrypt (N 2^15, r 8, p 1, a random salt), stored as
+`scrypt:N:r:p:salt:hash`; the format has no `$`, so compose does not interpolate it.
+The password is new and random, printed once, and stored nowhere. No other value of
+`.env` is printed or changed. Running the command again replaces the account.
+
+The reviewer exists only when all of these hold:
+
+- `AUTH_SECRET` is strong: 32 characters or more, and not the dev default;
+- the hash is valid;
+- the name is set;
+- the email is not the demo user's.
+
+Otherwise nobody can sign in as reviewer, and the rest of the app works as before.
+Passwords are compared in constant time. A wrong email costs as long as a wrong
+password.
+
+**Routes** (`apps/bff/src/correctiveActions.ts`). All three answer with
+`Cache-Control: no-store` and `Vary: Authorization`. They are never cached or
+coalesced, because the answer depends on the role.
+
+| BFF route | Who | API route |
+|---|---|---|
+| `GET /api/properties/{bbl}/corrective-actions` | anyone; a reviewer gets the reviewer's answer | public, or `.../review` with the token |
+| `POST /api/properties/{bbl}/corrective-actions/runs` | reviewer (anonymous 401, viewer 403) | `.../runs` with token and identity |
+| `POST /api/properties/{bbl}/corrective-actions/reports/{id}/review` | reviewer (anonymous 401, viewer 403) | `.../review` with token and identity |
+
+- The BFF sends `INTERNAL_API_TOKEN` only for a signed-in reviewer. The identity
+  headers it sends with it are the account's ID and display name, percent-encoded.
+  They never include the email.
+- A request body over 64 KiB is refused with 413, whether or not its length is
+  declared.
+- The API's 404, 409 and 422 reach the client with the API's code
+  (`draft_pending_review`, `conflict`, `nothing_to_analyse`, `validation_failed`).
+- The BFF answers 503 when it is missing the token or the API refuses it, because a
+  reviewer cannot fix either.
+
+The tests are `apps/bff/test/*.test.ts` (`node:test` through `tsx`). They start the
+BFF against a stand-in API on loopback that records each request. `pnpm test` runs
+them together with the web app's vitest, as `make test-js` and CI's workspace job do.
+
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `make review-stats` | Reports by decision; findings accepted and rejected; rejections by criterion. Each is split between first drafts and drafts asked for again after a review. Counts only |
+| `make reviewer EMAIL=... NAME="..."` | Creates or replaces the reviewer account in `.env` and prints its password once (your terminal) |
 | `make export-report BBL=1008370012` | Prints the lot's public answer as JSON: the evidence of an approved report, with no reviewer subject or comment. Exits 1 when nothing is approved |
 
 Both run in the API's image on the stack's database.

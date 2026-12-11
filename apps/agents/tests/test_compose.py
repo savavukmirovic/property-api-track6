@@ -233,7 +233,15 @@ def test_the_dev_override_runs_the_worker_on_this_machines_code_read_only() -> N
     ]
 
 
-def test_only_the_api_holds_the_reviewers_internal_token() -> None:
+def test_only_the_api_and_the_bff_hold_the_reviewers_internal_token() -> None:
     holders = {name for name in SERVICES if "INTERNAL_API_TOKEN" in environment(name)}
-    assert holders == {"api"}
-    assert environment("api")["INTERNAL_API_TOKEN"] == "${INTERNAL_API_TOKEN:-}"
+    assert holders == {"api", "bff"}
+    for name in holders:
+        assert environment(name)["INTERNAL_API_TOKEN"] == "${INTERNAL_API_TOKEN:-}"
+
+
+def test_only_the_bff_knows_the_session_secret_and_the_reviewer() -> None:
+    keys = {"AUTH_SECRET", "REVIEWER_EMAIL", "REVIEWER_NAME", "REVIEWER_PASSWORD_HASH"}
+    for name in SERVICES:
+        held = keys & set(environment(name))
+        assert held == (keys if name == "bff" else set()), name

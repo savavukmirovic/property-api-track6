@@ -12,7 +12,7 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "init-env.sh"
 RANDOM = re.compile(r"^[0-9a-f]{64}$")
 # The service tokens the script generates, in the order it appends them.
-GENERATED = ("AGENTS_API_TOKEN", "INTERNAL_API_TOKEN")
+GENERATED = ("AGENTS_API_TOKEN", "INTERNAL_API_TOKEN", "AUTH_SECRET")
 EXAMPLE = """\
 # Copy to .env and fill in.
 POSTGRES_PASSWORD=change-me-locally
@@ -20,6 +20,7 @@ SOCRATA_APP_TOKEN=
 
 AGENTS_API_TOKEN=
 INTERNAL_API_TOKEN=
+AUTH_SECRET=
 LOG_LEVEL=INFO
 """
 
@@ -138,6 +139,7 @@ def test_quotes_or_spaces_alone_are_no_value(rig: Rig, line: str) -> None:
 def test_a_set_token_is_never_replaced(rig: Rig) -> None:
     rig.env.write_text(
         'POSTGRES_PASSWORD=kept\nAGENTS_API_TOKEN="chosen by hand"\nINTERNAL_API_TOKEN=mine\n'
+        "AUTH_SECRET=also-mine\n"
     )
     before = rig.env.read_bytes()
 

@@ -90,8 +90,8 @@ services:
       # The Track 6 agents' token, for their one read-only route. Empty, that route refuses
       # every caller and the rest of the API works as before. `make env` sets it.
       AGENTS_API_TOKEN: ${AGENTS_API_TOKEN:-}
-      # The BFF's token, for the reviewer's corrective-action routes. Only the api and
-      # (later) the bff have it; never the agents. Empty, those routes refuse every caller.
+      # The BFF's token, for the reviewer's corrective-action routes. Only the api and the
+      # bff have it; never the agents. Empty, those routes refuse every caller.
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
     ports:
       # Loopback only: the API has no auth of its own. Clients call the BFF.
@@ -117,6 +117,14 @@ services:
       PORT: "3001"
       # Inside the compose network. The browser still uses the published port.
       API_BASE_URL: http://api:8000
+      # Sessions are signed with AUTH_SECRET (`make env`); the reviewer exists only with a
+      # strong one and the account `make reviewer` writes. INTERNAL_API_TOKEN opens the
+      # API's reviewer routes; the BFF sends it only for a signed-in reviewer.
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      REVIEWER_EMAIL: ${REVIEWER_EMAIL:-}
+      REVIEWER_NAME: ${REVIEWER_NAME:-}
+      REVIEWER_PASSWORD_HASH: ${REVIEWER_PASSWORD_HASH:-}
     ports:
       # 127.0.0.1 unless PUBLISH_ADDRESS in .env opens it to the network (see README).
       - "${PUBLISH_ADDRESS:-127.0.0.1}:${BFF_HOST_PORT:-3001}:3001"
