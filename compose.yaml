@@ -277,16 +277,32 @@ services:
       ollama:
         condition: service_healthy
 
-  # Track 6: the agents image. `up` runs its self-check (`python -m agents`: the stack
-  # imports with the guard in place), which exits. `make agents-smoke` and
-  # `make agents-bench` run here too.
+  # Track 6: the report worker (docs/track6/worker.md). It takes runs from the queue in
+  # the database, one at a time, and writes each report there. It reads violations from
+  # the API with the agents' token, the one secret it has besides the database login.
+  # `make agents-smoke`, `make agents-bench`, `make agents-report` and the drills run
+  # in this service too.
   agents:
     <<: *agents
+    command: ["python", "-m", "agents.worker"]
     environment:
-      <<: *models
+      <<: [*db-env, *models]
       AGENTS_OLLAMA_URL: http://ollama:11434
+      AGENTS_API_URL: http://api:8000
+      AGENTS_API_TOKEN: ${AGENTS_API_TOKEN:-}
       AGENTS_LLM_TIMEOUT: ${AGENTS_LLM_TIMEOUT:-300}
+    restart: unless-stopped
+    # The worker touches a file on each turn (every 5 s) and, during a run, on each
+    # heartbeat (every 15 s). Its first turn imports Docling, which takes a while.
+    healthcheck:
+      test: ["CMD", "python", "-m", "agents.worker", "--health"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 120s
     depends_on:
+      migrate:
+        condition: service_completed_successfully
       ollama:
         condition: service_healthy
       corpus-load:

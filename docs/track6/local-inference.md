@@ -12,7 +12,7 @@ runs it with the network off.
 |---|---|---|---|
 | `ollama-pull` | Ollama image. Downloads the pinned models into the `ollama-models` volume and checks each digest. If they are already there, it does not touch the network. | `egress` | init |
 | `ollama` | The chat and embedding server, 16384-token context. Reads the models read-only, publishes no port. | `airgap` | stays up |
-| `agents` | The agents image. `docker compose up` runs its self-check (`python -m agents`: the stack imports with the guard on), which exits. `make agents-smoke` and `make agents-bench` run in it after starting `ollama` (and `ollama-pull` before it): they need neither the database nor the corpus. The worker replaces the self-check in `feat/due-diligence-flow`. | `airgap` | one-shot |
+| `agents` | The report worker (`python -m agents.worker`, [worker.md](worker.md)): it takes runs from the queue and writes reports. The image's own command is still the self-check (`python -m agents`: the stack imports with the guard on), which CI runs. `make agents-smoke` and `make agents-bench` run in this service after starting `ollama` (and `ollama-pull` before it): they need neither the database nor the corpus. | `airgap` | stays up, health check |
 | `db`, `api` | As before. They also join `airgap`, so Track 6 reaches them with no route out. | `default`, `airgap` | existing |
 
 - `airgap` is `internal: true`: it has no route beyond this machine.

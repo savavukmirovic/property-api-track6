@@ -18,6 +18,14 @@ services:
       - ./apps/api/migrations:/app/migrations:ro
       - ./apps/api/pipelines:/app/pipelines:ro
 
+  # Track 6: the worker runs the code on this machine. It has no reload: after a change,
+  # `docker compose restart agents`. Dependencies still come from the image (uv.lock).
+  agents:
+    volumes:
+      - ./apps/agents/agents:/app/agents:ro
+      - ./apps/agents/pipelines:/app/pipelines:ro
+      - ./apps/agents/evals:/app/evals:ro
+
   bff:
     build:
       target: dev

@@ -4,6 +4,9 @@
 # - the corpus entry points start with no network: corpus-load reads manifest.json and
 #   imports Docling under the guard; agents-setup imports its module, and the Hub client
 #   it loads only when it downloads;
+# - so do the worker's and the reports' (agents.worker, agents.report, agents.drill,
+#   evals.reports): `--help` imports each under the guard, the worker's with the flow,
+#   the crews and CrewAI;
 # - every shared library in its environment finds the libraries it links against
 #   (OpenCV and onnxruntime on a slim base are the usual suspects).
 #
@@ -27,7 +30,8 @@ if grep -q 'LOCAL-ONLY BLOCKED' <<<"$selfcheck"; then
 fi
 
 for module in pipelines.corpus.load_code pipelines.corpus.download agents.retrieval \
-  evals.retrieval pipelines.corpus.ocr_deeds evals.ocr; do
+  evals.retrieval pipelines.corpus.ocr_deeds evals.ocr agents.worker agents.report \
+  agents.drill evals.reports; do
   if ! docker run --rm --network none "$image" python -m "$module" --help >/dev/null; then
     echo "agents image: python -m $module does not start" >&2
     exit 1
@@ -46,7 +50,7 @@ raise SystemExit(", ".join(missing) or None)' >/dev/null; then
   echo "agents image: the RapidOCR models are not where deeds-ocr reads them" >&2
   exit 1
 fi
-echo "agents image: the corpus entry points start"
+echo "agents image: the corpus and report entry points start"
 
 missing=$(docker run --rm --network none --entrypoint sh "$image" -c '
   torch_lib=$(echo /app/.venv/lib/python3*/site-packages/torch/lib)

@@ -12,7 +12,7 @@ import yaml  # type: ignore[import-untyped]  # PyYAML comes with CrewAI, without
 
 from agents import local_only
 from agents.llm import CONTEXT_LENGTH
-from agents.settings import ModelSettings
+from agents.settings import ModelSettings, WorkerSettings
 from pipelines.corpus import manifest, ocr_deeds
 
 REPO = Path(__file__).resolve().parents[3]
@@ -119,6 +119,32 @@ def test_corpus_load_gets_the_database_login_and_no_other_secret() -> None:
     assert env["DEEDS_DIR"] == str(ocr_deeds.DEEDS_DIR)
 
 
+def test_the_worker_gets_the_database_login_and_the_agents_token_only() -> None:
+    env = environment("agents")
+    assert set(env) == DB_LOGIN | {
+        "AGENTS_LLM_MODEL",
+        "AGENTS_EMBED_MODEL",
+        "AGENTS_OLLAMA_URL",
+        "AGENTS_API_URL",
+        "AGENTS_API_TOKEN",
+        "AGENTS_LLM_TIMEOUT",
+    }
+    assert env["AGENTS_API_URL"] == WorkerSettings.model_fields["agents_api_url"].default
+    # Empty when .env has none: the worker then reports api_token_missing and waits.
+    assert env["AGENTS_API_TOKEN"] == "${AGENTS_API_TOKEN:-}"
+    secrets = {name for name in env if SECRET.search(name)}
+    assert secrets == DB_LOGIN | {"AGENTS_API_TOKEN"}
+    assert "INTERNAL_API_TOKEN" not in env
+
+
+def test_the_worker_runs_until_stopped_and_reports_its_health() -> None:
+    agents = SERVICES["agents"]
+    assert agents["command"] == ["python", "-m", "agents.worker"]
+    assert agents["restart"] == "unless-stopped"
+    assert agents["healthcheck"]["test"] == ["CMD", "python", "-m", "agents.worker", "--health"]
+    assert not volumes("agents")  # no corpus files and no deeds: it reads the database
+
+
 def test_agents_setup_fills_the_corpus_volumes_and_corpus_load_only_reads_them() -> None:
     assert volumes("agents-setup") == [
         f"corpus-files:{manifest.CORPUS_DIR}",
@@ -187,6 +213,7 @@ def test_the_order_is_download_then_serve_then_load_then_agents() -> None:
     assert depends("corpus-load", "agents-setup") == "service_completed_successfully"
     assert depends("corpus-load", "migrate") == "service_completed_successfully"
     assert depends("corpus-load", "ollama") == "service_healthy"
+    assert depends("agents", "migrate") == "service_completed_successfully"
     assert depends("agents", "ollama") == "service_healthy"
     assert depends("agents", "corpus-load") == "service_completed_successfully"
     for name in ("api", "bff", "web"):
@@ -197,3 +224,10 @@ def test_the_offline_overlay_closes_every_other_network() -> None:
     overlay = load("compose.offline.yaml")["networks"]
     assert overlay["default"]["internal"] is True
     assert overlay["egress"]["internal"] is True
+
+
+def test_the_dev_override_runs_the_worker_on_this_machines_code_read_only() -> None:
+    mounts = load("compose.override.yaml")["services"]["agents"]["volumes"]
+    assert mounts == [
+        f"./apps/agents/{folder}:/app/{folder}:ro" for folder in ("agents", "pipelines", "evals")
+    ]

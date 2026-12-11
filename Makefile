@@ -6,7 +6,8 @@ AGENTS := apps/agents
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
-	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr
+	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr agents-report fabrication-drill \
+	eval-reports
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -204,3 +205,16 @@ deeds-ocr: ## OCR the deed PDFs in data/deeds into the corpus tables (offline, s
 eval-ocr: ## CER of the deed OCR against data/golden/ocr (stack up, deeds OCR'd). Prints numbers only
 	docker compose run --rm --no-deps $(OCR_MANIFEST_MOUNT) \
 		-v "$(CURDIR)/data/golden/ocr:/var/lib/agents/golden-ocr:ro" corpus-load python -m evals.ocr
+
+# Track 6, the reports (docs/track6/worker.md). The worker in the `agents` service takes
+# the runs; these run beside it, in the same image, on the stack that is up.
+agents-report: ## Queue a report for a lot and wait for the worker to write it (stack up). BBL=1008370012
+	@test -n "$$BBL" || { echo 'usage: make agents-report BBL=1008370012' >&2; exit 2; }
+	docker compose run --rm --no-deps agents python -m agents.report "$$BBL" $(ARGS)
+
+fabrication-drill: ## A chat model that makes things up, against the real corpus: nothing invented is stored
+	docker compose up -d --wait ollama
+	docker compose run --rm --no-deps agents python -m agents.drill
+
+eval-reports: ## Check every stored report against its own citations (stack up); exits 1 on a problem
+	docker compose run --rm --no-deps agents python -m evals.reports
