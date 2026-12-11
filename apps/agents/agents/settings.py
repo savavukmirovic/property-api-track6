@@ -109,3 +109,32 @@ class Settings(ModelSettings):
     def for_database(self, name: str) -> Self:
         """The same settings, pointed at another database on the same server."""
         return self.model_copy(update={"postgres_db": name})
+
+
+class WorkerSettings(Settings):
+    """``Settings`` and what the report worker needs besides: the API it reads violations
+    from, with the agents' token, and the limits of one report (D4)."""
+
+    agents_api_url: str = "http://api:8000"
+    # The API's one route for the agents refuses without it (AGENTS_API_TOKEN, `make env`).
+    agents_api_token: SecretStr | None = None
+    # At most this many violations go to a model in one report; the rest are left out
+    # as ``cap``.
+    agents_max_violations: int = Field(default=8, ge=1, le=50)
+    # Seconds of model work for one violation, and for one report.
+    agents_violation_budget: float = Field(default=480.0, gt=0)
+    agents_report_budget: float = Field(default=3600.0, gt=0)
+    # The worker's name in agents_worker_status; the container's host name by default.
+    agents_worker_name: str = Field(default_factory=lambda: os.uname().nodename or "agents")
+
+    @field_validator("agents_api_url")
+    @classmethod
+    def _local_api(cls, url: str) -> str:
+        parts = urlsplit(url.strip())
+        host = parts.hostname or ""
+        if parts.scheme != "http" or not host or not local_only.is_allowed_host(host):
+            raise ValueError(
+                "AGENTS_API_URL must be http:// on this machine or the stack's own API "
+                f"({', '.join(sorted(local_only.ALLOWED_HOSTS))})"
+            )
+        return url.strip().rstrip("/")
