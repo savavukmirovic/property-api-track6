@@ -82,6 +82,23 @@ services:
         condition: service_healthy
     restart: "no"
 
+  # Track 1 data for the demo lots (DEMO_BBLS) on an empty database, such as a fresh clone:
+  # ACRIS codes, a slice of footprints and PLUTO, and each lot's per-lot datasets. What is
+  # there is skipped without the network; offline it says why and exits 0, so it never
+  # stops `up`. The api waits for it. pipelines/demo_seed.py, docs/track6/demo-seed.md.
+  demo-seed:
+    build:
+      context: ./apps/api
+    command: ["python", "-m", "pipelines.demo_seed"]
+    environment:
+      <<: *db-env
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DEMO_BBLS: ${DEMO_BBLS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
   api:
     build:
       context: ./apps/api
@@ -100,6 +117,8 @@ services:
     networks: [default, airgap]
     depends_on:
       migrate:
+        condition: service_completed_successfully
+      demo-seed:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]

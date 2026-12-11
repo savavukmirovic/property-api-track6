@@ -1,4 +1,8 @@
-"""Ingest NYC PLUTO (Socrata 64uk-42ks) into the pluto warehouse table."""
+"""Ingest NYC PLUTO (Socrata 64uk-42ks) into the pluto warehouse table.
+
+``--bbl`` (repeatable) loads only those lots. A slice records neither ``source_as_of``
+nor the release version, so PLUTO's freshness stays "not loaded" until a full load.
+"""
 
 from __future__ import annotations
 
@@ -7,7 +11,7 @@ import asyncio
 import json
 import logging
 import sys
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, cast
 
@@ -22,8 +26,10 @@ from app.schemas.property import Dataset
 from app.settings import Settings, get_settings
 from pipelines.ingest_common import PAGE_SIZE as DEFAULT_PAGE_SIZE
 from pipelines.ingest_common import (
+    bbl_in,
     finish_ingest_run,
     iter_pages,
+    parse_bbls,
     parse_rows_updated_at,
     start_ingest_run,
 )
@@ -109,13 +115,20 @@ def pluto_row_from_socrata(
     )
 
 
+def slice_where(bbls: Sequence[str]) -> str:
+    """The rows of these lots: ``bbl`` is a number column in the source."""
+    return bbl_in("bbl", bbls, numeric=True)
+
+
 def iter_pluto_pages(
     client: SocrataClient,
     *,
     limit: int | None,
+    bbls: Sequence[str] = (),
 ) -> AsyncIterator[list[dict[str, Any]]]:
-    """Yield PLUTO pages with mandatory ``$order=:id``."""
-    return iter_pages(client, SOCRATA_DATASET_ID, limit=limit, page_size=PAGE_SIZE)
+    """Yield PLUTO pages with mandatory ``$order=:id``; only ``bbls`` when given."""
+    where = slice_where(bbls) if bbls else None
+    return iter_pages(client, SOCRATA_DATASET_ID, limit=limit, page_size=PAGE_SIZE, where=where)
 
 
 INSERT_STAGING_SQL = text(
@@ -239,8 +252,12 @@ async def run_ingest(
     limit: int | None,
     http: httpx.AsyncClient | None = None,
     settings: Settings | None = None,
+    bbls: Sequence[str] = (),
 ) -> int:
-    """Fetch PLUTO and upsert. Returns process exit code (0 ok, 1 failed)."""
+    """Fetch PLUTO and upsert. Returns process exit code (0 ok, 1 failed).
+
+    ``bbls`` loads only those lots: a slice records no ``source_as_of`` or version.
+    """
     settings = settings or get_settings()
     if not dry_run:
         logger.info(
@@ -274,7 +291,7 @@ async def run_ingest(
         async with sessionmaker() as session:
             if not dry_run:
                 await ensure_staging_table(session)
-            async for page in iter_pluto_pages(socrata, limit=limit):
+            async for page in iter_pluto_pages(socrata, limit=limit, bbls=bbls):
                 rows_fetched += len(page)
                 mapped, skipped, page_far, versions = map_pluto_page(page, ingested_at=ingested_at)
                 rows_skipped += skipped
@@ -303,9 +320,10 @@ async def run_ingest(
         source_as_of = source_as_of_end or source_as_of_start
         freshness = source_as_of.isoformat() if source_as_of else "unknown"
         logger.info(
-            "pluto ingest complete dry_run=%s rows_fetched=%s rows_upserted=%s "
+            "pluto ingest complete dry_run=%s slice=%s rows_fetched=%s rows_upserted=%s "
             "rows_skipped=%s far_unparsed=%s source_freshness=%s",
             dry_run,
+            ",".join(bbls) or "-",
             rows_fetched,
             rows_upserted,
             rows_skipped,
@@ -318,6 +336,9 @@ async def run_ingest(
                 rows_fetched - rows_skipped,
             )
 
+        # A slice must not claim the dataset's freshness or release. (A --limit run still
+        # does: a known gap, left as it is, see docs/track6/demo-seed.md.)
+        claims_release = not dry_run and not bbls
         finished_run_id = run_id
         if finished_run_id is None:
             msg = "ingest run was not started"
@@ -330,8 +351,8 @@ async def run_ingest(
                 rows_fetched=rows_fetched,
                 rows_upserted=rows_upserted,
                 rows_skipped=rows_skipped,
-                source_as_of=None if dry_run else source_as_of,
-                source_version=None if dry_run else source_version,
+                source_as_of=source_as_of if claims_release else None,
+                source_version=source_version if claims_release else None,
             )
         return 0
     except Exception as exc:
@@ -371,6 +392,12 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="Stop after N source rows (for local testing)",
     )
+    parser.add_argument(
+        "--bbl",
+        action="append",
+        metavar="BBL",
+        help="Load only this lot (repeatable). A slice does not record the source date",
+    )
     return parser
 
 
@@ -380,7 +407,12 @@ def main(argv: list[str] | None = None) -> None:
     if args.limit is not None and args.limit < 1:
         print("--limit must be >= 1", file=sys.stderr)
         raise SystemExit(2)
-    code = asyncio.run(run_ingest(dry_run=args.dry_run, limit=args.limit))
+    try:
+        bbls = parse_bbls(args.bbl)
+    except ValueError as exc:
+        print(f"--bbl: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    code = asyncio.run(run_ingest(dry_run=args.dry_run, limit=args.limit, bbls=bbls))
     raise SystemExit(code)
 
 

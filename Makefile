@@ -3,6 +3,7 @@ API := apps/api
 AGENTS := apps/agents
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
+	demo-seed \
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
@@ -48,6 +49,9 @@ ingest-acris-codes-dry: ## Dry-run ACRIS control codes ingest (no writes)
 ingest-all: ingest-pluto ingest-footprints ingest-acris-codes ## Load every bulk dataset (writes)
 
 ingest-all-dry: ingest-pluto-dry ingest-footprints-dry ingest-acris-codes-dry ## Dry-run every bulk ingest
+
+demo-seed: ## Load the demo lots' data if missing (as `up` does). Exits 1 if any is still missing
+	docker compose run --rm demo-seed python -m pipelines.demo_seed --strict $(ARGS)
 
 revision: ## New migration: make revision m="add pluto table"
 	cd $(API) && uv run alembic revision -m "$(m)"

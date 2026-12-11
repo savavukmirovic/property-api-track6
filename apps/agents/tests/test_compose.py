@@ -245,3 +245,22 @@ def test_only_the_bff_knows_the_session_secret_and_the_reviewer() -> None:
     for name in SERVICES:
         held = keys & set(environment(name))
         assert held == (keys if name == "bff" else set()), name
+
+
+def test_the_demo_seed_gets_the_database_login_only_and_the_api_waits_for_it() -> None:
+    env = environment("demo-seed")
+    assert {name for name in env if SECRET.search(name)} == DB_LOGIN
+    assert set(env) == DB_LOGIN | {"LOG_LEVEL", "DEMO_BBLS"}
+    assert env["DEMO_BBLS"] == "${DEMO_BBLS:-}"
+    assert SERVICES["demo-seed"]["command"] == ["python", "-m", "pipelines.demo_seed"]
+    # Online, on the default network only: it fetches public data and publishes nothing.
+    assert networks("demo-seed") == {"default"}
+    assert "ports" not in SERVICES["demo-seed"]
+    assert SERVICES["demo-seed"]["restart"] == "no"
+    assert depends("demo-seed", "migrate") == "service_completed_successfully"
+    assert depends("api", "demo-seed") == "service_completed_successfully"
+
+
+def test_the_dev_override_runs_the_seed_on_this_machines_code_read_only() -> None:
+    mounts = load("compose.override.yaml")["services"]["demo-seed"]["volumes"]
+    assert mounts == [f"./apps/api/{folder}:/app/{folder}:ro" for folder in ("app", "pipelines")]
