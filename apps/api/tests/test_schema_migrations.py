@@ -286,7 +286,7 @@ async def _schema(settings: Settings) -> dict[str, set[tuple[str, ...]]]:
         await conn.close()
 
 
-@pytest.mark.parametrize("revision", ["0011", "0010"])
+@pytest.mark.parametrize("revision", ["0012", "0011", "0010"])
 def test_downgrading_restores_the_schema_of_the_revision(empty_db: Settings, revision: str) -> None:
     config = Config("alembic.ini")
     command.upgrade(config, revision)

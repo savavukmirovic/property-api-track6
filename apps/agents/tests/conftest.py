@@ -126,6 +126,18 @@ def migrated_db() -> Iterator[Settings]:
 
 
 CORPUS_TABLES = ("corpus_documents", "corpus_pages", "code_sections", "code_chunks")
+# A finding cites a code section, so these go with the corpus tables (migration 0013).
+REPORT_TABLES = (
+    "corrective_action_runs",
+    "corrective_action_reports",
+    "corrective_action_inputs",
+    "corrective_action_findings",
+    "corrective_action_run_steps",
+    "corrective_action_reviews",
+    "corrective_action_finding_reviews",
+    "agents_worker_status",
+    "bbl_fetches",
+)
 
 
 @pytest.fixture(scope="session")
@@ -138,12 +150,14 @@ def loader_db() -> Iterator[Settings]:
 
 @pytest.fixture
 def loader_engine(loader_db: Settings) -> Iterator[Engine]:
-    """An engine on ``loader_db``, whose corpus tables are empty before and after."""
+    """An engine on ``loader_db``, whose corpus and report tables are empty before and
+    after."""
     engine = create_engine(loader_db.database_url)
+    tables = ", ".join(CORPUS_TABLES + REPORT_TABLES)
 
     def empty() -> None:
         with engine.begin() as connection:
-            connection.execute(text(f"TRUNCATE {', '.join(CORPUS_TABLES)} RESTART IDENTITY"))
+            connection.execute(text(f"TRUNCATE {tables} RESTART IDENTITY"))
 
     empty()
     try:
