@@ -17,7 +17,7 @@ model shows its context, so it cannot be part of the first half.
 """
 
 import sys
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from typing import Final
 
@@ -41,15 +41,30 @@ class Problem:
         return f"{self.code}: {self.detail}"
 
 
-def _wanted(settings: ModelSettings) -> list[tuple[str, Role]]:
-    return [(settings.agents_llm_model, "llm"), (settings.agents_embed_model, "embedding")]
+ROLES: Final[tuple[Role, ...]] = ("llm", "embedding")
+# The corpus loader only embeds.
+EMBEDDING_ONLY: Final[tuple[Role, ...]] = ("embedding",)
 
 
-def check(settings: ModelSettings, http: httpx.Client) -> list[Problem]:
-    """Everything that stops the configured models from running. Empty when ready."""
+def _wanted(settings: ModelSettings, roles: Collection[Role] = ROLES) -> list[tuple[str, Role]]:
+    configured: list[tuple[str, Role]] = [
+        (settings.agents_llm_model, "llm"),
+        (settings.agents_embed_model, "embedding"),
+    ]
+    return [(tag, role) for tag, role in configured if role in roles]
+
+
+def check(
+    settings: ModelSettings, http: httpx.Client, *, roles: Collection[Role] = ROLES
+) -> list[Problem]:
+    """Everything that stops the configured models from running. Empty when ready.
+
+    ``roles`` narrows it to the models a process uses: the corpus loader only embeds.
+    """
     pins = load_pins()
     problems = []
-    for tag, role in _wanted(settings):
+    wanted = _wanted(settings, roles)
+    for tag, role in wanted:
         pin = pins.get(tag)
         if pin is None:
             problems.append(Problem("model_not_pinned", f"{tag} is not in agents/models.json"))
@@ -64,7 +79,7 @@ def check(settings: ModelSettings, http: httpx.Client) -> list[Problem]:
     if ollama.parse_version(found) < ollama.MINIMUM_VERSION:
         minimum = ".".join(map(str, ollama.MINIMUM_VERSION))
         problems.append(Problem("ollama_too_old", f"Ollama {found}; Track 6 needs {minimum}+"))
-    for tag, _ in _wanted(settings):
+    for tag, _ in wanted:
         problems.extend(disk_problems(tag, pins.get(tag), on_disk))
     return problems
 

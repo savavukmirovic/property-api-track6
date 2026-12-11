@@ -59,6 +59,7 @@ def test_an_input_longer_than_the_context_fails(
         [[0.1] * 3, [0.1] * 3],  # the wrong size
         [[0.1] * EMBEDDING_DIMENSIONS, [float("nan")] * EMBEDDING_DIMENSIONS],
         [[0.1] * EMBEDDING_DIMENSIONS, [True] * EMBEDDING_DIMENSIONS],
+        [[0.1] * EMBEDDING_DIMENSIONS, [0.0] * EMBEDDING_DIMENSIONS],  # no direction
     ],
 )
 def test_a_wrong_answer_is_refused(

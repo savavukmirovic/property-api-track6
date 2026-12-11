@@ -77,4 +77,8 @@ class Embedder:
             raise EmbeddingError(
                 f"/api/embed: vector {index} holds a value that is not a finite number"
             )
+        if not any(numbers):
+            # Its cosine distance is undefined: pgvector's index leaves it out, and the
+            # corpus tables refuse it (code_chunks_embedding_check).
+            raise EmbeddingError(f"/api/embed: vector {index} is all zeros")
         return numbers

@@ -8,6 +8,7 @@ that tries to reach beyond this machine fails.
 """
 
 import atexit
+import contextlib
 import os
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from sqlalchemy import create_engine, text
+from sqlalchemy import Engine, create_engine, text
 
 AGENTS_DIR = Path(__file__).resolve().parents[1]
 API_DIR = AGENTS_DIR.parent / "api"
@@ -96,15 +97,15 @@ def model_settings(fake: FakeOllama) -> ModelSettings:
     )
 
 
-@pytest.fixture(scope="session")
-def migrated_db() -> Iterator[Settings]:
-    """A throwaway database at the API's Alembic head, created for this session.
+@contextlib.contextmanager
+def throwaway_database(prefix: str) -> Iterator[Settings]:
+    """A new database at the API's Alembic head, dropped at the end.
 
     The agents never migrate a database themselves: the schema has one history, in
     apps/api, and the agents tests run it the way the API tests do.
     """
     base = Settings()
-    name = f"property_api_agents_test_{uuid.uuid4().hex[:8]}"
+    name = f"{prefix}_{uuid.uuid4().hex[:8]}"
     admin = create_engine(base.for_database("postgres").database_url, isolation_level="AUTOCOMMIT")
     with admin.connect() as connection:
         connection.execute(text(f'CREATE DATABASE "{name}"'))
@@ -115,3 +116,38 @@ def migrated_db() -> Iterator[Settings]:
         with admin.connect() as connection:
             connection.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
         admin.dispose()
+
+
+@pytest.fixture(scope="session")
+def migrated_db() -> Iterator[Settings]:
+    """A throwaway database for this session. Tests that write roll their work back."""
+    with throwaway_database("property_api_agents_test") as settings:
+        yield settings
+
+
+CORPUS_TABLES = ("corpus_documents", "corpus_pages", "code_sections", "code_chunks")
+
+
+@pytest.fixture(scope="session")
+def loader_db() -> Iterator[Settings]:
+    """A second throwaway database, for the loaders, which commit their work. The tests
+    on ``migrated_db`` find its corpus tables empty, whatever these leave."""
+    with throwaway_database("property_api_agents_loader") as settings:
+        yield settings
+
+
+@pytest.fixture
+def loader_engine(loader_db: Settings) -> Iterator[Engine]:
+    """An engine on ``loader_db``, whose corpus tables are empty before and after."""
+    engine = create_engine(loader_db.database_url)
+
+    def empty() -> None:
+        with engine.begin() as connection:
+            connection.execute(text(f"TRUNCATE {', '.join(CORPUS_TABLES)} RESTART IDENTITY"))
+
+    empty()
+    try:
+        yield engine
+    finally:
+        empty()
+        engine.dispose()

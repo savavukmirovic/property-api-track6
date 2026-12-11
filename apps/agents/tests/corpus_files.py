@@ -8,10 +8,14 @@
   headers in the furniture layer.
 - ``WordTokenizer`` counts words, so a test can choose where the chunker splits.
 - ``manifest`` makes a Manifest for documents whose PDFs a test writes.
+- ``small_corpus`` writes two small codes as PDFs, with their manifest and what Docling
+  makes of each; ``FakeTools`` stands in for Docling, the tokenizer and Ollama when the
+  loader runs on them.
 """
 
 import hashlib
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any, Self
@@ -28,6 +32,9 @@ from docling_core.types.doc import (
     TableData,
 )
 
+from agents.embed import EMBEDDING_DIMENSIONS
+from agents.ollama import OllamaError
+from pipelines.corpus.chunks import SectionChunker
 from pipelines.corpus.manifest import Manifest
 
 BOX = BoundingBox(l=0, t=1, r=1, b=0)
@@ -279,3 +286,107 @@ def write_files(folder: Path, files: Mapping[str, bytes]) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (folder / name).write_bytes(data)
+
+
+def code_pdf(pages: Sequence[Sequence[str]]) -> tuple[bytes, DoclingDocument]:
+    """A code PDF, and the document Docling would make of it: one item per line, and a
+    line that starts with "§ " is a heading."""
+    converted = Converted(pages=len(pages))
+    for number, lines in enumerate(pages, start=1):
+        for line in lines:
+            if line.startswith("\N{SECTION SIGN} "):
+                converted.heading(line, number)
+            else:
+                converted.text(line, number)
+    return pdf_bytes(pages), converted.document
+
+
+# Two small codes in the shape of the real ones: a Housing Maintenance Code with a section
+# over a page break and a repealed one, and a Title 28 chapter with a run-on heading.
+HMC_PAGES = (
+    (
+        "\N{SECTION SIGN} 27-2004 Definitions.",
+        "a. When used in this chapter, the following terms shall mean:",
+        "\N{SECTION SIGN} 27-2005 Duties of owner.",
+        "a. The owner of a multiple dwelling shall keep the premises in good repair.",
+    ),
+    (
+        "b. The owner shall be responsible for compliance with the requirements of this code.",
+        "\N{SECTION SIGN} 27-2018 Rodent and insect eradication. [Repealed]",
+    ),
+)
+CH3_PAGES = (
+    (
+        "\N{SECTION SIGN}28-301.1 Owner's responsibilities. All buildings and all parts "
+        "thereof shall be maintained in a safe condition.",
+    ),
+)
+
+
+def small_corpus(
+    folder: Path, *, hmc_pages: Sequence[Sequence[str]] = HMC_PAGES, corpus_version: int = 1
+) -> tuple[Manifest, dict[str, DoclingDocument]]:
+    """The two codes as PDFs in ``folder``, their manifest, and what Docling makes of each
+    (by file name)."""
+    hmc, hmc_document = code_pdf(hmc_pages)
+    ch3, ch3_document = code_pdf(CH3_PAGES)
+    write_files(folder, {"hmc.pdf": hmc, "ac28-ch3.pdf": ch3})
+    pinned = manifest(
+        document_entry("hmc", hmc, pages=len(hmc_pages), key_prefix="AC 27-2"),
+        document_entry("ac28-ch3", ch3, pages=len(CH3_PAGES), key_prefix="AC 28-3"),
+        corpus_version=corpus_version,
+    )
+    return pinned, {"hmc.pdf": hmc_document, "ac28-ch3.pdf": ch3_document}
+
+
+# The embedding model FakeTools says it embeds with, in the form the corpus records.
+MODEL = "qwen3-embedding:0.6b@sha256:" + "0" * 64
+
+
+def unit(axis: int) -> list[float]:
+    """An embedding with a direction of its own: 1 on ``axis``, 0 elsewhere."""
+    return [1.0 if i == axis % EMBEDDING_DIMENSIONS else 0.0 for i in range(EMBEDDING_DIMENSIONS)]
+
+
+@dataclass
+class FakeTools:
+    """The loader's tools (load_code.Tools) without Docling, the tokenizer or Ollama:
+    ``documents`` is what Docling makes of each PDF, by file name, the tokenizer counts
+    words, and each chunk's embedding has a direction of its own. It records what it was
+    asked for.
+
+    Like LocalTools, it reports ``missing_artifacts`` always, and ``ollama_problems``
+    only when the work embeds."""
+
+    documents: dict[str, DoclingDocument]
+    embed_model: str = MODEL
+    missing_artifacts: list[str] = field(default_factory=list)
+    ollama_problems: list[str] = field(default_factory=list)
+    embedding_fails: bool = False
+    asked: list[bool] = field(default_factory=list)
+    converted: list[str] = field(default_factory=list)
+    batches: list[int] = field(default_factory=list)
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        return None
+
+    def problems(self, *, embedding: bool) -> list[str]:
+        self.asked.append(embedding)
+        return [*self.missing_artifacts, *(self.ollama_problems if embedding else [])]
+
+    def convert(self, path: Path) -> DoclingDocument:
+        self.converted.append(path.name)
+        return self.documents[path.name]
+
+    def chunker(self) -> SectionChunker:
+        return SectionChunker(WordTokenizer(max_tokens=60))
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        if self.embedding_fails:
+            raise OllamaError("/api/embed: HTTP 500")
+        start = sum(self.batches)
+        self.batches.append(len(texts))
+        return [unit(start + i) for i in range(len(texts))]

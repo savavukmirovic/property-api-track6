@@ -49,6 +49,20 @@ def test_an_unpinned_model_and_a_model_in_the_wrong_role(
     assert "model_wrong_role" in codes(run(swapped))
 
 
+def test_the_corpus_loader_asks_only_about_the_embedding_model(
+    fake: FakeOllama, model_settings: ModelSettings
+) -> None:
+    fake.pull_pinned(model_settings.agents_embed_model)
+    unpinned_llm = model_settings.model_copy(update={"agents_llm_model": "llama3:8b"})
+    with ollama.client(unpinned_llm) as http:
+        assert preflight.check(unpinned_llm, http, roles=preflight.EMBEDDING_ONLY) == []
+        assert codes(preflight.check(unpinned_llm, http)) == ["model_not_pinned", "model_missing"]
+        fake.models.clear()
+        assert codes(preflight.check(unpinned_llm, http, roles=preflight.EMBEDDING_ONLY)) == [
+            "model_missing"
+        ]
+
+
 def test_an_old_server(fake: FakeOllama, model_settings: ModelSettings) -> None:
     fake.pull_pinned(model_settings.agents_llm_model, model_settings.agents_embed_model)
     fake.reply("/api/version", {"version": "0.30.9"})
