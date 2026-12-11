@@ -3,6 +3,8 @@
 import type { KeyValueItem } from "@property/ui";
 import { Callout, FreshnessBadge, Meta, PageContainer, SectionTitle, formatAsOf } from "@property/ui";
 
+import { PrintCorrectiveActions } from "@/features/correctiveActions/PrintCorrectiveActions";
+
 import { failedPanelCopy } from "./copy";
 import {
   ownershipRows,
@@ -231,6 +233,7 @@ export function PropertyReportView({ bbl }: { bbl: string }): React.ReactElement
             </ul>
           </section>
         ) : null}
+        <PrintCorrectiveActions bbl={bbl} />
       </div>
     </PageContainer>
   );

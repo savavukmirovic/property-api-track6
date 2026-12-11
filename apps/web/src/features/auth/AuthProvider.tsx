@@ -1,9 +1,11 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
 import type { AuthUser } from "@/lib/bff";
+import { CORRECTIVE_ACTIONS_KEY } from "@/features/correctiveActions/queryKey";
 import { login as apiLogin, logout as apiLogout, restoreSession } from "@/lib/api";
 
 type AuthContextValue = {
@@ -32,10 +34,13 @@ export function AuthProvider({ children }: { children: ReactNode }): React.React
     setUser(result.user);
   }, []);
 
+  const queryClient = useQueryClient();
   const logout = useCallback(async () => {
     await apiLogout();
     setUser(undefined);
-  }, []);
+    // A reviewer's drafts must not outlive the session in this tab.
+    queryClient.removeQueries({ queryKey: [CORRECTIVE_ACTIONS_KEY] });
+  }, [queryClient]);
 
   const value = useMemo(
     () => ({ user, loading, login, logout }),

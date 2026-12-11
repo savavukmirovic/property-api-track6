@@ -1,20 +1,32 @@
-import type { AuthUser, BffSearchResult, PropertySummary, ShapedPropertyProfile } from "./bff";
+import type {
+  AuthUser,
+  BffSearchResult,
+  CorrectiveActions,
+  PropertySummary,
+  Review,
+  ReviewRequest,
+  RunInfo,
+  ShapedPropertyProfile,
+} from "./bff";
 
 export class ApiError extends Error {
   readonly status: number;
   readonly kind?: string;
+  /** The BFF's error code, e.g. draft_pending_review. */
+  readonly code?: string;
 
-  constructor(status: number, message: string, kind?: string) {
+  constructor(status: number, message: string, kind?: string, code?: string) {
     super(message);
     this.status = status;
     this.kind = kind;
+    this.code = code;
   }
 }
 
 async function errorFromResponse(response: Response, fallback: string): Promise<ApiError> {
   try {
-    const body = (await response.json()) as { message?: string; kind?: string };
-    return new ApiError(response.status, body.message ?? fallback, body.kind);
+    const body = (await response.json()) as { message?: string; kind?: string; error?: string };
+    return new ApiError(response.status, body.message ?? fallback, body.kind, body.error);
   } catch {
     return new ApiError(response.status, fallback);
   }
@@ -145,4 +157,36 @@ export async function saveWatchlist(bbl: string): Promise<PropertySummary> {
     throw new ApiError(response.status, "Save failed");
   }
   return (await response.json()) as PropertySummary;
+}
+
+function correctiveActionsPath(bbl: string): string {
+  return `/api/properties/${encodeURIComponent(bbl)}/corrective-actions`;
+}
+
+export async function fetchCorrectiveActions(bbl: string, signal?: AbortSignal): Promise<CorrectiveActions> {
+  const response = await apiFetch(correctiveActionsPath(bbl), { signal, cache: "no-store" });
+  if (!response.ok) {
+    throw await errorFromResponse(response, "Corrective actions failed");
+  }
+  return (await response.json()) as CorrectiveActions;
+}
+
+export async function requestDraft(bbl: string): Promise<RunInfo> {
+  const response = await apiFetch(`${correctiveActionsPath(bbl)}/runs`, { method: "POST" });
+  if (!response.ok) {
+    throw await errorFromResponse(response, "Could not ask for a draft");
+  }
+  return (await response.json()) as RunInfo;
+}
+
+export async function submitReview(bbl: string, reportId: number, review: ReviewRequest): Promise<Review> {
+  const response = await apiFetch(`${correctiveActionsPath(bbl)}/reports/${reportId}/review`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(review),
+  });
+  if (!response.ok) {
+    throw await errorFromResponse(response, "The review was not saved");
+  }
+  return (await response.json()) as Review;
 }

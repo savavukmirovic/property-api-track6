@@ -18,6 +18,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
 import { AuthHeaderActions } from "@/features/auth/AuthHeaderActions";
+import { CorrectiveActionsPanel } from "@/features/correctiveActions/CorrectiveActionsPanel";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { ApiError, saveWatchlist } from "@/lib/api";
 
@@ -212,6 +213,7 @@ export function PropertyProfileView({ bbl }: { bbl: string }): React.ReactElemen
             renderData={(p) => <ViolationsBody profile={p} />}
           />
         </PanelGrid>
+        <CorrectiveActionsPanel bbl={bbl} />
         {profile && profile.coverageCaveats.length > 0 ? (
           <Callout variant="caveat">
             <p>

@@ -181,6 +181,45 @@ The tests are `apps/bff/test/*.test.ts` (`node:test` through `tsx`). They start 
 BFF against a stand-in API on loopback that records each request. `pnpm test` runs
 them together with the web app's vitest, as `make test-js` and CI's workspace job do.
 
+## The web app
+
+The property profile has a Corrective actions panel (`apps/web/src/features/correctiveActions/`).
+
+- **Everyone** sees the approved report in the same four states as the other panels:
+  loading, failed, nothing approved (the API's notice) and approved. Out of date is
+  the stale state, with the server's reasons in words. A failed request never reads
+  as "none".
+- **The reviewer** also sees Generate draft, with the reason it is off when it is:
+  a run is queued or running, the newest draft awaits review, the worker is offline,
+  its setup is incomplete (its code in words) or no violation is open. Progress
+  ("3 of 8 violations done") is in an `aria-live` region; the page asks again every
+  5 s while a run is active. A failed run says why.
+- **The review form** shows each finding with its violation record and the text of
+  the cited section. The reviewer accepts or rejects each finding (rejecting names
+  R1 to R4), then approves or rejects the report, and sends it all at once. The form
+  checks what the API checks before sending it.
+- Model text (evidence, corrective action) is shown as plain text, never as markdown
+  or links. `match_method` is shown in words.
+- The query key is the lot, the user and the role, and it is never stale. Signing
+  out removes every corrective-actions query, so no draft is left in the tab.
+- **The printed report** (`/properties/{bbl}/report`) has a Corrective actions
+  section with the approved report only, also when the reviewer prints it. When a
+  newer draft awaits review it says that draft is not included.
+- `/dev/corrective-actions` shows every state from made-up answers. It is used for
+  the screenshots.
+
+`toPublishedState`, `toReviewerView` and the review form's checks have vitest tests.
+`apps/web/e2e/correctiveActions.spec.ts` mocks the BFF by session and checks:
+
+- a viewer gets no Generate and no draft;
+- failed is not shown as none;
+- no draft is left after the reviewer signs out;
+- print shows only the approved report;
+- axe finds nothing on the panel or the reference page.
+
+`pnpm --filter @property/web test:e2e` runs it; it needs Playwright's browsers
+(`pnpm --filter @property/web exec playwright install chromium`).
+
 ## Commands
 
 | Command | What it does |
