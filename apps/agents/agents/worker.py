@@ -44,6 +44,7 @@ from agents.crews.guardrails import ModelCallError
 from agents.embed import Embedder
 from agents.flows.due_diligence import Job, RunFailedError, run_report
 from agents.locks import try_lock
+from agents.prompts import RUBRIC_VERSION
 from agents.report_store import Run, RunStep
 from agents.retrieval import Retriever
 from agents.settings import WorkerSettings
@@ -116,6 +117,7 @@ class Side:
                 reason=reason if state == "setup_incomplete" else None,
                 model=self._settings.agents_llm_model,
                 corpus_version=corpus_version(),
+                rubric_version=RUBRIC_VERSION,
             )
         )
         touch()

@@ -121,14 +121,16 @@ _INSERT_STEP: Final = text(
 )
 _WORKER_STATUS: Final = text(
     """
-    INSERT INTO agents_worker_status (worker, state, reason, heartbeat_at, model, corpus_version)
-    VALUES (:worker, :state, :reason, now(), :model, :corpus_version)
+    INSERT INTO agents_worker_status
+        (worker, state, reason, heartbeat_at, model, corpus_version, rubric_version)
+    VALUES (:worker, :state, :reason, now(), :model, :corpus_version, :rubric_version)
     ON CONFLICT (worker) DO UPDATE SET
         state = EXCLUDED.state,
         reason = EXCLUDED.reason,
         heartbeat_at = EXCLUDED.heartbeat_at,
         model = EXCLUDED.model,
-        corpus_version = EXCLUDED.corpus_version
+        corpus_version = EXCLUDED.corpus_version,
+        rubric_version = EXCLUDED.rubric_version
     """
 )
 
@@ -388,8 +390,10 @@ def set_worker_status(
     reason: str | None = None,
     model: str | None = None,
     corpus_version: int | None = None,
+    rubric_version: str | None = None,
 ) -> None:
-    """Say how the worker is, for the API: with a reason code when setup is incomplete."""
+    """Say how the worker is, for the API: with a reason code when setup is incomplete,
+    and the corpus and rubric it would write a report under (the API's freshness)."""
     connection.execute(
         _WORKER_STATUS,
         {
@@ -398,5 +402,6 @@ def set_worker_status(
             "reason": None if reason is None else _code(reason),
             "model": model,
             "corpus_version": corpus_version,
+            "rubric_version": rubric_version,
         },
     )

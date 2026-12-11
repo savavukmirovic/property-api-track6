@@ -9,6 +9,7 @@ from sqlalchemy import Engine, text
 
 from agents import report_store, worker
 from agents.locks import try_lock
+from agents.prompts import RUBRIC_VERSION
 from agents.retrieval import Retriever
 from agents.settings import Settings, WorkerSettings
 from agents.worker import Side, Turn
@@ -140,6 +141,10 @@ def test_with_nothing_queued_the_worker_is_ready(
 ) -> None:
     assert worker.work_once(loader_engine, side, settings, print) == Turn("idle")
     assert status(loader_engine) == ("ready", None)
+    with loader_engine.connect() as connection:
+        rubric = connection.execute(text("SELECT rubric_version FROM agents_worker_status"))
+        # The API compares it with a report's, to say the report is stale.
+        assert rubric.scalar_one() == RUBRIC_VERSION
 
 
 def test_a_run_that_fails_ends_with_its_code(

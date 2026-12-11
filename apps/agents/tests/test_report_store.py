@@ -368,16 +368,21 @@ def test_the_worker_says_how_it_is(connection: Connection) -> None:
         connection, "agents-1", "setup_incomplete", reason="models_missing"
     )
     report_store.set_worker_status(
-        connection, "agents-1", "ready", model="ollama/qwen3.5:9b-q4_K_M", corpus_version=1
+        connection,
+        "agents-1",
+        "ready",
+        model="ollama/qwen3.5:9b-q4_K_M",
+        corpus_version=1,
+        rubric_version="rubric-v1+0123456789ab",
     )
 
     row = connection.execute(
         text(
-            "SELECT state, reason, corpus_version FROM agents_worker_status"
+            "SELECT state, reason, corpus_version, rubric_version FROM agents_worker_status"
             " WHERE worker = 'agents-1'"
         )
     ).one()
-    assert tuple(row) == ("ready", None, 1)
+    assert tuple(row) == ("ready", None, 1, "rubric-v1+0123456789ab")
     with pytest.raises(ValueError, match="not a code"):
         report_store.set_worker_status(
             connection, "agents-1", "setup_incomplete", reason="No models"
