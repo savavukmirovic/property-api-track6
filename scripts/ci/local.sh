@@ -47,6 +47,7 @@ step "workspace"
 pnpm install --frozen-lockfile
 pnpm build
 pnpm lint
+pnpm test
 uv sync --frozen --directory apps/api
 make generate
 git diff --exit-code -- packages/shared/src/api.d.ts

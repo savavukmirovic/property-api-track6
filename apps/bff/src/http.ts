@@ -1,11 +1,20 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import { config } from "./config.js";
 import type { ErrorBody } from "./errors.js";
 import { BffError } from "./errors.js";
 
-export function writeJson(res: ServerResponse, status: number, body: unknown): void {
+/** For answers that depend on who asks: never stored by a browser or a proxy. */
+export const NO_STORE = { "cache-control": "no-store", vary: "Authorization" } as const;
+
+export function writeJson(
+  res: ServerResponse,
+  status: number,
+  body: unknown,
+  headers: Record<string, string> = {},
+): void {
   const payload = JSON.stringify(body);
-  res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
+  res.writeHead(status, { "content-type": "application/json; charset=utf-8", ...headers });
   res.end(payload);
 }
 
@@ -13,10 +22,36 @@ export function writeError(res: ServerResponse, status: number, body: ErrorBody)
   writeJson(res, status, body);
 }
 
+function tooLarge(): BffError {
+  return new BffError(413, {
+    error: "payload_too_large",
+    message: `The request body is over ${config.maxBodyBytes} bytes`,
+    kind: "payload_too_large",
+  });
+}
+
+/**
+ * The request's JSON body; 413 past ``config.maxBodyBytes``. A declared length over the
+ * limit is refused at once. Otherwise the body is read to its end, so that the answer
+ * reaches the client, but nothing past the limit is kept.
+ */
 export async function readJsonBody<T>(req: IncomingMessage): Promise<T | undefined> {
+  const declared = Number(req.headers["content-length"] ?? 0);
+  if (declared > config.maxBodyBytes) {
+    req.resume();
+    throw tooLarge();
+  }
   const chunks: Buffer[] = [];
+  let size = 0;
   for await (const chunk of req) {
-    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+    const buffer = typeof chunk === "string" ? Buffer.from(chunk) : (chunk as Buffer);
+    size += buffer.length;
+    if (size <= config.maxBodyBytes) {
+      chunks.push(buffer);
+    }
+  }
+  if (size > config.maxBodyBytes) {
+    throw tooLarge();
   }
   const raw = Buffer.concat(chunks).toString("utf8").trim();
   if (!raw) {

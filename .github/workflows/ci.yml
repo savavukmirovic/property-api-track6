@@ -109,6 +109,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm lint
+      # The BFF's node:test suite and the web app's vitest.
+      - run: pnpm test
       - run: uv sync --frozen --directory apps/api
       - run: make generate
       - run: git diff --exit-code -- packages/shared/src/api.d.ts

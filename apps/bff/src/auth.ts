@@ -1,7 +1,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
+import { type Account, accounts, hashPassword, publicUser, verifyPassword } from "./accounts.js";
 import { config } from "./config.js";
-import type { AuthUser } from "./contract.js";
+import type { AuthUser, Role } from "./contract.js";
 import { BffError } from "./errors.js";
 
 type TokenPayload = {
@@ -13,12 +14,23 @@ type TokenPayload = {
 
 const revokedRefreshTokens = new Set<string>();
 
-const USERS = new Map<string, AuthUser>([
-  [
-    config.demoEmail.toLowerCase(),
-    { id: "demo-user", email: config.demoEmail.toLowerCase() },
-  ],
-]);
+const USERS = accounts(config);
+const USERS_BY_ID = new Map<string, Account>([...USERS.values()].map((account) => [account.id, account]));
+// Checked when the email is unknown, so that a wrong email costs as long as a wrong password.
+const DUMMY_HASH = hashPassword(randomBytes(16).toString("hex"));
+
+function unauthorized(message: string): BffError {
+  return new BffError(401, { error: "unauthorized", message, kind: "unauthorized" });
+}
+
+/** The account a verified token names, with its role from here; 401 if it no longer exists. */
+function accountFor(payload: TokenPayload): AuthUser {
+  const account = USERS_BY_ID.get(payload.sub);
+  if (!account || account.email !== payload.email) {
+    throw unauthorized("Session no longer valid");
+  }
+  return publicUser(account);
+}
 
 function sign(data: string): string {
   return createHmac("sha256", config.authSecret).update(data).digest("base64url");
@@ -49,11 +61,15 @@ function decodeToken(token: string, expectedTyp: TokenPayload["typ"]): TokenPayl
 }
 
 export function authenticate(email: string, password: string): AuthUser {
-  const user = USERS.get(email.trim().toLowerCase());
-  if (!user || password !== config.demoPassword) {
-    throw new BffError(401, { error: "unauthorized", message: "Invalid email or password", kind: "unauthorized" });
+  const account = USERS.get(email.trim().toLowerCase());
+  if (!account) {
+    verifyPassword(password, DUMMY_HASH);
+    throw unauthorized("Invalid email or password");
   }
-  return user;
+  if (!account.passwordMatches(password)) {
+    throw unauthorized("Invalid email or password");
+  }
+  return publicUser(account);
 }
 
 export function issueTokens(user: AuthUser): { accessToken: string; refreshToken: string; expiresIn: number } {
@@ -78,8 +94,20 @@ export function verifyAccess(authHeader: string | undefined): AuthUser {
     throw new BffError(401, { error: "unauthorized", message: "Missing access token", kind: "unauthorized" });
   }
   const token = authHeader.slice("Bearer ".length);
-  const payload = decodeToken(token, "access");
-  return { id: payload.sub, email: payload.email };
+  return accountFor(decodeToken(token, "access"));
+}
+
+/** The signed-in user, if their role is ``role``: 401 when not signed in, 403 otherwise. */
+export function requireRole(authHeader: string | undefined, role: Role): AuthUser {
+  const user = verifyAccess(authHeader);
+  if (user.role !== role) {
+    throw new BffError(403, {
+      error: "forbidden",
+      message: `This needs the ${role} role`,
+      kind: "forbidden",
+    });
+  }
+  return user;
 }
 
 export function verifyRefresh(token: string | undefined): AuthUser {
@@ -89,8 +117,7 @@ export function verifyRefresh(token: string | undefined): AuthUser {
   if (revokedRefreshTokens.has(token)) {
     throw new BffError(401, { error: "unauthorized", message: "Session ended", kind: "unauthorized" });
   }
-  const payload = decodeToken(token, "refresh");
-  return { id: payload.sub, email: payload.email };
+  return accountFor(decodeToken(token, "refresh"));
 }
 
 export function revokeRefreshToken(token: string): void {
