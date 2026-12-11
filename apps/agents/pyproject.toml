@@ -59,12 +59,18 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PTH"]
 python_version = "3.13"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["agents", "evals", "tests"]
+files = ["agents", "evals", "pipelines", "tests"]
 
 [[tool.mypy.overrides]]
 # pypdfium2 ships no type information.
 module = ["pypdfium2", "pypdfium2.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Docling's packages re-export their public names without __all__: its documentation
+# imports DoclingDocument and the rest from docling_core.types.doc.
+module = ["docling.*", "docling_core.*"]
+implicit_reexport = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
