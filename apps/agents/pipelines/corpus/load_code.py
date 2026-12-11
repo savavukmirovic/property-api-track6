@@ -31,6 +31,10 @@ A dry run, the default, converts, walks and chunks what needs loading and says w
 would write; it embeds and writes nothing. ``--no-dry-run`` writes. When every document
 of the manifest is loaded, the code documents it no longer pins are deleted.
 
+With ``--deeds`` (the compose service passes it), it then OCRs the deed PDFs in
+data/deeds under the same lock, as ``python -m pipelines.corpus.ocr_deeds`` does, and
+prints that module's lines after its own.
+
 It exits 0 when it is done, and also when the setup is incomplete (offline before the
 first download, a model not pulled) or another job holds the lock, so that ``docker
 compose up`` goes on; with ``--strict`` (``make corpus-load``) it exits 1 then. A
@@ -44,6 +48,7 @@ import agents  # noqa: F401  # the guard first: Docling and transformers read th
 # isort: split
 
 import argparse
+import gc
 import json
 import sys
 import time
@@ -71,7 +76,7 @@ from agents.embed import EMBEDDING_DIMENSIONS, Embedder
 from agents.locks import try_lock
 from agents.model_pins import pinned_embedding
 from agents.settings import ModelSettings, Settings
-from pipelines.corpus import store
+from pipelines.corpus import ocr_deeds, store
 from pipelines.corpus.chunks import (
     CHUNKS_VERSION,
     MAX_TOKENS,
@@ -490,7 +495,14 @@ def main(argv: list[str] | None = None) -> int:
         metavar="ID",
         help="load only this document of the manifest (repeatable)",
     )
+    parser.add_argument(
+        "--deeds",
+        action="store_true",
+        help="then OCR the deed PDFs too (pipelines/corpus/ocr_deeds.py), under the same lock",
+    )
     args = parser.parse_args(argv)
+    if args.deeds and args.only:
+        parser.error("--deeds loads every code document first: leave out --only")
     not_ready = 1 if args.strict else 0
     settings = Settings()
     embed_model = pinned_embed_model(settings)
@@ -502,25 +514,55 @@ def main(argv: list[str] | None = None) -> int:
         return not_ready
     # Parameters stay out of error messages: they hold whole sections and embeddings. A
     # refusal by a table still quotes the refused row (PostgreSQL's DETAIL), which is
-    # public code text here; once deeds are loaded too, their errors must print only the
-    # error's class, SQLSTATE and constraint.
+    # public code text for a code document; a deed's is named by ocr_deeds.refusal, by
+    # its class, SQLSTATE and constraint only.
     engine = create_engine(settings.database_url, hide_parameters=True)
     try:
         with engine.connect() as connection, try_lock(connection) as taken:
             if not taken:
                 print("corpus-load: deferred: worker busy (another job holds the lock)")
                 return not_ready
-            with LocalTools(settings, manifest, artifacts_volume(), embed_model) as tools:
-                result = run(
-                    connection,
-                    manifest,
-                    tools,
-                    corpus_dir=corpus_volume(),
-                    dry_run=args.dry_run,
-                    only=args.only or (),
-                )
+            result = _load_codes(connection, settings, manifest, embed_model, args)
+            code = _report(result, manifest, dry_run=args.dry_run, not_ready=not_ready)
+            if not args.deeds:
+                return code
+            # The code tools are gone with _load_codes: their models are not held while
+            # the deeds are read.
+            gc.collect()
+            deeds = ocr_deeds.run(
+                connection,
+                manifest,
+                ocr_deeds.LocalDeedTools(manifest, artifacts_volume()),
+                deeds_dir=ocr_deeds.deeds_volume(),
+                dry_run=args.dry_run,
+                recorded=ocr_deeds.recorded_lots(),
+            )
     finally:
         engine.dispose()
+    ocr_deeds.report(deeds, dry_run=args.dry_run)
+    return max(code, ocr_deeds.exit_code(deeds, strict=args.strict))
+
+
+def _load_codes(
+    connection: Connection,
+    settings: Settings,
+    manifest: Manifest,
+    embed_model: str,
+    args: argparse.Namespace,
+) -> Result:
+    with LocalTools(settings, manifest, artifacts_volume(), embed_model) as tools:
+        return run(
+            connection,
+            manifest,
+            tools,
+            corpus_dir=corpus_volume(),
+            dry_run=args.dry_run,
+            only=args.only or (),
+        )
+
+
+def _report(result: Result, manifest: Manifest, *, dry_run: bool, not_ready: int) -> int:
+    """Print the code documents' outcome; the exit code it calls for."""
     print(result.summary.line())
     if result.failures:
         print(f"corpus-load: failed: {'; '.join(result.failures)}")
@@ -528,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     if result.incomplete:
         print(f"corpus-load: setup incomplete: {'; '.join(result.incomplete)}")
         return not_ready
-    if args.dry_run:
+    if dry_run:
         print("corpus-load: dry run: nothing embedded or written (--no-dry-run writes)")
     elif result.complete:
         print(f"corpus-load: ready (corpus version {manifest.corpus_version})")

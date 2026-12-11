@@ -27,7 +27,7 @@ if grep -q 'LOCAL-ONLY BLOCKED' <<<"$selfcheck"; then
 fi
 
 for module in pipelines.corpus.load_code pipelines.corpus.download agents.retrieval \
-  evals.retrieval; do
+  evals.retrieval pipelines.corpus.ocr_deeds evals.ocr; do
   if ! docker run --rm --network none "$image" python -m "$module" --help >/dev/null; then
     echo "agents image: python -m $module does not start" >&2
     exit 1
@@ -36,6 +36,14 @@ done
 if ! docker run --rm --network none "$image" python -c \
   'from huggingface_hub import snapshot_download' >/dev/null; then
   echo "agents image: agents-setup's Hub client does not import" >&2
+  exit 1
+fi
+# Deed OCR reads RapidOCR's models from its wheel, offline.
+if ! docker run --rm --network none "$image" python -c '
+import pipelines.corpus.ocr_deeds as deeds
+missing = [str(path) for path in deeds.rapidocr_models().values() if not path.is_file()]
+raise SystemExit(", ".join(missing) or None)' >/dev/null; then
+  echo "agents image: the RapidOCR models are not where deeds-ocr reads them" >&2
   exit 1
 fi
 echo "agents image: the corpus entry points start"

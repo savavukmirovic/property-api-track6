@@ -247,21 +247,25 @@ services:
     mem_limit: 1g
 
   # Track 6, init: the code PDFs into the corpus tables (Docling, sections, chunks,
-  # embeddings), offline, with the database login and no other secret. A document already
-  # loaded is skipped, so after the first run (about 15 minutes on a CPU) it takes
-  # seconds. It exits 0 when the setup is incomplete or the worker holds the lock, so that
-  # `up` goes on; `make corpus-load` is strict.
+  # embeddings), then the deed PDFs saved in ./data/deeds (OCR, page by page), offline,
+  # with the database login and no other secret. A document already loaded is skipped,
+  # so after the first run (about 15 minutes on a CPU, plus the deeds) it takes seconds.
+  # It exits 0 when the setup is incomplete or the worker holds the lock, so that `up`
+  # goes on; `make corpus-load` and `make deeds-ocr` are strict.
   corpus-load:
     <<: *agents
-    command: ["python", "-m", "pipelines.corpus.load_code", "--no-dry-run"]
+    command: ["python", "-m", "pipelines.corpus.load_code", "--no-dry-run", "--deeds"]
     environment:
       <<: [*db-env, *models, *corpus-paths]
       AGENTS_OLLAMA_URL: http://ollama:11434
+      DEEDS_DIR: /var/lib/agents/deeds
       # The guard sets it too. Docling and the tokenizer load from the volume, never the Hub.
       HF_HUB_OFFLINE: "1"
     volumes:
       - corpus-files:/var/lib/agents/corpus:ro
       - docling-artifacts:/var/lib/agents/docling:ro
+      # `make env` creates the folder, as the user: Docker would create it as root.
+      - ./data/deeds:/var/lib/agents/deeds:ro
     # Docling peaks at about 3.7 GiB, on Title 28 Chapter 1 and its tables (the Housing
     # Maintenance Code takes 2.5 GiB).
     mem_limit: ${CORPUS_MEM_LIMIT:-6g}

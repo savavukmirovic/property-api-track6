@@ -23,7 +23,7 @@ from agents import ollama
 from agents.locks import try_lock
 from agents.model_pins import load_pins
 from agents.settings import ModelSettings, Settings
-from pipelines.corpus import chunks, load_code, store, walker
+from pipelines.corpus import chunks, load_code, ocr_deeds, store, walker
 from pipelines.corpus.load_code import LoadError, LocalTools, Result, fingerprint, run
 from pipelines.corpus.manifest import SETUP_FILE, Manifest, Readiness, SetupStatus
 from tests.corpus_files import (
@@ -818,3 +818,75 @@ def test_main_needs_an_embedding_model_that_is_pinned(
         "agents/models.json"
     )
     assert capsys.readouterr().out.splitlines() == [expected, expected]
+
+
+class OnePageDeeds:
+    """Stands in for LocalDeedTools: every deed is one page."""
+
+    def problems(self) -> list[str]:
+        return []
+
+    def ocr(self, path: Path) -> list[ocr_deeds.OcrPage]:
+        return [ocr_deeds.OcrPage(1, "text", 0.9)]
+
+
+def test_main_with_deeds_ocrs_them_after_the_codes_under_the_same_lock(
+    local: dict[str, DoclingDocument],
+    loader_engine: Engine,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    deeds = tmp_path / "deeds"
+    deeds.mkdir()
+    (deeds / "2024060400557001.pdf").write_bytes(b"%PDF-1.7 a deed")
+    monkeypatch.setenv("DEEDS_DIR", str(deeds))
+    monkeypatch.setattr(ocr_deeds, "recorded_lots", lambda: {"2024060400557001": "1008370012"})
+    monkeypatch.setattr(ocr_deeds, "LocalDeedTools", lambda manifest, folder: OnePageDeeds())
+
+    assert load_code.main(["--no-dry-run", "--strict", "--deeds"]) == 0
+
+    out = capsys.readouterr().out.splitlines()
+    codes = out.index("corpus-load: ready (corpus version 1)")
+    assert out[codes - 1].startswith("corpus-load: documents=2 ")
+    assert out[codes + 1 :] == [
+        "deeds-ocr: 2024060400557001: OCR, lot 1008370012",
+        "deeds-ocr: 2024060400557001: 1 pages (0 without text), OCR score mean 0.900, "
+        "lowest 0.900, 0 s",
+        "deeds-ocr: 2024060400557001: written",
+        "deeds-ocr: deeds=1 skipped=0 ocr=1 pages_ocr=1 unlinked=0 left_out=0",
+    ]
+    with loader_engine.connect() as connection:
+        assert scalars(connection, "SELECT kind FROM corpus_documents ORDER BY kind") == [
+            "code",
+            "code",
+            "deed",
+        ]
+
+
+def test_main_with_deeds_fails_when_a_deed_does_and_is_strict_about_unlinked_ones(
+    local: dict[str, DoclingDocument],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    deeds = tmp_path / "deeds"
+    deeds.mkdir()
+    (deeds / "2024060400557001.pdf").write_bytes(b"%PDF-1.7 a deed")
+    monkeypatch.setenv("DEEDS_DIR", str(deeds))
+    monkeypatch.setattr(ocr_deeds, "recorded_lots", dict)  # no lot anywhere
+
+    assert load_code.main(["--no-dry-run", "--deeds"]) == 0
+    assert load_code.main(["--no-dry-run", "--deeds", "--strict"]) == 1
+    assert (
+        capsys.readouterr()
+        .out.splitlines()[-1]
+        .startswith("deeds-ocr: incomplete: 2024060400557001: no lot: ")
+    )
+
+
+def test_deeds_come_after_every_code_document(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as stopped:
+        load_code.main(["--deeds", "--only", "hmc"])
+    assert stopped.value.code == 2
+    assert "--deeds loads every code document first" in capsys.readouterr().err

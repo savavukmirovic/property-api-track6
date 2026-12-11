@@ -13,7 +13,7 @@ import yaml  # type: ignore[import-untyped]  # PyYAML comes with CrewAI, without
 from agents import local_only
 from agents.llm import CONTEXT_LENGTH
 from agents.settings import ModelSettings
-from pipelines.corpus import manifest
+from pipelines.corpus import manifest, ocr_deeds
 
 REPO = Path(__file__).resolve().parents[3]
 TRACK6 = ("ollama-pull", "ollama", "agents-setup", "corpus-load", "agents")
@@ -112,9 +112,11 @@ def test_corpus_load_gets_the_database_login_and_no_other_secret() -> None:
         "AGENTS_OLLAMA_URL",
         "CORPUS_DIR",
         "DOCLING_ARTIFACTS_PATH",
+        "DEEDS_DIR",
         "HF_HUB_OFFLINE",
     }
     assert env["HF_HUB_OFFLINE"] == "1"
+    assert env["DEEDS_DIR"] == str(ocr_deeds.DEEDS_DIR)
 
 
 def test_agents_setup_fills_the_corpus_volumes_and_corpus_load_only_reads_them() -> None:
@@ -125,6 +127,7 @@ def test_agents_setup_fills_the_corpus_volumes_and_corpus_load_only_reads_them()
     assert volumes("corpus-load") == [
         f"corpus-files:{manifest.CORPUS_DIR}:ro",
         f"docling-artifacts:{manifest.ARTIFACTS_DIR}:ro",
+        f"./data/deeds:{ocr_deeds.DEEDS_DIR}:ro",  # the deeds, read only
     ]
     for name in ("agents-setup", "corpus-load"):
         env = environment(name)
@@ -138,6 +141,7 @@ def test_up_downloads_then_loads_and_neither_stops_it() -> None:
     assert command[:3] == ["python", "-m", "pipelines.corpus.load_code"]
     # It writes, and an incomplete setup or a busy worker exits 0 (no --strict).
     assert "--no-dry-run" in command
+    assert "--deeds" in command  # then the deed PDFs, under the same lock
     assert "--strict" not in command
 
 
