@@ -72,6 +72,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/properties/{bbl}/violation-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A lot's cached violation records, for the Track 6 agents
+         * @description Reads only what the API has cached for the lot, in one consistent snapshot, and never calls a source, so it answers offline. Each source says how old its records are and whether they are stale. Only the agents' token opens it.
+         */
+        get: operations["read_violation_records_properties__bbl__violation_records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -168,10 +188,11 @@ export interface components {
         /**
          * ErrorCode
          * @description Machine-readable error code. HTTP status: db_unavailable 503, upstream_unavailable 502,
-         *     not_found 404, data_not_loaded 503, validation_failed 422, internal 500.
+         *     not_found 404, data_not_loaded 503, validation_failed 422, unauthorized 401, internal
+         *     500.
          * @enum {string}
          */
-        ErrorCode: "db_unavailable" | "upstream_unavailable" | "not_found" | "data_not_loaded" | "validation_failed" | "internal";
+        ErrorCode: "db_unavailable" | "upstream_unavailable" | "not_found" | "data_not_loaded" | "validation_failed" | "unauthorized" | "internal";
         /** ErrorDetail */
         ErrorDetail: {
             /**
@@ -527,6 +548,30 @@ export interface components {
             /** @description ok: data loaded. unavailable: the source failed or its bulk load is missing, so its section is null. not_covered: the source has no data for this lot by design, so its section is null; the API does not emit this value today (Staten Island and condo billing lots report ok). */
             status: components["schemas"]["SourceStatus"];
         };
+        /** SourceSnapshot */
+        SourceSnapshot: {
+            /** @description The source this entry describes. */
+            source: components["schemas"]["ViolationSource"];
+            /** @description ok: the last fetch of this lot from the source succeeded. unavailable: it failed, or the source was never fetched for this lot. Records from an older success are still returned. */
+            status: components["schemas"]["SourceStatus"];
+            /**
+             * As Of
+             * @description When this lot was last fetched from the source successfully (bbl_fetches.last_success_at). The records are what the source said then. Null when no fetch has succeeded.
+             * @example 2026-12-10T14:03:11Z
+             */
+            as_of: string | null;
+            /**
+             * Source As Of
+             * @description When the source dataset itself was last updated, as Socrata reported at that fetch. Null when unknown.
+             * @example 2026-12-10T06:00:00Z
+             */
+            source_as_of: string | null;
+            /**
+             * Stale
+             * @description True when the records may no longer match the source: the last fetch failed, none has succeeded, or the last success is older than the source's cache TTL (one day for violations). This endpoint never refetches.
+             */
+            stale: boolean;
+        };
         /**
          * SourceStatus
          * @description Whether a dataset's data is in the profile: ok, unavailable (failed or not loaded) or
@@ -534,6 +579,107 @@ export interface components {
          * @enum {string}
          */
         SourceStatus: "ok" | "unavailable" | "not_covered";
+        /** ViolationRecord */
+        ViolationRecord: {
+            /** @description The system the violation was issued in. */
+            source: components["schemas"]["ViolationSource"];
+            /**
+             * Violation Id
+             * @description Violation number in its source: DOB BIS or DOB NOW Safety number, ECB violation number, or HPD violation ID. Unique only together with source.
+             * @example 39085947L
+             */
+            violation_id: string;
+            /**
+             * Bin
+             * @description Building ID, 7 digits, first digit is the borough. Placeholder BINs (1000000 ... 5000000) are never returned.
+             * @example 1050350
+             */
+            bin: string | null;
+            /**
+             * Issued Date
+             * @description Date the violation was issued. Null when the source date is missing or malformed.
+             * @example 2024-03-18
+             */
+            issued_date: string | null;
+            /** @description Normalised open/closed status. Null when the source cannot tell. */
+            status: components["schemas"]["ViolationStatus"] | null;
+            /**
+             * Description
+             * @description The source's description, whitespace collapsed: HPD's NOV description, DOB NOW's remarks, ECB's violation description, DOB BIS's description.
+             */
+            description: string | null;
+            /**
+             * Violation Type
+             * @description DOB BIS and DOB NOW only: the violation type as DOB writes it. Null for other sources.
+             * @example C-CONSTRUCTION
+             */
+            violation_type: string | null;
+            /**
+             * Violation Class
+             * @description HPD only: hazard class (A non-hazardous, B hazardous, C immediately hazardous, I information order). Null for other sources.
+             * @example B
+             */
+            violation_class: ("A" | "B" | "C" | "I") | null;
+            /**
+             * Penalty Imposed
+             * @description ECB only: penalty imposed, as a decimal string. Null for other sources.
+             * @example 2500.00
+             */
+            penalty_imposed: string | null;
+            /**
+             * Balance Due
+             * @description ECB only: unpaid penalty balance, as a decimal string. Null for other sources.
+             * @example 0.00
+             */
+            balance_due: string | null;
+            /**
+             * Law Texts
+             * @description ECB only: each section_law_description field, in order, trimmed but otherwise as ECB writes it: the section of law, a run of spaces, then its title. Empty for other sources.
+             * @example [
+             *       "27-127                    FAILURE TO MAINTAIN BOILER (B)"
+             *     ]
+             */
+            law_texts: string[];
+            /**
+             * Ecb Violation Number
+             * @description DOB BIS only: the ECB violation that DOB filed for this one, when DOB names it. The same violation then appears twice, once per source. Null otherwise.
+             * @example 39085947L
+             */
+            ecb_violation_number: string | null;
+        };
+        /** ViolationRecords */
+        ViolationRecords: {
+            /**
+             * Bbl
+             * @description 10-digit BBL of the lot.
+             * @example 1015590019
+             */
+            bbl: string;
+            /**
+             * Read At
+             * Format: date-time
+             * @description When the API read the snapshot; stale is computed against this time.
+             * @example 2026-12-11T09:30:00Z
+             */
+            read_at: string;
+            /**
+             * Sources
+             * @description One entry per source, in the order dob_bis, dob_now, ecb, hpd.
+             */
+            sources: components["schemas"]["SourceSnapshot"][];
+            /**
+             * Records
+             * @description Every violation cached for the lot, open and closed, from one consistent snapshot: by source in the order of sources[], then newest first (undated last), then by ID. Not paginated, so that the list is one snapshot; a fetch stores at most 50,000 rows per lot and source.
+             */
+            records: components["schemas"]["ViolationRecord"][];
+        };
+        /**
+         * ViolationSource
+         * @description The system a violation was issued in. A violation ID is unique only within its
+         *     source: dob_bis (DOB BIS), dob_now (DOB NOW Safety), ecb (ECB/OATH), hpd (HPD).
+         * @enum {string}
+         */
+        ViolationSource: "dob_bis" | "dob_now" | "ecb" | "hpd";
         /**
          * ViolationStatus
          * @description Normalised violation state. A violation whose source state is ambiguous is null, not
@@ -728,6 +874,65 @@ export interface operations {
             };
             /** @description Geocoder unavailable */
             502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_violation_records_properties__bbl__violation_records_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description 10-digit BBL, e.g. 1015590019 */
+                bbl: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViolationRecords"];
+                };
+            };
+            /** @description No valid X-Agents-Token (code unauthorized), or none is configured */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No violation source was ever fetched */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Malformed BBL */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

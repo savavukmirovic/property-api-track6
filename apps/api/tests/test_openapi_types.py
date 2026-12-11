@@ -112,8 +112,14 @@ def openapi_document() -> dict[str, Any]:
 
 def test_openapi_document_covers_every_endpoint(openapi_document: dict[str, Any]) -> None:
     # Guards the walk below: a document with no routes would pass it vacuously.
-    assert {"/health", "/ready", "/properties/{bbl}", "/search"} <= set(openapi_document["paths"])
-    assert "PropertyProfile" in openapi_document["components"]["schemas"]
+    assert {
+        "/health",
+        "/ready",
+        "/properties/{bbl}",
+        "/properties/{bbl}/violation-records",
+        "/search",
+    } <= set(openapi_document["paths"])
+    assert {"PropertyProfile", "ViolationRecords"} <= set(openapi_document["components"]["schemas"])
 
 
 def test_openapi_schemas_are_all_typed(openapi_document: dict[str, Any]) -> None:
