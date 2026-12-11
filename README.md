@@ -9,7 +9,7 @@ The repo is a monorepo. This API lives in `apps/api`; the commands below run fro
 Requires Docker and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-cp .env.example .env      # set POSTGRES_PASSWORD; SOCRATA_APP_TOKEN is optional
+make env                  # .env with a random database password and tokens; prints no value
 docker compose up --build # db -> migrate -> api, then the bff and the web app
 curl localhost:8000/ready # {"status":"ready","database":"ok","postgis_version":"3.5.x"}
 curl localhost:3001/health # {"status":"ok"}

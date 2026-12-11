@@ -24,6 +24,7 @@ in the Python service.
 
 ## Commands
 
+    make env         Create or complete .env: random secrets where missing, no value printed
     make up          Start Postgres, migrations and the API
     make test        API and agents test suites. This is what "the tests pass" means
     make lint        Tracked-file guard, API and agents ruff + mypy, then TypeScript

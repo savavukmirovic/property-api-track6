@@ -5,10 +5,13 @@ AGENTS := apps/agents
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
-	agents-bench offline-check up-offline offline-drill
+	agents-bench offline-check up-offline offline-drill env
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
+
+env: ## Create or complete .env: random values for the secrets it lacks. Prints no value
+	scripts/init-env.sh
 
 up: ## Start db, migrations, api, bff and web (with reload)
 	docker compose up --build -d
