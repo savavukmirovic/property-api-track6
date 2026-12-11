@@ -41,7 +41,8 @@ for _variable, _folder in {
 
 # The guard goes in only now, after the environment above is set.
 import agents  # noqa: E402, F401
-from agents.settings import Settings  # noqa: E402
+from agents.settings import ModelSettings, Settings  # noqa: E402
+from tests.fake_ollama import FakeOllama  # noqa: E402
 
 
 def uv_executable() -> str:
@@ -73,6 +74,26 @@ def api_alembic(*args: str, database: str | None = None) -> str:
     if result.returncode != 0:
         pytest.fail(f"alembic {' '.join(args)} failed in apps/api:\n{result.stderr[-4000:]}")
     return result.stdout
+
+
+@pytest.fixture
+def fake() -> Iterator[FakeOllama]:
+    """A fake Ollama server on loopback (tests/fake_ollama.py)."""
+    server = FakeOllama().start()
+    yield server
+    server.stop()
+
+
+@pytest.fixture
+def model_settings(fake: FakeOllama) -> ModelSettings:
+    """The default models, served by ``fake``. Neither ``.env`` nor the shell changes them."""
+    defaults = ModelSettings.model_fields
+    return ModelSettings(
+        _env_file=None,
+        agents_ollama_url=fake.url,
+        agents_llm_model=defaults["agents_llm_model"].default,
+        agents_embed_model=defaults["agents_embed_model"].default,
+    )
 
 
 @pytest.fixture(scope="session")

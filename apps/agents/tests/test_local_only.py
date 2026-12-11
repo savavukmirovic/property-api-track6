@@ -208,6 +208,17 @@ def test_the_phone_home_switches_are_forced() -> None:
         assert os.environ[name] == value
 
 
+def test_proxy_variables_are_removed() -> None:
+    proxy = "http://127.0.0.1:3128"  # on loopback, a proxy would pass the audit hook
+    names = sorted(local_only.CLEARED_ENVIRONMENT)
+    probe = f"import os; print(sorted(set(os.environ) & set({names!r})))"
+    environ = {**os.environ, **dict.fromkeys(names, proxy)}
+    # The control: without the guard, the interpreter has them all.
+    assert python(probe, environ).stdout.strip() == repr(names)
+    result = python(f"import agents; {probe}", environ)
+    assert result.stdout.strip() == "[]", result.stderr
+
+
 @pytest.mark.parametrize("name", local_only.REFUSED_ENVIRONMENT)
 def test_a_variable_for_a_hosted_service_is_refused(name: str) -> None:
     problems = local_only.environment_problems({name: "value-that-must-not-show", **STORAGE})

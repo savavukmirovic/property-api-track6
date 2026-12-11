@@ -1,15 +1,18 @@
-"""Settings for the agents: the database, the local Ollama server and the model tags.
+"""Settings for the agents: the local Ollama server, the model tags and the database.
 
 Read from the environment, and for local runs from ``.env`` in the working directory
 (the Makefile links the repository's ``.env`` there, as it does for apps/api). Errors
 never echo a value (``hide_input_in_errors``).
+
+``ModelSettings`` is what talking to Ollama needs, and all that the smoke test and the
+bench get. ``Settings`` adds the database, for the processes that read or write it.
 """
 
 import os
 from typing import Any, Self
 from urllib.parse import urlsplit
 
-from pydantic import SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -25,7 +28,7 @@ def is_cloud_model(tag: str) -> bool:
     return variant == "cloud" or variant.endswith("-cloud") or name.endswith("-cloud")
 
 
-class Settings(BaseSettings):
+class ModelSettings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -33,17 +36,15 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
 
-    postgres_host: str = "localhost"
-    postgres_port: int = 5432
-    postgres_db: str = "property_api"
-    postgres_user: str = "property_api"
-    postgres_password: SecretStr
-
     # The stack's own Ollama server. Names that CrewAI or the OpenAI SDK read themselves
-    # (MODEL, BASE_URL, OPENAI_*) are refused by the guard, so these carry a prefix.
+    # (MODEL, BASE_URL, OPENAI_*) are refused by the guard, so these carry a prefix. The
+    # model defaults are compose.yaml's too (x-models); a test keeps them equal.
     agents_ollama_url: str = "http://ollama:11434"
     agents_llm_model: str = "qwen3.5:4b-q4_K_M"
     agents_embed_model: str = "qwen3-embedding:0.6b"
+    # Seconds one chat call may take before it fails. Retries are off (agents/llm.py), so
+    # this bounds a stuck call. The bench (D6) measures what a call takes on this machine.
+    agents_llm_timeout: float = Field(default=300.0, gt=0)
 
     @model_validator(mode="before")
     @classmethod
@@ -83,6 +84,16 @@ class Settings(BaseSettings):
                 f"server ({', '.join(sorted(local_only.ALLOWED_HOSTS))})"
             )
         return url.strip().rstrip("/")
+
+
+class Settings(ModelSettings):
+    """``ModelSettings`` and the database."""
+
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_db: str = "property_api"
+    postgres_user: str = "property_api"
+    postgres_password: SecretStr
 
     @property
     def database_url(self) -> URL:

@@ -61,6 +61,9 @@ files = ["agents", "tests"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-m 'not ollama and not models' --strict-markers"
+# CrewAI reads its own deprecated fields on every kickoff. agents/llm.py reads them
+# without the warning, so any that remain come from CrewAI itself.
+filterwarnings = ["ignore::DeprecationWarning:crewai"]
 markers = [
     "ollama: needs a running Ollama server with the models pulled",
     "models: needs downloaded models or Docling artifacts",

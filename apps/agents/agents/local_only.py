@@ -6,7 +6,7 @@ HTTP client is. It does three things:
 1. It turns off every phone-home switch the stack is known to read: telemetry, tracing,
    version checks, Hugging Face downloads and ``.env`` loading (``import crewai`` calls
    ``load_dotenv()``, which would find the repository's ``.env``). A value already set is
-   overwritten.
+   overwritten. Proxy variables are removed.
 2. It refuses to start when a variable is set that would send work to a hosted service
    (an OpenAI key or endpoint, an Ollama cloud key, a CrewAI platform token), or when
    ``CREWAI_STORAGE_DIR`` is not an absolute path. CrewAI keeps task outputs, which
@@ -71,6 +71,18 @@ REFUSED_ENVIRONMENT: Final = (
     "OPENAI_MODEL_NAME",
     "OPENAI_ORG_ID",
     "OPENAI_PROJECT_ID",
+)
+
+# A proxy would carry a client's requests through another process, which could forward
+# them anywhere; one on loopback would pass the audit hook. Every request Track 6 makes is
+# for this machine or the stack, so these are removed.
+CLEARED_ENVIRONMENT: Final = (
+    "ALL_PROXY",
+    "HTTPS_PROXY",
+    "HTTP_PROXY",
+    "all_proxy",
+    "https_proxy",
+    "http_proxy",
 )
 
 STORAGE_VARIABLE: Final = "CREWAI_STORAGE_DIR"
@@ -222,6 +234,8 @@ def install() -> None:
         if _installed:
             return
         os.environ.update(FORCED_ENVIRONMENT)
+        for name in CLEARED_ENVIRONMENT:
+            os.environ.pop(name, None)
         check_environment(os.environ)
         _own_names.add(socket.gethostname().lower())
         socket.getaddrinfo = _recording_getaddrinfo
