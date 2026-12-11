@@ -4,7 +4,8 @@ AGENTS := apps/agents
 .PHONY: help up down logs migrate ingest-pluto ingest-pluto-dry ingest-footprints \
 	ingest-footprints-dry ingest-acris-codes ingest-acris-codes-dry ingest-all ingest-all-dry \
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
-	lint-js fmt psql build generate db-migrate-volume db-parity ci-local
+	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
+	agents-bench offline-check up-offline offline-drill
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -125,3 +126,36 @@ build: ## Build the TypeScript workspace
 
 ci-local: ## Every CI job here: images, lint, tests on a throwaway db, generated types, actionlint
 	scripts/ci/local.sh
+
+# Track 6, local models (docs/track6/local-inference.md). ollama-pull is the only service
+# that downloads, and `docker compose up` runs it too; this is the same, but it fails when
+# a model is missing. Ollama is stopped meanwhile, so only one server writes the volume.
+models-pull: ## Download the pinned Ollama models (online). MODELS="tag ..." adds bench models
+	@running="$$(docker compose ps --quiet --status running ollama)"; \
+	if [ -n "$$running" ]; then docker compose stop ollama; fi; \
+	status=0; \
+	docker compose run --rm --no-deps -e PULL_STRICT=1 \
+		$(if $(MODELS),-e OLLAMA_PULL_EXTRA="$(MODELS)") ollama-pull || status=$$?; \
+	if [ -n "$$running" ]; then docker compose start ollama; fi; \
+	exit $$status
+
+agents-smoke: ## M1: a crew on the local model, in the airgap network (models pulled)
+	docker compose run --rm agents python -m agents.smoke
+
+# Alone on the machine and plugged in: the numbers are the point. systemd-inhibit keeps
+# the laptop awake where there is one.
+agents-bench: ## Bench part 1: seconds, tokens/s, parse rate per model and threads. ARGS="--models ..."
+	@inhibit=""; \
+	if command -v systemd-inhibit >/dev/null 2>&1; then \
+		inhibit="systemd-inhibit --what=sleep:idle --who=property-api --why=agents-bench"; \
+	fi; \
+	$$inhibit docker compose run --rm agents python -m agents.bench $(ARGS)
+
+offline-check: ## Track 6 logs: no refused egress, no Ollama 400; network isolation; a control
+	scripts/offline-check.sh $(FILES)
+
+up-offline: ## Start the stack from what is on this machine: no build, no image pull
+	docker compose up -d --no-build --pull never
+
+offline-drill: ## Network OFF for up to 15 min: stack up, M1 smoke, offline-check (announce it)
+	scripts/offline-drill.sh
