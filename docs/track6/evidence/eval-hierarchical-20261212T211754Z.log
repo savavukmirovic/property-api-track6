@@ -1,0 +1,14 @@
+# make eval-hierarchical ARGS="--limit 1" with the production AGENTS_LLM_TIMEOUT (300 s), 20261212T211754Z, host Linux x86_64, 16 CPUs, CPU only
+# branch test/hierarchical-eval; a first run on one case
+eval-hierarchical: 1 cases, model gemma4:12b-it-qat
+eval-json: {"approach": "flow", "calls": 4, "case": "vt-01", "code": "evidence_not_verbatim", "passed": false, "right": false, "seconds": 415.6}
+ERROR:root:Failed to connect to OpenAI API: Request timed out.
+ERROR:root:OpenAI API call failed: Failed to connect to OpenAI API: Request timed out.
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:crewai.flow.runtime:Error executing listener call_llm_native_tools: Failed to connect to OpenAI API: Request timed out.
+eval-json: {"approach": "hierarchical", "calls": 2, "case": "vt-01", "code": "ConnectionError", "passed": false, "right": false, "seconds": 300.3}
+eval-hierarchical: flow: section right 0/1 (0.00); findings passing the checks 0/1; 4.0 model calls per case; median 416 s per case; outcomes: evidence_not_verbatim 1
+eval-hierarchical: hierarchical: section right 0/1 (0.00); findings passing the checks 0/0; 2.0 model calls per case; median 300 s per case; outcomes: ConnectionError 1
+eval-json: {"approach": "flow", "calls_per_case": 4, "cases": 1, "findings_chosen": 1, "findings_passed": 0, "median_seconds": 415.6, "outcomes": {"evidence_not_verbatim": 1}, "section_right": 0}
+eval-json: {"approach": "hierarchical", "calls_per_case": 2, "cases": 1, "findings_chosen": 0, "findings_passed": 0, "median_seconds": 300.3, "outcomes": {"ConnectionError": 1}, "section_right": 0}

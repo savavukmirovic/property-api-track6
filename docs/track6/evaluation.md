@@ -205,6 +205,76 @@ The rule proposed before the run (higher accuracy when present; within two cases
 faster model) would have picked qwen3.5:9b: the models are one case apart there. The
 choice weighed wrong answers instead, which the rule did not count.
 
+## Hierarchical delegation against the Flow
+
+Whether a CrewAI manager that delegates to the matcher and the drafter does the work
+better, or cheaper, than the production Flow, where code routes the violation from one
+to the other. A measurement only: the hierarchical crew lives in `apps/agents/evals/`,
+and a test fails if a flow, a crew or the worker imports its factory.
+
+### Method
+
+`make eval-hierarchical ARGS="--limit N"` (`apps/agents/evals/hierarchical.py`) runs
+both on the matcher eval's golden cases, each searched once and given the same
+candidates, on the chat model with one seed:
+
+- **Flow:** the production matcher, then the production drafter on the section it chose,
+  each with its guardrail and retries, as the worker runs them;
+- **Hierarchical:** `llm.experimental_hierarchical_crew`, one task "match, then draft"
+  with a structured answer; a manager (`gemma4:12b-it-qat`, at most 8 turns) delegates to
+  the matcher and drafter agents as production builds them. Its answer is held to the
+  same Layer-1 checks (structured, a candidate, in the corpus, the evidence verbatim,
+  every section named known). No retry: a refusal is the outcome.
+
+Per approach: the section accuracy, the findings that pass the checks, the model calls
+per case (CrewAI's LLM call events, manager and coworkers alike), seconds per case, and
+each refusal or error by its code or class.
+
+### Results
+
+Measured 2026-12-12 on the tested machine, CPU only, the first 10 cases, not the 20 of
+the plan: on a CPU the 10 took 2 h 17 min
+([evidence](evidence/eval-hierarchical-20261212T213028Z.log)). Both ran with a limit of
+900 s a model call instead of production's 300 s: in a first run with 300 s
+([evidence](evidence/eval-hierarchical-20261212T211754Z.log)) the manager's second call
+timed out on the first case, so the comparison would have measured only that.
+
+| | Flow (production) | Hierarchical |
+|---|---|---|
+| Section right | 4 / 10 | 3 / 10 |
+| Findings passing the checks | 3 of 5 drafted | 3 of 3 drafted |
+| Model calls per case | 2.0 | 3.5 |
+| Median seconds per case | 155 | 656 |
+| Runs that failed on an Ollama error | 1 (vt-05) | 3 (vt-01, vt-05, vt-09) |
+| Other outcomes | `none` 4, `evidence_not_verbatim` 2 | `none` 4 |
+
+- **The Ollama errors are memory, not the approach's logic.** Each was gemma4's runner
+  killed by the `ollama` container's 16 GB cap (`oom_kill 4` in its cgroup, the runner
+  `signal: killed`, then a 500 `unexpected EOF`). The runner needs about 13 GB
+  ([memory](#memory-peak-per-service)), and long prompts took it over the cap. The
+  hierarchical crew's prompts are longer (the manager's carries the coworkers and the
+  delegation tools), which fits three kills against one, but this run does not prove it.
+- **On the 7 cases both finished** (vt-02, 03, 04, 06, 07, 08, 10), the section was right
+  for the same 3 (vt-03, vt-07, vt-08) and both answered "none applies" on the same 4
+  (an honest answer where the search did not put the expected section among the
+  candidates, as in 10 of the matcher eval's 22 cases). The hierarchical crew wrote a
+  finding that passed the checks on all 3; the Flow on 2. On vt-07 the Flow's drafter
+  quoted the section inexactly three times, while the delegated drafter quoted it
+  exactly. On these 7 the median was 664 s a case against 129 s.
+- **The decision: production stays on the Flow.** On these cases the hierarchical crew is
+  no more accurate. It takes four to five times as long and more model calls, and it hit
+  the memory cap more often. In the Flow, code decides what runs, in what order and when
+  to stop, so each step has its guardrail, its retries, its recorded run step and its
+  share of the budget. In the crew the manager decides, so those can only be applied to
+  the whole answer. One case of better quoting (vt-07) does not outweigh that. A drafter
+  that quotes better is a change to the drafter, and the Flow can take it.
+- **What it does not show:** 10 cases, one seed, one model, so a difference of one case is
+  noise. The Flow retries a refused step and the hierarchical crew does not, which favors
+  the Flow on refusals, though here it lost two findings to them and the crew none. The
+  accuracy is over the first 10 cases only; the matcher's over all 22 is in its
+  [results](#matcher-accuracy-per-model). It does not test another
+  manager model, nor a GPU, where the time difference would shrink but not the calls.
+
 ## OCR: character error rate on deeds
 
 ### Method

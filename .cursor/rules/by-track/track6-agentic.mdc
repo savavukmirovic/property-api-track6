@@ -40,6 +40,10 @@ alwaysApply: false
   model.
 - Agents get no tools, memory, knowledge, planning or delegation. Candidates go into the
   task text; Ollama's tool calling is unreliable on local models.
+- Production crews are sequential, and the Flow routes between them. The one
+  hierarchical crew, `llm.experimental_hierarchical_crew`, is for `make
+  eval-hierarchical` only (`evals/hierarchical.py`), with its prompt there: nothing under
+  `agents/flows`, `agents/crews` or `agents/worker.py` imports it, and a test holds that.
 - The matcher answers only with a section key from the candidates it was given, or
   `null`. The drafter answers only with `evidence` and `corrective_action`. The judge
   answers only with criteria codes (`R1` to `R4`), never text.
@@ -99,7 +103,8 @@ alwaysApply: false
 - Run `make eval-retrieval` after any change to chunking, embedding or ranking, and
   `make eval-matcher` and `make eval-reports` after any change to a prompt or a model,
   and `make eval-judge` after any change to the judge's prompt or model, and
-  `make eval-ocr-vision` after any change to the OCR prompt or vision model.
+  `make eval-ocr-vision` after any change to the OCR prompt or vision model. `make
+  eval-hierarchical` measures hierarchical delegation against the Flow.
   Report the numbers in `docs/track6/evaluation.md`.
 - Tests that need Ollama or downloaded models carry the `ollama` or `models` marker.
   Everything else runs against the fake Ollama server.

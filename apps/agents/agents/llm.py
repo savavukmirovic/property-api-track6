@@ -24,6 +24,13 @@ What it builds stays on the stack's Ollama server:
 ``local_crew`` checks all of this when it builds a crew (``crew_problems``), and the tests
 hold a crew built any other way to the same list.
 
+``experimental_hierarchical_crew`` builds the one crew that is not sequential: a manager
+that delegates to the matcher and the drafter. It exists for ``make eval-hierarchical``
+only, which measures it against the production Flow; nothing under agents/flows,
+agents/crews or agents/worker.py may import it (a test holds that). It keeps every other
+rule: local models only, no memory, knowledge, planning or tracing, coworkers that
+neither delegate nor retry.
+
 ``read_page_image`` is the one model call that is not a crew: a vision model reads a
 scanned page image for the OCR escalation. /v1 cannot send an image with a seed and
 ``num_predict``, so it goes through Ollama's native /api/chat (agents/ollama.py), to the
@@ -59,6 +66,8 @@ MAX_OUTPUT_TOKENS: Final = 1024
 API_KEY: Final = "ollama"
 
 
+# The hierarchical manager's turns before it must answer: each is one model call.
+MANAGER_MAX_ITER: Final = 8
 # A page's text, read by a vision model. A dense page is about 3,000 characters, under
 # 1,000 tokens; this bounds a model that runs on.
 PAGE_OUTPUT_TOKENS: Final = 2048
@@ -130,6 +139,67 @@ def local_crew(*, agents: Sequence[Agent], tasks: Sequence[Task], settings: Mode
     if problems:
         raise LocalOnlyError("; ".join(problems))
     return crew
+
+
+def experimental_hierarchical_crew(
+    *,
+    manager: BaseLLM,
+    agents: Sequence[Agent],
+    tasks: Sequence[Task],
+    settings: ModelSettings,
+) -> Crew:
+    """EVAL ONLY: a hierarchical crew whose manager, on ``manager``, delegates
+    ``tasks`` to ``agents``. Production stays on the sequential crews and the Flow."""
+    boss = Agent(
+        role="Due diligence lead",
+        goal="Get each part of the task done by the coworker suited to it, then give the answer.",
+        backstory=(
+            "You lead a matcher of NYC code sections and a drafter of corrective actions. "
+            "You delegate; you do not match or draft yourself."
+        ),
+        llm=manager,
+        allow_delegation=True,
+        max_iter=MANAGER_MAX_ITER,
+        max_retry_limit=0,
+        verbose=False,
+    )
+    crew = Crew(
+        agents=list(agents),
+        tasks=list(tasks),
+        process=Process.hierarchical,
+        manager_agent=boss,
+        memory=False,
+        planning=False,
+        tracing=False,
+        share_crew=False,
+        verbose=False,
+        embedder=crew_embedder(settings),
+    )
+    problems = hierarchical_crew_problems(crew, settings)
+    if problems:
+        raise LocalOnlyError("; ".join(problems))
+    return crew
+
+
+def hierarchical_crew_problems(crew: Crew, settings: ModelSettings) -> list[str]:
+    """``crew_problems`` for the eval's hierarchical crew: the process and its manager
+    are allowed, and the manager is held to the chat model's rules."""
+    allowed = ("the process is not sequential", "manager_llm is set")
+    problems = [
+        problem for problem in crew_problems(crew, settings) if not problem.startswith(allowed)
+    ]
+    if crew.process != Process.hierarchical:
+        problems.append("the process is not hierarchical")
+    boss = crew.manager_agent
+    if not isinstance(boss, Agent):
+        problems.append("there is no manager agent")
+    else:
+        problems.extend(f"manager: {p}" for p in llm_problems(boss.llm, settings))
+        if boss.max_iter > MANAGER_MAX_ITER:
+            problems.append(f"manager: more than {MANAGER_MAX_ITER} turns")
+        if boss.memory or boss.knowledge_sources or boss.planning:
+            problems.append("manager: memory, knowledge or planning is on")
+    return problems
 
 
 def kickoff(crew: Crew, inputs: dict[str, Any] | None = None) -> CrewOutput:
