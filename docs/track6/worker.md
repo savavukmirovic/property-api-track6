@@ -173,12 +173,9 @@ prints the variant names, what was expected and what happened, never any text.
 
 ## Not done yet
 
-- **Model selection.** The eval exists: `make eval-matcher` (bench part 2, the matcher's
-  accuracy on declared violations with the section number removed; see
-  [evaluation.md](evaluation.md#matcher-accuracy-per-model)). It is run in the
-  verification phase, on the loaded corpus, for `qwen3.5:9b-q4_K_M` against
-  `gemma4:12b-it-qat`. Until then the stack runs the dev model, `qwen3.5:4b-q4_K_M`.
 - The real drill on the demo building, and `eval-reports` on its report, are done in
-  the same phase.
+  the verification phase. The report model, `gemma4:12b-it-qat`, was chosen there by
+  `make eval-matcher` (bench part 2; see
+  [evaluation.md](evaluation.md#matcher-accuracy-per-model)).
 - The API's routes for asking for a report and reviewing it are in
   [review.md](review.md); the BFF and the UI come in PR15 and PR16.

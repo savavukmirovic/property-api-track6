@@ -29,14 +29,15 @@ starts without Track 6.
 
 | Tag | Role | Size | Use |
 |---|---|---|---|
-| `qwen3.5:4b-q4_K_M` | chat | 3.3 GB | the default, for development |
-| `qwen3.5:9b-q4_K_M` | chat | 6.6 GB | candidate for the reports |
-| `gemma4:12b-it-qat` | chat | 7.2 GB | candidate for the reports |
+| `gemma4:12b-it-qat` | chat | 7.2 GB | the default: writes the reports |
+| `qwen3.5:9b-q4_K_M` | chat | 6.6 GB | for a machine with less than 24 GB of memory |
+| `qwen3.5:4b-q4_K_M` | chat | 3.3 GB | quick development runs; it names sections that are not candidates, which the guardrails refuse |
 | `qwen3-embedding:0.6b` | embedding | 0.6 GB | every embedding, 1024 dimensions |
 
-The report model is chosen by the matcher's accuracy (`make eval-matcher`, bench part 2;
-see [evaluation.md](evaluation.md#matcher-accuracy-per-model)), and then the default
-changes. Until then the stack runs the 4b model.
+The report model was chosen by the matcher's accuracy (`make eval-matcher`, bench part 2;
+see [evaluation.md](evaluation.md#matcher-accuracy-per-model)). On the golden set
+gemma4:12b-it-qat named a wrong section half as often as qwen3.5:9b-q4_K_M, at about a
+third more time per call and 16 GB for Ollama instead of 12.
 
 Each tag is pinned in [`apps/agents/agents/models.json`](../../apps/agents/agents/models.json)
 with its role and the sha256 of its manifest, which is also the digest Ollama's
@@ -225,8 +226,9 @@ count wins clearly, the bench results say how to set it.
 - `OLLAMA_NUM_PARALLEL=1`: one request at a time. A second one waits.
 - `OLLAMA_MAX_LOADED_MODELS=2`: the chat model and the embedder stay loaded together.
 - `OLLAMA_KEEP_ALIVE=30m`: a model stays loaded for 30 minutes after its last call.
-- `mem_limit`: `ollama` 12 GB (`OLLAMA_MEM_LIMIT`), for the largest pinned model, its
-  16384-token cache and the embedder; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
+- `mem_limit`: `ollama` 16 GB (`OLLAMA_MEM_LIMIT`), for the report model, its
+  16384-token cache and the embedder. gemma4:12b-it-qat's runner grew past 12 GB in the
+  matcher eval and was killed there; under 16 GB it held. qwen3.5:9b-q4_K_M fits in 12 GB; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
   6 GB (`CORPUS_MEM_LIMIT`), for Docling; `ollama-pull` and `agents-setup` 1 GB. Ollama
   does not check, on a CPU, that a second model fits, so the limit must hold both.
   corpus-load's peak was measured converting the four PDFs (about 3.7 GiB,

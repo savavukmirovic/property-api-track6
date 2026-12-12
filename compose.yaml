@@ -16,7 +16,7 @@ x-app-env: &app-env
 # Track 6. The models the stack runs: each must be pinned in apps/agents/agents/models.json.
 # apps/agents/agents/settings.py has the same defaults (a test keeps them equal).
 x-models: &models
-  AGENTS_LLM_MODEL: ${AGENTS_LLM_MODEL:-qwen3.5:4b-q4_K_M}
+  AGENTS_LLM_MODEL: ${AGENTS_LLM_MODEL:-gemma4:12b-it-qat}
   AGENTS_EMBED_MODEL: ${AGENTS_EMBED_MODEL:-qwen3-embedding:0.6b}
 
 x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
@@ -246,9 +246,10 @@ services:
       OLLAMA_NO_CLOUD: "1"
     volumes:
       - ollama-models:/models:ro
-    # The largest pinned model (gemma4:12b-it-qat, 7.2 GB), its 16384-token context and
-    # the embedder, with room to spare. Docs: docs/track6/local-inference.md.
-    mem_limit: ${OLLAMA_MEM_LIMIT:-12g}
+    # The report model (gemma4:12b-it-qat, 7.2 GB), its 16384-token context and the
+    # embedder. Its runner grows past 12 GB during a run (killed at 12.5 GB in the matcher
+    # eval) and held under 16 GB. Docs: docs/track6/local-inference.md.
+    mem_limit: ${OLLAMA_MEM_LIMIT:-16g}
     depends_on:
       ollama-pull:
         condition: service_completed_successfully

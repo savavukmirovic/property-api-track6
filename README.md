@@ -45,7 +45,7 @@ why. Every later `docker compose up -d` is quick and needs no network;
 | Need | |
 |---|---|
 | Docker | Engine 28.3.3 or later (see Ports) and Compose v2 |
-| Memory | 16 GB or more. Ollama is capped at 12 GB, the corpus load at 6 GB (`.env`) |
+| Memory | 24 GB or more. Ollama is capped at 16 GB, the corpus load at 6 GB (`.env`). With 16 GB, run `qwen3.5:9b-q4_K_M` with Ollama at 12 GB (`.env.example` says how) |
 | Disk | About 25 GB (estimated): images, models, code corpus and the database |
 
 ### Tested platform

@@ -40,7 +40,7 @@ class ModelSettings(BaseSettings):
     # (MODEL, BASE_URL, OPENAI_*) are refused by the guard, so these carry a prefix. The
     # model defaults are compose.yaml's too (x-models); a test keeps them equal.
     agents_ollama_url: str = "http://ollama:11434"
-    agents_llm_model: str = "qwen3.5:4b-q4_K_M"
+    agents_llm_model: str = "gemma4:12b-it-qat"
     agents_embed_model: str = "qwen3-embedding:0.6b"
     # Seconds one chat call may take before it fails. Retries are off (agents/llm.py), so
     # this bounds a stuck call. The bench (D6) measures what a call takes on this machine.
