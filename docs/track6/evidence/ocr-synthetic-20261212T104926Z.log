@@ -1,0 +1,29 @@
+== synthetic OCR test, 20261212T104926Z
+A synthetic, deed-like document of invented text (apps/agents/evals/synthetic_ocr.py),
+typed and damaged like a scan, with its exact transcription. NOT a real deed: this
+shows the OCR path works end to end; it does not measure OCR on ACRIS deeds.
+host: Linux x86_64, 16 CPUs; throwaway database track6_synthetic_ocr on the stack's db
+
+== the document
+synthetic-ocr: FT_0000000000001: 10 pages, ppi [150, 200, 300], 7875 characters typed, sha256 53b322d7fddd
+
+== throwaway database
+NOTICE:  database "track6_synthetic_ocr" does not exist, skipping
+INFO  [alembic.runtime.migration] Running upgrade 0013 -> 0014, agents_worker_status.rubric_version: the rubric the worker generates with now
+
+== OCR, first run
+deeds-ocr: FT_0000000000001: OCR, lot 1008370012
+deeds-ocr: FT_0000000000001: 10 pages (0 without text), OCR score mean 0.981, lowest 0.946, 30 s
+deeds-ocr: FT_0000000000001: written
+deeds-ocr: deeds=1 skipped=0 ocr=1 pages_ocr=10 unlinked=0 left_out=0
+took 36 s
+
+== OCR, second run: nothing is read again
+deeds-ocr: FT_0000000000001: OCR'd already
+deeds-ocr: deeds=1 skipped=1 ocr=0 pages_ocr=0 unlinked=0 left_out=0
+
+== CER against the transcription
+eval-ocr: FT_0000000000001: pages=10 reference_chars=7541 unreadable_markers=0 handwriting_markers=7 cer=0.0329 cer_with_handwriting_noise=0.0345 lowest_ppi=150
+eval-ocr: overall: pages=10 reference_chars=7541 unreadable_markers=0 handwriting_markers=7 cer=0.0329 cer_with_handwriting_noise=0.0345
+eval-json: {"cer": 0.032887, "cer_with_handwriting_noise": 0.034478, "deed": "FT_0000000000001", "edits": 248, "handwriting_chars": 12, "handwriting_markers": 7, "lowest_ppi": 150, "pages": 10, "reference_chars": 7541, "unreadable_markers": 0}
+eval-json: {"cer": 0.032887, "cer_with_handwriting_noise": 0.034478, "deed": "overall", "edits": 248, "handwriting_chars": 12, "handwriting_markers": 7, "pages": 10, "pending": false, "reference_chars": 7541, "unreadable_markers": 0}

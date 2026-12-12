@@ -38,10 +38,10 @@ below.
 | Deck check | Proof in this repository | Status |
 |---|---|---|
 | It runs with the network disconnected | `make offline-check` with its negative control; the `airgap` network and the egress guard; `make offline-drill` with the host network off | Done: `offline-check` passes with its control; two drill windows passed, the second on `gemma4:12b-it-qat` ([evidence](evidence/offline-20261212T001902Z.log)); `make up-check OFFLINE=1` passed ([evidence](evidence/up-check-offline.log)). |
-| OCR is batched and persisted | A second `make deeds-ocr` reports `pages_ocr=0`; a second `make corpus-load` reports `converted=0 embedded=0` | The corpus part was shown in `feat/corpus-loader` ([corpus.md](corpus.md)). The deed part waits for the deeds. |
+| OCR is batched and persisted | A second `make deeds-ocr` reports `pages_ocr=0`; a second `make corpus-load` reports `converted=0 embedded=0` | The corpus part was shown in `feat/corpus-loader` ([corpus.md](corpus.md)). The deed path was shown on a synthetic test document: the second run reports `pages_ocr=0` ([evidence](evidence/ocr-synthetic-20261212T104926Z.log)). Real deeds go through the same command once saved in `data/deeds`. |
 | Retrieval works on numbers and meaning | A section number and a paraphrase find the same section; recall per query kind, also without the exact step | Done. Numbers in [evaluation.md](evaluation.md#results): R@5 0.51 over 55 queries; a number the parser reads is found at rank 1, the others hardly at all. The weak link of the track. |
 | Every finding cites a real section | The eight Layer-1 checks, as guardrail and as gate; foreign keys; `make fabrication-drill`; `make eval-reports` | Done: `make fabrication-drill` 6 of 6 against the real corpus; `make eval-reports` 0 problems over three stored reports, the last one written by `gemma4:12b-it-qat` and approved. |
-| You can state the accuracy as numbers | CER, recall@1/5/10 and MRR, matcher accuracy, tokens per second | Done for recall@k and MRR, matcher accuracy and tokens per second ([evaluation.md](evaluation.md)). The CER waits for the deeds and their transcriptions. |
+| You can state the accuracy as numbers | CER, recall@1/5/10 and MRR, matcher accuracy, tokens per second | Done for recall@k and MRR, matcher accuracy and tokens per second ([evaluation.md](evaluation.md)). CER 0.033 over 10 pages of a synthetic test document, not a deed ([evaluation.md](evaluation.md#a-synthetic-test-document)); the CER on real deeds needs saved and transcribed deeds. |
 | A human approves before anything ships | Public view without drafts (tests per field), append-only review, the reviewer role in the BFF, the web panel | Done and tested. Playwright passed, 14 of 14 on desktop and phone, axe clean ([evidence](evidence/playwright-corrective-actions.log), [screenshots](evidence/screenshots/)). The curl transcript in `property-api-e2e` passed, 22 requests: anonymous 401, viewer 403, both forged tokens 401, the API without the internal token 401; the reviewer 409 while a draft waits, 422 for an incomplete review, 201, 409 for a second review, 202, 409; neither the public nor the viewer's answer holds a reviewer field or the reviewer's email ([evidence](evidence/e2e-curl.log)). |
 | You could do this again alone | The six steps below, each tied to an artefact | Written. |
 | `docker compose up` starts everything | `make up-check`, online and with `OFFLINE=1` | Done: both passed ([online](evidence/up-check-online.log), [offline](evidence/up-check-offline.log)). |
@@ -235,8 +235,9 @@ The verification phase ran on 2026-12-11 and 12, in this order:
 
 1. Pull the models and load the corpus. Done.
 2. `make agents-bench`, `make eval-matcher`, the model choice. Done (decision 1).
-3. `make eval-retrieval`: done. **Pending:** `make deeds-ocr` and `make eval-ocr`, once
-   the deeds are saved and at least 10 pages transcribed.
+3. `make eval-retrieval`: done. `make eval-ocr-synthetic`: done, on a synthetic test
+   document. **Pending:** `make deeds-ocr` and `make eval-ocr` on real deeds, once they
+   are saved and at least 10 pages transcribed.
 4. `make agents-report BBL=1008370012`, `make fabrication-drill`, `make eval-reports` on
    the real stack. Done.
 5. The curl transcript in `property-api-e2e`, Playwright, the screenshots. Done.

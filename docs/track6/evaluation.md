@@ -239,9 +239,44 @@ transcribed:
     make deeds-ocr
     make eval-ocr
 
-### Results
+### A synthetic test document
 
-Pending: the deeds are not saved yet. The table is filled once at least 10 pages are
+`make eval-ocr-synthetic` (`scripts/ocr-synthetic.sh`) runs the same path, the same
+commands and the same scoring, on a document of invented, deed-like text that
+`apps/agents/evals/synthetic_ocr.py` writes. It is not a deed: every page carries the
+banner "SYNTHETIC TEST DOCUMENT - NOT A RECORDED INSTRUMENT", and no party, lot or
+number in it is real. It runs in a throwaway database and touches neither `data/` nor
+the committed OCR manifest.
+
+- 10 image-only pages with no text layer: a cover page, deed clauses, a metes-and-bounds
+  description, a rent roll, a signature page, an acknowledgment, a transfer form and an
+  affidavit.
+- Typed in one sans-serif font, then rotated (0.2° to 1.4°), blurred, speckled and
+  JPEG-compressed, at 300, 200 or 150 ppi.
+- Seven scribbles where signatures and initials go, marked `[HW]` in the transcription
+  as the protocol asks. The transcription is exact by construction: it is the text
+  that was typed.
+
+Measured 2026-12-12 on the tested machine
+([evidence](evidence/ocr-synthetic-20261212T104926Z.log)):
+
+| Document | Pages | Reference characters | `[?]` | `[HW]` | Lowest ppi | CER | CER with handwriting noise |
+|---|---|---|---|---|---|---|---|
+| synthetic, `FT_0000000000001` | 10 | 7,541 | 0 | 7 | 150 | 0.033 | 0.034 |
+
+- **Batched and persisted.** The first run read 10 pages in 30 s (OCR score mean 0.981,
+  lowest 0.946). The second run reported `skipped=1 ocr=0 pages_ocr=0`: nothing was read
+  again.
+- **What it shows:** Docling's full-page OCR, the page text and score kept in
+  `corpus_pages`, the skip by sha256 and fingerprint, and `make eval-ocr`'s scoring all
+  work end to end; 248 edits over 7,541 characters.
+- **What it does not show:** how OCR reads a real ACRIS deed. Real scans carry several
+  typefaces, typewriter text, stamps, handwriting over print and worse skew. Expect
+  real deeds to score worse than this document.
+
+### Results on real deeds
+
+The table is filled from `make eval-ocr` once at least 10 pages of real deeds are
 transcribed.
 
 | Deed | Pages | Reference characters | `[?]` | `[HW]` | Lowest ppi | CER | CER with handwriting noise |

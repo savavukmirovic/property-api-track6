@@ -90,6 +90,7 @@ Measured on the tested machine (below), CPU only. Details in
 | Matcher, 22 cases | `gemma4:12b-it-qat` right on all 12 whose candidates hold the answer; 3 wrong, 7 "none" |
 | Demo building report (55 W 35 St) | 8 findings in 16 minutes, about 2 minutes per model call; 6 accepted in review |
 | Fabricated citations | `make fabrication-drill` 6 of 6 refused; `make eval-reports` 0 problems over 3 reports |
+| OCR, synthetic test document (not a deed) | 10 scanned-like pages, CER 0.033; a second run reads nothing again |
 | Network off | two `make offline-drill` windows and `make up-check OFFLINE=1` passed |
 | Fresh clone | built with `--pull --no-cache`, first `up` in 46 minutes, worker ready |
 | Reviewer path | 22 curl requests through the BFF; Playwright 14 of 14, axe clean |

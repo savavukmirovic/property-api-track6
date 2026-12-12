@@ -61,6 +61,7 @@ targets below are strict: they fail instead.
 | `make eval-retrieval` | Recall@k and MRR of that search on the golden set, with the stack up ([evaluation.md](evaluation.md)). |
 | `make deeds-ocr` | OCR the deed PDFs in `data/deeds` that are not OCR'd yet, with the stack up. Fails if a deed fails, is not linked to a lot or is misnamed. |
 | `make eval-ocr` | CER of the deed OCR against the transcriptions in `data/golden/ocr`, with the stack up ([evaluation.md](evaluation.md)). Prints numbers only. |
+| `make eval-ocr-synthetic` | The same OCR path and scoring on a synthetic test document (not a deed), in a throwaway database, with the stack up ([evaluation.md](evaluation.md#a-synthetic-test-document)). |
 
 A dry run converts, walks and chunks without embedding or writing anything:
 `docker compose run --rm corpus-load python -m pipelines.corpus.load_code`.
