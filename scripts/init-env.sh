@@ -83,14 +83,15 @@ for key in "${generated[@]}"; do
   fi
 done
 
+# No "--" after chmod: macOS chmod takes it for a file name.
 if ((created == 0 && ${#written[@]} == 0)); then
-  chmod go-rwx -- "$env_file"
+  chmod go-rwx "$env_file"
   say "$env_file already has every generated key; no value changed"
   exit 0
 fi
 # Readable by its owner only before a secret is in it, then rewritten in place.
 if ((created)); then : >"$env_file"; fi
-chmod go-rwx -- "$env_file"
+chmod go-rwx "$env_file"
 cat -- "$work/env" >"$env_file"
 if ((created)); then say "created $env_file from $example"; fi
 say "new random value for ${written[*]}"
