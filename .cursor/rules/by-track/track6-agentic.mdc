@@ -1,12 +1,15 @@
 ---
-description: CrewAI, Ollama and retrieval conventions
-globs: apps/agents/**/*.py
+description: CrewAI, Ollama, retrieval and evaluation conventions for Track 6
+globs: apps/agents/**/*.py, apps/agents/**/*.json
 alwaysApply: false
 ---
 
 ## Local only
 - Every model call goes to our Ollama endpoint, through `agents/llm.py`, the one
-  factory for LLMs and embedders.
+  factory for LLMs, agents, crews and embedders. Never build a `LLM`, `Agent` or `Crew`
+  anywhere else.
+- The model is `ollama/<tag>`, CrewAI's native provider, with `base_url` always given.
+  No LiteLLM, no `openai/` prefix.
 - Setting `llm=` is not sufficient. Memory and knowledge embedders default to a cloud
   provider and must be overridden explicitly. Every `Crew(...)` gets the Ollama
   embedder; a test fails for a Crew without one.
@@ -15,16 +18,45 @@ alwaysApply: false
 - `agents/local_only.py` installs the egress guard before `crewai` is imported, in the
   app and in tests. Never import `crewai` ahead of it.
 - No `OPENAI_API_KEY`, and no model tag ending in `-cloud`. Settings refuse both.
+- Models are pinned by tag and digest in `agents/models.json`. Preflight refuses a model
+  whose digest does not match. Changing a model means changing the pin and rerunning
+  `make eval-matcher`.
 - Never use `crewai test` — it is OpenAI-only.
+
+## Model settings
+- The context length is set on the server (`OLLAMA_CONTEXT_LENGTH`) and told to CrewAI
+  (`context_window_size`). Ollama's CPU default of 4096 cuts a prompt silently.
+- Thinking is off with `reasoning_effort="none"`. Never pass `think=`; it breaks every
+  call on `/v1`.
+- Temperature 0.1 and a seed per run. The seed, the model digest and `corpus_version`
+  are stored with the report.
+- Structured output comes from `Task.output_pydantic`. Never `response_format` on the
+  LLM (it drops `null` from the schema) and never `output_json`.
+- Retries are off in the SDK and the agent. The flow decides what a failed call means.
 
 ## Architecture
 - Deterministic work goes in a Flow or plain Python. Agents make judgements, not
-  plumbing.
+  plumbing. A violation whose section is declared and in the corpus never reaches a
+  model.
+- Agents get no tools, memory, knowledge, planning or delegation. Candidates go into the
+  task text; Ollama's tool calling is unreliable on local models.
+- The matcher answers only with a section key from the candidates it was given, or
+  `null`. The drafter answers only with `evidence` and `corrective_action`.
+- One small crew per violation, inside `try`/`except`. One failure becomes a
+  `not_analysed` entry; it never ends the report.
+- Never hold a database transaction while a model answers. The report, its inputs and
+  findings, and the end of the run are written in one transaction at the end.
+- Heavy jobs (the worker's run, `corpus-load`, `deeds-ocr`) take a Postgres advisory
+  lock and never run at the same time.
 - Never OCR inside an agent's tool loop. OCR is a batch step and its output is
   persisted.
 - Retrieval tools return text **plus** section and page. A tool returning bare text makes
   citation impossible downstream.
-- Prompts are Python constants. Their hash is part of `rubric_version`.
+- Prompts are Python constants in `agents/prompts.py`, written against criteria R1 to
+  R4 of `docs/track6/rubric-v1.md`. Their hash is part of `rubric_version`.
+- `apps/agents` never imports `app`. It reads violations from the API over HTTP with
+  `X-Agents-Token`, and the database through the schema. Migrations stay in `apps/api`.
+  The agents never hold `INTERNAL_API_TOKEN`.
 
 ## Output
 - Every claim carries section, page and source. A finding without a citation is dropped,
@@ -34,14 +66,32 @@ alwaysApply: false
 - Guardrails exact-match every cited section against the corpus before a finding is
   returned. This turns "is it hallucinating?" into a string comparison. There is no
   parent fallback: `AC 28-301.1.9` is not `AC 28-301.1`.
+- The eight Layer-1 checks in `agents/checks.py` run twice: as the guardrail, with a
+  retry, and as the gate before the report is written. Never weaken one to make a
+  report pass.
 - The model never writes `violation_ref`, the section key handed to the drafter, the
   page, the URL or the confidence. Code does.
+- Model text never reaches a report outside `evidence` and `corrective_action`.
+  `not_analysed.detail` is a fixed code; raw output and guardrail reasons go only to
+  `corrective_action_run_steps`, which no API serves.
+- Reports, reviews and run steps are append-only. A report is a draft until a reviewer
+  approves it through the API; the agents never write a review.
+
+## Evaluation
+- The retrieval golden set is pinned by sha256. Never edit it to raise a score; a key
+  the corpus lacks is excluded by a logged rule.
+- Run `make eval-retrieval` after any change to chunking, embedding or ranking, and
+  `make eval-matcher` and `make eval-reports` after any change to a prompt or a model.
+  Report the numbers in `docs/track6/evaluation.md`.
+- Tests that need Ollama or downloaded models carry the `ollama` or `models` marker.
+  Everything else runs against the fake Ollama server.
 
 ## Data
 - Deed PDFs, OCR output and transcriptions never enter git, a prompt to a hosted tool,
   or an AI dev tool's context. Work from metadata: pages, ppi, sha256, CER.
 
 ## Versions
-- CrewAI is pinned. It ships several releases a week; do not upgrade mid-project.
+- CrewAI and Docling are pinned. CrewAI ships several releases a week; do not upgrade
+  mid-project.
 
 Reference: @apps/agents/agents/flows/due_diligence.py
