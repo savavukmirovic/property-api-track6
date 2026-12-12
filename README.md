@@ -114,6 +114,10 @@ the password once and keeps only its hash in `.env`. Then run `docker compose up
 so the BFF picks the account up. Without pnpm on the machine, `make reviewer` runs in
 Docker. See [docs/track6/review.md](docs/track6/review.md).
 
+Once `make up-check` says the worker is ready, sign in as the reviewer, open the demo
+building and click **Generate draft**; [docs/track6/demo-script.md](docs/track6/demo-script.md)
+walks through generating a report and approving it, step by step.
+
 ### The first `up`
 
 The first `docker compose up` needs the internet. It takes 45 to 120 minutes, mostly
