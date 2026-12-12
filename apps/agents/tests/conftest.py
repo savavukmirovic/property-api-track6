@@ -125,7 +125,13 @@ def migrated_db() -> Iterator[Settings]:
         yield settings
 
 
-CORPUS_TABLES = ("corpus_documents", "corpus_pages", "code_sections", "code_chunks")
+CORPUS_TABLES = (
+    "corpus_documents",
+    "corpus_pages",
+    "corpus_page_readings",
+    "code_sections",
+    "code_chunks",
+)
 # A finding cites a code section, so these go with the corpus tables (migration 0013).
 REPORT_TABLES = (
     "corrective_action_runs",

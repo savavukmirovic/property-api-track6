@@ -21,6 +21,11 @@ x-models: &models
   # The judge: a second model's advice on each finding (agents/crews/judge.py). Empty
   # in .env turns it off; set, ollama-pull downloads it too.
   AGENTS_JUDGE_MODEL: ${AGENTS_JUDGE_MODEL-qwen3:14b-q4_K_M}
+  # The OCR escalation: a vision model reads again the deed pages RapidOCR scored low
+  # (pipelines/corpus/ocr_deeds.py). By default the chat model, which read best in
+  # `make eval-ocr-vision`. Empty in .env turns it off; another tag, ollama-pull
+  # downloads it too.
+  AGENTS_VISION_MODEL: ${AGENTS_VISION_MODEL-gemma4:12b-it-qat}
 
 x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
 
@@ -292,6 +297,7 @@ services:
     environment:
       <<: [*db-env, *models, *corpus-paths]
       AGENTS_OLLAMA_URL: http://ollama:11434
+      AGENTS_OCR_ESCALATE_BELOW: ${AGENTS_OCR_ESCALATE_BELOW:-0.95}
       DEEDS_DIR: /var/lib/agents/deeds
       # The guard sets it too. Docling and the tokenizer load from the volume, never the Hub.
       HF_HUB_OFFLINE: "1"

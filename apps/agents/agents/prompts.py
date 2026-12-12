@@ -15,6 +15,10 @@ fixed line per refusal (``RETRY_NOTES``), never the refused answer.
 The judge's constants have a version of their own (``JUDGE_VERSION``): the judge advises
 the reviewer on a written finding, so a new judge prompt leaves the reports as they are,
 and an approved report does not become stale for it.
+
+The OCR escalation's prompt is not an agent's: a vision model reads a deed page image
+again (pipelines/corpus/ocr_deeds.py). Its version (``OCR_VERSION``) is part of the deed
+OCR fingerprint, never of a report's.
 """
 
 import hashlib
@@ -170,3 +174,31 @@ JUDGE_VERSION: Final = f"{JUDGE_DOCUMENT}+{_judge_hash()}"
 def prompt_hash(text: str) -> str:
     """The sha256 of a prompt as sent, for the trace."""
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+OCR_DOCUMENT: Final = "ocr-page-v1"
+# What a vision model is asked of one scanned page: its text, as a transcription holds it
+# (docs/track6/golden-protocols.md), and nothing else.
+OCR_PAGE: Final = (
+    "Transcribe every line of printed or typed text on this scanned page, from top to "
+    "bottom, one line of the page per line of your answer. Copy each word exactly as it "
+    "is printed, with its spelling, numbers and punctuation. Write [HW] where a "
+    "handwritten signature or initials stand. Do not describe, summarise or correct the "
+    "page, and add nothing that is not printed on it."
+)
+# A model trained on a prompt of its own reads best with it: glm-ocr's model card gives
+# "Text Recognition:" for plain text.
+OCR_PAGE_NATIVE: Final = {"glm-ocr": "Text Recognition:"}
+
+
+def ocr_prompt(model: str) -> str:
+    """The prompt ``model`` (an Ollama tag) is given for one page."""
+    return OCR_PAGE_NATIVE.get(model.partition(":")[0], OCR_PAGE)
+
+
+def _ocr_hash() -> str:
+    parts = [OCR_PAGE, *(f"{family}={text}" for family, text in sorted(OCR_PAGE_NATIVE.items()))]
+    return hashlib.sha256("\x00".join(parts).encode()).hexdigest()[:12]
+
+
+OCR_VERSION: Final = f"{OCR_DOCUMENT}+{_ocr_hash()}"

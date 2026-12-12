@@ -166,6 +166,21 @@ def test_the_judge_is_pulled_with_the_stacks_models_and_empty_is_off(rig: Rig) -
     assert judge.tag not in off.stdout
 
 
+def test_the_vision_model_is_pulled_when_named(rig: Rig) -> None:
+    vision = model("vision:4b")
+    rig.pin(
+        (LLM.tag, "llm", LLM.digest),
+        (EMBED.tag, "embedding", EMBED.digest),
+        (vision.tag, "vision", vision.digest),
+    )
+    LLM.write(rig.models)
+    EMBED.write(rig.models)
+    vision.write(rig.registry)
+
+    pulled = rig.run(LLM.tag, EMBED.tag, AGENTS_VISION_MODEL=vision.tag, FAKE_PULL="ok")
+    assert f"{vision.tag} pulled and verified" in pulled.stdout
+
+
 def test_models_in_ollamas_v2_layout_are_found_as_pinned(rig: Rig) -> None:
     rig.pin((LLM.tag, "llm", LLM.digest), (EMBED.tag, "embedding", EMBED.digest))
     LLM.write(rig.models, v2=True)

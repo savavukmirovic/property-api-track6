@@ -13,7 +13,7 @@ def test_every_pin_is_a_role_and_a_full_sha256() -> None:
     pins = load_pins()
     assert pins
     for pin in pins.values():
-        assert pin.role in ("llm", "embedding")
+        assert pin.role in ("llm", "embedding", "vision")
         assert len(pin.hex) == 64
 
 
@@ -37,7 +37,7 @@ def test_a_malformed_pin_is_refused(tmp_path: Path) -> None:
     bad.write_text('{"x:1b": {"role": "llm", "digest": "sha256:abc"}}')
     with pytest.raises(ValidationError):
         load_pins(bad)
-    bad.write_text('{"x:1b": {"role": "vision", "digest": "sha256:' + "0" * 64 + '"}}')
+    bad.write_text('{"x:1b": {"role": "rerank", "digest": "sha256:' + "0" * 64 + '"}}')
     with pytest.raises(ValidationError):
         load_pins(bad)
 

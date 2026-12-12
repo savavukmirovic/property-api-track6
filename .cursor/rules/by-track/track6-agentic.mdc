@@ -56,6 +56,12 @@ alwaysApply: false
   lock and never run at the same time.
 - Never OCR inside an agent's tool loop. OCR is a batch step and its output is
   persisted.
+- The OCR escalation's vision call is the one model call that is not a crew:
+  `agents.llm.read_page_image`, Ollama's native chat on the stack's server, temperature
+  0, a fixed seed. Its reading replaces RapidOCR's only when the two agree
+  (`ocr_deeds.agrees`); both are kept, and the page says which it holds. Its prompt is
+  `OCR_PAGE` in `agents/prompts.py`, versioned as `OCR_VERSION` in the deed fingerprint,
+  never in `rubric_version`.
 - Retrieval tools return text **plus** section and page. A tool returning bare text makes
   citation impossible downstream.
 - Prompts are Python constants in `agents/prompts.py`, written against criteria R1 to
@@ -92,7 +98,8 @@ alwaysApply: false
   the corpus lacks is excluded by a logged rule.
 - Run `make eval-retrieval` after any change to chunking, embedding or ranking, and
   `make eval-matcher` and `make eval-reports` after any change to a prompt or a model,
-  and `make eval-judge` after any change to the judge's prompt or model.
+  and `make eval-judge` after any change to the judge's prompt or model, and
+  `make eval-ocr-vision` after any change to the OCR prompt or vision model.
   Report the numbers in `docs/track6/evaluation.md`.
 - Tests that need Ollama or downloaded models carry the `ollama` or `models` marker.
   Everything else runs against the fake Ollama server.

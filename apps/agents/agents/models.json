@@ -3,5 +3,7 @@
   "qwen3.5:9b-q4_K_M": {"role": "llm", "digest": "sha256:56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"},
   "gemma4:12b-it-qat": {"role": "llm", "digest": "sha256:38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3"},
   "qwen3:14b-q4_K_M": {"role": "llm", "digest": "sha256:bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"},
+  "glm-ocr:latest": {"role": "vision", "digest": "sha256:89d735dd9c07791953756edd275e5501464df61288b1cd5486c5c50c8c058b32"},
+  "qwen3-vl:4b-instruct": {"role": "vision", "digest": "sha256:84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"},
   "qwen3-embedding:0.6b": {"role": "embedding", "digest": "sha256:ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"}
 }
