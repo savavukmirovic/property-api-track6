@@ -195,7 +195,6 @@ These lie outside Track 6. Each needs its own change.
 | `.claude/hooks/refuse.sh` has its check commented out, so it blocks nothing | plan, finding 11 |
 | Docling reads ten places of the Housing Maintenance Code out of order, mid-line | `feat/corpus-loader` ([corpus.md](corpus.md)) |
 | Four golden queries expect sections the current code has repealed (vt-11, vt-17, vt-21, nv-06). HPD still cites them | `feat/hybrid-retrieval` ([evaluation.md](evaluation.md)) |
-| The README's first line links `track1-plan.md`, which is not in the repository | `main` |
 | `agents` and `corpus-load` connect as the database superuser. The append-only trigger stops mistakes, not a compromised worker. And `db` is on `default` too, so that 5432 can be published on loopback, and `default` has a route out: code running in `agents` or `corpus-load` (a parser bug hit by a crafted deed PDF, a compromised dependency) could have Postgres send data out with `COPY … TO PROGRAM`, past the airgap. The fix is a database role without superuser rights for both | plan, out of scope; the final security review |
 | `api` is on both networks: a caller on `airgap` can make it fetch one chosen lot from Socrata (`?refresh=1`), a very narrow channel out | the final security review |
 | Re-running `make reviewer` leaves the reviewer's open sessions valid until they expire (refresh tokens: 7 days). Rotating `AUTH_SECRET` ends every session | the final security review |

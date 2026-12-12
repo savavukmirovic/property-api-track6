@@ -1,10 +1,98 @@
-# Property API
+# NYC Property Due Diligence Copilot
 
-Track 1 of the NYC Property Due Diligence Copilot: FastAPI, Pydantic v2, httpx, Postgres + PostGIS. See [track1-plan.md](track1-plan.md) for the build plan.
+For a New York City lot (its BBL), the copilot gathers what a due-diligence analyst reads
+by hand: the PLUTO profile, ACRIS sales and parties, DOB and HPD permits and violations,
+and a risk score with its drivers. For each open violation, it drafts the corrective
+action the NYC code requires, cites the section, page and source edition, and holds
+the draft until a reviewer approves it.
 
-Track 6, the local agentic layer (CrewAI, Ollama, pgvector, Docling), drafts corrective actions with code citations for a reviewer to approve. Start with [docs/track6/handover.md](docs/track6/handover.md).
+| Track | What | Where |
+|---|---|---|
+| 1 | Property API and ingestion: FastAPI, Pydantic v2, httpx, Postgres + PostGIS | `apps/api` |
+| 2 | BFF and web app: Node, Next.js | `apps/bff`, `apps/web` |
+| 6 | Local agentic layer: CrewAI, Ollama, pgvector, Docling. Runs with the network disconnected | `apps/agents`, [docs/track6/handover.md](docs/track6/handover.md) |
 
 The repo is a monorepo. This API lives in `apps/api`; the commands below run from the repository root. The BFF and the web app are `apps/bff` and `apps/web` (`pnpm build`). Generated API types live in `packages/shared` (`make generate`).
+
+## How it works
+
+```mermaid
+flowchart LR
+  browser([Browser]) --> web["web<br/>Next.js :3000"]
+  web -- "/api/*" --> bff["bff<br/>Node :3001<br/>sessions, viewer and reviewer roles"]
+  bff -- "public routes; reviewer routes with X-Internal-Token" --> api["api<br/>FastAPI :8000"]
+  api --> db[("db<br/>Postgres 17, PostGIS, pgvector")]
+  api -. "on demand, when online" .-> nyc[("NYC Open Data<br/>Socrata, GeoSearch")]
+
+  subgraph airgap ["airgap network: internal, no route out"]
+    agents["agents<br/>worker, CrewAI Flow"]
+    ollama["ollama<br/>gemma4:12b-it-qat<br/>qwen3-embedding:0.6b"]
+    corpus["corpus-load<br/>Docling, sections, chunks"]
+  end
+  subgraph egress ["egress network: downloads only, no database"]
+    pull["ollama-pull<br/>pinned models"]
+    setup["agents-setup<br/>NYC code PDFs, Docling models"]
+  end
+
+  agents -- "X-Agents-Token: cached violations only" --> api
+  agents -- "run queue, reports" --> db
+  agents --> ollama
+  corpus --> ollama
+  corpus --> db
+  pull -. "model volume" .-> ollama
+  setup -. "file volume" .-> corpus
+```
+
+- Clients call the BFF, never the API. The BFF decides the role on the server, and only
+  a signed-in reviewer's requests carry the internal token the review routes need.
+- Of the running services, only the API reaches NYC Open Data (`demo-seed` and the
+  ingest jobs load data ahead of time). The agents read the violations the API has
+  cached, so a report needs no network.
+- `ollama`, `agents` and `corpus-load` are on an internal network. The downloaders are
+  on a network without the database. In the agents, a guard installed before CrewAI is
+  imported refuses any connection beyond the stack.
+
+### A corrective-action report
+
+```mermaid
+flowchart TD
+  gen["Reviewer: Generate draft"] --> queue["api: queue a run<br/>(one per lot, at most 5 queued)"]
+  queue --> worker["agents: take the run<br/>FOR UPDATE SKIP LOCKED, advisory lock"]
+  worker --> load["load the lot's cached violations<br/>keep open ones, by priority, at most 8 for the model"]
+  load --> route{"does the violation<br/>name a section?"}
+  route -- "yes, in the corpus" --> drafter
+  route -- "yes, not in the corpus" --> na["not analysed, with the reason"]
+  route -- "no" --> search["hybrid retrieval<br/>exact key + vector + full text, RRF"]
+  search --> matcher["matcher (LLM)<br/>one of the 5 candidates, or none"]
+  matcher -- none --> na
+  matcher --> drafter["drafter (LLM)<br/>verbatim evidence + corrective action"]
+  drafter --> checks{"8 Layer-1 checks<br/>section exists, quote is verbatim, ..."}
+  checks -- "fails" --> retry["ask again, at most 3 attempts,<br/>then not analysed"]
+  checks -- "passes" --> write["write report, findings and the end of the run<br/>in one transaction"]
+  write --> review["Reviewer: accept or reject each finding<br/>(criteria R1 to R4), approve or reject the report"]
+  review -- approved --> public["Everyone sees the approved findings,<br/>with the reviewer's name and the model"]
+```
+
+The model writes only the section choice, the quoted evidence and the corrective action.
+Code adds the violation, page, URL, date and confidence. Every report and review is
+append-only, and a report stays a draft until the reviewer approves it. The reviewer
+never edits the text: a wrong finding is rejected, and a new draft is generated.
+
+### What was measured
+
+Measured on the tested machine (below), CPU only. Details in
+[docs/track6/evaluation.md](docs/track6/evaluation.md), transcripts in
+[docs/track6/evidence/](docs/track6/evidence/README.md).
+
+| Check | Result |
+|---|---|
+| Retrieval, 55 golden queries | recall@5 0.51, MRR 0.38; a section number the parser reads is found first |
+| Matcher, 22 cases | `gemma4:12b-it-qat` right on all 12 whose candidates hold the answer; 3 wrong, 7 "none" |
+| Demo building report (55 W 35 St) | 8 findings in 16 minutes, about 2 minutes per model call; 6 accepted in review |
+| Fabricated citations | `make fabrication-drill` 6 of 6 refused; `make eval-reports` 0 problems over 3 reports |
+| Network off | two `make offline-drill` windows and `make up-check OFFLINE=1` passed |
+| Fresh clone | built with `--pull --no-cache`, first `up` in 46 minutes, worker ready |
+| Reviewer path | 22 curl requests through the BFF; Playwright 14 of 14, axe clean |
 
 ## Quickstart
 
@@ -34,7 +122,7 @@ while the code corpus is converted and embedded on the CPU:
    the BFF, the web app and the agents.
 2. `migrate` creates the schema. Then `demo-seed` loads the Track 1 data for three
    demo lots (`DEMO_BBLS`, see [docs/track6/demo-seed.md](docs/track6/demo-seed.md)).
-3. `ollama-pull` downloads the pinned models (about 4 GB). `agents-setup` downloads the
+3. `ollama-pull` downloads the pinned models (about 8 GB). `agents-setup` downloads the
    NYC code PDFs and Docling's models. `corpus-load` converts the code, splits it into
    sections and embeds it.
 4. The worker (`agents`) starts once the corpus is loaded.
