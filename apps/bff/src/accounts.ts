@@ -1,4 +1,4 @@
-import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { randomBytes, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
 
 import type { AuthUser } from "./contract.js";
 
@@ -28,7 +28,7 @@ export type AccountConfig = {
   reviewerPasswordHash: string;
 };
 
-export type Account = AuthUser & { passwordMatches(password: string): boolean };
+export type Account = AuthUser & { passwordMatches(password: string): Promise<boolean> };
 
 export function isStrongSecret(secret: string): boolean {
   return secret.length >= MIN_AUTH_SECRET_LENGTH && secret !== DEFAULT_AUTH_SECRET;
@@ -56,16 +56,25 @@ export function parseHash(stored: string): ParsedHash | undefined {
   return { N, r, p, salt, key };
 }
 
-export function verifyPassword(password: string, stored: string): boolean {
+/**
+ * Whether `password` is the one `stored` was made from. The scrypt runs on libuv's thread
+ * pool, not on the event loop: a check costs about a tenth of a second, and a burst of
+ * logins must not stall every other request.
+ */
+export async function verifyPassword(password: string, stored: string): Promise<boolean> {
   const parsed = parseHash(stored);
   if (!parsed) {
     return false;
   }
-  const key = scryptSync(password, parsed.salt, KEY_LENGTH, {
-    N: parsed.N,
-    r: parsed.r,
-    p: parsed.p,
-    maxmem: SCRYPT.maxmem * 4,
+  const options = { N: parsed.N, r: parsed.r, p: parsed.p, maxmem: SCRYPT.maxmem * 4 };
+  const key = await new Promise<Buffer>((resolve, reject) => {
+    scrypt(password, parsed.salt, KEY_LENGTH, options, (error, derived) => {
+      if (error) {
+        reject(error);
+      } else {
+        resolve(derived);
+      }
+    });
   });
   return timingSafeEqual(key, parsed.key);
 }
@@ -85,7 +94,7 @@ export function accounts(config: AccountConfig): Map<string, Account> {
     email: demoEmail,
     role: "viewer",
     displayName: "Demo user",
-    passwordMatches: (password) => sameText(password, config.demoPassword),
+    passwordMatches: async (password) => sameText(password, config.demoPassword),
   });
   const reviewerEmail = config.reviewerEmail.trim().toLowerCase();
   const reviewerName = config.reviewerName.trim();

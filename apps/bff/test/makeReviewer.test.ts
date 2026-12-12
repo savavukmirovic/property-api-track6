@@ -25,7 +25,7 @@ function envFile(text: string): string {
   return path;
 }
 
-test("it writes the account, keeps every other line, and shows the password once", () => {
+test("it writes the account, keeps every other line, and shows the password once", async () => {
   const before = `POSTGRES_PASSWORD=kept\nAUTH_SECRET=${SECRET}\nREVIEWER_NAME=Old Name\nLOG_LEVEL=INFO\n`;
   const path = envFile(before);
 
@@ -39,7 +39,7 @@ test("it writes the account, keeps every other line, and shows the password once
   assert.equal(envValue(after, "REVIEWER_EMAIL"), "reviewer@example.com");
   assert.equal(envValue(after, "REVIEWER_NAME"), "Ana Reviewer");
   assert.equal(after.split("\n")[2], "REVIEWER_NAME=Ana Reviewer");
-  assert.ok(verifyPassword(PASSWORD, envValue(after, "REVIEWER_PASSWORD_HASH") ?? ""));
+  assert.equal(await verifyPassword(PASSWORD, envValue(after, "REVIEWER_PASSWORD_HASH") ?? ""), true);
   assert.equal(after.includes(PASSWORD), false);
   assert.equal(statSync(path).mode & 0o777, 0o600);
   const said = outcome.said.join("\n");
@@ -48,7 +48,7 @@ test("it writes the account, keeps every other line, and shows the password once
   assert.equal(said.includes("kept"), false);
 });
 
-test("a second run replaces the account, in place", () => {
+test("a second run replaces the account, in place", async () => {
   const path = envFile(`AUTH_SECRET=${SECRET}\n`);
   makeReviewer(path, "one@example.com", "First Reviewer", "first-password");
 
@@ -57,7 +57,7 @@ test("a second run replaces the account, in place", () => {
   const after = readFileSync(path, "utf8");
   assert.equal(after.match(/^REVIEWER_EMAIL=/gm)?.length, 1);
   assert.equal(envValue(after, "REVIEWER_EMAIL"), "two@example.com");
-  assert.ok(verifyPassword("second-password", envValue(after, "REVIEWER_PASSWORD_HASH") ?? ""));
+  assert.equal(await verifyPassword("second-password", envValue(after, "REVIEWER_PASSWORD_HASH") ?? ""), true);
 });
 
 test("a linked .env is written through its link", () => {

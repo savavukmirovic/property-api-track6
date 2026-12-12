@@ -60,13 +60,13 @@ function decodeToken(token: string, expectedTyp: TokenPayload["typ"]): TokenPayl
   return payload;
 }
 
-export function authenticate(email: string, password: string): AuthUser {
+export async function authenticate(email: string, password: string): Promise<AuthUser> {
   const account = USERS.get(email.trim().toLowerCase());
   if (!account) {
-    verifyPassword(password, DUMMY_HASH);
+    await verifyPassword(password, DUMMY_HASH);
     throw unauthorized("Invalid email or password");
   }
-  if (!account.passwordMatches(password)) {
+  if (!(await account.passwordMatches(password))) {
     throw unauthorized("Invalid email or password");
   }
   return publicUser(account);

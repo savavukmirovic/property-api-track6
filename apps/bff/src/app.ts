@@ -128,7 +128,7 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     if (!body?.email || !body.password) {
       throw new BffError(422, { error: "validation_error", message: "Email and password are required" });
     }
-    const user = authenticate(body.email, body.password);
+    const user = await authenticate(body.email, body.password);
     const tokens = issueTokens(user);
     setCookie(res, "refresh_token", tokens.refreshToken, {
       httpOnly: true,
@@ -190,7 +190,9 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
 
 /** The BFF's HTTP server, not yet listening (src/server.ts starts it; tests too). */
 export function createBffServer(): Server {
-  return createServer((req, res) => {
+  // A request, headers and body, must arrive within 30 s (Node's default is 5 min): a slow
+  // or endless body cannot hold a connection open. Answers may take longer.
+  return createServer({ requestTimeout: 30_000, headersTimeout: 20_000 }, (req, res) => {
     void route(req, res).catch((err) => {
       handleRouteError(res, err);
     });

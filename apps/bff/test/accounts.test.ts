@@ -27,10 +27,20 @@ function config(changes: Partial<AccountConfig> = {}): AccountConfig {
   };
 }
 
-test("a password hash verifies its password and nothing else", () => {
-  assert.ok(verifyPassword(PASSWORD, HASH));
-  assert.equal(verifyPassword(`${PASSWORD} `, HASH), false);
-  assert.equal(verifyPassword("", HASH), false);
+test("a password hash verifies its password and nothing else", async () => {
+  assert.equal(await verifyPassword(PASSWORD, HASH), true);
+  assert.equal(await verifyPassword(`${PASSWORD} `, HASH), false);
+  assert.equal(await verifyPassword("", HASH), false);
+});
+
+test("a password is checked off the event loop", async () => {
+  let ran = false;
+  const checking = verifyPassword(PASSWORD, HASH);
+  setImmediate(() => {
+    ran = true;
+  });
+  assert.equal(await checking, true);
+  assert.ok(ran, "the event loop ran while the hash was checked");
 });
 
 test("a hash has no dollar sign, so compose never interpolates it", () => {
@@ -42,7 +52,7 @@ test("the same password hashes differently each time", () => {
   assert.notEqual(hashPassword(PASSWORD), hashPassword(PASSWORD));
 });
 
-test("a malformed or too costly hash is refused, never thrown on", () => {
+test("a malformed or too costly hash is refused, never thrown on", async () => {
   for (const stored of [
     "",
     "plain",
@@ -52,7 +62,7 @@ test("a malformed or too costly hash is refused, never thrown on", () => {
     HASH.slice(0, -4),
   ]) {
     assert.equal(parseHash(stored), undefined, stored);
-    assert.equal(verifyPassword(PASSWORD, stored), false, stored);
+    assert.equal(await verifyPassword(PASSWORD, stored), false, stored);
   }
 });
 
@@ -62,13 +72,14 @@ test("a secret is strong at 32 characters, and the dev default never is", () => 
   assert.equal(isStrongSecret(DEFAULT_AUTH_SECRET), false);
 });
 
-test("the reviewer exists with a strong secret, a name and a valid hash", () => {
+test("the reviewer exists with a strong secret, a name and a valid hash", async () => {
   const found = accounts(config());
   const reviewer = found.get("reviewer@example.com");
   assert.ok(reviewer);
   assert.equal(reviewer.role, "reviewer");
   assert.equal(reviewer.displayName, "A Reviewer");
-  assert.ok(reviewer.passwordMatches(PASSWORD));
+  assert.equal(await reviewer.passwordMatches(PASSWORD), true);
+  assert.equal(await reviewer.passwordMatches("wrong"), false);
   assert.equal(found.get("demo@example.com")?.role, "viewer");
 });
 
