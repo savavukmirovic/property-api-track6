@@ -16,6 +16,7 @@ import { CORRECTIVE_ACTIONS_KEY, correctiveActionsKey } from "./queryKey";
 import {
   FAILED_COPY,
   actionErrorText,
+  judgeText,
   toPublishedState,
   toReviewerView,
 } from "./state";
@@ -220,5 +221,37 @@ describe("correctiveActionsKey", () => {
     );
     expect(new Set(keys).size).toBe(5);
     expect(correctiveActionsKey("1008370012", reviewerUser)[0]).toBe(CORRECTIVE_ACTIONS_KEY);
+  });
+});
+
+describe("judgeText", () => {
+  const base = {
+    outcome: "judged" as const,
+    concerns: [],
+    reason: null,
+    reason_text: null,
+    model: "ollama/qwen3:14b-q4_K_M@sha256:" + "b".repeat(64),
+    judge_version: "judge-v1+abc",
+  };
+
+  it("names the judge by its tag and says it is advice", () => {
+    expect(judgeText(base)).toBe("Second opinion from qwen3:14b-q4_K_M, advice only: no concerns.");
+  });
+
+  it("names the criteria the judge flags", () => {
+    expect(judgeText({ ...base, concerns: ["R3", "R4"] })).toBe(
+      "Second opinion from qwen3:14b-q4_K_M, advice only: may fail R3, R4. Check them before you decide.",
+    );
+  });
+
+  it("says why there is no advice", () => {
+    expect(
+      judgeText({
+        ...base,
+        outcome: "not_judged",
+        reason: "budget",
+        reason_text: "The judge ran out of time before this finding.",
+      }),
+    ).toBe("Second opinion from qwen3:14b-q4_K_M, advice only: not given. The judge ran out of time before this finding.");
   });
 });

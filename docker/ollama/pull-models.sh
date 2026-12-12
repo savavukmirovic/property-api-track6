@@ -22,15 +22,16 @@
 # the same text in $OLLAMA_MODELS/.pull-status. The agents then report the setup as
 # incomplete (agents/preflight.py). `make models-pull` sets PULL_STRICT=1.
 #
-# Environment: OLLAMA_MODELS (the volume), AGENTS_LLM_MODEL and AGENTS_EMBED_MODEL (the
-# tags the stack runs), OLLAMA_PULL_EXTRA (more tags, space-separated, for the bench),
+# Environment: OLLAMA_MODELS (the volume), AGENTS_LLM_MODEL, AGENTS_EMBED_MODEL and
+# AGENTS_JUDGE_MODEL (the tags the stack runs; an empty judge is off), OLLAMA_PULL_EXTRA
+# (more tags, space-separated, for the bench),
 # PULL_MODELS_JSON (default /pull/models.json), PULL_STRICT.
 set -euo pipefail
 
 models_dir=${OLLAMA_MODELS:?OLLAMA_MODELS must name the models volume}
 pins=${PULL_MODELS_JSON:-/pull/models.json}
 export OLLAMA_HOST=127.0.0.1:11434 # the private server listens on loopback only
-read -r -a wanted <<<"${AGENTS_LLM_MODEL:-} ${AGENTS_EMBED_MODEL:-} ${OLLAMA_PULL_EXTRA:-}"
+read -r -a wanted <<<"${AGENTS_LLM_MODEL:-} ${AGENTS_EMBED_MODEL:-} ${AGENTS_JUDGE_MODEL:-} ${OLLAMA_PULL_EXTRA:-}"
 problems=()
 server_pid=
 

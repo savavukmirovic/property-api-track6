@@ -45,12 +45,23 @@ commands. The tables and the checks they rely on are in [reports.md](reports.md)
    the best score that the vector and text steps can give together, capped at 1.
 4. **assemble.** The findings and the violations left out go into a `ReportDraft`,
    which holds the invariant: inputs = findings + not analysed.
-5. **write.** The Layer-1 gate runs again over the whole report, which is written
-   together with the run's end, in one transaction (`agents/report_store.py`).
+5. **judge.** When `AGENTS_JUDGE_MODEL` is set (`qwen3:14b-q4_K_M` by default; empty
+   turns it off), a second, larger model reads each finding against R1 to R4
+   (`agents/crews/judge.py`) and answers the criteria it may fail, as codes only. The
+   chat model is unloaded first and the judge after, since the two need not fit in
+   memory together. The judge has its own budget (`AGENTS_JUDGE_BUDGET`, 20 min). It
+   advises only: a finding it cannot judge is kept, with `not_judged` and a code
+   (`judge_unavailable`, `guardrail_failed`, `budget`), and a failed judge call never
+   fails the run. The advice goes to `corrective_action_finding_judgements` and to the
+   reviewer, never to the public answer.
+6. **write.** The Layer-1 gate runs again over the whole report, which is written
+   together with the run's end and the judge's advice, in one transaction
+   (`agents/report_store.py`).
 
 The prompts are constants in `agents/prompts.py`, and they cite R1 to R4 of
 [rubric-v1.md](rubric-v1.md). The report's `rubric_version` is the rubric's version and
-a hash of those constants. The candidates reach the matcher in the task's text, not
+a hash of the matcher's and the drafter's constants; the judge's prompt has its own
+version (`judge-v1+…`), stored on each judgement. The candidates reach the matcher in the task's text, not
 through a tool call.
 
 ### The guardrail loop
@@ -61,7 +72,8 @@ Each model step goes through `agents/crews/guardrails.py`:
   run's seed plus 7919 per retry, so a retry is never the same call.
 - The answer goes through its step's checks (`agents/checks.py`). The matcher gets
   check 3, structure and required fields. The drafter gets the structure, the required
-  fields, the quote (check 5) and the references (check 6).
+  fields, the quote (check 5) and the references (check 6). The judge gets the
+  structure: a list of R1 to R4, each once.
 - A refused answer is asked for again, with a short note on what was wrong (the
   refusal's code in words, never the answer). After 3 refused attempts the violation
   is `not_analysed: guardrail_failed`.
@@ -128,6 +140,8 @@ healthy: it is alive and says why it cannot work.
 | `AGENTS_MAX_VIOLATIONS` | 8 |
 | `AGENTS_VIOLATION_BUDGET`, `AGENTS_REPORT_BUDGET` | 480 s, 3600 s |
 | `AGENTS_LLM_TIMEOUT` | 300 s per model call |
+| `AGENTS_JUDGE_MODEL` | `qwen3:14b-q4_K_M`; empty turns the judge off |
+| `AGENTS_JUDGE_BUDGET` | 1200 s for the judge over one report |
 
 The service has the database login and the agents' token, and nothing else: no
 internal API token and no deeds. In the dev override it runs the code on this machine,
@@ -135,13 +149,14 @@ read only. It has no reload, so run `docker compose restart agents` after a chan
 
 ## Commands
 
-All three run in the `agents` image, beside the worker, on a stack that is up.
+All four run in the `agents` image, beside the worker, on a stack that is up.
 
 | Command | What it does | Exit |
 |---|---|---|
 | `make agents-report BBL=1008370012` | Queues a run as `cli`, waits for the worker and prints its progress. It warns when no worker has beaten lately or setup is incomplete. `ARGS="--timeout 600"` | 0 succeeded, 1 failed or refused by the queue, 2 the wait ran out (the run goes on) |
 | `make fabrication-drill` | A scripted chat model on loopback that makes things up, against the real corpus and the real search. Each variant runs on a made-up lot inside a transaction that is rolled back | 0 when every variant ends as expected |
 | `make eval-reports` | Checks every stored report again, from one read-only snapshot | 0 when no problem is found |
+| `make eval-judge` | Asks the judge about every finding a reviewer has decided on, and compares: agreement, precision and recall of its flags against the rejections, and whether it named one of the reviewer's criteria. Writes nothing. `ARGS="--model ... --limit N"` | 0 when it ran, 1 when the judge is missing or stopped |
 
 **The fabrication drill's variants:**
 

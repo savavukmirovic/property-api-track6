@@ -11,7 +11,11 @@
    violation and step, inside the guardrail loop; what it refuses stays in the trace;
 4. ``assemble``: the findings, each checked against its violation and its section
    (checks 2 and 4), with the code's own citation, page and confidence;
-5. ``write``: the Layer-1 gate and the report, with the run's end, in one transaction
+5. ``judge``: when a judge model is set, a second model's advice on each finding, as
+   criteria codes (agents/crews/judge.py). The chat model leaves memory first, and the
+   judge after, since the two need not fit together. Advice only: a finding it cannot
+   judge is written all the same, with the reason in a code;
+6. ``write``: the Layer-1 gate and the report, with the run's end, in one transaction
    (agents/report_store.py).
 
 The run's connection holds no transaction while a model answers: each read ends its
@@ -39,20 +43,23 @@ from crewai.flow.flow import Flow, listen, start
 from pydantic import BaseModel
 from sqlalchemy import Connection, text
 
-from agents import checks, report_store
+from agents import checks, ollama, preflight, report_store
 from agents.checks import StoredSection
-from agents.crews import drafter, matcher
-from agents.crews.guardrails import Record
+from agents.crews import drafter, judge, matcher
+from agents.crews.guardrails import ModelCallError, Record
 from agents.model_pins import load_pins
 from agents.models import (
+    Criterion,
     Finding,
+    FindingJudgement,
     MatchMethod,
     NotAnalysed,
     NotAnalysedReason,
+    NotJudgedReason,
     ReportDraft,
     ViolationRef,
 )
-from agents.prompts import RUBRIC_VERSION
+from agents.prompts import JUDGE_VERSION, RUBRIC_VERSION
 from agents.report_store import Run, RunStep
 from agents.retrieval import RRF_K, Hit, Retriever
 from agents.settings import WorkerSettings
@@ -203,6 +210,19 @@ class DueDiligenceFlow(Flow[ReportState]):
         )
 
     @listen(assemble)
+    def judge(self, report: ReportDraft) -> ReportDraft:
+        tag = self._job.settings.agents_judge_model
+        if not tag or not report.findings:
+            return report
+        pin = load_pins().get(tag)
+        if pin is None or pin.role != "llm":
+            # Without a pin there is no model to name on a judgement: none is written.
+            self._step("judge", "judge_not_pinned")
+            return report
+        judged = self._judge(report, f"ollama/{tag}@{pin.digest}")
+        return ReportDraft(**(dict(report) | {"judgements": judged}))
+
+    @listen(judge)
     def write(self, report: ReportDraft) -> int:
         connection = self._job.connection
         self._end_read()
@@ -210,6 +230,70 @@ class DueDiligenceFlow(Flow[ReportState]):
             report_id = report_store.write_report(connection, report)
         self.state.report_id = report_id
         return report_id
+
+    # The judge
+
+    def _judge(self, report: ReportDraft, model: str) -> tuple[FindingJudgement, ...]:
+        settings = self._job.settings
+        violations = {violation.ref: violation for violation in report.inputs}
+        reasons: dict[ViolationRef, NotJudgedReason] = {}
+        concerns: dict[ViolationRef, tuple[Criterion, ...]] = {}
+        with ollama.client(settings) as http:
+            problems = preflight.judge_problems(settings, http)
+            if problems:
+                self._step("judge", problems[0].code)
+            else:
+                self._unload(http, settings.agents_llm_model)
+                deadline = self._job.clock() + settings.agents_judge_budget
+                try:
+                    for finding in report.findings:
+                        ref = finding.violation
+                        if self._job.clock() >= deadline:
+                            reasons[ref] = NotJudgedReason.BUDGET
+                            continue
+                        found = judge.judge(
+                            settings,
+                            violations[ref],
+                            finding,
+                            seed=self._job.run.seed,
+                            model=model,
+                            record=self._job.record,
+                            deadline=deadline,
+                        )
+                        if found is None:
+                            reasons[ref] = (
+                                NotJudgedReason.BUDGET
+                                if self._job.clock() >= deadline
+                                else NotJudgedReason.GUARDRAIL_FAILED
+                            )
+                        else:
+                            concerns[ref] = found
+                except ModelCallError:
+                    # The judge's call failed (the trace has it): the findings it has not
+                    # judged say so, and the report goes on without its advice.
+                    pass
+                finally:
+                    self._unload(http, settings.agents_judge_model)
+        return tuple(
+            FindingJudgement(
+                violation=finding.violation,
+                concerns=concerns.get(finding.violation, ()),
+                not_judged=None
+                if finding.violation in concerns
+                else reasons.get(finding.violation, NotJudgedReason.JUDGE_UNAVAILABLE),
+                model=model,
+                judge_version=JUDGE_VERSION,
+            )
+            for finding in report.findings
+        )
+
+    def _unload(self, http: httpx.Client, tag: str) -> None:
+        """Free ``tag``'s memory before the next model loads; Ollama on a CPU does not
+        check that two models fit. A failed unload is noted and the run goes on."""
+        try:
+            ollama.unload(http, tag)
+        except (ollama.OllamaError, httpx.HTTPError) as error:
+            self._step("judge", f"unload_failed {type(error).__name__}")
 
     def _read[T](self, read: Callable[[], T]) -> T:
         """A read on the run's connection, its transaction ended at once."""

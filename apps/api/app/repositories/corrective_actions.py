@@ -72,6 +72,12 @@ class FindingRow:
     corrective_action: str
     confidence: float
     match_method: str
+    # The judge's advice (migration 0015): all null when no judge ran.
+    judge_outcome: str | None = None
+    judge_concerns: Sequence[str] | None = None
+    judge_reason: str | None = None
+    judge_model: str | None = None
+    judge_version: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,10 +153,15 @@ _INPUTS = text(
 )
 _FINDINGS = text(
     """
-    SELECT id, source, violation_id, code_section, section_title, section_text, edition, page,
-           evidence, source_url, source_as_of, corrective_action, confidence, match_method
-    FROM corrective_action_findings WHERE report_id = :id
-    ORDER BY id
+    SELECT f.id, f.source, f.violation_id, f.code_section, f.section_title, f.section_text,
+           f.edition, f.page, f.evidence, f.source_url, f.source_as_of, f.corrective_action,
+           f.confidence, f.match_method, j.outcome AS judge_outcome,
+           j.concerns AS judge_concerns, j.reason AS judge_reason, j.model AS judge_model,
+           j.judge_version
+    FROM corrective_action_findings AS f
+    LEFT JOIN corrective_action_finding_judgements AS j ON j.finding_id = f.id
+    WHERE f.report_id = :id
+    ORDER BY f.id
     """
 )
 _REVIEW = text(

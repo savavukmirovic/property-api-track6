@@ -27,6 +27,16 @@ For each finding:
 The section text is shown so the reviewer can check R1 to R4 without leaving
 the page, and without a network.
 
+When the judge is on (`AGENTS_JUDGE_MODEL`, on by default), each finding also
+shows a second opinion: a second, larger local model's view of which criteria
+the finding may fail, by code only ("may fail R3, R4", "no concerns", or why
+there is none). It is advice for the reviewer. It changes nothing in the
+finding, it is not a review, and the public answer and the print page never
+show it. Its prompt asks the same four questions as the table above, and has
+its own version (`judge-v1+<12 hex digits>`), so a new judge prompt does not
+make an approved report stale. `make eval-judge` measures how often its advice
+matches the reviewers' decisions ([evaluation.md](evaluation.md)).
+
 ## Recording a review
 
 - One review per report, submitted at once.

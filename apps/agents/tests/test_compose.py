@@ -58,8 +58,9 @@ def depends(service: str, on: str) -> str:
 
 
 def default_of(value: str) -> str:
-    """The default in ``${NAME:-default}``, or the value itself."""
-    match = re.fullmatch(r"\$\{\w+:-(.*)\}", value)
+    """The default in ``${NAME:-default}`` or ``${NAME-default}`` (the default only when
+    NAME is unset: an empty value stays empty), or the value itself."""
+    match = re.fullmatch(r"\$\{\w+:?-(.*)\}", value)
     return match.group(1) if match else value
 
 
@@ -109,6 +110,7 @@ def test_corpus_load_gets_the_database_login_and_no_other_secret() -> None:
     assert set(env) == DB_LOGIN | {
         "AGENTS_LLM_MODEL",
         "AGENTS_EMBED_MODEL",
+        "AGENTS_JUDGE_MODEL",
         "AGENTS_OLLAMA_URL",
         "CORPUS_DIR",
         "DOCLING_ARTIFACTS_PATH",
@@ -124,6 +126,7 @@ def test_the_worker_gets_the_database_login_and_the_agents_token_only() -> None:
     assert set(env) == DB_LOGIN | {
         "AGENTS_LLM_MODEL",
         "AGENTS_EMBED_MODEL",
+        "AGENTS_JUDGE_MODEL",
         "AGENTS_OLLAMA_URL",
         "AGENTS_API_URL",
         "AGENTS_API_TOKEN",
@@ -204,8 +207,14 @@ def test_the_model_defaults_match_the_settings() -> None:
         env = environment(name)
         assert default_of(env["AGENTS_LLM_MODEL"]) == fields["agents_llm_model"].default
         assert default_of(env["AGENTS_EMBED_MODEL"]) == fields["agents_embed_model"].default
+        assert default_of(env["AGENTS_JUDGE_MODEL"]) == fields["agents_judge_model"].default
     for name in ("corpus-load", "agents"):
         assert environment(name)["AGENTS_OLLAMA_URL"] == fields["agents_ollama_url"].default
+
+
+def test_an_empty_judge_in_env_turns_the_judge_off() -> None:
+    # ${NAME-default}: an empty AGENTS_JUDGE_MODEL in .env stays empty, so it is off.
+    assert environment("agents")["AGENTS_JUDGE_MODEL"].startswith("${AGENTS_JUDGE_MODEL-")
 
 
 def test_the_order_is_download_then_serve_then_load_then_agents() -> None:

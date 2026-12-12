@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import type { PublishedFinding, ReportFinding, ReportViolation } from "@/lib/bff";
 
+import { judgeText } from "./state";
 import styles from "./correctiveActions.module.css";
 
 const SOURCE_LABEL: Record<ReportViolation["source"], string> = {
@@ -33,7 +34,8 @@ function ViolationBlock({ violation }: { violation: ReportViolation }): ReactNod
 /**
  * One finding. Evidence and corrective action are model text: shown as plain text, never
  * as markdown or links. The source link is the corpus manifest's URL, set by code.
- * `children` is where the review form adds its choices.
+ * `children` is where the review form adds its choices. The reviewer also sees the judge's
+ * advice (a second model's view, by criteria) when one ran; it decides nothing.
  */
 export function FindingView({
   finding,
@@ -46,6 +48,8 @@ export function FindingView({
 }): ReactNode {
   const Heading = headingLevel;
   const sectionText = "section_text" in finding ? finding.section_text : null;
+  // Only the reviewer's answer carries the judge's advice; the public one never does.
+  const judge = "judge" in finding ? finding.judge : null;
   return (
     <article className={styles["finding"]} aria-labelledby={`finding-${finding.id}`}>
       <Heading id={`finding-${finding.id}`}>
@@ -55,6 +59,11 @@ export function FindingView({
         For {violationLabel(finding.violation)}. {finding.match_method_text}
       </p>
       {sectionText !== null && <ViolationBlock violation={finding.violation} />}
+      {judge && (
+        <p className={styles["small"]} data-judge={judge.outcome}>
+          {judgeText(judge)}
+        </p>
+      )}
       <dl className={styles["terms"]}>
         <dt>Evidence</dt>
         <dd className={styles["quote"]}>“{finding.evidence}”</dd>

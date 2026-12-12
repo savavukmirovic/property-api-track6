@@ -60,6 +60,7 @@ export type PublishedFinding = Schemas["PublishedFinding"];
 export type WorkingReport = Schemas["WorkingReport"];
 export type CorrectiveActionReport = Schemas["CorrectiveActionReport"];
 export type ReportFinding = Schemas["Finding"];
+export type FindingJudge = Schemas["FindingJudge"];
 export type ReportViolation = Schemas["ReportViolation"];
 export type Freshness = Schemas["Freshness"];
 export type RunInfo = Schemas["RunInfo"];

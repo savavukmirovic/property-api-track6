@@ -65,8 +65,12 @@ PRIVATE_KEYS = {
     "worker",
     "error",
     "seed",
+    "judge",
+    "concerns",
 }
+JUDGE_MODEL = "ollama/qwen3:14b-q4_K_M@sha256:" + "b" * 64
 CORRECTIVE_TABLES = (
+    "corrective_action_finding_judgements",
     "corrective_action_finding_reviews",
     "corrective_action_reviews",
     "corrective_action_findings",
@@ -237,6 +241,30 @@ class Lot:
         )
         await self.session.commit()
         return int(report_id), ids
+
+    async def judgement(
+        self,
+        report_id: int,
+        finding_id: int,
+        concerns: list[str],
+        reason: str | None = None,
+    ) -> None:
+        """The judge's advice on a finding, as the worker writes it with the report."""
+        await execute(
+            self.session,
+            """
+            INSERT INTO corrective_action_finding_judgements
+                (report_id, finding_id, outcome, concerns, reason, model, judge_version)
+            VALUES (:report, :finding, :outcome, :concerns, :reason, :model, 'judge-v1+abc')
+            """,
+            report=report_id,
+            finding=finding_id,
+            outcome="judged" if reason is None else "not_judged",
+            concerns=concerns,
+            reason=reason,
+            model=JUDGE_MODEL,
+        )
+        await self.session.commit()
 
     async def worker(
         self,
@@ -542,6 +570,49 @@ async def test_the_reviewer_sees_the_draft_in_full_with_the_run_and_the_worker(
         "heartbeat_at": body["worker"]["heartbeat_at"],
     }
     assert SUB not in response.text
+
+
+async def test_the_reviewer_sees_the_judges_advice_beside_each_finding(lot: Lot, api: Api) -> None:
+    await lot.violation("H4", "open")
+    report_id, ids = await lot.report(["H1", "H4"], {"H3": "closed"})
+    await lot.judgement(report_id, ids["H1"], ["R3", "R4"])
+    await lot.judgement(report_id, ids["H4"], [], reason="budget")
+
+    body = (await get(api, REVIEW_VIEW, {INTERNAL_TOKEN_HEADER: TOKEN})).json()
+
+    judged = {f["violation"]["id"]: f["judge"] for f in body["working"]["report"]["findings"]}
+    assert judged["H1"] == {
+        "outcome": "judged",
+        "concerns": ["R3", "R4"],
+        "reason": None,
+        "reason_text": None,
+        "model": JUDGE_MODEL,
+        "judge_version": "judge-v1+abc",
+    }
+    assert judged["H4"]["outcome"] == "not_judged"
+    assert judged["H4"]["concerns"] == []
+    assert judged["H4"]["reason_text"] == "The judge ran out of time before this finding."
+
+
+async def test_without_a_judge_a_findings_advice_is_null(lot: Lot, api: Api) -> None:
+    await lot.report(["H1"])
+
+    body = (await get(api, REVIEW_VIEW, {INTERNAL_TOKEN_HEADER: TOKEN})).json()
+
+    assert body["working"]["report"]["findings"][0]["judge"] is None
+
+
+async def test_the_judges_advice_never_reaches_the_public_answer(lot: Lot, api: Api) -> None:
+    report_id, ids = await lot.report(["H1"])
+    await lot.judgement(report_id, ids["H1"], ["R2"])
+    await lot.worker()
+    await approve(api, report_id, ids)
+
+    response = await get(api, PUBLIC)
+
+    assert [f["violation"]["id"] for f in response.json()["report"]["findings"]] == ["H1"]
+    assert not set(keys(response.json())) & PRIVATE_KEYS
+    assert JUDGE_MODEL not in response.text
 
 
 async def test_a_worker_that_stopped_beating_is_offline(lot: Lot, api: Api) -> None:

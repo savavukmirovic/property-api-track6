@@ -5,6 +5,7 @@ import { isReviewerAnswer } from "@/lib/bff";
 import type {
   CorrectiveActions,
   CorrectiveActionsReviewer,
+  FindingJudge,
   Freshness,
   RunInfo,
   WorkingReport,
@@ -86,6 +87,26 @@ const SETUP_TEXT: Record<string, string> = {
   corpus_incomplete: "the code corpus is not fully loaded",
   heavy_work_running: "the code corpus is being loaded; try again when that is done",
 };
+
+/** The judge's tag, from ``ollama/<tag>@sha256:<digest>``. */
+function judgeTag(model: string): string {
+  return model.replace(/^ollama\//, "").replace(/@.*$/, "");
+}
+
+/**
+ * The judge's advice on a finding, in one sentence for the reviewer. Advice only: the
+ * criteria are codes the API checked, never model text.
+ */
+export function judgeText(judge: FindingJudge): string {
+  const by = `Second opinion from ${judgeTag(judge.model)}, advice only`;
+  if (judge.outcome === "not_judged") {
+    return `${by}: not given. ${judge.reason_text ?? ""}`.trim();
+  }
+  if (judge.concerns.length === 0) {
+    return `${by}: no concerns.`;
+  }
+  return `${by}: may fail ${judge.concerns.join(", ")}. Check ${judge.concerns.length === 1 ? "it" : "them"} before you decide.`;
+}
 
 export function setupText(reason: string | null): string {
   if (!reason) {

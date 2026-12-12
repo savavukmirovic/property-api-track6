@@ -479,12 +479,44 @@ export interface components {
              * @description The cited section's full text, as cited.
              */
             section_text: string;
+            /** @description The judge's advice; null when no judge ran for the report. */
+            judge: components["schemas"]["FindingJudge"] | null;
         };
         /**
          * FindingDecision
          * @enum {string}
          */
         FindingDecision: "accepted" | "rejected";
+        /**
+         * FindingJudge
+         * @description A second, larger local model's advice on the finding, for the reviewer only. It
+         *     changes nothing: the reviewer decides (docs/track6/rubric-v1.md).
+         */
+        FindingJudge: {
+            outcome: components["schemas"]["JudgeOutcome"];
+            /**
+             * Concerns
+             * @description The criteria the judge thinks the finding fails; empty: none, or not judged.
+             */
+            concerns: components["schemas"]["Criterion"][];
+            /** @description not_judged only: why, as a code. */
+            reason: components["schemas"]["NotJudgedReason"] | null;
+            /**
+             * Reason Text
+             * @description reason in words.
+             */
+            reason_text: string | null;
+            /**
+             * Model
+             * @description ollama/<tag>@<digest> of the judge.
+             */
+            model: string;
+            /**
+             * Judge Version
+             * @description The judge's prompt version.
+             */
+            judge_version: string;
+        };
         /** FindingReview */
         FindingReview: {
             /** Finding Id */
@@ -574,6 +606,13 @@ export interface components {
              */
             violation_class: ("A" | "B" | "C" | "I") | null;
         };
+        /**
+         * JudgeOutcome
+         * @description judged: the judge named the criteria it thinks the finding fails (maybe none).
+         *     not_judged: it gave no advice, for ``reason``.
+         * @enum {string}
+         */
+        JudgeOutcome: "judged" | "not_judged";
         /** LeftOut */
         LeftOut: {
             violation: components["schemas"]["ReportViolation"];
@@ -602,6 +641,12 @@ export interface components {
          * @enum {string}
          */
         NotAnalysedReason: "closed" | "cap" | "budget" | "law_not_in_corpus" | "law_not_in_force" | "no_match" | "no_text" | "guardrail_failed" | "source_never_fetched";
+        /**
+         * NotJudgedReason
+         * @description Why the judge gave no advice on a finding.
+         * @enum {string}
+         */
+        NotJudgedReason: "judge_unavailable" | "guardrail_failed" | "budget";
         /** Ownership */
         Ownership: {
             /**

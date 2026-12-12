@@ -69,6 +69,25 @@ test("the reviewer sees the draft and its review form, with a reason Generate is
   await expect(page.getByText("The newest draft awaits review")).toBeVisible();
 });
 
+test("the reviewer sees the judge's advice beside each finding; nobody else does", async ({ page }) => {
+  await mockBff(page, { reviewer: true });
+  await page.goto(PROFILE);
+  const form = page.getByRole("form", { name: /Review of draft/ });
+  await expect(form.getByText(/Second opinion from qwen3:14b-q4_K_M, advice only: no concerns/)).toBeVisible();
+  await expect(form.getByText(/advice only: may fail R3/)).toBeVisible();
+
+  await page.emulateMedia({ media: "print" });
+  await page.goto(`${PROFILE}/report`);
+  await expect(page.getByText(/Second opinion/)).toHaveCount(0);
+});
+
+test("a viewer never sees the judge's advice", async ({ page }) => {
+  await mockBff(page, { reviewer: false });
+  await page.goto(PROFILE);
+  await expect(panel(page).getByText("AC 27-2005 — Duties of owner")).toBeVisible();
+  await expect(page.getByText(/Second opinion/)).toHaveCount(0);
+});
+
 test("no draft is left on screen after the reviewer signs out", async ({ page }) => {
   await mockBff(page, { reviewer: true });
   await page.goto(PROFILE);

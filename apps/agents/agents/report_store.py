@@ -110,6 +110,16 @@ _INSERT_FINDING: Final = text(
             :confidence, :match_method)
     """
 )
+# A finding's id comes from its report and violation: findings go in as one batch.
+_INSERT_JUDGEMENT: Final = text(
+    """
+    INSERT INTO corrective_action_finding_judgements
+        (report_id, finding_id, outcome, concerns, reason, model, judge_version)
+    SELECT f.report_id, f.id, :outcome, :concerns, :reason, :model, :judge_version
+    FROM corrective_action_findings AS f
+    WHERE f.report_id = :report_id AND f.source = :source AND f.violation_id = :violation_id
+    """
+)
 _INSERT_STEP: Final = text(
     """
     INSERT INTO corrective_action_run_steps
@@ -363,6 +373,23 @@ def write_report(connection: Connection, report: ReportDraft) -> int:
                     "match_method": finding.match_method.value,
                 }
                 for finding in report.findings
+            ],
+        )
+    if report.judgements:
+        connection.execute(
+            _INSERT_JUDGEMENT,
+            [
+                {
+                    "report_id": report_id,
+                    "source": judgement.violation.source,
+                    "violation_id": judgement.violation.violation_id,
+                    "outcome": "judged" if judgement.not_judged is None else "not_judged",
+                    "concerns": list(judgement.concerns),
+                    "reason": None if judgement.not_judged is None else judgement.not_judged.value,
+                    "model": judgement.model,
+                    "judge_version": judgement.judge_version,
+                }
+                for judgement in report.judgements
             ],
         )
     ended = connection.execute(_SUCCEED, {"id": report.run_id, "bbl": report.bbl})

@@ -135,6 +135,7 @@ REPORT_TABLES = (
     "corrective_action_run_steps",
     "corrective_action_reviews",
     "corrective_action_finding_reviews",
+    "corrective_action_finding_judgements",
     "agents_worker_status",
     "bbl_fetches",
 )

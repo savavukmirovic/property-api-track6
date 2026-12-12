@@ -138,6 +138,9 @@ def worker_settings(
     fake: FakeOllama, database: WorkerSettings | Any, **changes: Any
 ) -> WorkerSettings:
     defaults = WorkerSettings.model_fields
+    # The judge is off unless a test turns it on: its calls would take the answers the
+    # tests queue for the matcher and the drafter.
+    changes = {"agents_judge_model": ""} | changes
     return WorkerSettings(
         _env_file=None,
         agents_ollama_url=fake.url,
