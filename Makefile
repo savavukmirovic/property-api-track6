@@ -7,7 +7,7 @@ AGENTS := apps/agents
 	revision test test-api test-agents test-data test-live lint lint-repo lint-api lint-agents \
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
-	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr agents-report fabrication-drill \
+	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr eval-ocr-synthetic agents-report fabrication-drill \
 	eval-reports review-stats export-report reviewer test-js up-check fresh-clone-test eval-matcher
 
 help: ## List targets
@@ -215,6 +215,9 @@ deeds-ocr: ## OCR the deed PDFs in data/deeds into the corpus tables (offline, s
 eval-ocr: ## CER of the deed OCR against data/golden/ocr (stack up, deeds OCR'd). Prints numbers only
 	docker compose run --rm --no-deps $(OCR_MANIFEST_MOUNT) \
 		-v "$(CURDIR)/data/golden/ocr:/var/lib/agents/golden-ocr:ro" corpus-load python -m evals.ocr
+
+eval-ocr-synthetic: ## The deed OCR path on a synthetic test document, in a throwaway database (stack up). Not a deed
+	scripts/ocr-synthetic.sh
 
 # Track 6, the reports (docs/track6/worker.md). The worker in the `agents` service takes
 # the runs; these run beside it, in the same image, on the stack that is up.
