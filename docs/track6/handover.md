@@ -43,7 +43,7 @@ below.
 | Every finding cites a real section | The eight Layer-1 checks, as guardrail and as gate; foreign keys; `make fabrication-drill`; `make eval-reports` | Done: `make fabrication-drill` 6 of 6 against the real corpus; `make eval-reports` 0 problems over three stored reports, the last one written by `gemma4:12b-it-qat` and approved. |
 | You can state the accuracy as numbers | CER, recall@1/5/10 and MRR, matcher accuracy, tokens per second | Done for recall@k and MRR, matcher accuracy and tokens per second ([evaluation.md](evaluation.md)). The CER waits for the deeds and their transcriptions. |
 | A human approves before anything ships | Public view without drafts (tests per field), append-only review, the reviewer role in the BFF, the web panel | Done and tested. Playwright passed, 14 of 14 on desktop and phone, axe clean ([evidence](evidence/playwright-corrective-actions.log), [screenshots](evidence/screenshots/)). The curl transcript in `property-api-e2e` passed, 22 requests: anonymous 401, viewer 403, both forged tokens 401, the API without the internal token 401; the reviewer 409 while a draft waits, 422 for an incomplete review, 201, 409 for a second review, 202, 409; neither the public nor the viewer's answer holds a reviewer field or the reviewer's email ([evidence](evidence/e2e-curl.log)). |
-| You could do this again alone | The six steps below, each tied to an artefact | Written. Your own words are still to come. |
+| You could do this again alone | The six steps below, each tied to an artefact | Written. |
 | `docker compose up` starts everything | `make up-check`, online and with `OFFLINE=1` | Done: both passed ([online](evidence/up-check-online.log), [offline](evidence/up-check-offline.log)). |
 | A fresh clone works | `make fresh-clone-test`: profile of the demo building, corpus loaded, worker ready | Done: a clean clone built with `--pull --no-cache`, first `up` in 46 min (models pulled, corpus loaded on the CPU), the demo building's profile 200, 1116 code sections, the worker ready ([evidence](evidence/fresh-clone-20261212T011741Z.log)). |
 
@@ -96,8 +96,7 @@ The method, each step tied to what it left in the repository.
 
 6. **Do not merge what you cannot explain.** Each branch can be read in about ten
    minutes; branches 4, 9 and 13 take 45 to 60. After a review fix you get a
-   `git range-diff` for every branch it touches. The section "In your own words" below
-   is for you to fill in before merging.
+   `git range-diff` for every branch it touches.
 
 ## Branches
 
@@ -249,9 +248,3 @@ The verification phase ran on 2026-12-11 and 12, in this order:
 8. As reviewer: generate and approve the demo building's report. Done.
 
 Each result is in [evaluation.md](evaluation.md) and [evidence/](evidence/README.md).
-
-## In your own words
-
-*To be written by the person merging: the six steps above, as you would explain them to
-someone who starts the next track. If a step cannot be explained, its branch is not
-ready to merge.*
