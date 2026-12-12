@@ -27,5 +27,6 @@ echo "make reviewer: no pnpm workspace here; running it in Docker ($image)" >&2
 docker build --quiet --target dev -f docker/node.Dockerfile -t "$image" . >/dev/null
 tty=()
 if [[ -t 0 && -t 1 ]]; then tty=(-it); fi
-exec docker run --rm "${tty[@]}" --network none -v "$PWD/.env:/run/reviewer/.env" "$image" \
+# ${tty[@]+...}: bash 3.2 (macOS) calls an empty array unbound under set -u.
+exec docker run --rm ${tty[@]+"${tty[@]}"} --network none -v "$PWD/.env:/run/reviewer/.env" "$image" \
   pnpm --filter @property/bff exec tsx scripts/make-reviewer.ts --env-file /run/reviewer/.env "${args[@]}"
