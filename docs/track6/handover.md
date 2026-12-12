@@ -12,10 +12,9 @@ built, what is proven, what is still to measure, and what is left for you to dec
 
 All the code is written, on 21 local stacked branches below this one. Each one passes `make lint` and
 `make test`, and the Stop hook was run by hand on each. What needs the models, the
-loaded corpus or a real network cut is measured in the verification phase. It is marked
-**pending** below, and [evaluation.md](evaluation.md) holds the empty tables.
-
-GitHub CI has not run, because no branch is pushed.
+loaded corpus or a real network cut was measured in the verification phase, and the
+numbers are in [evaluation.md](evaluation.md). What is still open is marked **pending**
+below.
 
 ## Where things are documented
 
@@ -38,15 +37,15 @@ GitHub CI has not run, because no branch is pushed.
 
 | Deck check | Proof in this repository | Status |
 |---|---|---|
-| It runs with the network disconnected | `make offline-check` with its negative control; the `airgap` network and the egress guard; `make offline-drill` with the host network off; then the cable pulled | Code and tests done. The drill windows and the cable pull are pending. |
+| It runs with the network disconnected | `make offline-check` with its negative control; the `airgap` network and the egress guard; `make offline-drill` with the host network off; then the cable pulled | Done: `offline-check` passes with its control; two drill windows passed, the second on `gemma4:12b-it-qat` ([evidence](evidence/offline-20261212T001902Z.log)); `make up-check OFFLINE=1` passed ([evidence](evidence/up-check-offline.log)). The cable pull is pending. |
 | OCR is batched and persisted | A second `make deeds-ocr` reports `pages_ocr=0`; a second `make corpus-load` reports `converted=0 embedded=0` | The corpus part was shown in `feat/corpus-loader` ([corpus.md](corpus.md)). The deed part waits for the deeds. |
-| Retrieval works on numbers and meaning | A section number and a paraphrase find the same section; recall per query kind, also without the exact step | Code, golden set and eval done. The numbers are pending (`make eval-retrieval`). |
-| Every finding cites a real section | The eight Layer-1 checks, as guardrail and as gate; foreign keys; `make fabrication-drill`; `make eval-reports` | Checks, drill and eval done and tested against a fake model. The real drill on the demo building is pending. |
-| You can state the accuracy as numbers | CER, recall@1/5/10 and MRR, matcher accuracy, tokens per second | Every eval exists. The numbers are pending. The CER waits for the transcriptions. |
-| A human approves before anything ships | Public view without drafts (tests per field), append-only review, the reviewer role in the BFF, the web panel | Done and tested. The curl transcript in `property-api-e2e` and the Playwright run are pending. |
+| Retrieval works on numbers and meaning | A section number and a paraphrase find the same section; recall per query kind, also without the exact step | Done. Numbers in [evaluation.md](evaluation.md#results): R@5 0.51 over 55 queries; a number the parser reads is found at rank 1, the others hardly at all. The weak link of the track. |
+| Every finding cites a real section | The eight Layer-1 checks, as guardrail and as gate; foreign keys; `make fabrication-drill`; `make eval-reports` | Done: `make fabrication-drill` 6 of 6 against the real corpus; `make eval-reports` 0 problems over three stored reports, the last one written by `gemma4:12b-it-qat` and approved. |
+| You can state the accuracy as numbers | CER, recall@1/5/10 and MRR, matcher accuracy, tokens per second | Done for recall@k and MRR, matcher accuracy and tokens per second ([evaluation.md](evaluation.md)). The CER waits for the deeds and their transcriptions. |
+| A human approves before anything ships | Public view without drafts (tests per field), append-only review, the reviewer role in the BFF, the web panel | Done and tested. Playwright passed, 14 of 14 on desktop and phone, axe clean ([evidence](evidence/playwright-corrective-actions.log), [screenshots](evidence/screenshots/)). The curl transcript in `property-api-e2e` passed, 22 requests: anonymous 401, viewer 403, both forged tokens 401, the API without the internal token 401; the reviewer 409 while a draft waits, 422 for an incomplete review, 201, 409 for a second review, 202, 409; neither the public nor the viewer's answer holds a reviewer field or the reviewer's email ([evidence](evidence/e2e-curl.log)). |
 | You could do this again alone | The six steps below, each tied to an artefact | Written. Your own words are still to come. |
-| `docker compose up` starts everything | `make up-check`, online and with `OFFLINE=1` | Script done. The runs are pending. |
-| A fresh clone works | `make fresh-clone-test`: profile of the demo building, corpus loaded, worker ready | Script done. The run is pending. |
+| `docker compose up` starts everything | `make up-check`, online and with `OFFLINE=1` | Done: both passed ([online](evidence/up-check-online.log), [offline](evidence/up-check-offline.log)). |
+| A fresh clone works | `make fresh-clone-test`: profile of the demo building, corpus loaded, worker ready | Done: a clean clone built with `--pull --no-cache`, first `up` in 46 min (models pulled, corpus loaded on the CPU), the demo building's profile 200, 1116 code sections, the worker ready ([evidence](evidence/fresh-clone-20261212T011741Z.log)). |
 
 ## The six steps
 
@@ -191,45 +190,67 @@ These lie outside Track 6. Each needs its own change.
 | ECB writes a lot as "00019" in older rows and "0019" in newer ones. The API asks only for the five-digit form, so it finds the others through the BIN alone | `test/golden-sets` |
 | `ingest_pluto --limit` records `source_as_of`, so a partial load reads as complete | `feat/demo-seed` ([demo-seed.md](demo-seed.md)) |
 | `PropertyProfileView` (232 lines) and `PropertyReportView` (239) are over the 200-line limit; Track 6 added one line to each | `feat/web-corrective-actions` |
+| The profile page logs a hydration error in development: its coverage caveat puts a `<p>` and a `<ul>` inside `Callout variant="caveat"`, which renders its children inside a `<p>`. The markup is invalid HTML and dates from Track 2 | `PropertyProfileView.tsx` and `packages/ui` `Callout`; seen while taking the screenshots |
+| The Playwright test "profile panels say failed when the BFF is down" fails on `main`, on desktop and phone: `getByText(/could not load/i)` matches both the panel's status pill and its alert text, a strict-mode violation. The rest of `pnpm --filter @property/web test:e2e` passes | `apps/web/e2e/search.spec.ts`; seen while testing `feat/web-corrective-actions` |
 | `.claude/hooks/refuse.sh` has its check commented out, so it blocks nothing | plan, finding 11 |
 | Docling reads ten places of the Housing Maintenance Code out of order, mid-line | `feat/corpus-loader` ([corpus.md](corpus.md)) |
 | Four golden queries expect sections the current code has repealed (vt-11, vt-17, vt-21, nv-06). HPD still cites them | `feat/hybrid-retrieval` ([evaluation.md](evaluation.md)) |
 | The README's first line links `track1-plan.md`, which is not in the repository | `main` |
-| The worker connects as the database owner: the append-only trigger stops mistakes, not a compromised worker | plan, out of scope |
+| `agents` and `corpus-load` connect as the database superuser. The append-only trigger stops mistakes, not a compromised worker. And `db` is on `default` too, so that 5432 can be published on loopback, and `default` has a route out: code running in `agents` or `corpus-load` (a parser bug hit by a crafted deed PDF, a compromised dependency) could have Postgres send data out with `COPY … TO PROGRAM`, past the airgap. The fix is a database role without superuser rights for both | plan, out of scope; the final security review |
+| `api` is on both networks: a caller on `airgap` can make it fetch one chosen lot from Socrata (`?refresh=1`), a very narrow channel out | the final security review |
+| Re-running `make reviewer` leaves the reviewer's open sessions valid until they expire (refresh tokens: 7 days). Rotating `AUTH_SECRET` ends every session | the final security review |
+| The dev BFF falls back to the public default `AUTH_SECRET` when it is empty, so viewer tokens can be forged. No reviewer exists without a strong secret, and production refuses the default | the final security review |
+| A pull whose digest does not match the pin leaves the model on the volume; preflight refuses it, but it is not deleted | the final security review |
 
 ## Open decisions
 
 1. **The report model.** Run `make eval-matcher` and choose between
    `qwen3.5:9b-q4_K_M` and `gemma4:12b-it-qat`. [evaluation.md](evaluation.md) proposes
    a rule. The choice changes `models.json` and `.env.example`.
+   *Decided 2026-12-12: `gemma4:12b-it-qat`. On the 22 cases it named a wrong section 3
+   times against 6, and was right on all 12 whose candidates held the answer. It takes
+   about a third longer per call and 16 GB for Ollama, so Ollama's cap went from 12 to
+   16 GB and the README asks for 24 GB of memory
+   ([evaluation.md](evaluation.md#matcher-accuracy-per-model)).*
 2. **Regeneration.** A rejected report is generated again from scratch, with a new seed.
    If that gives the same text, the next step is a regeneration that reads the reject
    reasons.
+   *Decided 2026-12-11: kept as it is. Two reports of the demo lot, generated with
+   different seeds over the same eight violations, had the same corrective action in
+   four of eight findings and the same evidence in all eight (a verbatim quote of the
+   same section is expected to repeat). A regeneration that reads the reject reasons is
+   a next step, outside this track.*
 3. **The paraphrases in the golden set.** You review them before the recall numbers are
    final ([golden-protocols.md](golden-protocols.md)).
+   *Decided 2026-12-11: all 18 reviewed and kept as they are. The set is unchanged.*
 4. **`setup.json`.** The plan marks a document incomplete only when no old file exists.
    The code marks it incomplete whenever the pinned file is missing. Either way the
    corpus in the database stays in use.
+   *Decided 2026-12-11: the code's rule stays, as [corpus.md](corpus.md) describes it.*
 5. **The additions beyond the plan**, listed above: keep, change or drop.
+   *Decided 2026-12-11: all kept.*
 
 ## What is still to run
 
-The verification phase, in this order:
+The verification phase ran on 2026-12-11 and 12, in this order. What is left:
 
-1. Pull the models and load the corpus: `docker compose up -d --build`.
-2. `make agents-bench`, then `make eval-matcher`, then the model choice.
-3. `make eval-retrieval`; `make deeds-ocr` and `make eval-ocr` once the deeds and
-   transcriptions exist.
-4. `make agents-report BBL=1008370012`, `make fabrication-drill` and `make eval-reports`
-   on the real stack.
-5. The curl transcript and Playwright in the `property-api-e2e` project; the screenshots.
-6. `make up-check`, online and with `OFFLINE=1`; the second offline-drill window;
-   `make fresh-clone-test`.
-7. The security review of branches 1b, 2, 4, 5, 14, 15 and 18.
-8. As reviewer: generate and approve the demo building's report, then pull the cable
-   ([demo-script.md](demo-script.md)).
+1. Pull the models and load the corpus. Done.
+2. `make agents-bench`, `make eval-matcher`, the model choice. Done (decision 1).
+3. `make eval-retrieval`: done. **Pending:** `make deeds-ocr` and `make eval-ocr`, once
+   the deeds are saved and at least 10 pages transcribed.
+4. `make agents-report BBL=1008370012`, `make fabrication-drill`, `make eval-reports` on
+   the real stack. Done.
+5. The curl transcript in `property-api-e2e`, Playwright, the screenshots. Done.
+6. `make up-check` online and with `OFFLINE=1`, the second offline-drill window,
+   `make fresh-clone-test`. Done. **Pending:** one more drill window, to show that the
+   reworked drill (it now disconnects only the uplinks, so Docker's bridges keep their
+   addresses) passes end to end.
+7. The security review of branches 1b, 2, 4, 5, 14, 15 and 18. Done: one fix
+   (`feat/bff-reviewer`), the rest in "Side findings".
+8. As reviewer: generate and approve the demo building's report. Done. **Pending:** the
+   cable pull ([demo-script.md](demo-script.md), step 6).
 
-Each result goes into [evaluation.md](evaluation.md) and [evidence/](evidence/README.md).
+Each result is in [evaluation.md](evaluation.md) and [evidence/](evidence/README.md).
 
 ## In your own words
 

@@ -1,0 +1,4 @@
+docker compose run --rm --no-deps api python -m app.tools.review_stats
+review-stats: first drafts: 1 reports (approved 1, rejected 0, awaiting review 0); findings accepted 6, rejected 2; rejections by criterion R1 0, R2 0, R3 0, R4 2
+review-stats: again drafts: 2 reports (approved 2, rejected 0, awaiting review 0); findings accepted 14, rejected 2; rejections by criterion R1 0, R2 0, R3 2, R4 0
+eval-json: {"criteria": {"again": {"R3": 2}, "first": {"R4": 2}}, "findings": {"again": {"accepted": 14, "rejected": 2}, "first": {"accepted": 6, "rejected": 2}}, "reports": {"again": {"approved": 2}, "first": {"approved": 1}}}

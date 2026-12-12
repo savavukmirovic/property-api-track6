@@ -250,20 +250,33 @@ Three levels, each repeatable:
    ```
 
 2. **The network off.** `make offline-drill`
-   ([`scripts/offline-drill.sh`](../../scripts/offline-drill.sh)) turns the host's
-   networking off with `nmcli` for at most 15 minutes. A `systemd-run --user` timer turns
-   it back on at the deadline even if the script dies. It refuses to start unless an
+   ([`scripts/offline-drill.sh`](../../scripts/offline-drill.sh)) takes the machine off the
+   internet for at most 15 minutes. It disconnects the uplinks with `nmcli device
+   disconnect` (the ethernet, Wi-Fi and mobile devices that are connected) and keeps the
+   others from connecting meanwhile. It does not use `nmcli networking off`: that also takes
+   the addresses off Docker's bridges, `docker0` included, and only a restart of Docker
+   gives them back (the second drill window found this). A `systemd-run --user` timer
+   reconnects at the deadline even if the script dies. It refuses to start unless an
    outside probe works first, and unless every image is on this machine. Still online,
    it loads the corpus (`corpus-load --strict`): `up` waits for `corpus-load`, and a first
-   load would take most of the window. With the network off it records `ip route` and a
-   failed probe, starts the stack with `make up-offline`'s flags (no build, no pull),
-   waits for `ollama`, records each service's state and each init service's exit code,
-   runs the smoke test and `offline-check`, checks that networking is still off, then
-   turns the network back on. The transcript goes to
-   `docs/track6/evidence/offline-<UTC time>.log`, with the values of secret keys from
-   `.env` masked. Announce it first: the machine is offline for the whole window.
+   load would take most of the window. Offline, it records `ip route` (no default route may
+   be left) and a failed probe, starts the stack with `make up-offline`'s flags (no build,
+   no pull), waits for `ollama`, records each service's state and each init service's exit
+   code, runs the smoke test and `offline-check`, and checks that the machine is still
+   offline. Then it reconnects and checks that this machine reaches the API on its
+   published port. The transcript goes to `docs/track6/evidence/offline-<UTC time>.log`,
+   with the values of secret keys from `.env` masked. Announce it first: the machine is
+   offline for the whole window.
 3. **The cable.** The last proof, after `build/compose-up`: a plain `docker compose up`
    with the cable out, then a report generated and approved in the UI.
+
+What the airgap does not cover: `db` is on `airgap` and on `default`, which has a route
+out (it must, for 5432 to be published on loopback), and `agents` and `corpus-load` log
+in as the database superuser. So code that ran in either container could have Postgres
+send data out (`COPY … TO PROGRAM`). The guard and the networks stop the libraries from
+reaching out by themselves; they do not stop an attacker who already runs code there. A
+database role without superuser rights for both is the fix, outside this track
+([handover.md](handover.md)).
 
 ## GPU
 

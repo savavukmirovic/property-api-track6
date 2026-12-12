@@ -1,0 +1,128 @@
+Track 6 reviewer path, end to end through the BFF
+project: property-api-e2e (own clone at 3712940, own .env from make env, test reviewer reviewer@e2e.test)
+data: Track 1 data for the demo lots from demo-seed; the code corpus and the demo lot's three stored
+reports copied from the main database without their reviews, so the newest (report 15) awaits review
+date: 2026-12-12T01:33:25Z
+Tokens and the password are never printed. Each answer is summarised with jq.
+
+01. anonymous: the public answer
+    GET /api/properties/1008370012/corrective-actions as anon -> 200
+    ok: 200
+    {"keys":["bbl","coverage","disclosure","freshness","notice","report"],"report":null}
+    reviewer-only fields in the answer: 0; reviewer email in the answer: 0
+
+02. anonymous: ask for a draft
+    POST /api/properties/1008370012/corrective-actions/runs as anon -> 401
+    ok: 401
+
+03. anonymous: review report 15
+    POST /api/properties/1008370012/corrective-actions/reports/15/review as anon -> 401
+    ok: 401
+
+04. viewer signs in (demo@example.com)
+    POST /api/auth/login -> 200
+    {"id":"demo-user","email":"demo@example.com","role":"viewer","displayName":"Demo user"}
+
+05. viewer: the answer
+    GET /api/properties/1008370012/corrective-actions as viewer -> 200
+    ok: 200
+    {"keys":["bbl","coverage","disclosure","freshness","notice","report"],"report":null}
+    reviewer-only fields in the answer: 0; reviewer email in the answer: 0
+
+06. viewer: ask for a draft
+    POST /api/properties/1008370012/corrective-actions/runs as viewer -> 403
+    ok: 403
+    {"error":"forbidden","message":"This needs the reviewer role","kind":"forbidden"}
+
+07. viewer: review report 15
+    POST /api/properties/1008370012/corrective-actions/reports/15/review as viewer -> 403
+    ok: 403
+    {"error":"forbidden","message":"This needs the reviewer role","kind":"forbidden"}
+
+Forged tokens: (a) the reviewer's subject and email signed with the public dev-default secret;
+(b) the viewer's real token with its payload changed to the reviewer, signature kept.
+
+08. forged (a): ask for a draft
+    POST /api/properties/1008370012/corrective-actions/runs as forged-default -> 401
+    ok: 401
+    {"error":"unauthorized","message":"Invalid token","kind":"unauthorized"}
+
+09. forged (b): ask for a draft
+    POST /api/properties/1008370012/corrective-actions/runs as forged-edited -> 401
+    ok: 401
+    {"error":"unauthorized","message":"Invalid token","kind":"unauthorized"}
+
+10. forged (a): the answer, read with a token that does not verify, is the public one
+    GET /api/properties/1008370012/corrective-actions as forged-default -> 200
+    ok: 200
+    {"keys":["bbl","coverage","disclosure","freshness","notice","report"]}
+    reviewer-only fields in the answer: 0; reviewer email in the answer: 0
+
+11. the API directly, with a wrong internal token
+    POST /properties/1008370012/corrective-actions/runs -> 401
+    {"error":{"code":"unauthorized","message":"A valid X-Internal-Token header is required"}}
+    ok: 401
+
+12. the API directly, identity headers without a token
+    POST /properties/1008370012/corrective-actions/runs -> 401
+    {"error":{"code":"unauthorized","message":"A valid X-Internal-Token header is required"}}
+    ok: 401
+
+13. reviewer signs in (reviewer@e2e.test)
+    POST /api/auth/login -> 200
+    {"id":"reviewer","email":"reviewer@e2e.test","role":"reviewer","displayName":"E2E Reviewer"}
+
+14. reviewer: the answer
+    GET /api/properties/1008370012/corrective-actions as reviewer -> 200
+    ok: 200
+    {"report":false,"working":{"id":15,"state":"awaiting_review","findings":8,"not_analysed":299},"run":{"id":15,"status":"succeeded"},"worker":{"online":false,"state":null,"reason":null,"heartbeat_at":null}}
+    Cache-Control: no-store
+
+15. reviewer: ask for a draft while report 15 awaits review
+    POST /api/properties/1008370012/corrective-actions/runs as reviewer -> 409
+    ok: 409
+    {"error":"draft_pending_review","message":"Report 15 awaits review: approve or reject it first","kind":"conflict"}
+
+16. reviewer: a review that leaves a finding out
+    POST /api/properties/1008370012/corrective-actions/reports/15/review as reviewer -> 422
+    ok: 422
+    {"error":"validation_failed","message":"Decide on each finding of report 15 once: 8 missing, 0 unknown"}
+
+17. reviewer: approve report 15, rejecting its first finding on R3
+    POST /api/properties/1008370012/corrective-actions/reports/15/review as reviewer -> 201
+    ok: 201
+    {"decision":"approved","reviewer_display_name":"E2E Reviewer","findings":[{"finding_id":23,"decision":"rejected","criteria":["R3"]},{"finding_id":24,"decision":"accepted","criteria":[]},{"finding_id":25,"decision":"accepted","criteria":[]},{"finding_id":26,"decision":"accepted","criteria":[]},{"finding_id":27,"decision":"accepted","criteria":[]},{"finding_id":28,"decision":"accepted","criteria":[]},{"finding_id":29,"decision":"accepted","criteria":[]},{"finding_id":30,"decision":"accepted","criteria":[]}]}
+
+18. reviewer: review report 15 again
+    POST /api/properties/1008370012/corrective-actions/reports/15/review as reviewer -> 409
+    ok: 409
+    {"error":"conflict","message":"Report 15 has been reviewed already","kind":"conflict"}
+
+19. anonymous: the public answer after approval
+    GET /api/properties/1008370012/corrective-actions as anon -> 200
+    ok: 200
+    {"report":{"id":15,"findings":7,"review":{"decision":"approved","reviewer_display_name":"E2E Reviewer","decided_at":"2026-12-12T01:33:26.661004Z"}},"coverage":{"open_violations":144,"approved":7,"rejected_in_review":1,"not_analysed":[{"reason":"closed","text":"Closed at the source.","count":163},{"reason":"cap","text":"Over the report's limit of violations; lower priority.","count":86},{"reason":"law_not_in_corpus","text":"Cites a law this system does not hold (for example the 1968 Building Code).","count":19},{"reason":"law_not_in_force","text":"Cites a section that has been repealed.","count":4},{"reason":"no_text","text":"The source gives no description to work from.","count":27}]}}
+    reviewer-only fields in the answer: 0; reviewer email in the answer: 0
+
+20. viewer: the answer after approval
+    GET /api/properties/1008370012/corrective-actions as viewer -> 200
+    ok: 200
+    {"report":15,"findings":7}
+    reviewer-only fields in the answer: 0; reviewer email in the answer: 0
+
+21. reviewer: ask for a new draft
+    POST /api/properties/1008370012/corrective-actions/runs as reviewer -> 202
+    ok: 202
+    {"id":22,"status":"queued","requested_at":"2026-12-12T01:33:27.031802Z"}
+
+22. reviewer: ask again while that run is queued
+    POST /api/properties/1008370012/corrective-actions/runs as reviewer -> 409
+    ok: 409
+    {"error":"conflict","message":"A report for BBL 1008370012 is already queued or running","kind":"conflict"}
+
+The run stays queued: this project starts no worker.
+runs queued: 1
+reviews stored: 1
+run requested_by: reviewer:reviewer
+
+e2e-curl: passed (22 requests)

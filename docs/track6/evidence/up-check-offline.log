@@ -1,0 +1,275 @@
+OFFLINE=1 scripts/up-check.sh
+
+== up-check 2026-12-12T00:15:26Z: property-api, files compose.yaml:compose.override.yaml:compose.offline.yaml
+5.8.1
+
+== docker compose down (volumes are kept)
+ Container property-api-agents-1 Stopping 
+ Container property-api-web-1 Stopping 
+ Container property-api-web-1 Stopped 
+ Container property-api-web-1 Removing 
+ Container property-api-web-1 Removed 
+ Container property-api-bff-1 Stopping 
+ Container property-api-bff-1 Stopped 
+ Container property-api-bff-1 Removing 
+ Container property-api-bff-1 Removed 
+ Container property-api-api-1 Stopping 
+ Container property-api-api-1 Stopped 
+ Container property-api-api-1 Removing 
+ Container property-api-api-1 Removed 
+ Container property-api-demo-seed-1 Stopping 
+ Container property-api-demo-seed-1 Stopped 
+ Container property-api-demo-seed-1 Removing 
+ Container property-api-demo-seed-1 Removed 
+ Container property-api-agents-1 Stopped 
+ Container property-api-agents-1 Removing 
+ Container property-api-agents-1 Removed 
+ Container property-api-corpus-load-1 Stopping 
+ Container property-api-corpus-load-1 Stopped 
+ Container property-api-corpus-load-1 Removing 
+ Container property-api-corpus-load-1 Removed 
+ Container property-api-ollama-1 Stopping 
+ Container property-api-agents-setup-1 Stopping 
+ Container property-api-migrate-1 Stopping 
+ Container property-api-agents-setup-1 Stopped 
+ Container property-api-agents-setup-1 Removing 
+ Container property-api-migrate-1 Stopped 
+ Container property-api-migrate-1 Removing 
+ Container property-api-migrate-1 Removed 
+ Container property-api-db-1 Stopping 
+ Container property-api-agents-setup-1 Removed 
+ Container property-api-ollama-1 Stopped 
+ Container property-api-ollama-1 Removing 
+ Container property-api-ollama-1 Removed 
+ Container property-api-ollama-pull-1 Stopping 
+ Container property-api-ollama-pull-1 Stopped 
+ Container property-api-ollama-pull-1 Removing 
+ Container property-api-ollama-pull-1 Removed 
+ Container property-api-db-1 Stopped 
+ Container property-api-db-1 Removing 
+ Container property-api-db-1 Removed 
+ Network property-api_airgap Removing 
+ Network property-api_default Removing 
+ Network property-api_egress Removing 
+ Network property-api_airgap Removed 
+ Network property-api_default Removed 
+ Network property-api_egress Removed 
+
+== docker compose up -d --no-build --pull never (every network internal)
+ Network property-api_egress Creating 
+ Network property-api_airgap Creating 
+ Network property-api_default Creating 
+ Network property-api_airgap Created 
+ Network property-api_default Created 
+ Container property-api-db-1 Creating 
+ Network property-api_egress Created 
+ Container property-api-ollama-pull-1 Creating 
+ Container property-api-agents-setup-1 Creating 
+ Container property-api-db-1 Created 
+ Container property-api-migrate-1 Creating 
+ Container property-api-ollama-pull-1 Created 
+ Container property-api-ollama-1 Creating 
+ Container property-api-agents-setup-1 Created 
+ Container property-api-migrate-1 Created 
+ Container property-api-demo-seed-1 Creating 
+ Container property-api-ollama-1 Created 
+ Container property-api-corpus-load-1 Creating 
+ Container property-api-demo-seed-1 Created 
+ Container property-api-api-1 Creating 
+ Container property-api-corpus-load-1 Created 
+ Container property-api-agents-1 Creating 
+ Container property-api-agents-1 Created 
+ Container property-api-api-1 Created 
+ Container property-api-bff-1 Creating 
+ Container property-api-bff-1 Created 
+ Container property-api-web-1 Creating 
+ Container property-api-web-1 Created 
+ Container property-api-agents-setup-1 Starting 
+ Container property-api-db-1 Starting 
+ Container property-api-ollama-pull-1 Starting 
+ Container property-api-agents-setup-1 Started 
+ Container property-api-agents-setup-1 Waiting 
+ Container property-api-ollama-pull-1 Started 
+ Container property-api-ollama-pull-1 Waiting 
+ Container property-api-db-1 Started 
+ Container property-api-db-1 Waiting 
+ Container property-api-ollama-pull-1 Exited 
+ Container property-api-ollama-1 Starting 
+ Container property-api-ollama-1 Started 
+ Container property-api-ollama-1 Waiting 
+ Container property-api-agents-setup-1 Exited 
+ Container property-api-db-1 Healthy 
+ Container property-api-migrate-1 Starting 
+ Container property-api-migrate-1 Started 
+ Container property-api-migrate-1 Waiting 
+ Container property-api-ollama-1 Healthy 
+ Container property-api-migrate-1 Exited 
+ Container property-api-demo-seed-1 Starting 
+ Container property-api-corpus-load-1 Starting 
+ Container property-api-demo-seed-1 Started 
+ Container property-api-demo-seed-1 Waiting 
+ Container property-api-corpus-load-1 Started 
+ Container property-api-corpus-load-1 Waiting 
+ Container property-api-demo-seed-1 Exited 
+ Container property-api-api-1 Starting 
+ Container property-api-api-1 Started 
+ Container property-api-api-1 Waiting 
+ Container property-api-corpus-load-1 Exited 
+ Container property-api-agents-1 Starting 
+ Container property-api-agents-1 Started 
+ Container property-api-api-1 Healthy 
+ Container property-api-bff-1 Starting 
+ Container property-api-bff-1 Started 
+ Container property-api-bff-1 Waiting 
+ Container property-api-bff-1 Healthy 
+ Container property-api-web-1 Starting 
+ Container property-api-web-1 Started 
+
+== waiting for the stack (at most 20 min)
+ok   every service is up, every init service exited 0
+
+== services
+SERVICE        STATE     STATUS
+agents         running   Up 19 seconds (healthy)
+agents-setup   exited    Exited (0) 35 seconds ago
+api            running   Up 27 seconds (healthy)
+bff            running   Up 16 seconds (healthy)
+corpus-load    exited    Exited (0) 19 seconds ago
+db             running   Up 35 seconds (healthy)
+demo-seed      exited    Exited (0) 27 seconds ago
+migrate        exited    Exited (0) 29 seconds ago
+ollama         running   Up 35 seconds (healthy)
+ollama-pull    exited    Exited (0) 35 seconds ago
+web            running   Up 10 seconds (healthy)
+
+== HTTP
+ok   api ready api:8000/ready (inside the container): 200
+ok   bff health bff:3001/health (inside the container): 200
+ok   web web:3000/ (inside the container): 200
+ok   demo profile api:8000/properties/1008370012 (inside the container): 200
+
+== database: code corpus and worker heartbeat
+ok   code_sections: 1116
+ok   worker: ready, heartbeat 5 s ago
+
+== back to the normal networks: down, then up -d --no-build --pull never
+ Container property-api-web-1 Stopping 
+ Container property-api-agents-1 Stopping 
+ Container property-api-web-1 Stopped 
+ Container property-api-web-1 Removing 
+ Container property-api-web-1 Removed 
+ Container property-api-bff-1 Stopping 
+ Container property-api-bff-1 Stopped 
+ Container property-api-bff-1 Removing 
+ Container property-api-bff-1 Removed 
+ Container property-api-api-1 Stopping 
+ Container property-api-api-1 Stopped 
+ Container property-api-api-1 Removing 
+ Container property-api-api-1 Removed 
+ Container property-api-demo-seed-1 Stopping 
+ Container property-api-demo-seed-1 Stopped 
+ Container property-api-demo-seed-1 Removing 
+ Container property-api-demo-seed-1 Removed 
+ Container property-api-agents-1 Stopped 
+ Container property-api-agents-1 Removing 
+ Container property-api-agents-1 Removed 
+ Container property-api-corpus-load-1 Stopping 
+ Container property-api-corpus-load-1 Stopped 
+ Container property-api-corpus-load-1 Removing 
+ Container property-api-corpus-load-1 Removed 
+ Container property-api-migrate-1 Stopping 
+ Container property-api-agents-setup-1 Stopping 
+ Container property-api-ollama-1 Stopping 
+ Container property-api-agents-setup-1 Stopped 
+ Container property-api-agents-setup-1 Removing 
+ Container property-api-migrate-1 Stopped 
+ Container property-api-migrate-1 Removing 
+ Container property-api-agents-setup-1 Removed 
+ Container property-api-migrate-1 Removed 
+ Container property-api-db-1 Stopping 
+ Container property-api-ollama-1 Stopped 
+ Container property-api-ollama-1 Removing 
+ Container property-api-ollama-1 Removed 
+ Container property-api-ollama-pull-1 Stopping 
+ Container property-api-ollama-pull-1 Stopped 
+ Container property-api-ollama-pull-1 Removing 
+ Container property-api-ollama-pull-1 Removed 
+ Container property-api-db-1 Stopped 
+ Container property-api-db-1 Removing 
+ Container property-api-db-1 Removed 
+ Network property-api_default Removing 
+ Network property-api_airgap Removing 
+ Network property-api_egress Removing 
+ Network property-api_egress Removed 
+ Network property-api_airgap Removed 
+ Network property-api_default Removed 
+ Network property-api_default Creating 
+ Network property-api_egress Creating 
+ Network property-api_airgap Creating 
+ Network property-api_default Created 
+ Network property-api_egress Created 
+ Container property-api-ollama-pull-1 Creating 
+ Container property-api-agents-setup-1 Creating 
+ Network property-api_airgap Created 
+ Container property-api-db-1 Creating 
+ Container property-api-ollama-pull-1 Created 
+ Container property-api-ollama-1 Creating 
+ Container property-api-agents-setup-1 Created 
+ Container property-api-ollama-1 Created 
+ Container property-api-db-1 Created 
+ Container property-api-migrate-1 Creating 
+ Container property-api-migrate-1 Created 
+ Container property-api-demo-seed-1 Creating 
+ Container property-api-corpus-load-1 Creating 
+ Container property-api-corpus-load-1 Created 
+ Container property-api-agents-1 Creating 
+ Container property-api-demo-seed-1 Created 
+ Container property-api-api-1 Creating 
+ Container property-api-api-1 Created 
+ Container property-api-bff-1 Creating 
+ Container property-api-agents-1 Created 
+ Container property-api-bff-1 Created 
+ Container property-api-web-1 Creating 
+ Container property-api-web-1 Created 
+ Container property-api-agents-setup-1 Starting 
+ Container property-api-db-1 Starting 
+ Container property-api-ollama-pull-1 Starting 
+ Container property-api-agents-setup-1 Started 
+ Container property-api-agents-setup-1 Waiting 
+ Container property-api-db-1 Started 
+ Container property-api-db-1 Waiting 
+ Container property-api-ollama-pull-1 Started 
+ Container property-api-ollama-pull-1 Waiting 
+ Container property-api-ollama-pull-1 Exited 
+ Container property-api-ollama-1 Starting 
+ Container property-api-agents-setup-1 Exited 
+ Container property-api-ollama-1 Started 
+ Container property-api-ollama-1 Waiting 
+ Container property-api-db-1 Healthy 
+ Container property-api-migrate-1 Starting 
+ Container property-api-migrate-1 Started 
+ Container property-api-migrate-1 Waiting 
+ Container property-api-migrate-1 Exited 
+ Container property-api-demo-seed-1 Starting 
+ Container property-api-ollama-1 Healthy 
+ Container property-api-corpus-load-1 Starting 
+ Container property-api-demo-seed-1 Started 
+ Container property-api-demo-seed-1 Waiting 
+ Container property-api-corpus-load-1 Started 
+ Container property-api-corpus-load-1 Waiting 
+ Container property-api-demo-seed-1 Exited 
+ Container property-api-api-1 Starting 
+ Container property-api-api-1 Started 
+ Container property-api-api-1 Waiting 
+ Container property-api-corpus-load-1 Exited 
+ Container property-api-agents-1 Starting 
+ Container property-api-agents-1 Started 
+ Container property-api-api-1 Healthy 
+ Container property-api-bff-1 Starting 
+ Container property-api-bff-1 Started 
+ Container property-api-bff-1 Waiting 
+ Container property-api-bff-1 Healthy 
+ Container property-api-web-1 Starting 
+ Container property-api-web-1 Started 
+
+== up-check passed (offline overlay)

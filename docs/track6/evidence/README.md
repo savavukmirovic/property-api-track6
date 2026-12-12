@@ -13,10 +13,11 @@ produced by a script or exported by a command. None is written by hand.
 | `cable-pull.log` | the commands of [demo-script.md](../demo-script.md), step 6, piped through `tee` | the final offline proof: a draft generated, reviewed and approved with the cable out |
 | `report-1008370012.json` | `make export-report BBL=1008370012` | the demo building's approved report, as the public answer serves it |
 | `review-stats.txt` | `make review-stats` | the decisions by criterion R1 to R4 |
-| `e2e-curl.log` | the curl transcript in the `property-api-e2e` project | anonymous users and viewers get no draft and no Generate (403); a reviewer gets 202 and 201, then 409; a forged token is refused |
+| `e2e-curl.log` | the curl transcript in the `property-api-e2e` project: its own clone and `.env`, a test reviewer, the code corpus and the demo lot's stored reports copied without their reviews, no worker. The commit it names is from before the final restack, with the same tree | anonymous users and viewers get no draft and no Generate (403); a reviewer gets 202 and 201, then 409; a forged token is refused |
+| `playwright-corrective-actions.log` | `pnpm --filter @property/web exec playwright test e2e/correctiveActions.spec.ts --reporter=list`, without the dev server's lines | the panel against mocked routes, on desktop and phone: a viewer sees no draft and no Generate, failed is not shown as empty, print shows only the approved report, sign-out leaves no draft, axe is clean |
 | `screenshots/*.png` | Playwright on the `/dev/corrective-actions` reference page, and the real stack | every state of the panel: not generated, queued, running, failed, stale, awaiting review, approved, rejected, nothing to analyse, worker offline, setup incomplete; the print page |
 
-Until the verification phase has run, this folder holds this README only.
+A file not here yet is still pending; [handover.md](../handover.md) says which.
 
 ## What never goes here
 

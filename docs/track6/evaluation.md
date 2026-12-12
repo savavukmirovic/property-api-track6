@@ -52,14 +52,16 @@ each case:
 A query keeps the expected keys that remain. A query with none left is not scored, and
 the eval names it.
 
-On the corpus loaded in PR9, every expected key exists. Three are repealed in the
-current Housing Maintenance Code, so these four queries are not scored:
+On the corpus of the verification run, every expected key exists. Two are repealed in
+the current Housing Maintenance Code, so these three queries are not scored:
 
 | Key | Queries |
 |---|---|
-| AC 27-2018 | vt-17 |
 | AC 27-2046.1 | vt-11, vt-21, nv-06 |
 | AC 27-2046.2 | vt-21 |
+
+(An earlier count, on the PR9 corpus, also left out AC 27-2018 and vt-17. That section
+has chunks in the corpus loaded now, so vt-17 is scored.)
 
 HPD violations still cite these sections. The due-diligence flow (PR13) must treat a
 declared section that is not in force as a case of its own, not as a match.
@@ -97,15 +99,30 @@ query's text.
 
 ### Results
 
-Pending: measured in the verification phase, on the loaded corpus.
+Measured 2026-12-12 on the loaded corpus (corpus version 1, 1,116 sections).
 
 | Run | Queries | R@1 | R@5 | R@10 | MRR |
 |---|---|---|---|---|---|
-| violation_text | | | | | |
-| paraphrase | | | | | |
-| number_variant | | | | | |
-| number_variant, no exact step | | | | | |
-| all | | | | | |
+| violation_text | 22 | 0.182 | 0.545 | 0.591 | 0.328 |
+| paraphrase | 18 | 0.222 | 0.389 | 0.444 | 0.275 |
+| number_variant | 15 | 0.533 | 0.600 | 0.600 | 0.567 |
+| number_variant, no exact step | 15 | 0.000 | 0.067 | 0.133 | 0.042 |
+| all | 55 | 0.291 | 0.509 | 0.545 | 0.376 |
+
+What the numbers say:
+
+- **This is the weak link of Track 6.** For a violation's own text the right section is in
+  the top five about half the time (R@5 0.545). The matcher sees only those five, so in the
+  matcher eval 10 of 22 cases could not be right whatever the model did.
+- **Numbers.** Every form the key parser reads is found at rank 1: the 8 parsed variants
+  of 15 make R@1 0.533. The other 7 (listed above) are found by the vector and text steps
+  almost never (R@10 0.133 without the exact step). A number is found by the parser or
+  not at all.
+- **Paraphrases** are found less often than the violation texts they reword.
+- What would raise them, not done: more parser forms (the seven above), a reranker over
+  the top 40, or the section titles in the text step. The seven forms are in the test
+  set, so teaching the parser exactly those would tune on the test; new variants would
+  be needed to measure it honestly.
 
 ## Matcher: accuracy per model
 
@@ -117,8 +134,8 @@ This is bench part 2, the measurement the report model is chosen by (D6). Part 1
 The cases are the golden set's 24 `violation_text` queries: real violations that declare
 their section, with the citation removed, so the right answer is known. The retrieval
 eval's rule leaves out the expected keys the corpus cannot return, and a case left with
-none is not scored. With the PR9 corpus that leaves 21 cases (vt-11, vt-17 and vt-21
-are out).
+none is not scored. On the corpus of the verification run that leaves 22 cases (vt-11
+and vt-21 are out).
 
 Each case is searched once, as the flow searches: `Retriever.search` on the matcher's
 violation text, top `matcher.CANDIDATES`. Every model then answers on the same
@@ -145,8 +162,9 @@ With the stack up, the corpus loaded, the candidate models pulled and the worker
 
     make eval-matcher ARGS="--models qwen3.5:9b-q4_K_M gemma4:12b-it-qat"
 
-Estimated time: a 9B call takes one to two minutes on this laptop's CPU, so 21 cases and
-two models take one to one and a half hours, and longer if the models retry. It runs under
+It took 35 minutes for `qwen3.5:9b-q4_K_M` and 45 for `gemma4:12b-it-qat` on this
+laptop's CPU, at Ollama's own thread count. Ollama needs `OLLAMA_MEM_LIMIT=16g` for
+gemma4 (see the results). It runs under
 `systemd-inhibit`, as the bench does, and nothing else should run at the same time.
 
 As soon as a model has answered every case, the eval prints its `eval-json:` lines: one
@@ -156,16 +174,36 @@ model prints at the end. It never prints a violation's text.
 
 ### Results
 
-Pending: measured in the verification phase, on the loaded corpus.
+Measured 2026-12-11 on 22 cases, both models on the same candidates, one fixed seed.
 
-| Model | Cases | Candidate present | Right | Wrong | None | Refused | Accuracy | Accuracy when present | Seconds (median) |
-|---|---|---|---|---|---|---|---|---|---|
-| `qwen3.5:9b-q4_K_M` | | | | | | | | | |
-| `gemma4:12b-it-qat` | | | | | | | | | |
+| Model | Cases | Candidate present | Right | Wrong | None | Refused | Failed | Accuracy | Accuracy when present | Seconds (median, max) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `qwen3.5:9b-q4_K_M` | 22 | 12 | 11 | 6 | 5 | 0 | 0 | 0.50 | 0.92 | 92, 104 |
+| `gemma4:12b-it-qat` | 22 | 12 | 12 | 3 | 7 | 0 | 0 | 0.55 | 1.00 | 122, 173 |
 
-Proposed rule, still to be decided: the model with the higher accuracy when present
-becomes the default in `apps/agents/agents/models.json` and `.env.example`, and if the
-two are within two cases of each other, the faster one wins.
+- Both models answered every case on the first attempt: no refusal, no retry.
+- In 10 cases the search did not put an expected section among the five candidates, so
+  no model could be right. There the honest answer is "none": gemma4 gave it 7 times,
+  qwen3.5:9b 5 times. The search, not the model, bounds the accuracy (see the retrieval
+  results).
+- The two models agree on 19 cases. gemma4 is right where qwen3.5:9b named another
+  candidate (vt-03), and answered "none" where qwen3.5:9b named a wrong section (vt-02,
+  vt-14).
+- 22 cases are few: the difference is three cases.
+
+Memory: the first run, with Ollama capped at 12 GB, lost gemma4 on its sixth case. Its
+runner reached 12.5 GB and the kernel killed it (cgroup OOM). The run above had Ollama at
+16 GB. qwen3.5:9b finished both runs under 12 GB.
+
+**Decision (2026-12-12): `gemma4:12b-it-qat` writes the reports.** A wrong section
+becomes a finding the reviewer has to reject, and gemma4 named one half as often. The
+cost is a third more time per call and 16 GB for Ollama, so `OLLAMA_MEM_LIMIT` defaults
+to 16g and the README asks for 24 GB of memory. On a machine with 16 GB, run
+`qwen3.5:9b-q4_K_M` with Ollama at 12 GB (`.env.example`).
+
+The rule proposed before the run (higher accuracy when present; within two cases, the
+faster model) would have picked qwen3.5:9b: the models are one case apart there. The
+choice weighed wrong answers instead, which the rule did not count.
 
 ## OCR: character error rate on deeds
 
@@ -220,15 +258,37 @@ thread count, with the production options.
 
 ### Results
 
-Pending: measured in the verification phase, from the `bench-json:` lines.
+Measured 2026-12-11 on an Intel Core Ultra 7 265H (16 cores: 6 performance, 8
+efficient, 2 low-power), 30 GB, on mains power, nothing else running. Three calls per
+row after a warm-up; prompts of 2,336 to 2,364 tokens. "Answer valid" counts answers
+that name one of the prompt's candidates, or none.
 
-| Model | Threads | Seconds per call (median) | Prompt tokens/s | Output tokens/s | Parse rate |
-|---|---|---|---|---|---|
-| `qwen3.5:4b-q4_K_M` | Ollama's choice | | | | |
-| `qwen3.5:9b-q4_K_M` | Ollama's choice | | | | |
-| `gemma4:12b-it-qat` | Ollama's choice | | | | |
+| Model | Threads | Seconds per call (median) | Prompt tokens/s | Output tokens/s | Parsed | Answer valid |
+|---|---|---|---|---|---|---|
+| `qwen3.5:4b-q4_K_M` | Ollama's choice | 92.1 | 26.0 | 8.4 | 3/3 | 0/3 |
+| | 6 | 49.6 | 48.6 | 12.3 | 3/3 | 0/3 |
+| | 8 | 50.6 | 47.5 | 12.1 | 3/3 | 0/3 |
+| | 14 | 36.5 | 66.8 | 12.3 | 3/3 | 0/3 |
+| `qwen3.5:9b-q4_K_M` | Ollama's choice | 166.2 | 14.3 | 5.1 | 3/3 | 3/3 |
+| | 6 | 86.7 | 27.7 | 7.0 | 3/3 | 3/3 |
+| | 8 | 89.9 | 26.7 | 7.1 | 3/3 | 3/3 |
+| | 14 | 65.6 | 36.9 | 6.9 | 3/3 | 3/3 |
+| `gemma4:12b-it-qat` | Ollama's choice | 222.8 | 10.9 | 3.0 | 3/3 | 0/3 |
+| | 6 | 119.1 | 20.6 | 4.7 | 3/3 | 1/3 |
+| | 8 | 121.3 | 20.2 | 4.3 | 3/3 | 2/3 |
+| | 14 | 114.0 | 21.5 | 4.3 | 3/3 | 3/3 |
 
-The rows for 6, 8 and 14 threads are added if a fixed count beats Ollama's own choice.
+- **Threads.** 14 threads is the fastest for every model: two to three times Ollama's
+  own choice, mostly in prompt processing. The stack still runs at Ollama's choice,
+  because the worker's calls go through `/v1/chat/completions`, which takes no
+  `num_thread`, and Ollama has no server-wide setting for it. Two ways to change that,
+  neither done: a derived model whose Modelfile sets `PARAMETER num_thread 14` (a new tag
+  and digest to pin), or llama.cpp's `LLAMA_ARG_THREADS` on the `ollama` service (not
+  verified for Ollama's runner).
+- **The 4b model** parsed every time, but named a section that was not a candidate in
+  every call. The guardrails refuse such an answer, so it is a development model only.
+- On this one prompt gemma4's answers were less often valid than in the matcher eval,
+  where it never needed a retry.
 
 ## Reports: time and citations
 
@@ -241,15 +301,24 @@ model:
 
 ### Results
 
-Pending: measured in the verification phase.
+Report 15, generated 2026-12-12 from the UI with `gemma4:12b-it-qat` at Ollama's own
+thread count, and approved by the reviewer.
 
 | Measure | Value |
 |---|---|
-| Violations in, findings out, not analysed (by reason) | |
-| Minutes for the report; minutes per violation that needed the model | |
-| Model attempts per violation (median, maximum) | |
-| `make fabrication-drill`: variants as expected | |
-| `make eval-reports`: problems | |
+| Violations in, findings out, not analysed (by reason) | 307 in, 144 of them open; 8 findings; 299 not analysed: closed 163, cap 86, no text 27, law not in corpus 19, law not in force 4 |
+| Minutes for the report; minutes per violation that needed the model | 16.0; 2.0 (8 violations, each one drafter call) |
+| Seconds per drafter call (median, maximum) | 125, 153 |
+| Model attempts per violation (median, maximum) | 1, 1: no refusal |
+| Review | 6 findings accepted, 2 rejected (R4) |
+| `make fabrication-drill`: variants as expected | 6 of 6 |
+| `make eval-reports`: problems | 0, over the three reports stored (24 findings) |
+
+All eight findings are HPD violations that declare their section (`declared`). The cap
+of eight is filled by class C and B HPD violations before any violation that needs the
+matcher, so this report did not exercise it; the matcher eval above measures it.
+
+The report is in [evidence/report-1008370012.json](evidence/report-1008370012.json).
 
 ## Memory: peak per service
 
@@ -259,15 +328,23 @@ from the container's cgroup (`memory.peak`) after the step that loads the servic
 
 ### Results
 
-Pending. So far only the corpus load has a number: Docling peaked at about 3.7 GiB on
-Title 28 Chapter 1 ([corpus.md](corpus.md)). The table repeats that step in the container.
+Read from each container's cgroup right after report 15, the containers having started
+just before it. `memory.peak` counts the page cache, which the kernel takes back under
+pressure: Ollama's cgroup fills to its cap with the cached model files. So the table
+also gives `anon`, the memory that cannot be taken back.
 
-| Service | Step | Peak | Limit |
-|---|---|---|---|
-| `ollama` | a report, chat and embedding models loaded | | 12 GB |
-| `agents` | a report | | 2 GB |
-| `corpus-load` | the first load | | 6 GB |
-| `ollama-pull`, `agents-setup` | the first `up` | | 1 GB |
+| Service | Step | Peak (`memory.peak`) | Of it, not reclaimable (`anon`) | Limit |
+|---|---|---|---|---|
+| `ollama` | report 15, gemma4 and the embedder loaded | 16 GiB (the cap) | 12.9 GiB | 16 GB |
+| `agents` | report 15 | 721 MiB | 513 MiB | 2 GB |
+| `corpus-load` | the first load | not measured in the container | | 6 GB |
+| `ollama-pull`, `agents-setup` | the first `up` | not measured | | 1 GB |
+
+- gemma4's runner needs about 13 GB, so the 16 GB cap leaves about 3 GB. With 12 GB it
+  was killed (see the matcher results).
+- The corpus load's peak is the one measured outside the container: Docling at about
+  3.7 GiB on Title 28 Chapter 1 ([corpus.md](corpus.md)). The corpus is loaded already,
+  so a container measurement would need a fresh load; the fresh-clone test runs one.
 
 ## Time per wave
 
@@ -280,5 +357,8 @@ commit, and the verification phase is not included.
 | 1 | PR1 to PR7 | 22 | 2026-12-10 22:43 | 2026-12-11 03:47 |
 | 2 | PR8 to PR13 | 14 | 2026-12-11 04:59 | 2026-12-11 12:30 |
 | 3 | PR14 to PR18, and the matcher eval | 9 | 2026-12-11 12:49 | 2026-12-11 13:50 |
+| Verification | fixes it found, on the branches they belong to, and the results | 9 | 2026-12-11 20:28 | 2026-12-12 02:27 |
 
-The verification phase and the reviews are added when they are done.
+The verification row counts its fixes and the results commit; it spans the model pulls,
+the bench and the evals, three reports, two drill windows, the fresh clone and the e2e
+runs. The reviews are added when they are done.

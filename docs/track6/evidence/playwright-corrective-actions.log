@@ -1,0 +1,19 @@
+
+Running 14 tests using 8 workers
+
+  ✓   7 [desktop] › e2e/correctiveActions.spec.ts:63:1 › the reviewer sees the draft and its review form, with a reason Generate is off (1.4s)
+  ✓   3 [desktop] › e2e/correctiveActions.spec.ts:48:1 › a viewer sees the approved report, no Generate and no draft (1.5s)
+  ✓   4 [desktop] › e2e/correctiveActions.spec.ts:84:1 › print shows only the approved report, and says the draft is left out (1.4s)
+  ✓   6 [phone] › e2e/correctiveActions.spec.ts:48:1 › a viewer sees the approved report, no Generate and no draft (1.5s)
+  ✓   1 [desktop] › e2e/correctiveActions.spec.ts:106:1 › every state on the reference page, for the screenshots (1.6s)
+  ✓   5 [desktop] › e2e/correctiveActions.spec.ts:72:1 › no draft is left on screen after the reviewer signs out (1.6s)
+  ✓   9 [phone] › e2e/correctiveActions.spec.ts:84:1 › print shows only the approved report, and says the draft is left out (473ms)
+  ✓  10 [phone] › e2e/correctiveActions.spec.ts:63:1 › the reviewer sees the draft and its review form, with a reason Generate is off (668ms)
+  ✓   8 [desktop] › e2e/correctiveActions.spec.ts:56:1 › failed never looks like none (2.5s)
+  ✓  12 [phone] › e2e/correctiveActions.spec.ts:72:1 › no draft is left on screen after the reviewer signs out (789ms)
+  ✓   2 [desktop] › e2e/correctiveActions.spec.ts:94:1 › the panel and the state reference page are axe clean (3.5s)
+  ✓  11 [phone] › e2e/correctiveActions.spec.ts:56:1 › failed never looks like none (1.9s)
+  ✓  14 [phone] › e2e/correctiveActions.spec.ts:106:1 › every state on the reference page, for the screenshots (1.8s)
+  ✓  13 [phone] › e2e/correctiveActions.spec.ts:94:1 › the panel and the state reference page are axe clean (2.4s)
+
+  14 passed (8.7s)
