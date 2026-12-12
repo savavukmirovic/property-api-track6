@@ -1,0 +1,31 @@
+# make eval-judge, 2026-12-12T18:20:42Z, host Linux x86_64, 16 CPUs, CPU only
+# branch feat/llm-judge; judge qwen3:14b-q4_K_M; the reviews in the dev database
+eval-judge: 24 reviewed findings, judge qwen3:14b-q4_K_M
+eval-json: {"finding_id": 1, "reviewer": "rejected", "criteria": ["R4"], "judge": ["R4"]}
+eval-json: {"finding_id": 2, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 3, "reviewer": "accepted", "criteria": [], "judge": ["R3"]}
+eval-json: {"finding_id": 4, "reviewer": "rejected", "criteria": ["R4"], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 5, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R4"]}
+eval-json: {"finding_id": 6, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 7, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 8, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 9, "reviewer": "accepted", "criteria": [], "judge": ["R4"]}
+eval-json: {"finding_id": 10, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 11, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 12, "reviewer": "accepted", "criteria": [], "judge": ["R1", "R3"]}
+eval-json: {"finding_id": 13, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R4"]}
+eval-json: {"finding_id": 14, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 15, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 16, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 23, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 24, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 25, "reviewer": "rejected", "criteria": ["R3"], "judge": []}
+eval-json: {"finding_id": 26, "reviewer": "accepted", "criteria": [], "judge": ["R2", "R3", "R4"]}
+eval-json: {"finding_id": 27, "reviewer": "rejected", "criteria": ["R3"], "judge": ["R2", "R3"]}
+eval-json: {"finding_id": 28, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 29, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-json: {"finding_id": 30, "reviewer": "accepted", "criteria": [], "judge": []}
+eval-judge: judge qwen3:14b-q4_K_M: 24 of 24 reviewed findings answered
+eval-judge: both flag 3, judge only 12, reviewer only 1, neither 8
+eval-judge: agreement 0.458, precision 0.200, recall 0.750, same criterion 2 of 3
+eval-json: {"summary": {"reviewed": 24, "judged": 24, "both_flag": 3, "judge_only": 12, "reviewer_only": 1, "neither": 8, "same_criterion": 2, "agreement": 0.458, "precision": 0.2, "recall": 0.75}}
