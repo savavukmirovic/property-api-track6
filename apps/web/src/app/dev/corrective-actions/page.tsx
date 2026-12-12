@@ -12,7 +12,7 @@ export default function CorrectiveActionsPatternPage(): React.ReactElement {
       <AppHeader container="profile" links={NAV} active="search" />
       <PageContainer width="profile">
         <section aria-labelledby="pattern-title" className={styles["section"]}>
-          <SectionTitle id="pattern-title">Corrective actions: every state</SectionTitle>
+          <SectionTitle as="h1" id="pattern-title">Corrective actions: every state</SectionTitle>
           <Meta>Made-up answers, for reference and screenshots. These are not a property.</Meta>
           <CorrectiveActionsPattern />
         </section>

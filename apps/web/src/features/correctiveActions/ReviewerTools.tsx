@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Callout, Card, SectionTitle, formatAsOf } from "@property/ui";
+import { useId } from "react";
 import type { ReactNode } from "react";
 
 import type { ReviewRequest, WorkingReport } from "@/lib/bff";
@@ -53,13 +54,17 @@ export function ReviewerTools(props: {
   reviewing: boolean;
   reviewError: string | null;
   onReview: (reportId: number, body: ReviewRequest) => void;
+  /** Added to the title where the tools show more than once (the reference page). */
+  context?: string;
 }): ReactNode {
   const { view } = props;
   const working = view.working;
+  // Unique per instance: the reference page shows these tools more than once.
+  const titleId = useId();
   return (
-    <Card as="section" aria-labelledby="reviewer-tools-title">
-      <SectionTitle as="h3" id="reviewer-tools-title">
-        Reviewer: corrective-action drafts
+    <Card as="section" aria-labelledby={titleId}>
+      <SectionTitle as="h3" id={titleId}>
+        Reviewer: corrective-action drafts{props.context ? ` (${props.context})` : ""}
       </SectionTitle>
       <div className={styles["actions"]}>
         <Button

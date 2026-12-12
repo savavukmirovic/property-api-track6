@@ -48,7 +48,9 @@ const EXAMPLES: Example[] = [
   },
 ];
 
-function ExampleView({ example }: { example: Example }): ReactNode {
+// Each example's panel and reviewer tools get their own name: one page with many landmarks
+// named alike fails axe's landmark-unique rule. The profile has one of each.
+function ExampleView({ example, index }: { example: Example; index: number }): ReactNode {
   const query = {
     isPending: !example.answer && !example.failed,
     isError: Boolean(example.failed),
@@ -59,14 +61,15 @@ function ExampleView({ example }: { example: Example }): ReactNode {
   return (
     <div className={styles["stack"]}>
       <DataPanel
-        title="Corrective actions"
+        title={`Corrective actions (example ${index + 1})`}
         source="Local model · NYC code"
         state={toPublishedState(query, ignore)}
         renderData={(published) => <PublishedReportView published={published} />}
       />
       {view && (
         <ReviewerTools view={view} generating={false} generateError={null} onGenerate={ignore}
-          reviewing={false} reviewError={null} onReview={ignore} />
+          reviewing={false} reviewError={null} onReview={ignore}
+          context={`example ${index + 1}`} />
       )}
     </div>
   );
@@ -77,8 +80,8 @@ export function CorrectiveActionsPattern(): ReactNode {
     <div className={styles["stack"]}>
       {EXAMPLES.map((example, index) => (
         <section key={example.title} aria-labelledby={`example-${index}`} data-example={example.title}>
-          <SectionTitle as="h3" id={`example-${index}`}>{example.title}</SectionTitle>
-          <ExampleView example={example} />
+          <SectionTitle as="h2" id={`example-${index}`}>{example.title}</SectionTitle>
+          <ExampleView example={example} index={index} />
         </section>
       ))}
     </div>
