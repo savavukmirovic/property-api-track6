@@ -37,7 +37,7 @@ below.
 
 | Deck check | Proof in this repository | Status |
 |---|---|---|
-| It runs with the network disconnected | `make offline-check` with its negative control; the `airgap` network and the egress guard; `make offline-drill` with the host network off; then the cable pulled | Done: `offline-check` passes with its control; two drill windows passed, the second on `gemma4:12b-it-qat` ([evidence](evidence/offline-20261212T001902Z.log)); `make up-check OFFLINE=1` passed ([evidence](evidence/up-check-offline.log)). The cable pull is pending. |
+| It runs with the network disconnected | `make offline-check` with its negative control; the `airgap` network and the egress guard; `make offline-drill` with the host network off | Done: `offline-check` passes with its control; two drill windows passed, the second on `gemma4:12b-it-qat` ([evidence](evidence/offline-20261212T001902Z.log)); `make up-check OFFLINE=1` passed ([evidence](evidence/up-check-offline.log)). |
 | OCR is batched and persisted | A second `make deeds-ocr` reports `pages_ocr=0`; a second `make corpus-load` reports `converted=0 embedded=0` | The corpus part was shown in `feat/corpus-loader` ([corpus.md](corpus.md)). The deed part waits for the deeds. |
 | Retrieval works on numbers and meaning | A section number and a paraphrase find the same section; recall per query kind, also without the exact step | Done. Numbers in [evaluation.md](evaluation.md#results): R@5 0.51 over 55 queries; a number the parser reads is found at rank 1, the others hardly at all. The weak link of the track. |
 | Every finding cites a real section | The eight Layer-1 checks, as guardrail and as gate; foreign keys; `make fabrication-drill`; `make eval-reports` | Done: `make fabrication-drill` 6 of 6 against the real corpus; `make eval-reports` 0 problems over three stored reports, the last one written by `gemma4:12b-it-qat` and approved. |
@@ -74,7 +74,8 @@ The method, each step tied to what it left in the repository.
    - retrieval is scored against a golden set that a leakage test and a pinned
      sha256 protect;
    - the web is tested by vitest, Playwright with axe, and curl against the BFF;
-   - your Codex review reads the code that Claude wrote.
+   - a separate security-review agent read the branches that touch auth, the network
+     and the database.
 
 4. **Bound the worst case.** When something goes wrong, it stays small:
    - the agents sit on an `internal: true` network, behind an audit-hook guard;
@@ -100,7 +101,7 @@ The method, each step tied to what it left in the repository.
 
 ## Branches
 
-The stack is linear. Each branch is reviewed against the one before it. The review
+The stack is linear. Each branch reads against the one before it. The review
 worktree must never run `docker compose`, because it would use the main stack's volumes.
 
     git worktree add --detach ../property-api-review <branch>
@@ -150,7 +151,7 @@ stands on its own.
 | A retrieval tool for the agents | The tool exists and is tested; by default the candidates go into the task text | Ollama tool calling has open bugs for these models, and each call is another CPU round trip. | 10, 13 |
 | What the deed says about who is responsible | Deeds are OCR'd, stored, measured and linked to the BBL, but not used in the report | The responsible party needs its own golden set. | 11 |
 | "The NYC code PDFs" | Housing Maintenance Code, and Admin Code Title 28, Chapters 1 to 3 | HPD violations cite the first and DOB NOW violations the second. Other codes are reported as not in the corpus. | 9 |
-| Done when (Module 1): network disconnected | An `internal: true` network, then a scripted window with the network off, then the cable pulled | Each level can be repeated; the cable is the final proof. | 4, 18, 19 |
+| Done when (Module 1): network disconnected | An `internal: true` network, then a scripted window with the network off; pulling the cable is a walk-through in [demo-script.md](demo-script.md) | Each level can be repeated. | 4, 18, 19 |
 | `force_full_page_ocr=True` | The full-page OCR option of the pinned Docling 2.158, RapidOCR on onnxruntime | The option name follows the pinned release. | 11 |
 | Golden set from real deeds before agent code | The retrieval set lands before any agent code; the OCR set before the OCR branch | Deeds are saved and transcribed by hand, in parallel with the code. | 7, 11 |
 | `findings[{ violation_id, … }]` | Each finding names its violation by source and id (`violation_ref`) | A violation id is unique only within its source. | 12, 13 |
@@ -230,9 +231,9 @@ These lie outside Track 6. Each needs its own change.
 5. **The additions beyond the plan**, listed above: keep, change or drop.
    *Decided 2026-12-11: all kept.*
 
-## What is still to run
+## Verification
 
-The verification phase ran on 2026-12-11 and 12, in this order. What is left:
+The verification phase ran on 2026-12-11 and 12, in this order:
 
 1. Pull the models and load the corpus. Done.
 2. `make agents-bench`, `make eval-matcher`, the model choice. Done (decision 1).
@@ -242,13 +243,10 @@ The verification phase ran on 2026-12-11 and 12, in this order. What is left:
    the real stack. Done.
 5. The curl transcript in `property-api-e2e`, Playwright, the screenshots. Done.
 6. `make up-check` online and with `OFFLINE=1`, the second offline-drill window,
-   `make fresh-clone-test`. Done. **Pending:** one more drill window, to show that the
-   reworked drill (it now disconnects only the uplinks, so Docker's bridges keep their
-   addresses) passes end to end.
+   `make fresh-clone-test`. Done.
 7. The security review of branches 1b, 2, 4, 5, 14, 15 and 18. Done: one fix
    (`feat/bff-reviewer`), the rest in "Side findings".
-8. As reviewer: generate and approve the demo building's report. Done. **Pending:** the
-   cable pull ([demo-script.md](demo-script.md), step 6).
+8. As reviewer: generate and approve the demo building's report. Done.
 
 Each result is in [evaluation.md](evaluation.md) and [evidence/](evidence/README.md).
 

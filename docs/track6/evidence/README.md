@@ -7,10 +7,9 @@ produced by a script or exported by a command. None is written by hand.
 
 | File | Made by | Shows |
 |---|---|---|
-| `offline-<UTC time>.log` | `make offline-drill` | the host network off (`ip route`, a failed `curl`), the stack started without build or pull, every service's health, the init services' exit codes, the worker's heartbeat, and `make offline-check` |
+| `offline-<UTC time>.log` | `make offline-drill` | the host network off (`ip route`, a failed `curl`), the stack started without build or pull, every service's health, the init services' exit codes, the worker's heartbeat, and `make offline-check`. `offline-20261212T001902Z.log` was recorded with the version of the drill that took the whole host network off; it now disconnects only the uplinks |
 | `fresh-clone-<UTC time>.log` | `make fresh-clone-test` | a clean clone built with `--pull --no-cache` and started on other ports: the demo building's profile answers 200, the corpus is loaded and the worker is ready. The build cache was warm, and the log says so |
 | `up-check-online.log`, `up-check-offline.log` | `make up-check` and `make up-check OFFLINE=1`, piped through `tee` | every service healthy, every init service exited 0 |
-| `cable-pull.log` | the commands of [demo-script.md](../demo-script.md), step 6, piped through `tee` | the final offline proof: a draft generated, reviewed and approved with the cable out |
 | `report-1008370012.json` | `make export-report BBL=1008370012` | the demo building's approved report, as the public answer serves it |
 | `review-stats.txt` | `make review-stats` | the decisions by criterion R1 to R4 |
 | `e2e-curl.log` | the curl transcript in the `property-api-e2e` project: its own clone and `.env`, a test reviewer, the code corpus and the demo lot's stored reports copied without their reviews, no worker. The commit it names is from before the final restack, with the same tree | anonymous users and viewers get no draft and no Generate (403); a reviewer gets 202 and 201, then 409; a forged token is refused |

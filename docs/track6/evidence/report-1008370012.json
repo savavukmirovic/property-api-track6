@@ -1,0 +1,4091 @@
+{
+  "bbl": "1008370012",
+  "report": {
+    "id": 15,
+    "bbl": "1008370012",
+    "generated_at": "2026-12-12T01:02:34.083466Z",
+    "model": "ollama/gemma4:12b-it-qat@sha256:38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+    "rubric_version": "rubric-v1+f96deba96478",
+    "violations_as_of": {
+      "dob_bis": "2026-12-12T00:17:31.941597Z",
+      "dob_now": "2026-12-12T00:17:31.941597Z",
+      "ecb": "2026-12-12T00:17:31.941597Z",
+      "hpd": "2026-12-12T00:17:31.941597Z"
+    },
+    "corpus_version": 1,
+    "findings": [
+      {
+        "id": 23,
+        "violation": {
+          "source": "hpd",
+          "id": "19369169",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2026-11-13",
+          "description": "HMC ADM CODE: § 27-2017.4 ABATE THE INFESTATION CONSISTING OF ROACHES IN THE ENTIRE APARTMENT LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "code_section": "AC 27-2017.4",
+        "section_title": "Violation for pests",
+        "edition": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17",
+        "page": 28,
+        "evidence": "an owner shall comply with the work practices set out",
+        "source_url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+        "source_as_of": "2026-04-17",
+        "confidence": 1.0,
+        "corrective_action": "The owner must comply with the work practices set out in subdivision a of section 27-2017.8 to correct the cockroach infestation. This correction must be completed within twenty-one days after service of the notice of violation.",
+        "match_method": "declared",
+        "match_method_text": "The violation names this section."
+      },
+      {
+        "id": 24,
+        "violation": {
+          "source": "hpd",
+          "id": "19354165",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2026-11-10",
+          "description": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE HINGES AT PUBLIC HALL STAIRS DOOR AT PUBLIC HALL STAIRS, 2nd STORY"
+        },
+        "code_section": "AC 27-2005",
+        "section_title": "Duties of owner",
+        "edition": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17",
+        "page": 15,
+        "evidence": "The owner of a multiple dwelling shall keep the premises in good repair.",
+        "source_url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+        "source_as_of": "2026-04-17",
+        "confidence": 1.0,
+        "corrective_action": "The owner must keep the premises in good repair. This includes repairing or replacing the self-closing doors that are missing or defective hinges at the public hall stairs on the 2nd story.",
+        "match_method": "declared",
+        "match_method_text": "The violation names this section."
+      },
+      {
+        "id": 26,
+        "violation": {
+          "source": "hpd",
+          "id": "11062734",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2016-01-08",
+          "description": "§ 27-2005, 2012 HMC & § 309 MDL: ABATE THE NUISANCE CONSISTING OF EXCESSIVE STORAGE OF MATERIAL CLOTHES, PAPERS AND HOUSEHOLD ITEMS. COLLYER CONDITIONS IN THE ENTIRE APARTMENT LOCATED AT APT 26, 3rd STORY, 2nd APARTMENT FROM SOUTH AT WEST"
+        },
+        "code_section": "AC 27-2005",
+        "section_title": "Duties of owner",
+        "edition": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17",
+        "page": 15,
+        "evidence": "The owner of a multiple dwelling shall keep the premises in good repair.",
+        "source_url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+        "source_as_of": "2026-04-17",
+        "confidence": 1.0,
+        "corrective_action": "The owner must keep the premises in good repair. This includes removing the excessive storage of material clothes, papers, and household items to ensure the apartment is maintained in good repair.",
+        "match_method": "declared",
+        "match_method_text": "The violation names this section."
+      },
+      {
+        "id": 28,
+        "violation": {
+          "source": "hpd",
+          "id": "8699397",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2010-11-22",
+          "description": "§ 27-2033 ADM CODE PROVIDE READY ACCESS TO BUILDINGS HEATING SYSTEM INADEQUATE HEAT IN APT. # 4. CAUASE UNKNOWN. N/A TO BOILER ROOM. DOOR LOCKED. N/A TO ALL OTHER APTS. AT CELLAR"
+        },
+        "code_section": "AC 27-2033",
+        "section_title": "Access to boiler room",
+        "edition": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17",
+        "page": 50,
+        "evidence": "The owner of every multiple dwelling shall have the area, where the building's heating system is located, readily accessible",
+        "source_url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+        "source_as_of": "2026-04-17",
+        "confidence": 1.0,
+        "corrective_action": "The owner must ensure the area where the building's heating system is located is readily accessible to members of the department. If the area is kept under lock, the owner must keep a key on the premises with a designated person and post a notice in a form approved by the department naming that person and their location.",
+        "match_method": "declared",
+        "match_method_text": "The violation names this section."
+      },
+      {
+        "id": 29,
+        "violation": {
+          "source": "hpd",
+          "id": "7816970",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2009-04-14",
+          "description": "§ 27-2033 ADM CODE PROVIDE READY ACCESS TO BUILDINGS HEATING SYSTEM DOOR LOCKED AT CELLAR"
+        },
+        "code_section": "AC 27-2033",
+        "section_title": "Access to boiler room",
+        "edition": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17",
+        "page": 50,
+        "evidence": "The owner of every multiple dwelling shall have the area, where the building's heating system is located, readily accessible",
+        "source_url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+        "source_as_of": "2026-04-17",
+        "confidence": 1.0,
+        "corrective_action": "The owner must ensure the area where the building's heating system is located is readily accessible to members of the department. If the area is kept under lock, the owner must keep a key on the premises with a designated person and post a notice in a form approved by the department naming that person and their location.",
+        "match_method": "declared",
+        "match_method_text": "The violation names this section."
+      },
+      {
+        "id": 30,
+        "violation": {
+          "source": "hpd",
+          "id": "2930933",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2008-06-04",
+          "description": "§ 27-2033 ADM CODE POST NOTICE, IN FORM APPROVED BY THE DEPARTMENT, STATING THE NAME AND LOCATION OF THE PERSON DESIGNATED BY THE OWNER TO HAVE KEY TO BUILDINGS HEATING SYSTEM 1 STY PUBLIC HALL AND ON BOILER ROOM DOOR."
+        },
+        "code_section": "AC 27-2033",
+        "section_title": "Access to boiler room",
+        "edition": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17",
+        "page": 50,
+        "evidence": "The owner shall post a notice in a form approved by the department naming such designated person and his or her location.",
+        "source_url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+        "source_as_of": "2026-04-17",
+        "confidence": 1.0,
+        "corrective_action": "The owner must post a notice in a form approved by the department. This notice must name the person designated by the owner to have the key to the building's heating system and state that person's location.",
+        "match_method": "declared",
+        "match_method_text": "The violation names this section."
+      }
+    ],
+    "not_analysed": [
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V010109LL629104788",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2009-01-01",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V010109LL629104789",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2009-01-01",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*010606LL629104579",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2006-01-06",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*010606LL629104580",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2006-01-06",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V011415CMTF02KP",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-01-14",
+          "description": "FAILURE TO COMPLY WITH VAC ORDER 2/2015"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*013105LL629105237",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2005-01-31",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*013105LL629105238",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2005-01-31",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V020206CMTF02RNS",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2006-02-02",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V020222BENCH00077",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2022-02-02",
+          "description": "FAILURE TO FILE BENCHMARKING REPORT OF ENERGY USE AS PER AD. CODE SEC. 28-309.4"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V022417LBLVIO03058",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2017-02-24",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2015 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*022701LL629102364",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2001-02-27",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*022701LL629102365",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2001-02-27",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*030315LBLVIO02905",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-03-03",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2013 INSPECTION REPORT"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V030315LBLVIO02906",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-03-03",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2013 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V040618LBLVIO04264",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2018-04-06",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2016 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*051514LBLVIO01072",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-05-15",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2012 INSPECTION REPORT"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V051514LBLVIO01073",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2014-05-15",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2012 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V060221BENCH00223",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-06-02",
+          "description": "FAILURE TO FILE BENCHMARKING REPORT OF ENERGY USE AS PER AD. CODE SEC. 28-309.4"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V062023LBLVIO20302",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2018 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V062023LBLVIO24801",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2018 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V062023LBLVIO35941",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2019 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V062023LBLVIO40079",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2019 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V063023LBLVIO18349",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2020 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V063023LBLVIO22890",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2020 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V063023LBLVIO38447",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2021 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V063023LBLVIO43726",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2021 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*072689CMTF1BD",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1989-07-26",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*072689CMTF2BD",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1989-07-26",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V072689CMTF3BD",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1989-07-26",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V080221BENCH00140",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-08-02",
+          "description": "FAILURE TO FILE BENCHMARKING REPORT OF ENERGY USE AS PER AD. CODE SEC. 28-309.4"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V092324LBLVIO02707",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2024-09-23",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2023 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V092324LBLVIO02708",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2024-09-23",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2023 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V*100115LBLVIO02726",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-10-01",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2014 INSPECTION REPORT"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V100115LBLVIO02727",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-10-01",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2014 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V100992CMTF1RI",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1992-10-09",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V100992CMTF2RI",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1992-10-09",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V100992CMTF3RI",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1992-10-09",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V100992CMTF4RI",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1992-10-09",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V110221BENCH00102",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-11-02",
+          "description": "FAILURE TO FILE BENCHMARKING REPORT OF ENERGY USE AS PER AD. CODE SEC. 28-309.4"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V110819LBLVIO03009",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2019-11-08",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2017 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V110819LBLVIO03010",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2019-11-08",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2017 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V111425LBLVIO02695",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2025-11-14",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "V111425LBLVIO02696",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2025-11-14",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "VP091897CSTM04",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1997-09-18",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "VPW*091997CSTM02",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1997-09-19",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "VW092503CMTF04RNS",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2003-09-25",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_bis",
+          "id": "VW092603CMTF06RNS",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2003-09-26",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "010109LL629104788",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2009-01-01",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "010109LL629104789",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2009-01-01",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "012716AEUHAZ100121",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-01-27",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "012716AEUHAZ100122",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-01-27",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "012716AEUHAZ100123",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-01-27",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "020222BENCH00077",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2022-02-02",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "021016AEUHAZ100123",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-02-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "021016AEUHAZ100124",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-02-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "021016AEUHAZ100125",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-02-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "021016AEUHAZ100126",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-02-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "021016AEUHAZ100127",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-02-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "021016AEUHAZ100128",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-02-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "022417LBLVIO03058",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2017-02-24",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2015 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "030315LBLVIO02906",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-03-03",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2013 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040618LBLVIO04264",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2018-04-06",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2016 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100108",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100109",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100110",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100111",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100112",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100113",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100114",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100115",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100116",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100117",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "040815AEUHAZ100118",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-04-08",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "051514LBLVIO01073",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2014-05-15",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2012 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "060221BENCH00223",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-06-02",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "062023LBLVIO20302",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2018 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "062023LBLVIO24801",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2018 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "062023LBLVIO35941",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2019 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "062023LBLVIO40079",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-20",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2019 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "063023LBLVIO18349",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2020 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "063023LBLVIO22890",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2020 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "063023LBLVIO38447",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2021 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "063023LBLVIO43726",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2023-06-30",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2021 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "080221BENCH00140",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-08-02",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "091014AEUHAZ100098",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-09-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "091014AEUHAZ100099",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-09-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "091014AEUHAZ100100",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2014-09-10",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "091014AEUHAZ100101",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-09-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "091014AEUHAZ100102",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-09-10",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "092324LBLVIO02707",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2024-09-23",
+          "description": "Violation Issued-Failure To File 2023 External Low Pressure Inspection Report"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "092324LBLVIO02708",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2024-09-23",
+          "description": "Violation Issued-Failure To File 2023 External Low Pressure Inspection Report"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "100115LBLVIO02727",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-10-01",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2014 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "102820AEUHAZ100050",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2020-10-28",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110221BENCH00102",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-11-02",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110415AEUHAZ100044",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-04",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110415AEUHAZ100045",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-04",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110415AEUHAZ100046",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-04",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110415AEUHAZ100047",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-04",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110415AEUHAZ100048",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-04",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110415AEUHAZ100049",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-04",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110819LBLVIO03009",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2019-11-08",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2017 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "110819LBLVIO03010",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2019-11-08",
+          "description": "VIOLATION ISSUED FOR FAILURE TO FILE ANNUAL BOILER 2017 INSPECTION REPORT"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "111425LBLVIO02695",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2025-11-14",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "111425LBLVIO02696",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2025-11-14",
+          "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "111616AEUHAZ100105",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2016-11-16",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "111616AEUHAZ100106",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-11-16",
+          "description": null
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "122221AEUHAZ100196",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-12-22",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "122221AEUHAZ100197",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-12-22",
+          "description": null
+        },
+        "reason": "no_text",
+        "reason_text": "The source gives no description to work from.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "dob_now",
+          "id": "NOD-FTF-PL-PER-202206-0088106",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2025-09-18",
+          "description": "Cycle 1, Sub-cycle B (premises is in Community District 5)"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34018754N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1989-04-26",
+          "description": "FAILURE TO HAVE APPROVED PA PLAN AVAILABLE FOR INSPECTION REMEDY PROVIDE APPROVE PA PLANS"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34026422R",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1989-07-12",
+          "description": "PA OCCUPIED WITHOUT A PERMTI PA 177-88 RESTAURANT AT 1 STY WEST OCCUPIED AS TOLERDO RESTAURANT. REMEDY OBTAIN PA PERMIT"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34041484H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1990-07-03",
+          "description": "WORK WITHOUT A PERMIT.WORK NOTED:INTERIOR PARTITIONS,CEILING,AND FLOORING REMOVED. NEW FLOOR JOISTS INSTALLED AT REAR NORTH,METAL DUCTWORK HUNG FROM EXIST CEILING JOIST BEAMS.AT 1ST FLOOR RESTAURANT.REMEDY:STO"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34044597H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1991-01-18",
+          "description": "FAILURE TO HAVE APPROVED PA PLANS AVAILABLE FOR INSPECTION. REMEDY: PROVIDE APPROVED PA PLANS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34050025N",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1991-06-10",
+          "description": "FAILURE TO HAVE APPROVED PLACE OF ASSEMBLY PLANS AVAILABLE FOR INSPECTION. REMEDY: OBTAIN PLANS AND POST IN PREMISES. OPERATION OF PA WITHOUT A CURRENT PERMIT. REMEDY; OBTAIN A CURRENT PERMIT."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34137966R",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1996-06-06",
+          "description": "INSTALLATION OF MECHANICAL EQUIPMENT WITHOUT FIRST OBTAINING AN EQUIPMENT WORK PERMIT AND EQUIPMENT USE PERMIT.2 A/C UNIT OF MORE THAN 3 TM INSTALLED ON ROOF.FOR USE OF WORN BIN WON RESTAURANT & TOLEDO 35 INC\""
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34150033L",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1997-02-13",
+          "description": "FAILURE TO MAINTAIN. APPROX 20-0 X 20-0 OPENING IN CELLAR CEILING WITHOUT FIRESTOPPING EXPOSING WOOD FLOOR JOIST. REMEDY: MAKE SAFE IMMEDIATELY OBTAIN NECESSARY PERMIT."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34152482X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1997-04-28",
+          "description": "NO EQUIPMENT USE PERMIT FOR A/C UNITS ROOF AND REAR & 2ND 1ST FLOOR IN CONJUNCTION REMEDY: OBTAIN EQUIPMENT USE PERMITS FOR ALL H.V.A.C. UNIT FORTHWITH"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34158112X",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "1997-09-19",
+          "description": "WORK WITHOUT A PERMIT NOTED PLUMBING WORK INSTALLED IN BASEMENT CONSISITING OF DRAINAGE WASTE AND VENT LINES HOT AND COLD WATERLINES FOR REST ROOM AND KITCHEN A REVIEW OF BUILING DEPT RECORDS INDICATE THAT APP"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34234601Z",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "1999-12-22",
+          "description": "INSTALLATION OF MECHANICAL EQUIPMENT WITHOUT FIRST OBTAINING AN EQUIPMENT WORK PERMIT AND EQUIPMENT USE PERMIT. 1ST FLOOR EXTENSION ROOF A/C UNITS . REMEDY: KOBTAIN EQUIPMENT WORK PERMIT AND EQUIPMENT USE PERMI"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34382023K",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2003-05-30",
+          "description": "FAILURE TO PROVIDE AT LEAST 2 MEANS OF EGRESS FROM ROOM OR SPACE WHERE REQUIRED 2ND FLR RESTAURANT AND BAR. REMEDY: PROVIDE REQUIRED MEANS OF EGRESS VACATE 2ND FLOOR."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34382184L",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2003-05-30",
+          "description": "ALTERED BUILDING OCCUIPED WITHOUT A VALID CERTIFICATE OF OCCUPANCY. SECOND ALTERED TO AN EATING AND DRINKING ESTABLISHMENT D/B/A. MVL VARIOUS BAR AND LOUNDGE. REMEMDY: OBTAIN VALID CERTIFICATE OF OCCUPANCY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34399912L",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2003-09-25",
+          "description": "WORK W/O A PERMIT FULL PARTITIOINS WALLS ERECTED CREATING SOCIAL CLUB PA WITH BAR LONGE RESTROOMS 6 MEETINGS VIP ROOMS AND KITCHEN WITH EXTREMELY HAZARDOUS HOT WATER HEATER GAS INSTALLATION SHUT AND HAGGED THIS"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34399913N",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2003-09-26",
+          "description": "1-OPERATION OF A PLACE OF ASSEMBLY IN CELLAR WITH SEATING FOR 145 PERSONS W/O A PLACE OF ASSEMBLY PERMIT.2-FAILURE TO PROVIDE A MARKED SECONDARY EGRESS ROUTE WHICH IS ACCEPTABLE FOR OCCUPANT LOAD IN CELLAR P.A"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34400237M",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2006-02-02",
+          "description": "OPERATION OF A PLACE OF ASSEMBLY ON WESTERN 1/3 & CENTER 1/3 OF 2ND FL WHICH HAS A CAPACITY FOR 149 PERSONS W/O A PERMIT. PERMIT 103681124 NOT ISSUED LOCATION RCVD COMMISSIONER'S ORDER 9/25/03 VIA 092503CMTF04R"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34484512Z",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2005-08-29",
+          "description": "FAILURE TO MAINTAIN BLDG NOTED: 2ND FLOOR ROOF CAUSING DAMAGE TO 2ND FLOOR RESTARAUNT DUE TO WATER LEAKING FROM ROOF AND A/C UNITS. REMEDY: MAKE ALL NECESSARY REPAIRS TO ROOF AND CEILING OF 2ND FLOOR RESTAURAN"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34533783Z",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2007-06-12",
+          "description": "OPERATION OF A PLACE OF ASSEMBLY W/O A CURRENT PERMIT. REMEDY:OBTAIN P.A. PERMIT."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34533784K",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2007-06-15",
+          "description": "OPERATION OF A PLACE OF ASSEMBLY CONTRARY TO THE C OF O WHEN THE CURRENT C OF O DOES NOT ALLOW THE OPERATOR OF A P.A. AT 2ND FL. REMEDY:DISCONTINUE ILLEGAL OCCUPANCY AND OBTAIN A NEW C OF O IF FEASIBLE"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34544011M",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2006-11-03",
+          "description": "SECOND OFFENSE OPERATION OF A PLACE OF ASSEMBLY IN CELLAR FOR 149 PERSONS W/O A CURRENT PLACE OF ASSEMBLY PERMIT PRIOR ECB IN VIOLATION W/PENALTY PAID"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34544012Y",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2006-11-03",
+          "description": "2ND OFFENCE.OPERATION OF A PLACE OF ASSEMBLY ON WESTERN 1/3 & CENTER 1/3 OF 2ND FL WHICH HAS A CAPACITY FOR 149 PERSONS,W/O A P.A. PERMIT. REMEDY:ONLY OPERATE PLACES OF ASSEMBLY W/ CURRENT PERMITS."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34546221J",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2006-11-16",
+          "description": "FAILURE TO MAINTAIN.DEFECTS NOTED:AT 1ST FL NORTH WEST CORNER OF PROPERTY AT KITCHEN AREA FLOOR SAGGING. APPROX 4 JOISTS ROTTEN AND HAS CRA CKS.REMEDY:REPAIR & OR REPLACE DEFECTS IMMEDIATELY"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34610730L",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2007-11-17",
+          "description": "OPERATION OF PA W/O A CURRENT PERMIT AT CELLAR AND 2ND STORY. REMEDY: OBTAIN A CURRENT PA PERMIT."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34610731N",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2007-11-17",
+          "description": "EXIT PASSAGEWAY OR CORRIDOR REQUIRED WIDTH DECREASED NY OBSTRUCTION AT2ND FL AND CELLAR NOTE BOXES BEARS GARBAGE AND TABLES AND CHAIRS. REM EDY: REMOVE ALL OBSTRUCTION IN EXIT PASSAGEWAY AND MAINTAIN ON AN"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "34993292L",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2012-09-04",
+          "description": "FAILURE TO MAINTAIN BLDG IN A CODE COMPLIANT MANNER. DEFECTS NOTED:AT TIME OF INSPECTION UNDERSIDE OF METAL STAIRCASE HAS BEEN COVERED WITH PLYWOOD & 2X4'S COMBUSTIBLE. THERE IS MISSING FIRE RATED MATERIAL FOR"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096226J",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "FAILURE TO MAINTAIN BLDG IN A CODE COMPLIANT MANNER:FAILURE TO PROVIDE# OF EGRESS FOR EVERY FL PER BC 1018.1 & 27-366.NOTED:TRANSIENTLY OCCUPIED BLDG W/O REQUIRED MEANS OF EGRESS.REM:DISCOUNTINUE ILLEGAL OCCUPA"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096227L",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "PERMANENT DWELLING USE/CONVERED FOR OTHER THAN PERNANENT RESIDENTIAL PURPOSE NOTED:DEPT OF BLDG RECORDS INDICATE MULTIPLE DWELLING CLASS\"A\"APTS.APT#4 ON 3RD FL COVERED & USED FOR LESS THAN 30 DAYS.REM:DISCONTIN"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096228N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "907.2.8,FAILURE TO PROVIDE FIRE ALARM SYSTEM IN TRANSIENTLY OCCUPIED BLDG FOR FL 3 TO 5.REM:DISCONTINUE ILLEGAL OCCUPANCY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096229P",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANCE MANNER:LACK OF A SYSTEM OFAUTOMATIC SPRINKLERS WHERE REQUIRED PER BC903.2 27-954.NOTED:TRANSIENTLY OCCUPIED BLDG W/O PROVIDING SPRINKLERS INSIDE APT.REM:DISCONTINUE I"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096230M",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "WORK W/O A PERMIT.ILLEGAL WORK NOTED:1 IN APT #4 ON 3 FL ERECTED FULL HEIGHT PARTITIONS & ELECTRIC(LANES)TO CREATE ADDITIONAL BEDROOMS 2 @ STORE FRONT ON PUBLIC SIDEWALK ERECTED STORE ENCLOSURE APPROX 4.5'X6'X8"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096231Y",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "OPERATION OF A PLACE OF ASSEMBLY W/O A CURRENT CERT OF OPERATION NOTED:1 ON 2ND FL IN BLDG #51,53,55 DRINKING ESTABLISHMENT UNDER\"(DUET 35 KAROKE\")EQUIPED ARANGED FOR 210 PERSONS & 12 EMPLOYES & OCCUPIED W/O PL"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096232X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "1509.8 PROTECTIVE GUARDS.NOTE:5 STORY BLDG W/O PARAPET,RAILING,FENCE OR COMBINATION THEREOF AT REAR ROOF CODE.REMEDY:PROVIDE GUARDS AT ROOF"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096233H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY.NOTED:@ REAR OF BLDG FIRE EXIT ON 2ND FL & FRONT LEADING TO THE STREET OBSTRUCTED BY TRASH IN BLACK GARBAGE BAGS,OPEN & SECURED IN OPEN POSITION DOOR TO\"HYODONGGI"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35096234J",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2014-06-12",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER:USE OF PROHIBITED DOOR HARDWARE PER BC 1008.1.8,27-371(2).NOTED:ON 2ND FL\"DOES 35 KARPOKE\"FIRE EXIT DOORS HAVING PROHIBITED DOOR HARDWARE AS(EACH)BOLT LOCKS FOR"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35137969Z",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "OPERATION OF A PLACE OF ASSEMBLY W/O A (CONSENT) CERT OF OPERATION.NOTED 2ND FL EATING DRINKING ESTABLISHMENT \"35 DUET KARAOKE\" IN COMBINED BLDGS 53-55 & 51 OPERATING W/ 205 PERSONS @ PRESENT & 10 SEATS.W/O PLA"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35137970X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY.NOTED FIRE EXIT PASSAGEWAY @ REAR SECTION OF BLDG#55 OBSTRUCTED @ 2ND FL LEVEL BY STORED STEP LADDER & STAIRS INTO CELLAR LEVEL,CELLAR LEVEL CORRIDOR OBSTRUCTED B"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35137971H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "PERMANANT DWELLING USED/CONVERTED FOR OTHER THAN PERMANANT RESIDENTIALPURPOSES.DOB RECORDS INDICATES BLDG TO BE APPROVED AS MULTIPLE DWELLING CLASS A APT BLDG.APT #25 ON 4TH FL NOW CONVERTED & USED FOR LESS THA"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35137972J",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER.FAILURE TO PROVIDE NUMBER OF REQUIRED MEANS OF EGRESS WHERE REQUIRED PER BC1018.18 27-366 FOR TRANSIENTLY OCCUPIED BLDG.PREVIOUS VIO#35096226J;35151364R.REM DIS"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35137973L",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER.LACK OF A SYSTEM OF AUTOMATIC SPRINKLERS WHERE REQUIRED PER BC903.2;27-954 INSIDE APTS IN TRANSIENTLY OCCUPIED BLDG-APT#25 & APT3R AS SRO'S.PREVIOUS VIO#3509627"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35137974N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "BC907.2.8 FAILURE TO PROVIDE FIRE ALARM SYSTEM IN TRANSIENTLY OCCUPIEDBLDG.PREVIOUS VIO#351513657;35096228R;35096228N.REM DISCONTINUE ILLEGAL OCCUPANCY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138025X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER.FAILURE TO COMPLY W/MAXIMUM FL AREA REQUIREMENTS PER OCCUPANT LOAD PER 1004.1.2; (FALL) 1004.1.2.NOTED APT#23 ON 4TH FL OCCUPIED/EQUIPPED,ARRANGED BY UP TO 8 PE"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138026H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "OCCUPANCY CONTRARY TO THAT ALLOWED BY THE DOB RECORDS.NOTED APT#3R CONVERTED & OCCUPIED AS 3 SRO FLOORS.PREVIOUS VIO#35151367M.REM DISCONTINUE ILLEGAL OCCUPANCY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138027J",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "WORK W/O A PERMIT.ILLEGAL WORK NOTED.IN APT#25 ON 4TH FL ERECTED FULL HEIGHT PARTITIONS TO CREATE 3 HOTEL ROOMS W/ ELECTRICAL LINES & IN APT3R ERECTED FULL HEIGHT PARTITIONS W/ ELECTRIC LINES TO CREATE 3 SRO RO"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138028L",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "FAILURE TO COMPLY W/ COMM'S ORDER TO FILE A CERT OF CORRECTION W/ DOB.NOTED RESPONDENT FAILED TO COMPLY W/ THE COMM'S ORDER TO CORRECT THE VIOLATING CONDITION & FILED A CERT OF CORRECTION PURSUANT TO SECTION 28"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138029N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-11-06",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER.USE OF PROHIBITED DOOR HARDWARE PER BC1008.1.8-27-37(J)NOTED APT#25 ON 4TH FL & APT3R ON 3RD FL HAVE PROHIBITED DOOR LOCKS ON ALL BEDROOMS (HOTEL & SRO ROOMS).R"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138989K",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "PERMANENT DWELLING USED/CONVERTED FOR OTHER THAN PERMANENT RESIDENTIAL PURPOSES.CERTIFICATE OF OCCUPANCY #86484 INDICATE MULTIPLE DWELLING CLASS 'A'APT.BLDG ON FLOORS 3 & 4.4TH FLOOR REAR APT.21 NOW CONVERTED A"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138990H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER.FAILURE TO PROVIDE NUMBER OF REQUIRED MEANS OF EGRESS FOR EVERY FLOOR PER BC 1018.1 & 27-366 IN TRANSIENTLY OCCUPIED BLDG.REM:DISCONTINUE OCCUPANCY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138991J",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLAINT MANNER.LACK OF A SYSTEM OF AUTOMATIC SPRINKLER WHERE REQUIRED PER BC 903.2; 27-954 FOR TRANSIENTLY OCCUPIED BLDG.(INSIDE APT.)REM:DISCONTINUE ILLEGAL OCCUPANCY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138992L",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "907.2.8 FAILURE TO PROVIDE FIRE ALARM SYSTEM IN TRANSIENTLY OCCUPIED BLDG,REM:DISCONTINUE OCCUPANCY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138993N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER,FAILURE TO COMPLY WITH MAXIMUM FLOOR AREA REQUIREMENTS PER OCCUPANT LOAD PER BC 1004.1.2 TABLE 1004.1.2 AND PDC & 27-2004 NOTED 4TH FLOOR REAR APT.(21)CONVERTED"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138994P",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "WORK W/O A PERMIT.ILLEGAL WORK NOTED:ON 4TH FLOOR REAR APT.#4 21 ERECTED FULL HEIGHT PARTITIONS IN LIVING ROOM CREATING TWO ADDITIONAL HOTEL ROOMS WITH ELECTRICAL LINES.ALL WORK PERFORMED W/O FIRST OBTAINING DO"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35138995R",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-08-12",
+          "description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY.NOTED:PUBLIC STAIRCASE OBSTRUCTED BY STORED HOUSEHOLD TRASH IN PLASTIC BAGS ON FLOOR 3,4,5 AND ON 4TH FLOOR REAR APT.21 ACCESS TO FIRE ESCAPE STAIRS BLOCKED BY IN"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151362N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "PERMANENT DWELLING USED/CONVERTED FOR OTHER THAN PERMANENT RESIDENTIALPURPOSES. DOB RECORDS INDICATES THAT BLDG TO BE LEGALLY APPROVED AS A CLASS A \"MULTIPLE\" DWELLING NOW APT ON 3 FLOOR FRONT WEST AND #25 ILLE"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151363P",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER LACK OF A SYSTEM OF AUTOMATIC SPRINKLERS WHERE REQUIRED PER BC 903.1 ; 27-954. PREVIOUS VIOLATION 35096229P. RMDY: DISCONTINUE ILLEGAL OCCUPANCY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151364R",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER. FAILURE TO PROVIDE NUMBER OF REQUIRED MEANS OF EGRESS FOR EVERY FLOOR PER BC1018 - 27-366FOR TRANSIETN USE AND SPO. PREVIOUS VIOLATION 35096226J."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151365Z",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "907.2.8 FAILURE TO PROVIDE FIRE ALARM SYSTEM FOR TRANSIENT USE AND SRO UNITS. PREVIOUS VIOLATION #35096228R. RMDY: DISCONTINUE ILLEGAL OCCUPANCY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151366K",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "WORK W/O PERMIT.WORK NOTED: AT 3 FLR FRONT WEST APT ERECT FULL HEIGHT PARTITION TO CREATE 3 HOTEL ROOMS. INSTLAL SPRINKLER PIPING THROUGH OUT BLDG.WORK 80% COMPLETE. RMDY: STOP ALL WORK. OBTAIN PERMIT."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151367M",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "OCCUPANCY CONTRARY TO THAT ALLOWED BY BUILDINGS DEPT RECORDS ILLEGAL OCCUPANCY NOTED: IN APT #4 CRATE 3 SRO ROOMS. RMDY: DISCONTINUE ILLEG AL OCCUPANCY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151368Y",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER. FAILURE TO COMPLY WITH MAXIMUM FLOOR AREA REQUIREMENTS PER OCCUPANT (). NOTED: 3 FLOOR APT WEST FRONT CONVERTED TO 3 HOTEL ROOMS WITH UP TO 3 BEDS IN THE ROO"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151369X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-08",
+          "description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY. NOTED: INTERNAL STAIRCASE AT 3 FLOOR OBSTRUCTED BY GARBAGE BINS. PREVIOUS VIOLATION #35096233H. RMDY: REMOVE OBSTRUCTION."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151419P",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-09",
+          "description": "WORK W/O A PERMIT.ILLEGAL WORK NOTED: ON 3RD FLR FRONT EAST APT ERECTED FULL HEIGHT PARTITIONS TO CREATE BEDROOM W/PLATFORM (ROOM LEFT) FOR ADDITIONAL SLEEPING. ALL WORK 100% COMPLETED W/O FIRST OBTAINING DOB"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151423H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-14",
+          "description": "UNLAWFULLY CONTINUED WORK WHILE ON NOTICE OF A STOP WORK ORDER.NOTED: ONGOING PLUMBING WORK ON 3RD FLR FOR SPRINKLER SYSTEM BY 2 PLUMBERS PRESENT. RMDY: COMPLY W/STOP WORK ORDER."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151461Z",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2015-01-16",
+          "description": "OPERATION OF A PLACE OF ASSEMBLY W/O A CURRENT CERTIFICATE OF OPERATION.NOTED:1-ON 2ND FLOOR/BLDGS #51;53;55 EATING/DRINKING ESTABLISHMENT \"KARAKOKE DUET\"EQUIPPED,ARRANGED FOR 200 PERSONS OCCUPIED AT TIME OF"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151462K",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-16",
+          "description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY.NOTED: 2ND FLOOR REAR OF BLDG FIRE EXIT DOORS OBSTRUCTED BY STORED CONSTRUCTION TOOLS AND MATERIALS,STAIRCASE INTO STREET LEVEL BY CARDBOARDS,CARDBOARD BOXES, 2ND"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35151463M",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2015-01-16",
+          "description": "WORK W/OUT A PERMIT.ILLEGAL WORK NOTED:ERECTED IN FRONT OF BLDG 1)METAL FRAME,FABRIC & PLEXIGLASS WALLS & (ECOLORY) STORM ENCLOSURE APPROX 41/2 X 14' X 8' 2)METAL FRAME & FABIC CANOPY,CANOPY SIGN WORDING MAN"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35202859X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-08-22",
+          "description": "UNLAWFULLY CONTINUED WORK WHILE ON NOTICE OF A STOP WORK ORDER:INTERIOR CONSTRUCTION IN APT #25 ON 4TH FLR AS REMOVAL OF PARTITIONS ELECTRICLINES IN LIVING ROOM (DISREGARDING) ACTIVE SWO VIO #35138027J DATED 11"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35202860N",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-08-22",
+          "description": "OCCUPANCY CONTRARY TO THAT ALLOWED BY THE DEPT OF BLDG RECORDS:ILLEGALOCCUPANCY NOTED:APT #36 OCCUPIED AS AN OFFICE WHERE DOB RECORDS INDICATES CLASS \"A\" DWELLING APT.REM:DISCONTINUE ILLEGAL OCCUPANCY OR ANNUAL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35202861P",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2016-08-22",
+          "description": "UNLAWFULLY CONTINUED WORK WHILE ON NOTICE OF A SWO:INTERIOR CONSTRUCTION IN APT ON 3RD FLR FRONT WEST APT #4 AS REMOVED OF FULL HEIGHT PARTITIONS FROM LIVING ROOM W.ELECTRICAL LINES, DISOBEYING ACTIVE SWO-VIOL#"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35476222R",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2020-07-31",
+          "description": "UNLAWFULLY CONTINUED WORK WHILE ON A NOTICE OF A STOP WORK ORDER ISSUED ON 08/12/2015 FOR ECB#35133994P #081215CMTFKP05 FOR APT #21(REAR).WORK NOTED:FULL HEIGHT PARTITION WALL REMOVED IN LIVING RM IN APT 21(REA"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35587584X",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2021-08-16",
+          "description": "FAILURE TO COMPLY W/COMMISSIONER'S ORDER TO FILE A CERTIFICATE OF CORRECTION W/THE DEPT. OF BLDGS FOR VIOLATING CONDITIONS CITED IN VIOLATION #34544012Y ISSUED ON 11/03/2006 PURSUANT TO 28-201.2;28-204.4;1RCNY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35587585H",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2021-08-16",
+          "description": "FAILURE TO COMPLY W/COMMISSIONER'S ORDER TO FILE A CERTIFICATE OR CORRECTION W/THE DEPT. OF BLDGS FOR VIOLATING CONDITIONS CITED IN VIOLATION #34400237M ISSUED ON 02/02/2006 PURSUANT TO 28-201.2;28-204.4;1RCNY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35592159L",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-09-22",
+          "description": "OPERATION OF PLACE OF ASSEMBLY W/O CURRENT C/O.NOTED:CELLAR LEVEL EQUIPED&ARRANGED AS PLACE OF ASSEMBLY/EATING&DRINKING ESTB KNOWN AS \"MEW NYC: HAVING UP TO 69SEATS&15EMPLOYEES ATOI.OBTAIN PLACE OF ASSEMBLY C/O"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35592160Z",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-09-22",
+          "description": "OPERATING PLACE OF ASSEMBLY W/O CURRENT C/O.TPA2026/2018 RENEWAL1368/2018 EXPIRED3/24/19.FOR 2FL LEVEL KNOWN AS \"KARAOKE DUET 35\" OBTAIN PLACE OF ASSEMBLY C/O."
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "35592161K",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2021-09-22",
+          "description": "FAILURE TO PROVIDE UNOBSTRUCTED EXIT PASSAGEWAY@2FL REAR PASSAGEWAY EXIT&(ILLEGIBLE).REMOVE OBSTRUCTION."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "ac27_other"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "39531919L",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2024-08-29",
+          "description": "AT TIME OF MY INSPECTION I OBSERVED A SIDEWALK SHED IN A OCCUPIED 4 STORY BUILDING .I NOTICED NO WORKING LIGHT AS PER SECTION 3307.6.4.8 REQUIREMENTS, THIS CREATES A UNSAFE SITUATION OF TRIPPING AND FALLING, IL"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "bc"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "39531920Z",
+          "status": "open",
+          "violation_class": null,
+          "issued_on": "2024-08-29",
+          "description": "AT TIME OF MY INSPECTION I OBSERVED A SIDEWALK SHED AT A OCCUPIED 4 STORY BUILDING. I NOTICED THAT SIDEWALK SHED HAS NO INFORMATION PANEL ,CREATING A UNSAFE SITUATION FOR FIRST RESPONDERS LOCATING THE ADDRESS O"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "bc"
+      },
+      {
+        "violation": {
+          "source": "ecb",
+          "id": "39531921K",
+          "status": "closed",
+          "violation_class": null,
+          "issued_on": "2024-08-29",
+          "description": "AT TIME OF MY INSPECTION I OBSERVED A SIDEWALK SHED AT A 4 STORY OCCUPIED BUILDING. UPON REVIEWING DEPARTMENT OF BUILDING RECORDS I NOTICED THAT A PERMIT WAS FILED BUT IS STILL UNDER APPROVAL STATUS SINCE 7/20"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "10531406",
+          "status": "closed",
+          "violation_class": "I",
+          "issued_on": null,
+          "description": "§27-2107 ADM CODE OWNER FAILED TO FILE A VALID REGISTRATION STATEMENT WITH THE DEPARTMENT AS REQUIRED BY ADM CODE §27-2097 AND IS THEREFORE SUBJECT TO CIVIL PENALTIES, PROHIBITED FROM CERTIFYING VIOLATIONS, AND DENIED THE RIGHT TO RECOVER POSSESSION OF PREMISES FOR NONPAYMENT OF RENT UNTIL A VALID REGISTRATION STATEMENT IS FILED."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11012070",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2015-11-24",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF CONSTRUCTION MATERIAL AT PUBLIC HALL STAIRS, 4th STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11012074",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2015-11-24",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEAD, AT PUBLIC HALL, 4th STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11012079",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2015-11-24",
+          "description": "§ 27-2005 ADM CODE PROPERLY SECURE THE LOOSE HAND RAIL AT EAST WALL AT PUBLIC HALL STAIRS, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11062701",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2016-01-08",
+          "description": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR MISSING LOCATED AT APT 26, 3rd STORY, 2nd APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11062703",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2016-01-08",
+          "description": "§ 27-2046.1 HMC: REPAIR OR REPLACE THE CARBON MONOXIDE DETECTING DEVICE(S). MISSING LOCATED AT APT 26, 3rd STORY, 2nd APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "law_not_in_force",
+        "reason_text": "Cites a section that has been repealed.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11073165",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2016-01-15",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE EAST WALL HAND RAIL FROM 1ST TO 2ND STORY AT PUBLIC HALL STAIRS"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11107616",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2016-02-12",
+          "description": "§ 27-2010, 2011, 2012 ADM CODE REMOVE THE ACCUMULATION OF REFUSE AND/OR RUBBISH AND MAINTAIN IN A CLEAN CONDITION THE GARBAGE AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11199842",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-04-19",
+          "description": "§ 27-2104 ADM CODE POST AND MAINTAIN A PROPER SIGN ON WALL OF ENTRANCE STORY SHOWING THE REGISTRATION NUMBER ASSIGNED BY THE DEPARTMENT AND THE ADDRESS OF THE BUILDING."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11199847",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-04-19",
+          "description": "§ 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR - MISSING AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11219586",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-05-04",
+          "description": "§ 26-1103 ADMIN. CODE: POST AND MAINTAIN A PROPER NOTICE ON WALL OF THE ENTRANCE STORY IN ENGLISH AND SPANISH ON THE AVAILABILITY OF THE AGENCY\u001aS HOUSING INFORMATION GUIDE. A SAMPLE NOTICE CAN BE FOUND AT WWW.NYC.GOV/HPD. AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11219587",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2016-05-04",
+          "description": "§ 27-2053 ADM CODE PROVIDE DWELLING WITH A JANITOR OR RESPONSIBLE PERSON OR JANITORIAL SERVICE. AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11219588",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2016-05-04",
+          "description": "§ 27-2053 ADM CODE POST SIGN ON WALL OF ENTRANCE STORY BEARING NAME, ADDRESS INCLUDING APARTMENT NUMBER IF ANY, AND TELEPHONE NUMBER OF SUPERINTENDENT, JANITOR OR HOUSEKEEPER. AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11219589",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-05-04",
+          "description": "§ 27-2046.1 HMC: POST A PROPER NOTICE OF CARBON MONOXIDE DETECTING DEVICE REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, IN A COMMON AREA OF A CLASS A MULTIPLE DWELLING NEAR INSPECTION CERTIFICATE OR PROVIDE NOTICE TO TENANTS IN A PRIVATE DWELLING. AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11219592",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-05-04",
+          "description": "§ 27-2104 ADM CODE POST AND MAINTAIN A PROPER SIGN ON WALL OF ENTRANCE STORY SHOWING THE REGISTRATION NUMBER ASSIGNED BY THE DEPARTMENT AND THE ADDRESS OF THE BUILDING. AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11219596",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-05-04",
+          "description": "§ 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR FRAME MISSING AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11280657",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2016-06-20",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF HOUSE HOLD ITEMS AT PUBLIC HALL STAIRS, 4th STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11280660",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2016-06-20",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEADS (2) AT PUBLIC HALL STAIRS, 4th STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11280662",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2016-06-20",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE CEILING LIGHT FIXTURE AT PUBLIC HALL, 3rd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11456900",
+          "status": "closed",
+          "violation_class": "I",
+          "issued_on": null,
+          "description": "§27-2107 ADM CODE OWNER FAILED TO FILE A VALID REGISTRATION STATEMENT WITH THE DEPARTMENT AS REQUIRED BY ADM CODE §27-2097 AND IS THEREFORE SUBJECT TO CIVIL PENALTIES, PROHIBITED FROM CERTIFYING VIOLATIONS, AND DENIED THE RIGHT TO RECOVER POSSESSION OF PREMISES FOR NONPAYMENT OF RENT UNTIL A VALID REGISTRATION STATEMENT IS FILED."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "11464115",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2016-10-31",
+          "description": "§ 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR - MISSING AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12055058",
+          "status": "closed",
+          "violation_class": "I",
+          "issued_on": null,
+          "description": "§27-2107 ADM CODE OWNER FAILED TO FILE A VALID REGISTRATION STATEMENT WITH THE DEPARTMENT AS REQUIRED BY ADM CODE §27-2097 AND IS THEREFORE SUBJECT TO CIVIL PENALTIES, PROHIBITED FROM CERTIFYING VIOLATIONS, AND DENIED THE RIGHT TO RECOVER POSSESSION OF PREMISES FOR NONPAYMENT OF RENT UNTIL A VALID REGISTRATION STATEMENT IS FILED."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12635587",
+          "status": "closed",
+          "violation_class": "I",
+          "issued_on": null,
+          "description": "§27-2107 ADM CODE OWNER FAILED TO FILE A VALID REGISTRATION STATEMENT WITH THE DEPARTMENT AS REQUIRED BY ADM CODE §27-2097 AND IS THEREFORE SUBJECT TO CIVIL PENALTIES, PROHIBITED FROM CERTIFYING VIOLATIONS, AND DENIED THE RIGHT TO RECOVER POSSESSION OF PREMISES FOR NONPAYMENT OF RENT UNTIL A VALID REGISTRATION STATEMENT IS FILED."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12853894",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2019-01-15",
+          "description": "§ 27-2033 ADM CODE PROVIDE READY ACCESS TO BUILDINGS HEATING SYSTEM DOOR LOCKED AT BASEMENT AT BASEMENT"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12862663",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2019-01-22",
+          "description": "§ 27-2048 ADM CODE PAINT OR POST A SIGN INDICATING FLOORS AT ALL STORIES AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12862667",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2019-01-22",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEAD AT PUBLIC HALL STAIRS, 1st STORY"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12862675",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-01-22",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEAD AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12862680",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-01-22",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEAD AT PUBLIC HALL, 3rd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "12862687",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2019-01-22",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE BROKEN OR DEFECTIVE PAINTED SPRINKLER HEAD AT PUBLIC HALL, 4th STORY"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192484",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL AT CEILING AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192498",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK THROUGHOUT CEILING AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192502",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL AT EAST WALL AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192504",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT AT CEILING AND EAST WALL AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192510",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL AT EAST WALL BULKHEAD AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192515",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT EAST WALL AT BULKHEAD AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192517",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT AT EAST WALL AT BULKHEAD AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192604",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF HOUSE HOLD TRASH AT 3RD STY AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192622",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF HOUSE HOLD TRASH AT 4TH STY AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13192627",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2019-07-29",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF HOSE HOLD TRASH AT 5TH STY AT PUBLIC HALL"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205433",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL AT CEILING AND EAST WALL AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205436",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT AT CEILING AND EAST WALL AT PUBLIC HALL, 2nd STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205454",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2005, 2006, 2037 HMC: PROPERLY REPAIR AND ABATE UNSAFE ELECTRIC WIRING CONDITION CONSISTING OF EXPOSED ELECTRICAL WIRES AT WEST WALL AT PUBLIC HALL, 3rd STORY"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205464",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL AT EAST WALL AT PUBLIC HALL, 5th STORY"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205465",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT AT EAST WALL AT PUBLIC HALL, 5th STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205467",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2005 HMC: POST, IN A FORM APPROVED BY THE COMMISSIONER, AND MAINTAIN A NOTICE IN A COMMON AREA OF THE BUILDING REGARDING THE PROCEDURES THAT SHOULD BE FOLLOWED WHEN A GAS LEAK IS SUSPECTED AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13205523",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2019-08-06",
+          "description": "§ 27-2005 ADM CODE PROVIDE SECURITY IN EVENT OF A POWER OUTAGE BY MEANS OF AN ACCEPTABLE MECHANICAL HEAVY DUTY LOCK AND LATCH SET AT THE BUILDING ENTRANCE DOOR , 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "13532021",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2020-02-03",
+          "description": "§ 27-2028, 2032 ADM CODE PROVIDE AN ADEQUATE SUPPLY OF HEAT FROM AN APPROVED CENTRAL HEATING SYSTEM, OR AN APPROVED SYSTEM OF GAS OR ELECTRICAL HEATING IN GOOD OPERATING CONDITION FOR THE DWELLING UNIT IN THE ENTIRE APARTMENT LOCATED AT APT 35, 5th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "14107462",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2021-04-01",
+          "description": "(A) § HMC:FILE ANNUAL BEDBUG REPORT IN ACCORDANCE WITH HPD RULE AS DESCRIBED ON THE BACK OF THIS NOTICE OF VIOLATION OR AS DESCRIBED ON HPD\u001aS WEBSITE, WWW.NYC.GOV\\HPD, SEARCH BED BUGS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "14851761",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2022-02-16",
+          "description": "(A) § HMC:FILE ANNUAL BEDBUG REPORT IN ACCORDANCE WITH HPD RULE AS DESCRIBED ON THE BACK OF THIS NOTICE OF VIOLATION OR AS DESCRIBED ON HPD\u001aS WEBSITE, WWW.NYC.GOV\\HPD, SEARCH BED BUGS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "14851762",
+          "status": "closed",
+          "violation_class": "I",
+          "issued_on": null,
+          "description": "§27-2107 ADM CODE OWNER FAILED TO FILE A VALID REGISTRATION STATEMENT WITH THE DEPARTMENT AS REQUIRED BY ADM CODE §27-2097 AND IS THEREFORE SUBJECT TO CIVIL PENALTIES, PROHIBITED FROM CERTIFYING VIOLATIONS, AND DENIED THE RIGHT TO RECOVER POSSESSION OF PREMISES FOR NONPAYMENT OF RENT UNTIL A VALID REGISTRATION STATEMENT IS FILED."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "15783249",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2023-03-15",
+          "description": "(A) § HMC:FILE ANNUAL BEDBUG REPORT IN ACCORDANCE WITH HPD RULE AS DESCRIBED ON THE BACK OF THIS NOTICE OF VIOLATION OR AS DESCRIBED ON HPD\u001aS WEBSITE, WWW.NYC.GOV\\HPD, SEARCH BED BUGS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "16798197",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2024-04-01",
+          "description": "(A) § HMC:FILE ANNUAL BEDBUG REPORT IN ACCORDANCE WITH HPD RULE AS DESCRIBED ON THE BACK OF THIS NOTICE OF VIOLATION OR AS DESCRIBED ON HPD\u001aS WEBSITE, WWW.NYC.GOV\\HPD, SEARCH BED BUGS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "18342904",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2025-11-05",
+          "description": "§ 27-2031 ADM CODE PROVIDE HOT WATER AT ALL HOT WATER FIXTURES IN THE ENTIRE APARTMENT LOCATED AT APT 36B, 4th STORY, 2nd APARTMENT FROM SOUTH AT WEST , SECTION ''53''"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "18342905",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2025-11-05",
+          "description": "§ 27-2033 ADM CODE PROVIDE READY ACCESS TO BUILDINGS HEATING SYSTEM DOOR LOCKED AT CELLAR AT BOILER ROOM"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "18342907",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2025-11-05",
+          "description": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE HINGES IN THE ENTRANCE LOCATED AT APT 26 , 3rd STORY, 2nd APARTMENT FROM SOUTH AT WEST , SECTION ''53''"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "18342908",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2025-11-05",
+          "description": "§ 27-2005, 27-2007, 27-2041.1 HMC, §238, § 309; § 107 (2) ( C) MDL AND 28 RCNY §25-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE LATCHSET AT BULKHEAD DOOR TO ROOF , SECTION ''53''"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "18342909",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2025-11-05",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE THE ILLEGAL FASTENING SLIDE BOLT WITH EYE, CAPABLE OF BEING PADLOCK INSTALLED AT BULKHEAD DOOR, ROOF , SECTION ''53''"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "18342910",
+          "status": "closed",
+          "violation_class": "C",
+          "issued_on": "2025-11-05",
+          "description": "§ 27-2033 ADM CODE POST NOTICE, IN FORM APPROVED BY THE DEPARTMENT, STATING THE NAME AND LOCATION OF THE PERSON DESIGNATED BY THE OWNER TO HAVE KEY TO BUILDINGS HEATING SYSTEM MISSING AT PUBLIC HALL, 1st STORY, SECTION ''53''"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369161",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2005 ADM CODE REPAIR THE ROOF SO THAT IT WILL NOT LEAK OVER CEILING IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369162",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR AT CEILING IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369163",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2017.3 HMC: TRACE AND REPAIR THE SOURCE AND ABATE THE VISIBLE MOLD CONDITION... LESS THAN 10 SQUARE FEET AT CEILING IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369164",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR AT CEILING IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369165",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2005 ADM CODE REPAIR THE ROOF SO THAT IT WILL NOT LEAK OVER CEILING IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369166",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR AT CEILING IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369167",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT NORTH WALL IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "19369168",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2026-11-13",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR AT NORTH WALL IN THE BATHROOM LOCATED AT APT 4FLAPA, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930934",
+          "status": "open",
+          "violation_class": "C",
+          "issued_on": "2008-06-04",
+          "description": "§ 27-2033 ADM CODE PROVIDE READY ACCESS TO BUILDINGS HEATING SYSTEM CELLAR DOOR LOCKED."
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930936",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2008-06-04",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING MAIN LOCK AT MAILBOX VESTIBULE 1 STY PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930939",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2008-06-04",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE BUZZER SYSTEM STREET ENTRANCE DOOR TO 3 STY FRONT APT 1. LOCATED AT APT 1"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930940",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2008-06-04",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING MAILBOX MAIN LOCK VESTIBULE PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930942",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE BELL AND BUZZER SYSTEM 1 TO 5 STY FRONT APT 31. LOCATED AT APT 31"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930943",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR PAINTED SPRINKLERHEADS 1 STY PUBLIC HALL STAIRS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930944",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF EXPOSED WIRES SOUTH WALL 2 STY PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930945",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REFIT ENTRANCE DOOR TO 5 STY FRONT APT 51. LOCATED AT APT 51"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930947",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT WALLS AND CEILING THRU OUT 5 STY FRONT APT 51. LOCATED AT APT 51"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930948",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR WALLS AND CEILING BATHROOM 5 STY FRONT APT 31. LOCATED AT APT 31"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930949",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING AROUND SKYLIGHT AT KITCHEN 5 STY FRONT APT 51. LOCATED AT APT 51"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930950",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF EXPOSED WIRES CEILING AT EAST AND WEST ROOM 5 STY FRONT APT 31. LOCATED AT APT 31"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930951",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPLACE WITH NEW THE MISSING CEILING LIGHT FIXTURE AT CEILING OF EAST AND WEST ROOMS 5 STY FRONT APT 51. LOCATED AT APT 51"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930952",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR DEFECTIVE 3 STY FRONT APT 1 MICHAELS. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930953",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR WALLS & CEILING AT ENTRANCE FOYER TO 3 STY FRONT APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930954",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING OF NORTHEAST ROOM 3 STY FRONT APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930955",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT WALLS CEILING & TRIM THRU OUT 3 STY FRONT APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930956",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR THE BROKEN OR DEFECTIVE IMPROPERLY COUNTERBALANCED BOTTOM SASH OF WEST WINDOW NORTHEAST ROOM 3 STY FRONT APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930957",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2010, 2011, 2012 ADM CODE REMOVE THE ACCUMULATION OF REFUSE AND/OR RUBBISH AND MAINTAIN IN A CLEAN CONDITION THE ROOF WOOD KITCHEN CABINET WATERCLOSET BATHROOM FIXTURES."
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930958",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY SECURE THE LOOSE INTERCOM PLATE ENTRANCE TO BLDG."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930959",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF OLD BLDG MATERIAL 4 STY PUBLIC HALL STAIRS TO ROOF."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930960",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING THRU OUT 3 STY SOUTHWEST APT 1. LOCATED AT APT 1"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930961",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 61 M/D LAW DISCONTINUE USE UNLESS AND UNTIL AN APPROVED APPLICATION IS FILED AND A CERTIFICATE OF OCCUPANCY IS OBTAINED SOCIAL CLUB 2 STY REAR."
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "mdl"
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930962",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REFIT STREET ENTRANCE DOOR TO VESTIBULE 1 STY."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930963",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY SECURE THE LOOSE GRAB BAR AND GLASS MOULDING STREET DOOR TO 1 STY VESTIBULE."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930965",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REFIT ENTRANCE DOOR FROM STREET."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930966",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING BATHROOM ALL WALLS 2 STY SOUTH APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930967",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF EVIDENCE OF CONCEALED WATER LEAK CEILING BATHROOM 2 STY SOUTH APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930968",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING AND WALLS THRU OUT 2 STY SOUTH APT 1. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930969",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2018 ADM CODE ABATE THE NUISANCE CONSISTING OF VERMIN EVIDENCE OF MICE THRU OUT 2 STY SOUTH APT 1. , SECTION '' ''"
+        },
+        "reason": "law_not_in_force",
+        "reason_text": "Cites a section that has been repealed.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930970",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR MISSING 2 STY SOUTH APT 1 MICHEALS. , SECTION '' ''"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930972",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF REFRIGERATOR 2 STY PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930973",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF GARBAGE CANS 3 STY PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930974",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF BOARDS AT STAIRS TO BULKHEAD."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930975",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE FIRE RETARDANT MATERIAL WALLS & CEILING ALL PUBLIC HALLS THROUGHOUT."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930976",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2013 ADM CODE PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT WALLS CEILINGS & SOFFITS PUBLIC HALL ALL STORIES."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930977",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROVIDE APPROVED WIRE MESH SCREEN BELOW SKYLIGHT STAIRS BULKHEAD TO DOOR."
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930978",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2011 ADM CODE CLEANSE TO THE SATISFACTION OF THIS DEPARTMENT THE ALL STYS PUBLIC HALLS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930979",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005, 27-2007, 27-2041.1 HMC: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE VESTIBULE DOOR AT 2 STY PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930980",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY SECURE THE LOOSE MOLDING OVER ENTRANCE DOOR AT NORTHWEST 3 STY APT 32. LOCATED AT APT 32"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930981",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2048 ADM CODE PAINT OR POST A SIGN INDICATING FLOORS ALL STORIES PUBLIC HALLS."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "2930982",
+          "status": "closed",
+          "violation_class": "B",
+          "issued_on": "2002-05-06",
+          "description": "§ 27-2005 ADM CODE PROPERLY SECURE THE LOOSE CEILING LIGHT FIXTURE 4 STY PUBLIC HALL."
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "4223970",
+          "status": "open",
+          "violation_class": "A",
+          "issued_on": "2002-06-06",
+          "description": "§ 300 M/D LAW FILE PLANS AND APPLICATION AND LEGALIZE THE FOLLOWING ALTERATION OR RESTORE TO THE LEGAL CONDITION EXISTING PRIOR TO THE MAKING OF SAID ALTERATION PARTITIONS AND WALLS REMOVED THRU OUT IN THE ENTIRE APARTMENT LOCATED AT APT 1, 2nd STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "law_not_in_corpus",
+        "reason_text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "detail": "mdl"
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "6020723",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2006-03-08",
+          "description": "§ 27-2046.1, 2046.2 HMC: PROVIDE AN APPROVED AND OPERATIONAL CARBON MONOXIDE DETECTING DEVICE, INSTALLED IN ACCORDANCE WITH APPLICABLE LAW AND RULES. IN THE ENTIRE APARTMENT LOCATED AT APT 1, 2nd STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "law_not_in_force",
+        "reason_text": "Cites a section that has been repealed.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "6020735",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2006-03-08",
+          "description": "§ 27-2005 ADM CODE REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR CEILING ; EAST & SOUTH WALLS IN THE 2nd ROOM FROM NORTH AT WEST LOCATED AT APT 1, 2nd STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "6153109",
+          "status": "closed",
+          "violation_class": "A",
+          "issued_on": "2006-05-16",
+          "description": "§ 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR MISSING AT PUBLIC HALL, 1st STORY"
+        },
+        "reason": "closed",
+        "reason_text": "Closed at the source.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "7816971",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2009-04-14",
+          "description": "§ 27-2046.1, 2046.2 HMC: PROVIDE AN APPROVED AND OPERATIONAL CARBON MONOXIDE DETECTING DEVICE, INSTALLED IN ACCORDANCE WITH APPLICABLE LAW AND RULES. IN THE ENTIRE APARTMENT LOCATED AT APT 25, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "law_not_in_force",
+        "reason_text": "Cites a section that has been repealed.",
+        "detail": null
+      },
+      {
+        "violation": {
+          "source": "hpd",
+          "id": "7816972",
+          "status": "open",
+          "violation_class": "B",
+          "issued_on": "2009-04-14",
+          "description": "§ 27-2045 ADM CODE REPAIR OR REPLACE THE SMOKE DETECTOR MISSING IN THE ENTIRE APARTMENT LOCATED AT APT 25, 4th STORY, 1st APARTMENT FROM SOUTH AT WEST"
+        },
+        "reason": "cap",
+        "reason_text": "Over the report's limit of violations; lower priority.",
+        "detail": null
+      }
+    ],
+    "review": {
+      "decision": "approved",
+      "reviewer_display_name": "Sava Vukmirovic",
+      "decided_at": "2026-12-12T01:03:35.212074Z"
+    }
+  },
+  "notice": null,
+  "coverage": {
+    "open_violations": 144,
+    "approved": 6,
+    "rejected_in_review": 2,
+    "not_analysed": [
+      {
+        "reason": "closed",
+        "text": "Closed at the source.",
+        "count": 163
+      },
+      {
+        "reason": "cap",
+        "text": "Over the report's limit of violations; lower priority.",
+        "count": 86
+      },
+      {
+        "reason": "law_not_in_corpus",
+        "text": "Cites a law this system does not hold (for example the 1968 Building Code).",
+        "count": 19
+      },
+      {
+        "reason": "law_not_in_force",
+        "text": "Cites a section that has been repealed.",
+        "count": 4
+      },
+      {
+        "reason": "no_text",
+        "text": "The source gives no description to work from.",
+        "count": 27
+      }
+    ]
+  },
+  "disclosure": {
+    "approved_at": "2026-12-12T01:03:35.212074Z",
+    "model": "ollama/gemma4:12b-it-qat@sha256:38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+    "rubric_version": "rubric-v1+f96deba96478",
+    "corpus_version": 1,
+    "code_editions": [
+      "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2), PDF of 2026-04-17"
+    ]
+  },
+  "freshness": {
+    "verdict": "current",
+    "reasons": []
+  }
+}

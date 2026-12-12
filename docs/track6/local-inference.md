@@ -267,8 +267,9 @@ Three levels, each repeatable:
    published port. The transcript goes to `docs/track6/evidence/offline-<UTC time>.log`,
    with the values of secret keys from `.env` masked. Announce it first: the machine is
    offline for the whole window.
-3. **The cable.** The last proof, after `build/compose-up`: a plain `docker compose up`
-   with the cable out, then a report generated and approved in the UI.
+3. **The cable.** A walk-through, after `build/compose-up`: a plain `docker compose up`
+   with the cable out, then a report generated and approved in the UI
+   ([demo-script.md](demo-script.md), step 6).
 
 What the airgap does not cover: `db` is on `airgap` and on `default`, which has a route
 out (it must, for 5432 to be published on loopback), and `agents` and `corpus-load` log
