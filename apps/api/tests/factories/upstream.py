@@ -105,3 +105,13 @@ def upstream_transport(
         return await socrata.handle_async_request(request)
 
     return httpx.MockTransport(handler)
+
+
+def offline_transport(calls: list[str]) -> httpx.MockTransport:
+    """No network: every request fails to connect, and its URL is appended to ``calls``."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        raise httpx.ConnectError("offline: no route to host", request=request)
+
+    return httpx.MockTransport(handler)

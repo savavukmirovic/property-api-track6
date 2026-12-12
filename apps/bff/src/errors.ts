@@ -6,6 +6,9 @@ export type ErrorBody = {
     | "not_found"
     | "partial_data"
     | "unauthorized"
+    | "forbidden"
+    | "conflict"
+    | "payload_too_large"
     | "rate_limited"
     | "validation_error";
 };

@@ -6,11 +6,14 @@ A lot can have several buildings, so the crosswalk is BBL → set of BINs, never
 Only the identity columns are fetched (``$select``). The footprint polygons are not needed
 by any profile section, and leaving them out cuts the payload by more than an order of
 magnitude, so ``geom`` stays NULL.
+
+``--bbl`` loads the footprints of those lots only (by ``base_bbl`` or ``mappluto_bbl``).
 """
 
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
 
@@ -18,7 +21,7 @@ from sqlalchemy import text
 
 from app.identity import is_test_lot, normalise_bbl_string, normalise_bin, parse_bbl
 from app.schemas.property import Dataset
-from pipelines.ingest_common import BulkIngestSpec, bulk_main
+from pipelines.ingest_common import BulkIngestSpec, bbl_in, bulk_main
 
 SOCRATA_DATASET_ID = "5zhs-2jue"
 SELECT = "doitt_id,bin,base_bbl,mappluto_bbl,last_status_type"
@@ -66,6 +69,12 @@ _UPDATE = """
 """
 
 
+def slice_where(bbls: Sequence[str]) -> str:
+    """The footprints on these lots: both BBL columns are text in the source."""
+    base = bbl_in("base_bbl", bbls, numeric=False)
+    return f"{base} OR {bbl_in('mappluto_bbl', bbls, numeric=False)}"
+
+
 def footprint_key(row: dict[str, Any]) -> str | None:
     raw_id = row.get("doitt_id")
     footprint_id = str(raw_id).strip() if raw_id is not None else ""
@@ -77,6 +86,7 @@ SPEC = BulkIngestSpec(
     socrata_id=SOCRATA_DATASET_ID,
     select=SELECT,
     map_row=footprint_row_from_socrata,
+    slice_where=slice_where,
     # A footprint whose BIN is now a placeholder or junk leaves the crosswalk.
     skipped_key=footprint_key,
     delete_skipped_sql=text(

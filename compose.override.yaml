@@ -9,6 +9,11 @@ services:
       - ./apps/api/app:/app/app:ro
       - ./apps/api/pipelines:/app/pipelines:ro
 
+  demo-seed:
+    volumes:
+      - ./apps/api/app:/app/app:ro
+      - ./apps/api/pipelines:/app/pipelines:ro
+
   api:
     command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     environment:
@@ -17,6 +22,14 @@ services:
       - ./apps/api/app:/app/app:ro
       - ./apps/api/migrations:/app/migrations:ro
       - ./apps/api/pipelines:/app/pipelines:ro
+
+  # Track 6: the worker runs the code on this machine. It has no reload: after a change,
+  # `docker compose restart agents`. Dependencies still come from the image (uv.lock).
+  agents:
+    volumes:
+      - ./apps/agents/agents:/app/agents:ro
+      - ./apps/agents/pipelines:/app/pipelines:ro
+      - ./apps/agents/evals:/app/evals:ro
 
   bff:
     build:
@@ -32,16 +45,22 @@ services:
     command: ["pnpm", "--filter", "@property/web", "dev"]
     develop:
       watch:
-        # Manifests are bind-mounted; restart re-runs node-dev-entrypoint.sh (pnpm install).
+        # Manifests are bind-mounted; restart re-runs node-dev-entrypoint.sh, which
+        # reinstalls when the lockfile changed.
         - path: ./pnpm-lock.yaml
           action: restart
         - path: ./apps/web/package.json
+          action: restart
+        - path: ./packages/ui/package.json
           action: restart
     volumes:
       - ./package.json:/app/package.json:ro
       - ./pnpm-lock.yaml:/app/pnpm-lock.yaml:ro
       - ./pnpm-workspace.yaml:/app/pnpm-workspace.yaml:ro
       - ./apps/web/package.json:/app/apps/web/package.json:ro
-      - ./packages/ui:/app/packages/ui:ro
+      # Source and manifest only. packages/ui/node_modules stays the image's own, so the
+      # container never reads or writes the host's node_modules (absent on a fresh clone).
+      - ./packages/ui/src:/app/packages/ui/src:ro
+      - ./packages/ui/package.json:/app/packages/ui/package.json:ro
       - ./apps/web/src:/app/apps/web/src:ro
       - ./apps/web/next.config.ts:/app/apps/web/next.config.ts:ro

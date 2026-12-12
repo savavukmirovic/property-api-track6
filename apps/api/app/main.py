@@ -8,9 +8,11 @@ from fastapi import FastAPI
 from app.db import create_engine, create_sessionmaker
 from app.errors import register_error_handlers
 from app.logging import configure_logging
+from app.routers import corrective_actions as corrective_actions_router
 from app.routers import health
 from app.routers import property as property_router
 from app.routers import search as search_router
+from app.routers import violation_records as violation_records_router
 from app.settings import Settings, get_settings
 
 logger = logging.getLogger(__name__)
@@ -29,6 +31,16 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if settings.socrata_app_token is None:
             logger.warning("socrata_app_token_missing: Socrata requests will be throttled")
+        if settings.agents_api_token is None:
+            logger.warning(
+                "agents_api_token_missing: /properties/{bbl}/violation-records refuses every "
+                "caller; `make env` sets AGENTS_API_TOKEN"
+            )
+        if settings.internal_api_token is None:
+            logger.warning(
+                "internal_api_token_missing: the reviewer's corrective-action routes refuse "
+                "every caller; `make env` sets INTERNAL_API_TOKEN"
+            )
         engine = create_engine(settings)
         app.state.settings = settings
         app.state.sessionmaker = create_sessionmaker(engine)
@@ -46,4 +58,6 @@ def create_app(
     app.include_router(health.router)
     app.include_router(property_router.router)
     app.include_router(search_router.router)
+    app.include_router(violation_records_router.router)
+    app.include_router(corrective_actions_router.router)
     return app

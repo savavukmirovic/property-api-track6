@@ -16,3 +16,12 @@ dist/
 *.tsbuildinfo
 packages/shared/.openapi.json
 apps/bff/data/
+
+# Track 6: deeds, OCR text and transcriptions stay local. `make lint-repo` checks
+# the same paths, so a file forced in with `git add -f` still fails lint.
+/data/
+**/data/deeds/
+**/data/golden/
+*.[Pp][Dd][Ff]
+*.[Tt][Ii][Ff]
+*.[Tt][Ii][Ff][Ff]

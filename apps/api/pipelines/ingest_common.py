@@ -3,6 +3,10 @@
 ``run_bulk_ingest`` is the stage-then-promote skeleton used by every bulk job except
 PLUTO, which keeps its own copy because it also tracks FAR parse failures and the
 PLUTO release version.
+
+``--bbl`` (repeatable) loads a slice: only the rows for those lots, through a ``$where``
+the spec builds. Like a ``--limit`` run, a slice never records ``source_as_of``, so the
+dataset's freshness stays "not loaded" until a full load.
 """
 
 from __future__ import annotations
@@ -11,7 +15,7 @@ import argparse
 import asyncio
 import logging
 import sys
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, cast
@@ -24,6 +28,7 @@ from app.clients.socrata import SocrataClient
 from app.clients.socrata import parse_rows_updated_at as parse_rows_updated_at  # re-export
 from app.db import create_engine, create_sessionmaker
 from app.errors import AppError
+from app.identity import normalise_bbl_string
 from app.settings import Settings, get_settings
 
 if TYPE_CHECKING:
@@ -68,6 +73,7 @@ async def iter_pages(
     limit: int | None,
     page_size: int = PAGE_SIZE,
     select: str | None = None,
+    where: str | None = None,
 ) -> AsyncIterator[list[dict[str, Any]]]:
     """Yield pages with the mandatory ``$order=:id`` (without it paging drops/repeats rows)."""
     offset = 0
@@ -80,6 +86,8 @@ async def iter_pages(
         params = {"$limit": str(page_limit), "$offset": str(offset), "$order": ":id"}
         if select is not None:
             params["$select"] = select
+        if where is not None:
+            params["$where"] = where
         page = await get_rows_with_retry(client, dataset_id, params)
         if not page:
             return
@@ -162,6 +170,30 @@ async def finish_ingest_run(
 RowMapper = Callable[[dict[str, Any], datetime], dict[str, Any] | None]
 
 
+def bbl_in(column: str, bbls: Sequence[str], *, numeric: bool) -> str:
+    """SoQL ``column in (...)`` for these lots. Each must already be a 10-digit BBL, so
+    only digits are interpolated; ``numeric`` for a number column, else quoted text."""
+    if not bbls:
+        msg = "a slice needs at least one BBL"
+        raise ValueError(msg)
+    for bbl in bbls:
+        if len(bbl) != 10 or not bbl.isdigit():
+            msg = f"not a 10-digit BBL: {bbl!r}"
+            raise ValueError(msg)
+    values = ", ".join(bbls if numeric else (f"'{bbl}'" for bbl in bbls))
+    return f"{column} in ({values})"
+
+
+def parse_bbls(raw: Sequence[str] | None) -> tuple[str, ...]:
+    """``--bbl`` values as 10-digit BBLs, each once, in the order given."""
+    bbls: list[str] = []
+    for value in raw or ():
+        bbl = normalise_bbl_string(value)
+        if bbl not in bbls:
+            bbls.append(bbl)
+    return tuple(bbls)
+
+
 @dataclass(frozen=True, slots=True)
 class BulkIngestSpec:
     """One bulk Socrata → warehouse job.
@@ -184,6 +216,8 @@ class BulkIngestSpec:
     select: str | None = None
     skipped_key: Callable[[dict[str, Any]], str | None] | None = None
     delete_skipped_sql: TextClause | None = None
+    # The ``$where`` for a slice of lots; None when the dataset has no BBL to slice by.
+    slice_where: Callable[[Sequence[str]], str] | None = None
 
 
 async def run_bulk_ingest(
@@ -194,8 +228,16 @@ async def run_bulk_ingest(
     http: httpx.AsyncClient | None = None,
     settings: Settings | None = None,
     page_size: int = PAGE_SIZE,
+    bbls: Sequence[str] = (),
 ) -> int:
-    """Fetch, stage, then promote in one transaction. Returns an exit code (0 ok, 1 failed)."""
+    """Fetch, stage, then promote in one transaction. Returns an exit code (0 ok, 1 failed).
+
+    ``bbls`` loads only those lots (a slice), which never records ``source_as_of``.
+    """
+    if bbls and spec.slice_where is None:
+        msg = f"{spec.dataset} cannot be sliced by BBL"
+        raise ValueError(msg)
+    where = spec.slice_where(bbls) if bbls and spec.slice_where is not None else None
     settings = settings or get_settings()
     if not dry_run:
         logger.info(
@@ -226,7 +268,12 @@ async def run_bulk_ingest(
                 await session.execute(spec.create_staging_sql)
             staged = False
             async for page in iter_pages(
-                socrata, spec.socrata_id, limit=limit, page_size=page_size, select=spec.select
+                socrata,
+                spec.socrata_id,
+                limit=limit,
+                page_size=page_size,
+                select=spec.select,
+                where=where,
             ):
                 rows_fetched += len(page)
                 mapped: list[dict[str, Any]] = []
@@ -264,11 +311,12 @@ async def run_bulk_ingest(
             )
         source_as_of = source_as_of_end or source_as_of_start
         logger.info(
-            "%s ingest complete dry_run=%s limit=%s rows_fetched=%s rows_upserted=%s "
+            "%s ingest complete dry_run=%s limit=%s slice=%s rows_fetched=%s rows_upserted=%s "
             "rows_skipped=%s rows_deleted=%s source_freshness=%s",
             spec.dataset,
             dry_run,
             limit,
+            ",".join(bbls) or "-",
             rows_fetched,
             rows_upserted,
             rows_skipped,
@@ -277,9 +325,9 @@ async def run_bulk_ingest(
         )
         if dry_run:
             logger.info("dry-run: would upsert %s row(s)", rows_fetched - rows_skipped)
-        # A --limit run loads a slice, so it must not claim the dataset's freshness: the
-        # profile's sources[].as_of reads source_as_of from the latest succeeded run.
-        full_load = not dry_run and limit is None
+        # A --limit or --bbl run loads a slice, so it must not claim the dataset's freshness:
+        # the profile's sources[].as_of reads source_as_of from the latest succeeded run.
+        full_load = not dry_run and limit is None and not bbls
         async with sessionmaker() as session:
             await finish_ingest_run(
                 session,
@@ -314,7 +362,7 @@ async def run_bulk_ingest(
             await http.aclose()
 
 
-def build_parser(description: str) -> argparse.ArgumentParser:
+def build_parser(description: str, *, sliceable: bool = False) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
         "--dry-run",
@@ -329,13 +377,27 @@ def build_parser(description: str) -> argparse.ArgumentParser:
         metavar="N",
         help="Stop after N source rows (for local testing)",
     )
+    if sliceable:
+        parser.add_argument(
+            "--bbl",
+            action="append",
+            metavar="BBL",
+            help="Load only this lot (repeatable). A slice does not record the source date",
+        )
     return parser
 
 
 def bulk_main(spec: BulkIngestSpec, description: str, argv: list[str] | None = None) -> None:
     logging.basicConfig(level=get_settings().log_level, format="%(levelname)s %(message)s")
-    args = build_parser(description).parse_args(argv)
+    args = build_parser(description, sliceable=spec.slice_where is not None).parse_args(argv)
     if args.limit is not None and args.limit < 1:
         print("--limit must be >= 1", file=sys.stderr)
         raise SystemExit(2)
-    raise SystemExit(asyncio.run(run_bulk_ingest(spec, dry_run=args.dry_run, limit=args.limit)))
+    try:
+        bbls = parse_bbls(getattr(args, "bbl", None))
+    except ValueError as exc:
+        print(f"--bbl: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    raise SystemExit(
+        asyncio.run(run_bulk_ingest(spec, dry_run=args.dry_run, limit=args.limit, bbls=bbls))
+    )

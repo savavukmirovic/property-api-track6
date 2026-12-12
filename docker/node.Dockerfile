@@ -14,8 +14,12 @@ COPY docker/node-dev-entrypoint.sh ./docker/node-dev-entrypoint.sh
 RUN chmod +x ./docker/node-dev-entrypoint.sh
 COPY apps ./apps
 COPY packages ./packages
+# The pnpm store is a build cache, not part of the image, so a reinstall at run time
+# downloads every package. Record which lockfile this install matches: the dev
+# entrypoint skips its install when nothing changed, and then starts offline.
 RUN --mount=type=cache,target=/pnpm/store \
-    CI=true pnpm install --frozen-lockfile --store-dir /pnpm/store
+    CI=true pnpm install --frozen-lockfile --store-dir /pnpm/store \
+    && sha256sum pnpm-lock.yaml > node_modules/.pnpm-lock.sha256
 RUN pnpm --filter @property/shared build \
     && pnpm --filter @property/design-tokens build \
     && chown -R node:node /app

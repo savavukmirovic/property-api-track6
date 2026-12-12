@@ -1,0 +1,1035 @@
+{
+ "bbl": "1015590019",
+ "recorded_at": "2026-12-11T02:09:06+00:00",
+ "rows_per_source": 300,
+ "datasets": {
+  "hpd": "wvxf-dwi5",
+  "ecb": "6bgk-3dad",
+  "dob_bis": "3h2n-5cm9",
+  "dob_now": "855j-jady"
+ },
+ "queries": {
+  "hpd": "boroid = '1' AND block = '1559' AND lot IN ('19')",
+  "ecb": "boro = '1' AND block = '01559' AND lot IN ('00019', '0019', '19')",
+  "dob_bis": "boro IN ('1', 'M') AND block = '01559' AND lot IN ('00019', '0019', '19')",
+  "dob_now": "upper(borough) = 'MANHATTAN' AND block = '1559' AND lot IN ('19')"
+ },
+ "rows": {
+  "hpd": [
+   {
+    "violationid": "15395181",
+    "class": "C",
+    "inspectiondate": "2022-09-28T00:00:00.000",
+    "novdescription": "§ 27-2005, 27-2007, 27-2041.1 HMC: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE AT COMPACTOR CLOSET AT PUBLIC HALL, 5th STORY, SECTION ''NORTH''",
+    "novissueddate": "2022-09-30T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "15395182",
+    "class": "A",
+    "inspectiondate": "2022-09-28T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE REFIT DOOR AT COMPACTOR CLOSET AT PUBLIC HALL, 5th STORY, SECTION ''NORTH''",
+    "novissueddate": "2022-09-30T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "12616750",
+    "class": "A",
+    "inspectiondate": "2018-10-01T00:00:00.000",
+    "novdescription": "§ 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR INCORRECT FRAME. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2018-10-03T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11618900",
+    "class": "B",
+    "inspectiondate": "2017-01-22T00:00:00.000",
+    "novdescription": "§ 27-2005 ADM CODE PROPERLY REPAIR WITH SIMILAR MATERIAL THE BROKEN OR DEFECTIVE CERAMIC TILES AT NORTH WALL IN THE BATHROOM LOCATED AT APT 7O, 7th STORY, 3rd APARTMENT FROM EAST AT SOUTH",
+    "novissueddate": "2017-01-25T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437310",
+    "class": "A",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR FRAME MISSING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437311",
+    "class": "A",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 26-1103 ADMIN. CODE: POST AND MAINTAIN A PROPER NOTICE ON WALL OF THE ENTRANCE STORY IN ENGLISH AND SPANISH ON THE AVAILABILITY OF THE AGENCY\u001aS HOUSING INFORMATION GUIDE. A SAMPLE NOTICE CAN BE FOUND AT WWW.NYC.GOV/HPD. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437312",
+    "class": "C",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 27-2033 ADM CODE POST NOTICE, IN FORM APPROVED BY THE DEPARTMENT, STATING THE NAME AND LOCATION OF THE PERSON DESIGNATED BY THE OWNER TO HAVE KEY TO BUILDINGS HEATING SYSTEM SIGN MISSING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437313",
+    "class": "A",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 27-2046.1 HMC: POST A PROPER NOTICE OF CARBON MONOXIDE DETECTING DEVICE REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, IN A COMMON AREA OF A CLASS A MULTIPLE DWELLING NEAR INSPECTION CERTIFICATE OR PROVIDE NOTICE TO TENANTS IN A PRIVATE DWELLING. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437315",
+    "class": "A",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 27-2045 ADM CODE POST A PROPER NOTICE OF SMOKE DETECTOR REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, AT OR NEAR THE MAIL BOX SIGN MISSING AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437317",
+    "class": "A",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 27-2053 ADM CODE POST SIGN ON WALL OF ENTRANCE STORY BEARING NAME, ADDRESS INCLUDING APARTMENT NUMBER IF ANY, AND TELEPHONE NUMBER OF SUPERINTENDENT, JANITOR OR HOUSEKEEPER. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "11437318",
+    "class": "A",
+    "inspectiondate": "2016-10-16T00:00:00.000",
+    "novdescription": "§ 27-2104 ADM CODE POST AND MAINTAIN A PROPER SIGN ON WALL OF ENTRANCE STORY SHOWING THE REGISTRATION NUMBER ASSIGNED BY THE DEPARTMENT AND THE ADDRESS OF THE BUILDING. AT PUBLIC HALL, 1st STORY",
+    "novissueddate": "2016-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "10007921",
+    "class": "B",
+    "inspectiondate": "2013-10-16T00:00:00.000",
+    "novdescription": "SECTION 27-2018 ADMIN. CODE: ABATE THE NUISANCE CONSISTING OF MICE IN THE ENTIRE APARTMENT LOCATED AT APT 12J, 12th STORY, 4th APARTMENT FROM WEST AT NORTH",
+    "novissueddate": "2013-10-18T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "3291787",
+    "class": "A",
+    "inspectiondate": "1989-08-22T00:00:00.000",
+    "novdescription": "SECTION 53, 187, 231 M/D LAW AND DEPARTMENT RULES AND REGULATIONS. PROVIDE A SHOE PROPERLY SECURED TO BOTTOM OF STRING OF DROPLADDER GARAGE ROOF EXTENSION TO WEST COURT.",
+    "novissueddate": "2008-06-12T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "3291798",
+    "class": "A",
+    "inspectiondate": "1989-08-15T00:00:00.000",
+    "novdescription": "D26-20.08,20.09 ADM CODE FILE CERTIFICATION OF SATISFACTORY INSTALLATION OF SMOKE DETECTING DEVICE IN ACCORDANCE WITH H.P.D. RULES AND REGULATIONS.",
+    "novissueddate": "2008-06-12T00:00:00.000",
+    "currentstatus": "VIOLATION CLOSED",
+    "violationstatus": "Close"
+   },
+   {
+    "violationid": "4786739",
+    "class": "B",
+    "inspectiondate": "2003-12-04T00:00:00.000",
+    "novdescription": "SECTION 27-2018 ADM CODE ABATE THE NUISANCE CONSISTING OF VERMIN roaches IN THE ENTIRE APARTMENT LOCATED AT APT 1D, 1st STORY, 1st APARTMENT FROM WEST AT NORTH",
+    "novissueddate": "2003-12-08T00:00:00.000",
+    "currentstatus": "VIOLATION DISMISSED",
+    "violationstatus": "Close"
+   }
+  ],
+  "ecb": [
+   {
+    "ecb_violation_number": "39167486R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20251118",
+    "violation_type": "Elevators",
+    "violation_description": "CLASS 2 ITEM: EXCESSIVE OIL LEAKING FROM MACHINE. REPAIR. REMOVE EXCESS OIL FROM CAR TOP AND COMPONENTS.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLAINT MANNER:SERVICE EQUIPMEN"
+   },
+   {
+    "ecb_violation_number": "35675416R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20231124",
+    "violation_type": "Construction",
+    "violation_description": "28-323.1 FAILURE TO MAINTAIN PARKING STRUCTURE IN SAFE CONDITION. NOTE: AT THE TIME OF INSPECTION OBSERVED AT PARKING GARAGE CONCRETE FLOOR AT BASEMENT WATER LOGGING. REMEDY: COMPLY WITH CODE. IMMEDIATELY PROVI",
+    "section_law_description1": "27-/28-/BC-MISC                                                             MISCELLANEOUS VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "37025583M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20231011",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO COMPLY WITH THE COMMISSIONER'S ORDER IN DOB VIOLATION VIO23-01353,DATED 5/10/2023.RESPONDENT WAS REQUIRED TO SUBMIT AN ENGINEER'SREPORT CONCERNING STRUCTURALLY DEFICIENT CONDITIONS.AS OF 10/11/2023,A",
+    "section_law_description1": "28-201.1                                                                    UNLAWFUL ACTS.  FAILURE TO COMPLY WITH AN ORDER OF THE COMMISSIONER"
+   },
+   {
+    "ecb_violation_number": "39085947L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20230510",
+    "violation_type": "Construction",
+    "violation_description": "OBSERVED PARKING GARAGE CONCRETE FLOORS INSTATE OF DISREPAIR CONDITIONS INCLUDING CRACKS, SECTION OF SLAB MISSING, ROTTEN I-BEAMS, DEBRIS FALLING, WATER DAMAGE ON FOUNDATION WALL AND ENTRANCE RAMPS UNDERSIDE SE",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "38274061Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20210710",
+    "violation_type": "Construction",
+    "violation_description": "CEASE USE; 97M07: WORK WITHOUT PERMIT, FILE APPLICATION AND OBTAIN PERMIT",
+    "section_law_description1": "28-105.1                                                                    WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "35285399K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20171113",
+    "violation_type": "Cranes and Derricks",
+    "violation_description": "PARTIAL SWO ISSUED FOR SUSPENDED SCAFFOLDS PURSUANT 28-207.2 & POSTED ON PREMISES. FAILURE TO NOTIFY DEPT 24 HOUR PRIOR TO SUSPENDED SCAFFOLD INSTALLATION. NOTED: @ TIME OF INSP SUSPENDED SCAFFOLDS IN CONNECTIO",
+    "section_law_description1": "BC 3314.1.1 & 27-1050.1                                                     FAILED TO NOTIFY DEPARTMENT/OBTAIN PERMIT PRIOR TO USE/INST. OFF C-HOO"
+   },
+   {
+    "ecb_violation_number": "34712802Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20171027",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO FILE A FINAL INSPECTION FOR COMPLETED WORK WITHIN 1YEAR OF PERMIT EXPIRATION.ALT-IIPC JOB#120420482 WHICH ENTAILS RENOVATION OF EXISTING LOBBY FLOORING CEILING &WALL PARTITION ON 1ST THRU 13TH FL LOB",
+    "section_law_description1": "28-116.2.4.2                                                                FAIL TO CONDUCT/FILE A FINAL INSPECTION OF PERMITTED WORK WITH THE DEP"
+   },
+   {
+    "ecb_violation_number": "37002128Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20170620",
+    "violation_type": "Unknown",
+    "violation_description": "FAILURE TO FILE ANNUAL CERTIFICATION THAT COOLING TOWER 1000003940 H  AS BEEN INSPECTED,TESTED,AND DISINFECTED,AND THAT A MAINTENANCE PLAN HAS BEEN DEVELOPED AND IMPLEMENTED,BY NOVEMBER 1,2016.REM:FILE ANNUAL C",
+    "section_law_description1": "28-317.5                                                                    FAILURE TO FILE AN ANNUAL CERTIFICATION OF COOLING TOWER INSPECTION/ T"
+   },
+   {
+    "ecb_violation_number": "37002127R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20170620",
+    "violation_type": "Unknown",
+    "violation_description": "FAILURE TO FILE ANNUAL CERTIFICATION THAT COOLING TOWER 1000003928 H  AS BEEN INSPECTED,TESTED,AND DISINFECTED,AND THAT A MAINTENANCE PLAN HAS BEEN DEVELOPED AND IMPLEMENTED,BY NOVEMBER 1,2016.REM:FILE ANNUAL C",
+    "section_law_description1": "28-317.5                                                                    FAILURE TO FILE AN ANNUAL CERTIFICATION OF COOLING TOWER INSPECTION/ T"
+   },
+   {
+    "ecb_violation_number": "34533470H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20060828",
+    "violation_type": "Construction",
+    "violation_description": "WORK W/O PERMIT WORK NOTED @ SOUTH EAST CORNER OF BLDG ERECTED WOOD FRAME WITH PLYWOOD SECTION(S) FENCE 16'HEIGHTS APPROX 80'LONG & ENCLOSEDONTO (BETWEEN BLDG & FENCE) BY PLYWOOD.REMEDY:OBTAIN PERMIT OR RESTORE",
+    "section_law_description1": "27-147                                                                      WORK WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "38145836Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20040525",
+    "violation_type": "Elevators",
+    "violation_description": "16T07/31H11/85U05 16-T-07 STENCIL'S ALL THE FLOOR HOISTWAY DOORS FOR FLOOR # 31-H-11) REPLACE CWT ROLLER GUIDE DAMAGED AND WORM ROLLERS 85-U-05)PROFORM AND FILE FOR 5 YEAR TEST AS TEST EXPIRED ON 4/01",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "32044716Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20040507",
+    "violation_type": "Boilers",
+    "violation_description": "48B,50A,50B.FULTON VT BOILER 15 HP,NB 119602,50A-EMPROPER ARRANGEMENT OF THE BLOWDOWN VALVES REPOSITION LEAKING SCREW TYPE VALVE (AFTER REPLACEMENT)AT THE DISCHARGE END OF THE LINE.50B-SAFETY VALVE DISCHARGE",
+    "section_law_description1": "27-147                                                                      BOILER INSTALLED, ALTERED, REPAIRED OR USED WITHOUT A PERMIT"
+   },
+   {
+    "ecb_violation_number": "38144385J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20040203",
+    "violation_type": "Elevators",
+    "violation_description": "CEASE USE 72B14/ GOVERNOR CABLE IS SLACK; TENSION WEIGHT LANDED. SHORTEN CABLE. CEASE USE OF DEVICE UNTIL REPAIR ARE MADE CALL 212 - 566-5539 WHEN READY FOR SERIVCE",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR - HAZARDOUS"
+   },
+   {
+    "ecb_violation_number": "38125572L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20021119",
+    "violation_type": "Elevators",
+    "violation_description": "75M07-05B01. (75) CURRENT FIVE-YEAR TEST TAG IS MISSING. PROVIDE (05) CAR DOOR/GATE IS NOT OPENING/RETRACTING SUFFICIENTLY - ADJUST.",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "38125573N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20021119",
+    "violation_type": "Elevators",
+    "violation_description": "75M07-#D36. (75) CURRENT FIVE-YEAR TEST TAG IS MISSING - PROVIDE (#) HANDRAIL IN CAR IS UNSECURED/PROPERLY SECURE.",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "38125574P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20021119",
+    "violation_type": "Elevators",
+    "violation_description": "75M07. (75) CURRENT FIVE-YEAR TEST TAG IS MISSING/ PROVIDE.",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "38125575R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20021119",
+    "violation_type": "Elevators",
+    "violation_description": "21I11-#D06-01I12-21D06. (2!) DIRECTIONAL INDICATOR ARROWS ARE BROKEN - CAB DOOR JAMB. (#) HANDRAIL IN CAR IS UNSECURED. (01) EMERGENCY STOP SWITCH IN CAR IS DAMAGED. (21) 6TH FLOOR PI INDICATOR IS DAMAGED -",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "38124312K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20020730",
+    "violation_type": "Elevators",
+    "violation_description": "75U05/  35I12/  75 - PERFORM & FILE 5YRS TEST 35 - REPAIR MOTOR ROOM WINDOWS ( GLASS PAYNE )",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "38123187X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20020627",
+    "violation_type": "Elevators",
+    "violation_description": "75U05. 5 YEAR TEST OVERDUE, FILE FOR 5 YEAR TEST TO BE PERFORMED.",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "32026197R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20011031",
+    "violation_type": "Boilers",
+    "violation_description": "49 LOW WATER CUT OUT MANVAL RESET IS MISSING MUST BE RESTORED.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (A)"
+   },
+   {
+    "ecb_violation_number": "38114550R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010803",
+    "violation_type": "Elevators",
+    "violation_description": "63M07, 37G11, 63-CEASE USE UNTIL ITEM 63 REPAIRED FOR GOV TEN. SH. CALL 212 312-8731 WHEN READY.",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR - HAZARDOUS"
+   },
+   {
+    "ecb_violation_number": "38118351M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010803",
+    "violation_type": "Elevators",
+    "violation_description": "47H15, 37G11, 47-SHORTEN GOV. ROPE (TENISION SH.)",
+    "section_law_description1": "27-987                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   },
+   {
+    "ecb_violation_number": "34292039X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010518",
+    "violation_type": "Local Law",
+    "violation_description": "FAILURE TO FILE AN AMENDED ROUND FIVE REPORT ACCEPTABLE TO THIS DEPARTMENT PURSUANT TO RULE R.C.N.Y.32-03B(5),INDICATING CORRECTION OF HAZARDOUS CONDITIONS DESCRIBED IN INITIAL LL10/80 REPORT.REMEDY:FILE AN AME",
+    "section_law_description1": "27-129(D)(1)(B&C)                                                           FAILURE TO FILE AMENDED RPT INDICATING CORRECTION OF LL11/98",
+    "section_law_description2": "27-129                                                                      FAILURE TO SUBMIT A 3RD ROUND TECH REPORT, LL10/80"
+   },
+   {
+    "ecb_violation_number": "34291904R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010413",
+    "violation_type": "Local Law",
+    "violation_description": "FAILURE TO FILE AN AMENDED ROUND FIVE REPORT ACCEPTABLE TO THIS DEPARTMENT PURSUANT TO RULE R.C.N.Y. 32-03B(5),INDICATING CORRECTION OF HAZARDOUS CONDITIONS DESCRIBED IN INITIAL LL10/80 REPORT.REMEDY:FILE AN AM",
+    "section_law_description1": "27-129(D)(1)(B&C)                                                           FAILURE TO FILE AMENDED RPT INDICATING CORRECTION OF LL11/98"
+   },
+   {
+    "ecb_violation_number": "34248436L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20000714",
+    "violation_type": "Local Law",
+    "violation_description": "FAILURE TO FILE AN AMENDED ROUND FIVE REPORT ACCEPTABLE TO THIS DEPARTMENT PURSUANT TO RULE R.C.N.Y. 32-03B(5), INDICATING CORRECTION OF HAZARDOUS CONDITIONS DESCRIBED IN INITIAL LL10/80 REPORT. REMEDY: FILE AN",
+    "section_law_description1": "27-129(D)(1)(B&C)                                                           FAILURE TO FILE AMENDED RPT INDICATING CORRECTION OF LL11/98"
+   },
+   {
+    "ecb_violation_number": "34248745P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20000601",
+    "violation_type": "Local Law",
+    "violation_description": "FAILURE TO FILE AN AMENDED ROUND FFIVE REPORT ACCEPTABLE TO THIS DEPARTMENT PURSUANT TO RULE R.C.N.Y.32-03B(5),INDICATING CORRECTION OF HAZARDOUS CONDITIONS DESCRIVED IN INITIAL LL10/80 REPORT.REM:FILE AN AVEMD",
+    "section_law_description1": "27-129(D)(1)(B&C)                                                           FAILURE TO FILE AMENDED RPT INDICATING CORRECTION OF LL11/98"
+   },
+   {
+    "ecb_violation_number": "32009342J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19920128",
+    "violation_type": "Boilers",
+    "violation_description": "11(C), 46(B),",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (B)"
+   },
+   {
+    "ecb_violation_number": "38009259R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19910410",
+    "violation_type": "Elevators",
+    "violation_description": "4P,55X,60T,40T,60D.  60 DATA PLATE. 40- TEST & DATE.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN ELEVATOR"
+   }
+  ],
+  "dob_bis": [
+   {
+    "issue_date": "20231004",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "39085947L",
+    "number": "V*100423AEUHAZ100536",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20230510",
+    "description": "OBSERVED PARKING GARAGE CONCRETE FLOORS INSTATE OF DISREPAIR                    CONDITIONS INCLUDING CRACKS, SECTION OF SLAB MISSING, ROTTEN I-BEAMS,           DEBRIS FALLING, WATER DAMAGE ON FOUNDATION WALL AND ENTRANCE RAMPS              UNDERSIDE SEVERELY DAMAGE & STRUCTURAL STABILITY COMPROMISED.",
+    "number": "V*051023C23-01353",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20210929",
+    "description": "FAILURE TO CERTIFY CORRECTION ON IMMEDIATELY HAZARDOUS (CLASS 1) ECB VIOLATION",
+    "ecb_number": "38274061Z",
+    "number": "V*092921AEUHAZ100070",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "AEUHAZ1-FAIL TO CERTIFY CLASS 1                                         NONE"
+   },
+   {
+    "issue_date": "20201223",
+    "number": "V*122320E9028/693195",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20201223",
+    "number": "V*122320E9028/693196",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20201223",
+    "number": "V*122320E9028/693197",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20201223",
+    "number": "V*122320E9028/693198",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20201223",
+    "number": "V*122320E9028/693199",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20201223",
+    "number": "V*122320E9028/693200",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20181009",
+    "number": "V*100918E9028/640893",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20181009",
+    "number": "V*100918E9028/640894",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20181009",
+    "number": "V*100918E9028/640895",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20181009",
+    "number": "V*100918E9028/640896",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20181009",
+    "number": "V*100918E9028/640897",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20181009",
+    "number": "V*100918E9028/640898",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20170915",
+    "description": "2016 VIOS ISSUED TO ELEVATORS IN PRIVATE RES DWELLINGS(1 OR 2 FAMILY DWELLINGS)",
+    "number": "V*091517JVIOS00125",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "JVIOS-PRIVATE RESIDENTIAL ELEVATOR                                    ELEVATOROPTIONAL"
+   },
+   {
+    "issue_date": "20161201",
+    "description": "2015 VIOS ISSUED TO ELEVATORS IN PRIVATE RES DWELLINGS(1 OR 2 FAMILY DWELLINGS)",
+    "number": "V*120116JVIOS00111",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "JVIOS-PRIVATE RESIDENTIAL ELEVATOR                                    ELEVATOROPTIONAL"
+   },
+   {
+    "issue_date": "20141104",
+    "number": "V*110414E9027/527058",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20141104",
+    "number": "V*110414E9027/527059",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20141104",
+    "number": "V*110414E9027/527060",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20141104",
+    "number": "V*110414E9027/527061",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20141104",
+    "number": "V*110414E9027/527062",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20130904",
+    "number": "V*090413E9027/484557",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20121001",
+    "description": "VIOLATION ISSUED TO ELEVATOR-FAILURE TO FILE CATEGORY 1 2011 INSPECTION/TEST",
+    "number": "V*100112EVCAT101407",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "EVCAT1-ELEVATOR ANNUAL INSPECTION / TEST                               ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20120815",
+    "description": "VIO ISSUED TO ELEVATOR - FAIL TO CORRECT DEFECTS ON 2010 CAT 1 INSP/TST",
+    "number": "V*081512ACC100325",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "ACC1-(OTHER BLDGS TYPES) - ELEVATOR AFFIRMATION OF CORRECTION        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20120813",
+    "number": "V*081312E9027/440504",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110822",
+    "number": "V*082211E9027/394856",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110822",
+    "number": "V*082211E9027/394857",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110822",
+    "number": "V*082211E9027/394858",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110822",
+    "number": "V*082211E9027/394859",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110822",
+    "number": "V*082211E9027/394860",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20110822",
+    "number": "V*082211E9027/394861",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20101112",
+    "description": "VIOLATION ISSUED TO ELEVATORS IN PRIVATE RES DWELLINGS (1 OR 2 FAMILY DWELLINGS)",
+    "number": "V*111210JVIOS00593",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "JVIOS-PRIVATE RESIDENTIAL ELEVATOR                                    ELEVATOROPTIONAL"
+   },
+   {
+    "issue_date": "20100930",
+    "number": "V*093010E9027/357894",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100930",
+    "number": "V*093010E9027/357895",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100324",
+    "number": "V*032410E9027/330478",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100324",
+    "number": "V*032410E9027/330481",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100324",
+    "number": "V*032410E9027/330482",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100324",
+    "number": "V*032410E9027/330483",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100324",
+    "number": "V*032410E9027/330479",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20100324",
+    "number": "V*032410E9027/330480",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091112",
+    "number": "V*111209E9011/318042",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091111",
+    "number": "V*111109E9011/318043",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091111",
+    "number": "V*111109E9011/318044",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091111",
+    "number": "V*111109E9011/318046",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091111",
+    "number": "V*111109E9011/318047",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20091111",
+    "number": "V*111109E9011/318045",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20090227",
+    "number": "V*022709LL108101257",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL1081-LOCAL LAW 10/81 - ELEVATOR                                      ELEVATOROPTIONAL"
+   },
+   {
+    "issue_date": "20090115",
+    "number": "V*011509CNE01GA",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "20080122",
+    "number": "V*012208E9011/235361",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20070912",
+    "number": "V*091207E9011/215471",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20070912",
+    "number": "V*091207E9011/215472",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20070912",
+    "number": "V*091207E9011/215473",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20070912",
+    "number": "V*091207E9011/215474",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20070912",
+    "number": "V*091207E9011/215475",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20070912",
+    "number": "V*091207E9011/215651",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20060913",
+    "number": "V*091306E9011/170557",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20060913",
+    "number": "V*091306E9011/170558",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20060913",
+    "number": "V*091306E9011/170553",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20060913",
+    "number": "V*091306E9011/170554",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20060913",
+    "number": "V*091306E9011/170555",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20060913",
+    "number": "V*091306E9011/170556",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20050422",
+    "number": "V*042205E90111126905",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20050422",
+    "number": "V*042205E90111126906",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20050422",
+    "number": "V*042205E90111126907",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20050422",
+    "number": "V*042205E90111126908",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20050422",
+    "number": "V*042205E90111126909",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20050422",
+    "number": "V*042205E90111126910",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20040202",
+    "number": "V*020204EH9011191634",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20040202",
+    "number": "V*020204E9011/191630",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20040202",
+    "number": "V*020204E9011/191631",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20040202",
+    "number": "V*020204E9011/191632",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20040202",
+    "number": "V*020204E9011/191633",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20040202",
+    "number": "V*020204E9011/191635",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20021202",
+    "description": "1P23377",
+    "number": "V*120202E9011/164272",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20021202",
+    "description": "1P23378",
+    "number": "V*120202E9011/164273",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20021202",
+    "description": "1P23379",
+    "number": "V*120202E9011/164274",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20021202",
+    "description": "1P23381",
+    "number": "V*120202E9011/164275",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20011127",
+    "number": "V*112701E9013/145626",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20011127",
+    "description": "1P23378",
+    "number": "V*112701E9013/145627",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20011127",
+    "number": "V*112701E9013/145628",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20011127",
+    "number": "V*112701E9013/145629",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20011127",
+    "number": "V*112701E9013/145630",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20011127",
+    "number": "V*112701E9013/145631",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20000831",
+    "description": "1P23382",
+    "number": "V*083100E9011/126614",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "20000323",
+    "number": "V*032300LL10/80HZ670",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL10/80-LOCAL LAW 10/80 - FACADE                                        FACADE  OPTIONAL"
+   },
+   {
+    "issue_date": "20000310",
+    "number": "V*031000LL108101349",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL1081-LOCAL LAW 10/81 - ELEVATOR                                      ELEVATOROPTIONAL"
+   },
+   {
+    "issue_date": "19950829",
+    "number": "V*082995LL629114841",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19940318",
+    "number": "V*031894LL629120265",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19930318",
+    "number": "V*031893LL629120265",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19920128",
+    "number": "VP012892BH46686-01",
+    "violation_category": "VP-VIOLATION UNSERVED ECB-ACTIVE",
+    "violation_type": "B-BOILER                                                          BOILER  OPTIONAL"
+   },
+   {
+    "issue_date": "19910103",
+    "number": "V*010391CB4LBO1",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "19910101",
+    "number": "V*010191CEM1",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "C-CONSTRUCTION                                                    OTHER   OPTIONAL"
+   },
+   {
+    "issue_date": "19901024",
+    "description": "46 RENEW HOIST CABLES",
+    "number": "V*102490E1300C1",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   },
+   {
+    "issue_date": "19900216",
+    "number": "V*021690E1300601",
+    "violation_category": "V*-DOB VIOLATION - Resolved",
+    "violation_type": "E-ELEVATOR                                                        ELEVATORREQUIRED"
+   }
+  ],
+  "dob_now": [
+   {
+    "violation_issue_date": "2025-08-29T00:00:00.000",
+    "violation_number": "VIO-FTF-VT-CAT1-202412-0000345",
+    "violation_type": "FTF-VT-CAT1-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2024 Cat1 Test Report",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2024-12-31T00:00:00.000",
+    "violation_number": "VIO-FTC-PS-UNSAFE-202512-0011020",
+    "violation_type": "FTC-PS-UNSAFE",
+    "violation_remarks": "Unsafe report of parking structures filed.",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2024-09-11T00:00:00.000",
+    "violation_number": "VIO-FTF-VT-CAT1-202312-0000293",
+    "violation_type": "FTF-VT-CAT1-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2023 Cat1 Test Report",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2023-10-04T00:00:00.000",
+    "violation_number": "100423AEUHAZ100536",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2023-10-02T00:00:00.000",
+    "violation_number": "VIO-FTC-VT-PER-202212-0000609",
+    "violation_type": "FTC-VT-PER-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2022 Periodic Inspection Affirmation of Correction",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2023-10-02T00:00:00.000",
+    "violation_number": "VIO-FTC-VT-PER-202212-0002982",
+    "violation_type": "FTC-VT-PER-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2022 Periodic Inspection Affirmation of Correction",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2023-10-02T00:00:00.000",
+    "violation_number": "VIO-FTC-VT-PER-202212-0006975",
+    "violation_type": "FTC-VT-PER-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2022 Periodic Inspection Affirmation of Correction",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2023-10-02T00:00:00.000",
+    "violation_number": "VIO-FTC-VT-PER-202212-0002985",
+    "violation_type": "FTC-VT-PER-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2022 Periodic Inspection Affirmation of Correction",
+    "violation_status": "Dismissed"
+   },
+   {
+    "violation_issue_date": "2021-09-29T00:00:00.000",
+    "violation_number": "092921AEUHAZ100070",
+    "violation_type": "FTC-AEU-HAZ",
+    "violation_status": "Dismissed"
+   }
+  ]
+ }
+}

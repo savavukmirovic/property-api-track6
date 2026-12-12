@@ -1,0 +1,84 @@
+[project]
+name = "property-agents"
+version = "0.1.0"
+description = "NYC Property Due Diligence Copilot: local agents, corpus and evaluation (Track 6)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    # CrewAI ships several releases a week. It stays pinned for the whole project.
+    # Never crewai[docling]: that extra pins an older Docling.
+    "crewai==1.15.51",
+    "docling[rapidocr]==2.158.0",
+    "httpx>=0.28.1",
+    # The golden sets: numpy for the CER alignment, pypdfium2 to describe deed PDFs.
+    "numpy>=2.5",
+    "pgvector==0.5.1",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic-settings>=2.10",
+    "pypdfium2>=5.15",
+    "sqlalchemy>=2.0,<3",
+    # Docling needs torch. CPU builds, from the index in [tool.uv.sources].
+    "torch",
+    "torchvision",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[tool.uv]
+package = false
+# The lock has to install on the Linux image, on both architectures it is built for.
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PTH"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["agents", "evals", "pipelines", "tests"]
+
+[[tool.mypy.overrides]]
+# pypdfium2 ships no type information.
+module = ["pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Docling's packages re-export their public names without __all__: its documentation
+# imports DoclingDocument and the rest from docling_core.types.doc.
+module = ["docling.*", "docling_core.*"]
+implicit_reexport = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not ollama and not models' --strict-markers"
+# CrewAI reads its own deprecated fields on every kickoff. agents/llm.py reads them
+# without the warning, so any that remain come from CrewAI itself.
+filterwarnings = ["ignore::DeprecationWarning:crewai"]
+markers = [
+    "ollama: needs a running Ollama server with the models pulled",
+    "models: needs downloaded models or Docling artifacts",
+]

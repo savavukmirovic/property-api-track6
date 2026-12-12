@@ -1,0 +1,86 @@
+{
+  "corpus_version": 1,
+  "documents": [
+    {
+      "id": "hmc",
+      "title": "NYC Housing Maintenance Code (Administrative Code, Title 27, Chapter 2)",
+      "url": "https://www.nyc.gov/assets/buildings/pdf/HousingMaintenanceCode.pdf",
+      "sha256": "06023862503aa147fe3b0c572081e9530b3fb06bae13e99fabb562df1db70d9d",
+      "pages": 211,
+      "as_of": "2026-04-17",
+      "key_prefix": "AC 27-2",
+      "running_heads": [
+        "TITLE 27 - CHAPTER 2 NEW YORK CITY HOUSING MAINTENANCE CODE",
+        "TITLE 27 - CHAPTER 2",
+        "NEW YORK CITY HOUSING MAINTENANCE CODE"
+      ]
+    },
+    {
+      "id": "ac28-ch1",
+      "title": "NYC Administrative Code, Title 28, Chapter 1: Administration",
+      "url": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022GAP_Chapter1_AdministrationWBwm.pdf",
+      "sha256": "92b6eab5774a700b629a8ec345f6859130e8a34f796c9ae91a5237a968fe5dc0",
+      "pages": 82,
+      "as_of": "2026-09-21",
+      "key_prefix": "AC 28-1",
+      "running_heads": [
+        "ADMINISTRATION"
+      ]
+    },
+    {
+      "id": "ac28-ch2",
+      "title": "NYC Administrative Code, Title 28, Chapter 2: Enforcement",
+      "url": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022GAP_Chapter2_EnforcementWBwm.pdf",
+      "sha256": "18bb9e15359f23fc15b2814f9a03412f7e43236907857f3023f8613f8e2aa05e",
+      "pages": 33,
+      "as_of": "2026-08-13",
+      "key_prefix": "AC 28-2",
+      "running_heads": [
+        "ENFORCEMENT"
+      ]
+    },
+    {
+      "id": "ac28-ch3",
+      "title": "NYC Administrative Code, Title 28, Chapter 3: Maintenance of Buildings",
+      "url": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022GAP_Chapter3_MaintenanceWBwm.pdf",
+      "sha256": "b6053bf10193c50cecfb80647e33c4902c179ee36c3be64fd8281cc07e1fc0a4",
+      "pages": 49,
+      "as_of": "2026-09-21",
+      "key_prefix": "AC 28-3",
+      "running_heads": [
+        "MAINTENANCE OF BUILDINGS"
+      ]
+    }
+  ],
+  "artifacts": {
+    "layout": {
+      "repo": "docling-project/docling-layout-heron",
+      "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+      "files": {
+        "config.json": "fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d",
+        "model.safetensors": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c",
+        "preprocessor_config.json": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+      }
+    },
+    "tableformer": {
+      "repo": "docling-project/docling-models",
+      "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+      "files": {
+        "config.json": "9c34024dc28ff47b75818f415e769809798c29bf9bde6f2ccc63a4acb62396d9",
+        "model_artifacts/tableformer/accurate/tableformer_accurate.safetensors": "2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9",
+        "model_artifacts/tableformer/accurate/tm_config.json": "984e122ceb8ccf84d84c9d2882f6f2302a44b4f1e577babd6289892c36f3cffd"
+      }
+    },
+    "tokenizer": {
+      "repo": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "files": {
+        "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  }
+}

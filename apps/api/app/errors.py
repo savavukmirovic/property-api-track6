@@ -14,6 +14,10 @@ _STATUS_BY_CODE: dict[ErrorCode, int] = {
     ErrorCode.NOT_FOUND: 404,
     ErrorCode.DATA_NOT_LOADED: 503,
     ErrorCode.VALIDATION_FAILED: 422,
+    ErrorCode.UNAUTHORIZED: 401,
+    ErrorCode.CONFLICT: 409,
+    ErrorCode.DRAFT_PENDING_REVIEW: 409,
+    ErrorCode.NOTHING_TO_ANALYSE: 422,
     ErrorCode.INTERNAL: 500,
 }
 

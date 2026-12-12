@@ -39,9 +39,15 @@ export type PropertySummary = {
   oldestSourceAsOf: string | null;
 };
 
+export type Role = "viewer" | "reviewer";
+
 export type AuthUser = {
   id: string;
   email: string;
+  /** From the BFF's accounts, by the token's subject; never from the token. */
+  role: Role;
+  /** The name a reviewer signs a review with. */
+  displayName: string;
 };
 
 export type LoginResponse = {

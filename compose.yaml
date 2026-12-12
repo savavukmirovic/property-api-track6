@@ -1,27 +1,69 @@
 name: property-api
 
-x-app-env: &app-env
+# The database login: the only secret a Track 6 loader is given.
+x-db-env: &db-env
   POSTGRES_HOST: db
   POSTGRES_PORT: "5432"
   POSTGRES_DB: ${POSTGRES_DB:-property_api}
   POSTGRES_USER: ${POSTGRES_USER:-property_api}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+
+x-app-env: &app-env
+  <<: *db-env
   SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
 
+# Track 6. The models the stack runs: each must be pinned in apps/agents/agents/models.json.
+# apps/agents/agents/settings.py has the same defaults (a test keeps them equal).
+x-models: &models
+  AGENTS_LLM_MODEL: ${AGENTS_LLM_MODEL:-gemma4:12b-it-qat}
+  AGENTS_EMBED_MODEL: ${AGENTS_EMBED_MODEL:-qwen3-embedding:0.6b}
+
+x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+
+# Init services that download. Only they join the `egress` network, which reaches the
+# internet and nothing of this stack (no db, api or ollama). They get no database
+# credentials, tokens or deeds, and never import the agents package.
+x-downloader: &downloader
+  networks: [egress]
+  restart: "no"
+
+# Where agents-setup puts the code PDFs and the Docling artifacts, and corpus-load reads
+# them (apps/agents/pipelines/corpus).
+x-corpus-paths: &corpus-paths
+  CORPUS_DIR: /var/lib/agents/corpus
+  DOCLING_ARTIFACTS_PATH: /var/lib/agents/docling
+
+# Track 6 processes. The `airgap` network reaches ollama, db and api and nothing beyond
+# this machine; agents/local_only.py refuses anything else again, from inside, and logs
+# the caller. No hosted credential is ever passed in.
+x-agents: &agents
+  build:
+    context: ./apps/agents
+  networks: [airgap]
+  mem_limit: ${AGENTS_MEM_LIMIT:-2g}
+  restart: "no"
+
 services:
   db:
-    image: postgis/postgis:17-3.5
-    # postgis/postgis publishes amd64 only; Apple Silicon runs it under emulation.
-    platform: linux/amd64
+    # Postgres 17 with pgvector and PostGIS on Debian trixie, built for the host's
+    # architecture (docker/db/Dockerfile).
+    build: ./docker/db
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-property_api}
       POSTGRES_USER: ${POSTGRES_USER:-property_api}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     ports:
-      - "${POSTGRES_HOST_PORT:-5432}:5432"
+      # Loopback only: the database holds a superuser login. Nothing outside
+      # this machine needs it; clients go through the BFF.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    # `airgap` lets Track 6 reach the database without a route out.
+    networks: [default, airgap]
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # The trixie image needs a fresh data directory; `make db-migrate-volume` moves an
+      # existing database here (docs/track6/db-migration.md). The old `pgdata` volume is
+      # the rollback, and it is no longer declared, so `docker compose down -v` keeps it.
+      - pgdata-trixie:/var/lib/postgresql/data
       - ./docker/initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -40,14 +82,43 @@ services:
         condition: service_healthy
     restart: "no"
 
+  # Track 1 data for the demo lots (DEMO_BBLS) on an empty database, such as a fresh clone:
+  # ACRIS codes, a slice of footprints and PLUTO, and each lot's per-lot datasets. What is
+  # there is skipped without the network; offline it says why and exits 0, so it never
+  # stops `up`. The api waits for it. pipelines/demo_seed.py, docs/track6/demo-seed.md.
+  demo-seed:
+    build:
+      context: ./apps/api
+    command: ["python", "-m", "pipelines.demo_seed"]
+    environment:
+      <<: *db-env
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DEMO_BBLS: ${DEMO_BBLS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
   api:
     build:
       context: ./apps/api
-    environment: *app-env
+    environment:
+      <<: *app-env
+      # The Track 6 agents' token, for their one read-only route. Empty, that route refuses
+      # every caller and the rest of the API works as before. `make env` sets it.
+      AGENTS_API_TOKEN: ${AGENTS_API_TOKEN:-}
+      # The BFF's token, for the reviewer's corrective-action routes. Only the api and the
+      # bff have it; never the agents. Empty, those routes refuse every caller.
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
     ports:
-      - "${API_HOST_PORT:-8000}:8000"
+      # Loopback only: the API has no auth of its own. Clients call the BFF.
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    # `airgap` lets Track 6 reach the API without a route out.
+    networks: [default, airgap]
     depends_on:
       migrate:
+        condition: service_completed_successfully
+      demo-seed:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
@@ -65,8 +136,17 @@ services:
       PORT: "3001"
       # Inside the compose network. The browser still uses the published port.
       API_BASE_URL: http://api:8000
+      # Sessions are signed with AUTH_SECRET (`make env`); the reviewer exists only with a
+      # strong one and the account `make reviewer` writes. INTERNAL_API_TOKEN opens the
+      # API's reviewer routes; the BFF sends it only for a signed-in reviewer.
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      REVIEWER_EMAIL: ${REVIEWER_EMAIL:-}
+      REVIEWER_NAME: ${REVIEWER_NAME:-}
+      REVIEWER_PASSWORD_HASH: ${REVIEWER_PASSWORD_HASH:-}
     ports:
-      - "${BFF_HOST_PORT:-3001}:3001"
+      # 127.0.0.1 unless PUBLISH_ADDRESS in .env opens it to the network (see README).
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${BFF_HOST_PORT:-3001}:3001"
     depends_on:
       api:
         condition: service_healthy
@@ -95,7 +175,8 @@ services:
       PORT: "3000"
       BFF_URL: http://bff:3001
     ports:
-      - "${WEB_HOST_PORT:-3000}:3000"
+      # 127.0.0.1 unless PUBLISH_ADDRESS in .env opens it to the network (see README).
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${WEB_HOST_PORT:-3000}:3000"
     depends_on:
       bff:
         condition: service_healthy
@@ -125,6 +206,149 @@ services:
         condition: service_completed_successfully
     restart: "no"
 
+  # Track 6, init: downloads the pinned models into ollama-models, once, and exits 0, even
+  # offline (then "setup incomplete" in its log). docker/ollama/pull-models.sh.
+  ollama-pull:
+    <<: *downloader
+    image: *ollama-image
+    entrypoint: ["/bin/bash", "/pull/pull-models.sh"]
+    environment:
+      <<: *models
+      OLLAMA_MODELS: /models
+      OLLAMA_PULL_EXTRA: ${OLLAMA_PULL_EXTRA:-}
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama-models:/models
+      - ./docker/ollama/pull-models.sh:/pull/pull-models.sh:ro
+      - ./apps/agents/agents/models.json:/pull/models.json:ro
+    mem_limit: 1g
+
+  # Track 6: the chat and embedding server. On `airgap` only, with no published port, so
+  # it never reaches outside this machine; it reads the models read-only.
+  ollama:
+    image: *ollama-image
+    networks: [airgap]
+    environment:
+      OLLAMA_MODELS: /models
+      # Every model starts with this context. agents/llm.py budgets the same number
+      # (CONTEXT_LENGTH): CrewAI's /v1 calls cannot send their own, and on a CPU the
+      # default is 4096.
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_NUM_PARALLEL: "1"
+      # The chat model and the embedder stay loaded together.
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_KEEP_ALIVE: 30m
+      # No blob cleanup at start: ollama-pull shares the volume, and the cleanup deletes
+      # another process's unfinished downloads (ollama#19337).
+      OLLAMA_NOPRUNE: "1"
+      # No cloud models or web search, so no prompt goes to ollama.com.
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama-models:/models:ro
+    # The report model (gemma4:12b-it-qat, 7.2 GB), its 16384-token context and the
+    # embedder. Its runner grows past 12 GB during a run (killed at 12.5 GB in the matcher
+    # eval) and held under 16 GB. Docs: docs/track6/local-inference.md.
+    mem_limit: ${OLLAMA_MEM_LIMIT:-16g}
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    healthcheck:
+      # The image has no curl. `ollama list` asks the server through its API.
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  # Track 6, init: downloads the code PDFs, the Docling models and the embedding tokenizer
+  # that apps/agents/pipelines/corpus/manifest.json pins, each checked by sha256, into two
+  # volumes. Quick and offline once they are there. Without the network it exits 0 all
+  # the same, with "setup incomplete" in its log and in setup.json. It runs the agents
+  # image, but never imports the agents package, whose guard refuses the internet.
+  agents-setup:
+    <<: *downloader
+    build:
+      context: ./apps/agents
+    command: ["python", "-m", "pipelines.corpus.download"]
+    environment: *corpus-paths
+    volumes:
+      - corpus-files:/var/lib/agents/corpus
+      - docling-artifacts:/var/lib/agents/docling
+    mem_limit: 1g
+
+  # Track 6, init: the code PDFs into the corpus tables (Docling, sections, chunks,
+  # embeddings), then the deed PDFs saved in ./data/deeds (OCR, page by page), offline,
+  # with the database login and no other secret. A document already loaded is skipped,
+  # so after the first run (about 15 minutes on a CPU, plus the deeds) it takes seconds.
+  # It exits 0 when the setup is incomplete or the worker holds the lock, so that `up`
+  # goes on; `make corpus-load` and `make deeds-ocr` are strict.
+  corpus-load:
+    <<: *agents
+    command: ["python", "-m", "pipelines.corpus.load_code", "--no-dry-run", "--deeds"]
+    environment:
+      <<: [*db-env, *models, *corpus-paths]
+      AGENTS_OLLAMA_URL: http://ollama:11434
+      DEEDS_DIR: /var/lib/agents/deeds
+      # The guard sets it too. Docling and the tokenizer load from the volume, never the Hub.
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - corpus-files:/var/lib/agents/corpus:ro
+      - docling-artifacts:/var/lib/agents/docling:ro
+      # `make env` creates the folder, as the user: Docker would create it as root.
+      - ./data/deeds:/var/lib/agents/deeds:ro
+    # Docling peaks at about 3.7 GiB, on Title 28 Chapter 1 and its tables (the Housing
+    # Maintenance Code takes 2.5 GiB).
+    mem_limit: ${CORPUS_MEM_LIMIT:-6g}
+    depends_on:
+      agents-setup:
+        condition: service_completed_successfully
+      migrate:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+
+  # Track 6: the report worker (docs/track6/worker.md). It takes runs from the queue in
+  # the database, one at a time, and writes each report there. It reads violations from
+  # the API with the agents' token, the one secret it has besides the database login.
+  # `make agents-smoke`, `make agents-bench`, `make agents-report` and the drills run
+  # in this service too.
+  agents:
+    <<: *agents
+    command: ["python", "-m", "agents.worker"]
+    environment:
+      <<: [*db-env, *models]
+      AGENTS_OLLAMA_URL: http://ollama:11434
+      AGENTS_API_URL: http://api:8000
+      AGENTS_API_TOKEN: ${AGENTS_API_TOKEN:-}
+      AGENTS_LLM_TIMEOUT: ${AGENTS_LLM_TIMEOUT:-300}
+    restart: unless-stopped
+    # The worker touches a file on each turn (every 5 s) and, during a run, on each
+    # heartbeat (every 15 s). Its first turn imports Docling, which takes a while.
+    healthcheck:
+      test: ["CMD", "python", "-m", "agents.worker", "--health"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 120s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      ollama:
+        condition: service_healthy
+      corpus-load:
+        condition: service_completed_successfully
+
+networks:
+  # Track 6: no route beyond this machine (`default` keeps serving V1, as before).
+  airgap:
+    internal: true
+  # Track 6 downloads, and nothing else.
+  egress: {}
+
 volumes:
-  pgdata:
+  pgdata-trixie:
   bff-watchlist:
+  ollama-models:
+  corpus-files:
+  docling-artifacts:

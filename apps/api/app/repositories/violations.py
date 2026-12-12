@@ -1,4 +1,5 @@
-"""DOB, ECB and HPD violations for one lot: replace-the-set writes and section reads.
+"""DOB, ECB and HPD violations for one lot: replace-the-set writes, section reads, and
+the one list the Track 6 agents read.
 
 Business keys are per lot (migration 0010): dob_violations (bbl, source, violation_id);
 ecb_violations (bbl, ecb_violation_number); hpd_violations (bbl, violationid). A record that
@@ -14,6 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.property import DobViolation, EcbViolation, HpdViolation
+from app.schemas.violation_records import ViolationRecord, ViolationSource
 
 _DOB_UPSERT = text(
     """
@@ -114,6 +116,46 @@ async def replace_hpd(session: AsyncSession, bbl: str, rows: list[dict[str, Any]
         await session.execute(_HPD_UPSERT, rows)
 
 
+_DOB_SOURCES = {"bis": ViolationSource.DOB_BIS, "dob_now": ViolationSource.DOB_NOW}
+
+# The agents' view of one lot (GET /properties/{bbl}/violation-records): every source in one
+# list, plus two fields the sections above leave in `raw`. DOB BIS names the ECB violation it
+# filed in `ecb_number`; ECB writes each section of law it cites in section_law_description1,
+# 2, ..., numbered without a fixed end.
+_RECORDS_DOB = text(
+    """
+    SELECT source, violation_id, bin, issued_date, status, description, violation_type,
+           CASE WHEN source = 'bis' THEN NULLIF(btrim(raw->>'ecb_number'), '') END
+               AS ecb_violation_number
+    FROM dob_violations WHERE bbl = :bbl
+    ORDER BY CASE source WHEN 'bis' THEN 0 ELSE 1 END, issued_date DESC NULLS LAST,
+             violation_id
+    """
+)
+_RECORDS_ECB = text(
+    """
+    SELECT ecb_violation_number AS violation_id, bin, issued_date, status, description,
+           penalty_imposed, balance_due,
+           ARRAY(
+               SELECT btrim(law.value)
+               FROM jsonb_each_text(raw) AS law(key, value)
+               WHERE law.key ~ '^section_law_description[0-9]+$' AND btrim(law.value) <> ''
+               ORDER BY CAST(substring(law.key FROM '[0-9]+$') AS int)
+           ) AS law_texts
+    FROM ecb_violations WHERE bbl = :bbl
+    ORDER BY issued_date DESC NULLS LAST, ecb_violation_number
+    """
+)
+_RECORDS_HPD = text(
+    """
+    SELECT violationid AS violation_id, bin, issued_date, status, description,
+           violation_class
+    FROM hpd_violations WHERE bbl = :bbl
+    ORDER BY issued_date DESC NULLS LAST, violationid
+    """
+)
+
+
 class ViolationsRepository:
     """Section reads, newest first (undated last), then by ID for a stable order."""
 
@@ -160,3 +202,54 @@ class ViolationsRepository:
             {"bbl": bbl},
         )
         return [HpdViolation.model_validate(dict(r._mapping)) for r in result]
+
+    async def records(self, bbl: str) -> list[ViolationRecord]:
+        """Every source's records for the lot: DOB BIS, DOB NOW, ECB, then HPD.
+
+        Three statements; run them in one snapshot (``app.db.begin_snapshot``) for a list
+        whose sources agree with each other and with ``bbl_fetches``.
+        """
+        params = {"bbl": bbl}
+        dob = await self._session.execute(_RECORDS_DOB, params)
+        records = [
+            ViolationRecord.model_validate(
+                {
+                    **row._mapping,
+                    "source": _DOB_SOURCES[row.source],
+                    "violation_class": None,
+                    "penalty_imposed": None,
+                    "balance_due": None,
+                    "law_texts": [],
+                }
+            )
+            for row in dob
+        ]
+        ecb = await self._session.execute(_RECORDS_ECB, params)
+        records += [
+            ViolationRecord.model_validate(
+                {
+                    **row._mapping,
+                    "source": ViolationSource.ECB,
+                    "violation_type": None,
+                    "violation_class": None,
+                    "ecb_violation_number": None,
+                }
+            )
+            for row in ecb
+        ]
+        hpd = await self._session.execute(_RECORDS_HPD, params)
+        records += [
+            ViolationRecord.model_validate(
+                {
+                    **row._mapping,
+                    "source": ViolationSource.HPD,
+                    "violation_type": None,
+                    "penalty_imposed": None,
+                    "balance_due": None,
+                    "law_texts": [],
+                    "ecb_violation_number": None,
+                }
+            )
+            for row in hpd
+        ]
+        return records

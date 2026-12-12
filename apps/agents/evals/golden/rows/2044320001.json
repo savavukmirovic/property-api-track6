@@ -1,0 +1,806 @@
+{
+ "bbl": "2044320001",
+ "recorded_at": "2026-12-11T02:10:29+00:00",
+ "rows_per_source": 300,
+ "datasets": {
+  "hpd": "wvxf-dwi5",
+  "ecb": "6bgk-3dad",
+  "dob_bis": "3h2n-5cm9",
+  "dob_now": "855j-jady"
+ },
+ "queries": {
+  "hpd": "boroid = '2' AND block = '4432' AND lot IN ('1')",
+  "ecb": "boro = '2' AND block = '04432' AND lot IN ('00001', '0001', '1')",
+  "dob_bis": "boro IN ('2') AND block = '04432' AND lot IN ('00001', '0001', '1')",
+  "dob_now": "upper(borough) = 'BRONX' AND block = '4432' AND lot IN ('1')"
+ },
+ "rows": {
+  "hpd": [],
+  "ecb": [
+   {
+    "ecb_violation_number": "35732568Y",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE ON ECB #35720688K. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED: WATER LEAKING IN SWITCH GEAR ROOM CORRODING METAL ELECTRICAL EQUIPMENT AND PANELS USING BUCKETS TO CATCH WATER DRIPS FROM",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732570N",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE ON ECB #35720668N. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED: LOOSE FENCE PATCHED AT EXPOSURE #3, BUT NOT SECUREDAT BASE POLE OF FENCE CAUSING BOTTOM TO PERTRUDING OUT PAST WALL INTO",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732569X",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE ON ECB #35720687Z. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED: STORAGE IN GAS METER ROOM AND SPRINKLER VALVE ROOM IN ROOM B22 WITH MISCELLANEOUS ITEMS INCLUDING JANITORIAL SUPPLIES AND",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732571P",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE ON ECB#35720689M FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.NOTED:FIRE RATED CLASSROOMS AND SMOKE DOORS NOT SELF CLOSING DUE TO MISSING OR FAMILY HARDWARE OR BINDING ON CLASSROOMS 333,342,331",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732574K",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING WALLS OR APPRURTANANCES.NOTED:EXPOSURE#3 RETAINING WALL CONSISTS OF VERTICAL CRACKS AND MISSING CHUNKS OF CONCRETE AT BASE OF FENCE POSTS AND SPALLING CONCRETE IN VARIOUS LOCATIONS",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "35732676L",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.NOTED:CRACKED GLASS AT EXPOSURE#1 AT EXIT 00 ABOVE DOORWAY VISION PANEL MULLION ON WIRE MESH GLASS PANEL.INCLUDING MISSING VISION PANEL WIRE MESH GLASS PANE",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732573Z",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE ON ECB#35720667L FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.NOTED:AT EXPOSURE#3 IN SCHOOL PLAYYARD OBSERVED SUNKEN ASPHALT PAVEMENT NEXT TO JUNGLE GYM AND BY BASKET BALL COURT APPROXIMATELY 3",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732675J",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.NOTED:AT EXPOSURE#1 SLIDE RAIL SHOOT WITH MISSING ROTTED STEEL BOWING UPWARDS CAUSING POTENTIAL IMPALEMENT OBSERVED UPON INSPECTION.REM:REPAIR AND/OR REPLAC",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35732572R",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE ON ECB#35720666J FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.ILLUMINATION FOR EXITS,EXIT DISCHARGES AND PUBLIC CORRIDORS PER BC 1006.1;27-381.NOTED:EMERGENCY ILLUMINATED DISCHARGE LIGHTS AND E",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER:  ILLUMINATION F"
+   },
+   {
+    "ecb_violation_number": "35732677N",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20260420",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.NOTED:ROOF CHIMNEY WITH MISSING ROOF HOOD EXPOSING COMPLETE CHIMNEY SHAFT FOR WATER INLET AND OF FALL PROTECTION OBSERVED UPON INSPECTION.REM:REPAIR AND/OR",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35720688K",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20250617",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35688973M DATE OF ISSUE: 09-30-2025. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. AT THE TIME OF INSPECTION OBSERVED AND NOTED AT CELLAR LEVEL ELECTRICAL ROOM WATER INFILTRATION THROUGH FOUND",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35720687Z",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20250617",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35688974Y DATE OF ISSUE: 09-30-2024. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. AT THE-IME OF INSPECTION OBSERVED AND NOTED AT CELLAR LEVEL RM B22 GAS METER AND SPINKLER CENTRAL VALVE; LOCA",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35720667L",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20250617",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35684976J DATE OF ISSUE: 09-30-2024. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. AT THE TIME OF INSPECTION OBSERVED AND NOTED AT REAR SCHOOL PLAY YARD BY BASKET BALL COURT AND JUNGLE GYM, SE",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35720666J",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20250617",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35688970R DATE OF ISSUE: 09-30-2024. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. ILLUMINATION FOR EXITS, EXIT DISCHARGESAND PUBLIC CORRIDORS PER BC 1006.1; 27-381. AT THE TIME OF INSPECTION",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER:  ILLUMINATION F"
+   },
+   {
+    "ecb_violation_number": "35720668N",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20250617",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35684975H DATE OF ISSUE: 09-30-2024. FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. AT THE TIME OF INSPECTION OBSERVED AND NOTED EXP #3 HALLAND AVE SIDE FENCE HAS LARGE HOLE WITH LOOSE/MISSING",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35720689M",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20250617",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35688972K DATE OF ISSUE: 09-30-2024. EXIT DOOR NOT SELF-CLOSING PROPERLY. AT THE TIME OF INSPECTION OBSERVED AND NOTED AT CELLAR LEVEL EXIT-3(INSIDE) 3 EXIT DOORS, 1ST FL. GY 2 EXIT DOORS, AT 2ND FLOOR",
+    "section_law_description1": "27-371, BC 715.3.7 (2008 CODE) & BC 715.4.8 (2014 CODE)                     EXIT DOOR NOT SELF-CLOSING."
+   },
+   {
+    "ecb_violation_number": "35688972K",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "EXIT DOOR NOT SELF-CLOSING. NOTED EXTERIOR EXIT DOORS NOT SELF-CLOSING/OPENING PROPERLY AT STAIR B BULKHEAD ROOF ACCESS. MAIN ENTRANCE(3 DOORS) AND CELLAR LEVEL CAFETERIA KITCHEN EXIT DOOR. REMEDY: REPAIR AND/O",
+    "section_law_description1": "27-371, BC 715.3.7 (2008 CODE) & BC 715.4.8 (2014 CODE)                     EXIT DOOR NOT SELF-CLOSING."
+   },
+   {
+    "ecb_violation_number": "35684976J",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN OCDE-COMPLIANT MANNER. NOTED AT REAR SCHOOL PLAY YARD, BY BASKET BALL COURT AND BY JUNGLE GYM, SECTIONS OF SUNKEN ASPHALT PAVEMENT APPROC 3\" DEEP, 4'X8' SECTION AND 2'X6' SECTION",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35688974Y",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED AT CELLARLEVEL RM B22(GAS METER AND SPRINKLER CENTRAL VALVE) LOCATED WITHIN EXCESSIVE AMOUNTS OF COMBUSTIBLE STORAGE, PARTIALLY OBSTRUCTING ACCESS TO",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35688971Z",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35663418M, FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED INTERIOR FPSC DOORS NOT OPENING/CLOSING PROPERLY. AT 3RD FLCORRIDOR SMOKE DOOR BY RM. 309, 2ND FL. STAIR C AND A PLUS SMOKE DOOR",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35684975H",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED EXP #3 HOLLAND AVE SIDE FENCE HAS LARGE HOLE WITH LOOSE/MISSING WIRE MESH EXPOSING SHARP EDGES AND CREATING PENETRATION/FALLING HAZARD. ALSO FENCE GA",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35688973M",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. NOTED AT CELLARLEVEL ELECTRICAL ROOM, WATER INFILTRATION THROUGH FOUNDATION WALL. RUSTED ELECTRICAL EQUIPMENT WITH WATER DRIPPING INTO BUCKETS UNDERNEATH S",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35688970R",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20240930",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35672974H, FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER. ILLUMINATION FOR EXITS, EXIT DISCHARGES AND PUBLIC CORRIDORS PER BC 1006.1; 27-381. NOTED APPROX 40% OF EMERGENCY LIGHTS NOT WORKING WH",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER:  ILLUMINATION F"
+   },
+   {
+    "ecb_violation_number": "35672974H",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20230629",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35665120Z DATE OF ISSUE:07.21.22 FAILURE TO MAINTAIN BUILDING IN CODE COMPLIANT MANNER ILLUMINATION FOR EXITS, EXIT DISCHARGE AND PUBLIC CORRIDORS PER BC 1006.1;27-381. AT THE TIME OF INSPECTION OBSERV",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER:  ILLUMINATION F"
+   },
+   {
+    "ecb_violation_number": "35663418M",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20230629",
+    "violation_type": "Construction",
+    "violation_description": "EXIT DOOR NOT SELF CLOSING PROPERLY AT THE TIME OF INSPECTION. AT THE TIME OF INSPECTION AT FIRST FLOOR AUDITORIUM RIGHT SIDE OF STAGE 2 EMERGENCY EXIT DOOR. AT 1ST FLOOR GYM 2 EXIT DOORS, AT 2ND FLOOR EXIT-1 O",
+    "section_law_description1": "27-371, BC 715.3.7 (2008 CODE) & BC 715.4.8 (2014 CODE)                     EXIT DOOR NOT SELF-CLOSING."
+   },
+   {
+    "ecb_violation_number": "39509444X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20221122",
+    "violation_type": "Construction",
+    "violation_description": "AT TIME OF INSPECTION I OBSERVED SIDEWALK SHED ERECTED AND NO SIGN OF ANY EXTERIOR WORK GOING ON UPON SEARCH IN BIS AND DOB NOW BOTH SHOWED PERMIT HAS EXPIRED AND HAS NOT BEEN RENEWED WORK IN CONJUNCTION WITH P",
+    "section_law_description1": "BC 105.8.2                                                                  TEMPORARY CONSTRUCTION EQUIPMENT ON SITE-EXPIRED PERMIT"
+   },
+   {
+    "ecb_violation_number": "35665121K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20220721",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER.NOTED:AT VARIOUS LOCATIONS THROUGHOUT ENTIRE SCHOOL NUMEROUS DOORS DEFECTIVE SELF CLOSERS INSTALLED ON DOOR CAUSING DOOR NOT TO CLOSE PROPERLY RM #314#307 S",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35665120Z",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20220721",
+    "violation_type": "Construction",
+    "violation_description": "RE-ISSUE #35591729J-FAILURE TO MAINTAIN BUILDING CODE-COMPLIANT MANNER:ILLUMINATION FOR EXITS,EXIT DISCHARGES & PUBLIC CORRIDORS PER BC1006.1;27-381.NOTED:AT VARIOUS LOCATIONS THROUGHOUT ENTIRE SCHOOL EXISTING",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER:  ILLUMINATION F"
+   },
+   {
+    "ecb_violation_number": "35591728H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20210823",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE COMPLIANT MANNER USE OF PROHIBITED DOOR AND OR HARDWARE PER BC 1008.1.8;27-371(J)NOTED AT 3RD FLOOR KITCHEN DOOR HOLDER HAVE BEEN INSTALLED TO DOORS OF ROOM#330,324,331,333",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER: USE OF PROHIBIT"
+   },
+   {
+    "ecb_violation_number": "35591729J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20210823",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE COMPLIANT MANNER ILLUMINATION PERBC 1006.1;27-381.NOTED:EMERGENCY LIGHTS AT BASEMENT LEVEL FROM LEFT TORIGHT#4,3,2,1 AND ABOVE EXIT DOOR NEXT TO EXIT 3 AT GIRLS GYMNASIUM AB",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER:  ILLUMINATION F"
+   },
+   {
+    "ecb_violation_number": "35442571J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20190801",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING IN CODE COMPLIANT MANNER:ELECTRICAL HAS STORAGE OVER 20BOXES.REMEDY:REPAIR AND REPLACE.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35335502M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180629",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING WALL(S) OR APPURTENANCES REISSUED 35271995J DATED 7/20/17; WATER PENETRATION INTO ELECTRICAL ROOM AND FOUNDATION ETC. RMDY: MAINTAIN / SEAL WALLS.",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "35335503Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20180629",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE #35216940K ISSUED 11/2/2016 FAILURE TO MAINTAIN BUILDING CODE COMPLIANT; LACK OF EMERGENCY LIGHTING FOR EXITS, EXIT DISCHARGES AND  PUBLIC CORRIDORS. RMDY: REPAIR AND/OR REPLACE LIGHTING.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER: LACK OF EMERGEN"
+   },
+   {
+    "ecb_violation_number": "35271994H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20170720",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE# 35216940K. FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER: LACK OF EMERGENCY LIGHTING FOR EXITS, EXIT DISCHARGES & PUBLIC CORRIDORS PER BC 1006.1; 27-542. NOTE: INOPERATIVE EMERGENCY LIGHTS W/ BATTE",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER: LACK OF EMERGEN"
+   },
+   {
+    "ecb_violation_number": "35271995J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20170720",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES WATER PENETRATION INTO ELECTRICAL ROOM @ FOUNDATION WALL, TELEPHONE/ELECTRIC WIRE CONDUIT.REM: SEAL PENETRATION.",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "35216938L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20161102",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLIANT MANNER.(INTERIOR)REISSUE OFNOV#35120126J EXIT DISCHARGE DOORS SADDLES & BASE OF JAMBS PITTED/RUSTED/(HEAUED)@ VARIOUS LOCATIONS THROUGHOUT. REMEDY: REPAIR &/OR REPLACE",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35216940K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20161102",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLDG IN CODE COMPLAINT MANNER: LACK OF EMERGENCY LIGHTING FOR EXITS,EXIT DISCHARGES & PUBLIC CORRIDORS PER BC 1006.1;27-542 EMERGENCY LIGHT NOT WORKING IN WEIGHT ROOM & 6 ARE NOT WORKING IN",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER: LACK OF EMERGEN"
+   },
+   {
+    "ecb_violation_number": "35120125H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20150210",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE NOV #35107314K.@BASEMENT GIRLS BATHRM ADJOINING FITNESS/DANCE STUDIO ROOM-HINGE SIDE DOOR POST OF HANDICAP STALL-LOOSE,SPLIT INTERNALLY. REMEDY:REPAIR &/OR REPLACE DEFECT NOTED.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35120126J",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20150210",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE NOV #35107313Z.EXIT DISCHARGE DOORS SADDLES & BASE OF JAMBS PITTED/RUSTED/HEAVED @VARIOUS LOCATIONS THROUGHOUT. REMEDY:REPAIR &/OR REPLACE DEFECTS NOTED.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35107314K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20140826",
+    "violation_type": "Construction",
+    "violation_description": "HANDI-CAP BATHROOM STALL LHINGE SIDE DOOR POST LOSSE/BSMT 1 SPLIT INTERNALLY @ BSMT GIRLS BATHROOM ADJOINING FITNESS/DANCE STUDIO ROOM.REM:REPAIR DEFECT NOTED.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35107313Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20140826",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE VIO #35015859M.EXIT DISCHARGE DOOR SADDLES & JAMBS RUSTED/CORRODED THROUGHOUT ALL EXITS.REM:REPAIR &/OR REPLACE DEFECTS NOTED.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "35015859M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20130418",
+    "violation_type": "Construction",
+    "violation_description": "EXTERIOR EXIT DISCHARGE DOORS SADDLES & DOOR JAMBS RUSTED/CORRODED/DETERIORATED. THROUGHOUT ALL EXIT DISCHARGES (14 TOTAL) BASE OF JAMBS &  SADDLES DETERIORATED. REMEDY: REPAIR/REPLACE DOOR JAMBS & DOOR SADDLES",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "34958588R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20120517",
+    "violation_type": "Construction",
+    "violation_description": "DOORS NOT CLOSING. AT BASEMENT EXIT 3 DISCHARGE DOORS,EXIT 3 VESTIBULEDOORS & STAIR E & F. REMEDY: REPAIR &/OR REPLACE DOORS NOTED.",
+    "section_law_description1": "27-371, BC 715.3.7 (2008 CODE) & BC 715.4.8 (2014 CODE)                     EXIT DOOR NOT SELF-CLOSING."
+   },
+   {
+    "ecb_violation_number": "34856306M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20100617",
+    "violation_type": "Construction",
+    "violation_description": "EXTERIOR 2ND FLOOR WINDOW AIR CONDITIONER IS MISSING METAL BRACKETS FOR SUPPORT LOCATED AT THE REAR CORNER OF THE SCHOOL REM: PROVIDE METAL BRACKETS FOR SUPPORT",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "34856307Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20100617",
+    "violation_type": "Construction",
+    "violation_description": "THE ELETRICAL ROOM B24 IS LACKING FIRE STOPPING AROUND THE PIPE PENETRATION AT THE CELLAR LVL REM: PROVIDE MAINTAIN FIRE STOPPING",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BUILDING IN CODE-COMPLIANT MANNER: NO FIRE STOPPIN"
+   },
+   {
+    "ecb_violation_number": "34761513N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20090218",
+    "violation_type": "Construction",
+    "violation_description": "RC34645877X. MISSING EXIT DIRECTIONAL SIGN AT FOOD PREP AREA IN CAFETERIA ON 1FL AT S/E CORNER. REMEDY:INSTALL SIGN.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "34761514P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20090218",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE 34645876Y.CONCRETE RETAINING WALL CRUMBLING AT HOLLAND AVE SIDE INSIDE CHILDREN PLAYGROUND (APPROX 8' - 0\").REMEDY:REPAIR WALL.",
+    "section_law_description1": "28-302.1                                                                    FAILURE TO MAINTAIN BLDG WALL(S) OR APPURTENANCES"
+   },
+   {
+    "ecb_violation_number": "34761515R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20090218",
+    "violation_type": "Construction",
+    "violation_description": "RE:34645878H.DEFECTIVE CORRIDOR DOORS ON ALL FLOORS 1 THRU 3,DOORS DRAGGING ON FL & NOT CLOSING.REMEDY:REPLACE DOORS.",
+    "section_law_description1": "28-301.1                                                                    FAILURE TO MAINTAIN BLDG IN CODE-COMPLIANT MANNER"
+   },
+   {
+    "ecb_violation_number": "34645876Y",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20080521",
+    "violation_type": "Construction",
+    "violation_description": "CONCRETE WALL HAS LARGE PIECES OF CONCRETE MISSING IN THE CHILDREN'S PLAYGROUND ON HOLLAND AVE (RETAINING WALL) REISSUE 34586306P. REMEDY:  REPAIR WALL",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL"
+   },
+   {
+    "ecb_violation_number": "34645877X",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20080521",
+    "violation_type": "Construction",
+    "violation_description": "SEC 27-383 EXIT DIRECTIONAL SIGN MISSING AT FOOD PREP AREA IN CAFETERIA ON 1ST FLR AT SOUTHEAST CORNER. REMEDY: INSTALL SIGN.",
+    "section_law_description1": "27-                                                                         MISCELLANEOUS CONSTRUCTION VIOLATIONS"
+   },
+   {
+    "ecb_violation_number": "34645878H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20080521",
+    "violation_type": "Construction",
+    "violation_description": "DEFECTIVE CORRIDOR DOORS ON ALL FLRS, (1,2,3, DOORS DRAGGING ON FLR AND NOT CLOSING. REMEDY: MAKE NECESSARY REPAIRS TO CLOSE DOORS.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BUILDING"
+   },
+   {
+    "ecb_violation_number": "34586305N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20070801",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE 34423487R EXIT DOORS HAS KEY LOCK LOCATED ADJACENT TO MAIN OFFICE ON THE 1ST FL LEVEL(USE OF ILLEGAL HARDWARE ON EXIT DOORS)REMEDY: INSTALL PANIC HARDWARE ON EXIT DOOR INSTEAD OF KEY LOCK DEVICES",
+    "section_law_description1": "27-371(J)                                                                   USE OF ILLEGAL HARDWARE"
+   },
+   {
+    "ecb_violation_number": "34586306P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20070801",
+    "violation_type": "Construction",
+    "violation_description": "EXTERIOR CONCRETE WALL HAS CHUNKS OF CONCRETE MISSING IN THE CHILDREN'S PLAYGROUND ON HOLLAND AVE.REMEDY:REPAIR REPLACE CONCRETE WALL",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL"
+   },
+   {
+    "ecb_violation_number": "34400848L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20060530",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BLOCK WALL IN GYM DEFECT:BLOCK WALL HAS CRACKS & BLOCK IS PULLING AWAY FROM WALL NOTED:BACK BOARD & FRAME BASKETBALL HOPE IS BOLTED INTO LOOSE BLOCK(LOCATION OF DEFECT NEXT TO WINDOWS)",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BUILDING - HAZARDOUS"
+   },
+   {
+    "ecb_violation_number": "32049460R",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20060207",
+    "violation_type": "Boilers",
+    "violation_description": "50A/50B. 50A- PIPE DOWN SAFETY VALVE DISCHARGE TO A SAFE POINT. 50B- INSTALL AN INCLINED LADDER TO PROVIDE SAFE ACCESS TO THE TOP OF THE BOILER.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (A)"
+   },
+   {
+    "ecb_violation_number": "32049461Z",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20060207",
+    "violation_type": "Boilers",
+    "violation_description": "50A/50B. 50A- PIPE DOWN SAFETY VALVE DISCHARGE TO A SAFE POINT TO PREVENT SCALDING 50B- INSTALL AN INCLINED LADDER TO PROVIDE ACCESS TO THE TOP OF THE BOILER",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (A)"
+   },
+   {
+    "ecb_violation_number": "32049462K",
+    "ecb_violation_status": "ACTIVE",
+    "issue_date": "20060207",
+    "violation_type": "Boilers",
+    "violation_description": "50A/50B. 50A- PIPE DOWN THE SAFETY VALVE DISCHARGE TO A SAFE POINT TO PREVENT SCALDING. 50B- INSTALL AN INCLINED LADDER TO PROVIDE SAFE ACCESS TO THE TOP OF THE BOILER.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (A)"
+   },
+   {
+    "ecb_violation_number": "34423487R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20040204",
+    "violation_type": "Construction",
+    "violation_description": "USE OF ILLEGAL HARDWARE LOCATIONS ALL CORRIDOR FIRE EXITS 1ST 2ND & 3RD FLOOR DOOR DOOR KNOB KEY LOCK OPEN POSITION REMEDY:REMOVE ILLEGAL HARDWARE",
+    "section_law_description1": "27-371(J)                                                                   USE OF ILLEGAL HARDWARE"
+   },
+   {
+    "ecb_violation_number": "34385359H",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20030123",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN : DEFECT : HORZONTAL CRACKING IN CEMENT BLOCK WALLS APPROX 16' LONG LOCATION : BOILERS RM WEST WALL REMEDY : MAKE ALL NECESSARY REPAIRS",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BUILDING"
+   },
+   {
+    "ecb_violation_number": "34385360P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20030123",
+    "violation_type": "Construction",
+    "violation_description": "REISSUE : FAILURE TO MAINTAIN DEFECT : WINDOWS CRACKED & BROKEN GLASS NON OPERABLE WINDOWS STAY EITHER OPEN POSITION OR CLOSE TO FAST HAZARDOF GETTING HAND CAUGHT IN FRAME LOCATION ENTIRE SCHOOL WINDOW REMEDY :",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL (HAZARDOUS)"
+   },
+   {
+    "ecb_violation_number": "34307786Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20020118",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO USE PANIC HARDWARE WHERE REQUIRED BY LAW. NOTED: AT GYMNASIUM CAFETERIA AND HALLWAY EXIT DOORS THROUGHOUT SCHOOL NO PANIC HARDWARE INSTALLED. REMEDY: PROVIDE PANIC HARDWARE.",
+    "section_law_description1": "27-371(K)                                                                   FAILURE TO USE PANIC HARDWARE WHERE REQUIRED BY LAW"
+   },
+   {
+    "ecb_violation_number": "34307787K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20020118",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN BUILDING. LOOTED: IN CLASSROOM # 312 OPEN WALL AT REAR OF ROOM 5T06 CINDER BLOCKS MISSING. REMEDY: REPLACE CINDER BLOCKS AND MAINTAIN BUILDING.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BUILDING"
+   },
+   {
+    "ecb_violation_number": "34307788M",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20020118",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN EXTERIOR BUILDING WALL. REISSUE. NOTED: WINDOWS THROUGHOUT BUILDING ARE DEFECTIVE SOME UNABLE TO CLOSE OR OPEN WITH WATER PENETRATION, BROKE GLASS REPLACED WITH PLEXI-GLASS. REMEDY: REPLACE",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL (HAZARDOUS)"
+   },
+   {
+    "ecb_violation_number": "34278646R",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010322",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN EXTERIOR BUILDING WALLS DEFECT IS WINDOWS THROUGHOUT BUILDING IS DEFECTIVE SOME WINDOWS ARE IN OPEN/SHUT POSITION BEING INOPENABLE WINDOWS HAVE BROKEN GLASS WITH OPAQUE PLEXI -GLASS HOLES",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL (HAZARDOUS)"
+   },
+   {
+    "ecb_violation_number": "34278647Z",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010322",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN DEFECT IS 12\"X12\" FLOOR TILES DEFECTIVE AND WOD FLOORS TILES, FINISHING REMOVED -ROOMS 314,# 315 # 310 #306, #305, # 301 , # 202 ,#201 AND VARIOUS OTHER LOCATIONS REMEDY REPAIR / REPLACE DEF",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BUILDING"
+   },
+   {
+    "ecb_violation_number": "34278648K",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "20010322",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO PROVIDE PANIC HARDWARE WHERE REQUIRED BY LAW MISSING PANIC BARS AT P.A. EXIT DOORS AT GYMNASIUM REMEDY: PROVIDE PANIC HARDWARE ATGYMNASIUM",
+    "section_law_description1": "27-371(K)                                                                   FAILURE TO USE PANIC HARDWARE WHERE REQUIRED BY LAW"
+   },
+   {
+    "ecb_violation_number": "34205890L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19990415",
+    "violation_type": "Construction",
+    "violation_description": "FAILURE TO MAINTAIN EXTERIOR. DEFECTS ARE: 1) PARAPET WALL IS CRACKED AND SEPARATING, LOCATION: MAIN ENTRANCE WALLACE AVE. 2) PARAPET WALL, CORNERS MACE AVE. 3) PARAPET WALL, EXPANSION JOINT SEPARATING OUT.",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN EXTERIOR BUILDING WALL (HAZARDOUS)"
+   },
+   {
+    "ecb_violation_number": "32017052L",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19990129",
+    "violation_type": "Boilers",
+    "violation_description": "51 42 49 49 REPLACE ALL GASKETS ON SMOKE BOX DOORS 42 SMOKE ALARM DEFECTIVE",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER - HAZARDOUS (A)"
+   },
+   {
+    "ecb_violation_number": "32017054P",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19990129",
+    "violation_type": "Boilers",
+    "violation_description": "49 49 REPLACE GASKETS OM SMOKE BOX DOORS",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (A)"
+   },
+   {
+    "ecb_violation_number": "32017053N",
+    "ecb_violation_status": "RESOLVE",
+    "issue_date": "19990129",
+    "violation_type": "Boilers",
+    "violation_description": "49 49 REPLACED GSKET ON SMOKE BOX DOORS",
+    "section_law_description1": "27-127                                                                      FAILURE TO MAINTAIN BOILER (A)"
+   }
+  ],
+  "dob_bis": [
+   {
+    "issue_date": "20251114",
+    "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION",
+    "number": "V111425LBLVIO07134",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "LBLVIO-LOW PRESSURE BOILER                                             BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20251114",
+    "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION",
+    "number": "V111425LBLVIO07132",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "LBLVIO-LOW PRESSURE BOILER                                             BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20251114",
+    "description": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION",
+    "number": "V111425LBLVIO07133",
+    "violation_category": "V-DOB VIOLATION - ACTIVE",
+    "violation_type": "LBLVIO-LOW PRESSURE BOILER                                             BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20010227",
+    "number": "V*022701LL629111432",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20010227",
+    "number": "V*022701LL629111433",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "20010227",
+    "number": "V*022701LL629111434",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19990316",
+    "number": "V*031699LL629111810",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19990316",
+    "number": "V*031699LL629111811",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19990316",
+    "number": "V*031699LL629111812",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19980504",
+    "number": "V*050498LL629111749",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19980504",
+    "number": "V*050498LL629111750",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19980504",
+    "number": "V*050498LL629111751",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19970916",
+    "number": "V*091697LL6291207697",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19970916",
+    "number": "V*091697LL6291207698",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19970916",
+    "number": "V*091697LL6291207699",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19940609",
+    "number": "V*060994LL629101591",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19940609",
+    "number": "V*060994LL629101592",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19940609",
+    "number": "V*060994LL629101593",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19930423",
+    "number": "V*042393LL629100216",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19930423",
+    "number": "V*042393LL629100217",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   },
+   {
+    "issue_date": "19930423",
+    "number": "V*042393LL629100218",
+    "violation_category": "V*-DOB VIOLATION - DISMISSED",
+    "violation_type": "LL6291-LOCAL LAW 62/91 - BOILERS                                       BOILER  REQUIRED"
+   }
+  ],
+  "dob_now": [
+   {
+    "violation_issue_date": "2025-11-14T00:00:00.000",
+    "violation_number": "111425LBLVIO07132",
+    "violation_type": "LBLVIO",
+    "violation_remarks": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2025-11-14T00:00:00.000",
+    "violation_number": "111425LBLVIO07133",
+    "violation_type": "LBLVIO",
+    "violation_remarks": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2025-11-14T00:00:00.000",
+    "violation_number": "111425LBLVIO07134",
+    "violation_type": "LBLVIO",
+    "violation_remarks": "VIOLATION ISSUED-FAILURE TO FILE 2024 EXTERNAL LOW PRESSURE INSPECTION",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2025-08-29T00:00:00.000",
+    "violation_number": "VIO-FTF-VT-PER-202412-0000193",
+    "violation_type": "FTF-VT-PER-CO",
+    "violation_remarks": "Violation Issued-Failure To File 2024 Periodic Inspection Report",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2024-10-25T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-202312-0000947",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2023 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-201912-0001241",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2019 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-202212-0001006",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2022 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-202112-0001036",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2021 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-201812-0001193",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2018 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-201812-0001192",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2018 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-202112-0001035",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2021 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-201912-0001239",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2019 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   },
+   {
+    "violation_issue_date": "2023-11-14T00:00:00.000",
+    "violation_number": "VIO-FTC-BE-EXT-201912-0001240",
+    "violation_type": "FTC-BE-EXT-LP",
+    "violation_remarks": "Violation Issued-Failure To File 2019 External Inspection Affirmation of Correction for LP Device",
+    "violation_status": "Active"
+   }
+  ]
+ }
+}

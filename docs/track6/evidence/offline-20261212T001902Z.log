@@ -1,0 +1,140 @@
+Running timer as unit: property-api-offline-drill-20261212T001902Z.timer
+Will run service as unit: property-api-offline-drill-20261212T001902Z.service
+
+== offline drill 20261212T001902Z: networking off for at most 15 minutes
+
+== ip route (empty when no interface is up)
+
+== outside probe: https://registry.ollama.ai/v2/
+curl: (28) Resolving timed out after 5001 milliseconds
+unreachable, as it should be
+
+== docker compose up -d --no-build --pull never
+ Container property-api-api-1 Running 
+ Container property-api-db-1 Running 
+ Container property-api-ollama-1 Running 
+ Container property-api-bff-1 Running 
+ Container property-api-agents-1 Running 
+ Container property-api-web-1 Running 
+ Container property-api-agents-setup-1 Starting 
+ Container property-api-db-1 Waiting 
+ Container property-api-ollama-pull-1 Starting 
+ Container property-api-db-1 Healthy 
+ Container property-api-migrate-1 Starting 
+ Container property-api-agents-setup-1 Started 
+ Container property-api-agents-setup-1 Waiting 
+ Container property-api-ollama-pull-1 Started 
+ Container property-api-ollama-pull-1 Waiting 
+ Container property-api-migrate-1 Started 
+ Container property-api-migrate-1 Waiting 
+ Container property-api-ollama-pull-1 Exited 
+ Container property-api-ollama-1 Waiting 
+ Container property-api-ollama-1 Healthy 
+ Container property-api-agents-setup-1 Exited 
+ Container property-api-migrate-1 Exited 
+ Container property-api-demo-seed-1 Starting 
+ Container property-api-corpus-load-1 Starting 
+ Container property-api-demo-seed-1 Started 
+ Container property-api-demo-seed-1 Waiting 
+ Container property-api-corpus-load-1 Started 
+ Container property-api-corpus-load-1 Waiting 
+ Container property-api-demo-seed-1 Exited 
+ Container property-api-api-1 Waiting 
+ Container property-api-api-1 Healthy 
+ Container property-api-bff-1 Waiting 
+ Container property-api-bff-1 Healthy 
+ Container property-api-corpus-load-1 Exited 
+exit 0
+
+== waiting for ollama to be healthy
+healthy
+
+== services and init exit codes
+SERVICE        STATE     STATUS
+agents         running   Up 2 minutes (healthy)
+agents-setup   exited    Exited (0) 10 seconds ago
+api            running   Up 2 minutes (healthy)
+bff            running   Up 2 minutes (healthy)
+corpus-load    exited    Exited (0) Less than a second ago
+db             running   Up 2 minutes (healthy)
+demo-seed      exited    Exited (0) 8 seconds ago
+migrate        exited    Exited (0) 9 seconds ago
+ollama         running   Up 2 minutes (healthy)
+ollama-pull    exited    Exited (0) 10 seconds ago
+web            running   Up 2 minutes (healthy)
+ollama-pull: gemma4:12b-it-qat is present (38044be4f923)
+ollama-pull: qwen3-embedding:0.6b is present (ac6da0dfba84)
+ollama-pull: ready: gemma4:12b-it-qat qwen3-embedding:0.6b
+ollama-pull: gemma4:12b-it-qat is present (38044be4f923)
+ollama-pull: qwen3-embedding:0.6b is present (ac6da0dfba84)
+ollama-pull: ready: gemma4:12b-it-qat qwen3-embedding:0.6b
+ollama-pull: gemma4:12b-it-qat is present (38044be4f923)
+ollama-pull: qwen3-embedding:0.6b is present (ac6da0dfba84)
+ollama-pull: ready: gemma4:12b-it-qat qwen3-embedding:0.6b
+corpus-load: hmc: loaded already
+corpus-load: ac28-ch1: loaded already
+corpus-load: ac28-ch2: loaded already
+corpus-load: ac28-ch3: loaded already
+corpus-load: documents=4 missing=0 skipped=4 converted=0 sections=0 chunks=0 embedded=0 pruned=0
+corpus-load: ready (corpus version 1)
+corpus-load: hmc: loaded already
+corpus-load: ac28-ch1: loaded already
+corpus-load: ac28-ch2: loaded already
+agents-setup: hmc: present
+corpus-load: ac28-ch3: loaded already
+corpus-load: documents=4 missing=0 skipped=4 converted=0 sections=0 chunks=0 embedded=0 pruned=0
+agents-setup: ac28-ch1: present
+corpus-load: ready (corpus version 1)
+agents-setup: ac28-ch2: present
+agents-setup: ac28-ch3: present
+agents-setup: layout: present
+agents-setup: tableformer: present
+agents-setup: tokenizer: present
+agents-setup: ready (corpus version 1)
+agents-setup: hmc: present
+agents-setup: ac28-ch1: present
+agents-setup: ac28-ch2: present
+agents-setup: ac28-ch3: present
+agents-setup: layout: present
+agents-setup: tableformer: present
+agents-setup: tokenizer: present
+agents-setup: ready (corpus version 1)
+agents-setup: hmc: present
+agents-setup: ac28-ch1: present
+agents-setup: ac28-ch2: present
+agents-setup: ac28-ch3: present
+agents-setup: layout: present
+agents-setup: tableformer: present
+agents-setup: tokenizer: present
+agents-setup: ready (corpus version 1)
+
+== M1 smoke (python -m agents.smoke)
+ Container property-api-agents-run-efd9802f7032 Creating 
+ Container property-api-agents-run-efd9802f7032 Created 
+smoke: preflight ok: gemma4:12b-it-qat@38044be4f923; qwen3-embedding:0.6b@ac6da0dfba84 (0.0 s)
+smoke: wire ok: JSON as the schema asks, no thinking, 49 tokens (28.0 s)
+Using an approximate input token count for model 'gemma4:12b-it-qat': assuming one token per four characters because a native token count is unavailable.
+smoke: crew ok: result.pydantic.colour = 'blue' (42.3 s)
+smoke: embeddings ok: 2 vectors of 1024 numbers (1.5 s)
+smoke: context ok: chat 16384 tokens, embeddings 2048 (0.0 s)
+smoke: M1 ok in 71.8 s
+
+== offline-check
+offline-check: read 801 lines (ollama-pull ollama agents-setup corpus-load agents, docs/track6/evidence/.smoke-20261212T001902Z.tmp)
+offline-check: guard refusals: 0
+offline-check: Ollama 400 answers: 0
+offline-check: truncated prompts: 0
+offline-check: egress: ollama-pull cannot resolve db, as intended
+offline-check: egress: agents-setup cannot resolve db, as intended
+offline-check: airgap: no route out (OSError 101), as intended
+offline-check: control: a refused connection, a 400 and a cut prompt are each caught
+offline-check: passed
+
+== networking at the end of the drill
+disabled
+
+== networking back on
+curl: (28) Resolving timed out after 5000 milliseconds
+outside probe still fails; check the connection
+
+== offline drill passed: M1 with the network off

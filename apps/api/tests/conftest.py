@@ -110,13 +110,16 @@ def http_transport() -> httpx.AsyncBaseTransport:
 @pytest.fixture
 def upstream_client(
     migrated_test_db: Settings,
-) -> Callable[[httpx.AsyncBaseTransport], AbstractAsyncContextManager[httpx.AsyncClient]]:
-    """``async with upstream_client(upstream_transport(fail=...)) as client:`` for one test."""
+) -> Callable[..., AbstractAsyncContextManager[httpx.AsyncClient]]:
+    """``async with upstream_client(upstream_transport(fail=...)) as client:`` for one test.
+
+    Keyword arguments override fields of the test settings, e.g. ``agents_api_token``.
+    """
 
     def make(
-        transport: httpx.AsyncBaseTransport,
+        transport: httpx.AsyncBaseTransport, **overrides: Any
     ) -> AbstractAsyncContextManager[httpx.AsyncClient]:
-        return _client_for(migrated_test_db, transport)
+        return _client_for(migrated_test_db.model_copy(update=overrides), transport)
 
     return make
 
