@@ -104,23 +104,47 @@ say "services"
 docker compose ps --all --format 'table {{.Service}}\t{{.State}}\t{{.Status}}'
 
 say "HTTP"
-http_code() { curl -s -o /dev/null -w '%{http_code}' --max-time "${2:-10}" "$1" || true; }
+# Online, each check goes through the port compose publishes, as a browser would. On
+# internal networks Docker publishes no port, so with OFFLINE=1 each check runs inside the
+# service's own container, against its own port, as its health check does.
+py_status='import sys, urllib.error, urllib.request
+try:
+    print(urllib.request.urlopen(sys.argv[1], timeout=float(sys.argv[2])).status)
+except urllib.error.HTTPError as error:
+    print(error.code)
+except Exception:
+    print("000")'
+js_status='fetch(process.argv[1], { signal: AbortSignal.timeout(process.argv[2] * 1000) })
+  .then((r) => console.log(r.status)).catch(() => console.log("000"))'
+http_code() { curl -s -o /dev/null -w '%{http_code}' --max-time "$2" "$1" || true; }
+inside_code() {
+  local service=$1 url=$2 timeout=$3
+  if [[ $service == api ]]; then
+    docker compose exec -T api python -c "$py_status" "$url" "$timeout" 2>/dev/null || true
+  else
+    docker compose exec -T "$service" node -e "$js_status" "$url" "$timeout" 2>/dev/null || true
+  fi
+}
 published() { docker compose port "$1" "$2" 2>/dev/null | head -n 1; }
-api=$(published api 8000)
-bff=$(published bff 3001)
-web=$(published web 3000)
 check_http() {
-  local name=$1 url=$2 timeout=${3:-10}
-  if [[ -z $url || $url == http:// ]]; then fail "$name: not published"; return; fi
-  local code
-  code=$(http_code "$url" "$timeout")
+  local name=$1 service=$2 port=$3 path=$4 timeout=${5:-10} address url code
+  if [[ $offline == 1 ]]; then
+    url="http://127.0.0.1:$port$path"
+    code=$(inside_code "$service" "$url" "$timeout")
+    url="$service:$port$path (inside the container)"
+  else
+    address=$(published "$service" "$port")
+    if [[ -z $address || $address == *:0 ]]; then fail "$name: port $port not published"; return; fi
+    url="http://$address$path"
+    code=$(http_code "$url" "$timeout")
+  fi
   if [[ $code == 200 ]]; then pass "$name $url: 200"; else fail "$name $url: ${code:-no answer}"; fi
 }
-check_http "api ready" "http://$api/ready"
-check_http "bff health" "http://$bff/health"
-check_http "web" "http://$web/" 60
+check_http "api ready" api 8000 /ready
+check_http "bff health" bff 3001 /health
+check_http "web" web 3000 / 60
 # The first request may fetch the lot (online), so it gets longer.
-check_http "demo profile" "http://$api/properties/$demo_bbl" 120
+check_http "demo profile" api 8000 "/properties/$demo_bbl" 120
 
 say "database: code corpus and worker heartbeat"
 sql() {
