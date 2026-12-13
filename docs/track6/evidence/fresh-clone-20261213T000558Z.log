@@ -1,0 +1,1655 @@
+== fresh clone of 720913a at 20261213T000558Z
+host: Linux x86_64, 16 CPUs, 30 GiB memory, Docker 29.10.1
+BuildKit cache mounts (uv, pnpm) were warm from this machine's earlier builds.
+
+== docker compose build --pull --no-cache
+ Image property-api-fresh-demo-seed Building 
+ Image property-api-fresh-corpus-load Building 
+ Image property-api-fresh-bff Building 
+ Image property-api-fresh-api Building 
+ Image property-api-fresh-web Building 
+ Image property-api-fresh-agents Building 
+ Image property-api-fresh-db Building 
+ Image property-api-fresh-agents-setup Building 
+ Image property-api-fresh-migrate Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.76kB done
+#1 DONE 0.0s
+
+#2 [bff internal] load build definition from node.Dockerfile
+#2 transferring dockerfile: 2.30kB done
+#2 DONE 0.0s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.06kB done
+#3 DONE 0.0s
+
+#4 [agents internal] load build definition from Dockerfile
+#4 transferring dockerfile: 2.21kB done
+#4 DONE 0.0s
+
+#5 [db internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.44kB done
+#5 DONE 0.0s
+
+#6 [corpus-load] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#6 ...
+
+#7 [db internal] load metadata for docker.io/pgvector/pgvector:0.8.7-pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7
+#7 DONE 0.8s
+
+#6 [migrate] resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#6 DONE 0.8s
+
+#8 [db internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [bff] docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#9 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#9 CACHED
+
+#10 [db 1/2] FROM docker.io/pgvector/pgvector:0.8.7-pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7
+#10 resolve docker.io/pgvector/pgvector:0.8.7-pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7 0.0s done
+#10 CACHED
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 ...
+
+#12 [api internal] load build definition from Dockerfile
+#12 transferring dockerfile: 1.06kB done
+#12 DONE 0.0s
+
+#13 [demo-seed internal] load build definition from Dockerfile
+#13 transferring dockerfile: 1.06kB done
+#13 DONE 0.0s
+
+#14 [web internal] load build definition from node.Dockerfile
+#14 transferring dockerfile: 2.30kB done
+#14 DONE 0.0s
+
+#15 [migrate internal] load build definition from Dockerfile
+#15 transferring dockerfile: 1.06kB done
+#15 DONE 0.0s
+
+#16 [agents internal] load build definition from Dockerfile
+#16 transferring dockerfile: 2.21kB done
+#16 DONE 0.0s
+
+#17 [agents-setup internal] load build definition from Dockerfile
+#17 transferring dockerfile: 2.21kB done
+#17 DONE 0.0s
+
+#18 [bff internal] load build definition from node.Dockerfile
+#18 transferring dockerfile: 2.30kB done
+#18 DONE 0.0s
+
+#19 [corpus-load internal] load build definition from Dockerfile
+#19 transferring dockerfile: 2.21kB done
+#19 DONE 0.0s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 0.288 + apt-get update
+#11 ...
+
+#20 [auth] astral-sh/uv:pull token for ghcr.io
+#20 DONE 0.0s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 0.453 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#11 0.495 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#11 0.517 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#11 0.546 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9,679 kB]
+#11 0.570 Get:5 http://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease [241 kB]
+#11 0.853 Get:6 http://apt.postgresql.org/pub/repos/apt trixie-pgdg/main amd64 Packages [1,333 kB]
+#11 ...
+
+#21 [web internal] load metadata for docker.io/library/node:26-bookworm-slim
+#21 DONE 0.8s
+
+#22 [agents internal] load metadata for docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#22 DONE 0.8s
+
+#23 [demo-seed internal] load metadata for docker.io/library/python:3.13-slim
+#23 DONE 0.8s
+
+#24 [web internal] load .dockerignore
+#24 transferring context: 264B done
+#24 DONE 0.0s
+
+#25 [bff internal] load .dockerignore
+#25 transferring context: 264B done
+#25 DONE 0.0s
+
+#26 [bff base 1/3] FROM docker.io/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
+#26 resolve docker.io/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f 0.0s done
+#26 CACHED
+
+#27 [web internal] load build context
+#27 transferring context: 9.00MB 0.1s done
+#27 DONE 0.1s
+
+#28 [bff internal] load build context
+#28 transferring context: 9.00MB 0.1s done
+#28 DONE 0.1s
+
+#29 [bff base 2/3] RUN npm install -g --allow-scripts=pnpm pnpm@12.18.0
+#29 ...
+
+#30 [demo-seed internal] load metadata for ghcr.io/astral-sh/uv:0.13
+#30 DONE 1.3s
+
+#31 [agents-setup internal] load metadata for ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8
+#31 DONE 1.2s
+
+#32 [demo-seed internal] load .dockerignore
+#32 transferring context: 176B done
+#32 DONE 0.0s
+
+#33 [migrate internal] load .dockerignore
+#33 transferring context: 176B done
+#33 DONE 0.0s
+
+#34 [api internal] load .dockerignore
+#34 transferring context: 176B done
+#34 DONE 0.0s
+
+#35 [corpus-load internal] load .dockerignore
+#35 transferring context: 145B done
+#35 DONE 0.0s
+
+#36 [agents-setup internal] load .dockerignore
+#36 transferring context: 145B done
+#36 DONE 0.0s
+
+#37 [agents internal] load .dockerignore
+#37 transferring context: 145B done
+#37 DONE 0.0s
+
+#38 [api internal] load build context
+#38 transferring context: 452.50kB 0.0s done
+#38 DONE 0.0s
+
+#39 [migrate internal] load build context
+#39 transferring context: 452.50kB 0.0s done
+#39 DONE 0.0s
+
+#40 [demo-seed internal] load build context
+#40 transferring context: 452.50kB 0.0s done
+#40 DONE 0.0s
+
+#41 [corpus-load internal] load build context
+#41 transferring context: 1.53MB 0.0s done
+#41 DONE 0.0s
+
+#42 [agents-setup internal] load build context
+#42 transferring context: 1.53MB 0.0s done
+#42 DONE 0.0s
+
+#43 [agents internal] load build context
+#43 transferring context: 1.53MB 0.0s done
+#43 DONE 0.0s
+
+#44 [migrate] FROM ghcr.io/astral-sh/uv:0.13@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027
+#44 resolve ghcr.io/astral-sh/uv:0.13@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 0.0s done
+#44 CACHED
+
+#45 [corpus-load] FROM ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8
+#45 resolve ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8 0.0s done
+#45 CACHED
+
+#46 [corpus-load builder 1/4] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#46 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#46 CACHED
+
+#47 [agents builder 2/4] COPY --from=ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8 /uv /usr/local/bin/uv
+#47 DONE 0.2s
+
+#48 [api builder 2/4] COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
+#48 DONE 0.2s
+
+#49 [agents-setup builder 3/4] WORKDIR /app
+#49 DONE 0.0s
+
+#50 [migrate builder 3/4] WORKDIR /app
+#50 DONE 0.1s
+
+#51 [demo-seed builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --frozen --no-dev --no-install-project
+#51 ...
+
+#52 [api runtime 2/8] RUN groupadd --system app && useradd --system --gid app --home-dir /app app
+#52 DONE 0.3s
+
+#53 [corpus-load runtime 2/7] RUN groupadd --system app     && useradd --system --gid app --home-dir /home/app --create-home app     && install -d -o app -g app /var/lib/agents /var/lib/agents/crewai         /var/lib/agents/corpus /var/lib/agents/docling
+#53 DONE 0.3s
+
+#54 [demo-seed runtime 3/8] WORKDIR /app
+#54 DONE 0.0s
+
+#55 [agents-setup runtime 3/7] WORKDIR /app
+#55 DONE 0.0s
+
+#56 [corpus-load builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+#56 0.332 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#56 0.332 Creating virtual environment at: .venv
+#56 0.342 Resolved 196 packages in 2ms
+#56 0.610 Downloading pygments (1.2MiB)
+#56 0.620 Downloading hf-xet (4.2MiB)
+#56 0.621 Downloading uv (17.4MiB)
+#56 0.621 Downloading psycopg-binary (3.7MiB)
+#56 0.622 Downloading rapidocr (26.0MiB)
+#56 0.623 Downloading aiohttp (1.8MiB)
+#56 0.623 Downloading lancedb (85.7MiB)
+#56 0.624 Downloading lxml (5.0MiB)
+#56 0.624 Downloading faker (2.0MiB)
+#56 0.624 Downloading networkx (2.0MiB)
+#56 0.624 Downloading pypdfium2 (3.8MiB)
+#56 0.624 Downloading opencv-python-headless (60.8MiB)
+#56 0.625 Downloading pandas (11.4MiB)
+#56 0.626 Downloading pdfminer-six (6.3MiB)
+#56 0.626 Downloading kernels (2.5MiB)
+#56 0.626 Downloading pydantic-core (2.0MiB)
+#56 0.626 Downloading cryptography (4.7MiB)
+#56 0.627 Downloading openai (1.6MiB)
+#56 0.628 Downloading sqlalchemy (4.5MiB)
+#56 0.628 Downloading pillow (6.8MiB)
+#56 0.629 Downloading docling-slim (1.3MiB)
+#56 0.629 Downloading grpcio (7.0MiB)
+#56 0.630 Downloading onnxruntime (26.5MiB)
+#56 0.630 Downloading pyarrow (52.5MiB)
+#56 0.630 Downloading transformers (13.4MiB)
+#56 0.630 Downloading shapely (2.2MiB)
+#56 0.631 Downloading scipy (33.7MiB)
+#56 0.631 Downloading sympy (6.0MiB)
+#56 0.631 Downloading numpy (15.0MiB)
+#56 0.631 Downloading tokenizers (3.2MiB)
+#56 0.763 Downloading torch (199.8MiB)
+#56 0.856 Downloading docling-parse (11.1MiB)
+#56 0.857 Downloading crewai-core (1.3MiB)
+#56 0.885 Downloading crewai (1.5MiB)
+#56 0.949 Downloading torchvision (1.6MiB)
+#56 1.685  Downloaded torchvision
+#56 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 1.516 Get:7 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1,108 B]
+#11 1.516 Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+#11 1.555 Get:9 http://apt.postgresql.org/pub/repos/apt trixie-pgdg/17 amd64 Packages [7,512 B]
+#11 2.205 Fetched 11.8 MB in 2s (6,503 kB/s)
+#11 2.205 Reading package lists...
+#11 2.599 + apt-get install -y --no-install-recommends ca-certificates
+#11 2.610 Reading package lists...
+#11 3.009 Building dependency tree...
+#11 3.129 Reading state information...
+#11 3.267 The following NEW packages will be installed:
+#11 3.268   ca-certificates
+#11 3.452 0 upgraded, 1 newly installed, 0 to remove and 20 not upgraded.
+#11 3.452 Need to get 161 kB of archives.
+#11 3.452 After this operation, 396 kB of additional disk space will be used.
+#11 3.452 Get:1 http://deb.debian.org/debian trixie/main amd64 ca-certificates all 20250419+deb13u1 [161 kB]
+#11 3.832 debconf: unable to initialize frontend: Dialog
+#11 3.832 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 3.832 debconf: falling back to frontend: Readline
+#11 3.848 debconf: unable to initialize frontend: Readline
+#11 3.848 debconf: (This frontend requires a controlling tty.)
+#11 3.848 debconf: falling back to frontend: Teletype
+#11 3.857 debconf: unable to initialize frontend: Teletype
+#11 3.857 debconf: (This frontend requires a controlling tty.)
+#11 3.857 debconf: falling back to frontend: Noninteractive
+#11 4.279 Preconfiguring packages ...
+#11 4.402 Fetched 161 kB in 0s (633 kB/s)
+#11 4.452 Selecting previously unselected package ca-certificates.
+#11 4.452 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12424 files and directories currently installed.)
+#11 4.486 Preparing to unpack .../ca-certificates_20250419+deb13u1_all.deb ...
+#11 4.489 Unpacking ca-certificates (20250419+deb13u1) ...
+#11 4.564 Setting up ca-certificates (20250419+deb13u1) ...
+#11 4.635 debconf: unable to initialize frontend: Dialog
+#11 4.635 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 4.635 debconf: falling back to frontend: Readline
+#11 4.642 debconf: unable to initialize frontend: Readline
+#11 4.642 debconf: (This frontend requires a controlling tty.)
+#11 4.642 debconf: falling back to frontend: Teletype
+#11 4.649 debconf: unable to initialize frontend: Teletype
+#11 4.649 debconf: (This frontend requires a controlling tty.)
+#11 4.649 debconf: falling back to frontend: Noninteractive
+#11 5.488 Updating certificates in /etc/ssl/certs...
+#11 6.692 148 added, 0 removed; done.
+#11 6.729 Processing triggers for ca-certificates (20250419+deb13u1) ...
+#11 6.741 Updating certificates in /etc/ssl/certs...
+#11 7.775 0 added, 0 removed; done.
+#11 7.775 Running hooks in /etc/ca-certificates/update.d...
+#11 7.786 done.
+#11 7.819 + echo deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main
+#11 7.819 + apt-get update
+#11 8.038 Hit:1 http://deb.debian.org/debian trixie InRelease
+#11 8.038 Hit:2 http://apt.postgresql.org/pub/repos/apt trixie-pgdg InRelease
+#11 8.060 Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+#11 8.103 Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+#11 8.297 Get:5 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive InRelease [6,545 B]
+#11 8.348 Get:6 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 Packages [4,602 kB]
+#11 9.676 Fetched 4,608 kB in 2s (2,551 kB/s)
+#11 9.676 Reading package lists...
+#11 10.14 + apt-get install -y --no-install-recommends postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1 postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1
+#11 10.14 Reading package lists...
+#11 10.60 Building dependency tree...
+#11 10.77 Reading state information...
+#11 10.89 The following additional packages will be installed:
+#11 10.89   fontconfig-config fonts-dejavu-core fonts-dejavu-mono gdal-data gdal-plugins
+#11 10.89   libabsl20240722 libaec0 libaom3 libarmadillo14 libarpack2t64 libavif16
+#11 10.89   libblas3 libblosc1 libboost-serialization1.83.0 libbrotli1 libcfitsio10t64
+#11 10.89   libcurl3t64-gnutls libcurl4t64 libdav1d7 libde265-0 libdeflate0 libexpat1
+#11 10.89   libfontconfig1 libfreetype6 libfreexl1 libfyba0t64 libgav1-1 libgdal36
+#11 10.89   libgeos-c1t64 libgeos3.15.1 libgeotiff5 libgfortran5 libgif7 libgmpxx4ldbl
+#11 10.89   libgpgme11t64 libgpgmepp6t64 libhdf4-0-alt libhdf5-310 libhdf5-hl-310
+#11 10.89   libheif-plugin-dav1d libheif-plugin-libde265 libheif1 libjbig0
+#11 10.89   libjpeg62-turbo libjson-c5 libkmlbase1t64 libkmldom1t64 libkmlengine1t64
+#11 10.89   liblapack3 liblcms2-2 liblerc4 libltdl7 libmariadb3 libminizip1t64 libmpfr6
+#11 10.89   libnetcdf22 libnghttp2-14 libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8
+#11 10.89   libnspr4 libnss3 libodbc2 libodbcinst2 libogdi4.1 libopenjp2-7
+#11 10.89   libpng16-16t64 libpoppler147 libproj25 libprotobuf-c1 libpsl5t64
+#11 10.89   libqhull-r8.0 librav1e0.7 librtmp1 librttopo1 libsfcgal2 libsharpyuv0
+#11 10.89   libsnappy1v5 libspatialite8t64 libssh2-1t64 libsvtav1enc2 libsz2 libtiff6
+#11 10.89   libtirpc-common libtirpc3t64 liburiparser1 libwebp7 libxerces-c3.2t64
+#11 10.89   libyuv0 mariadb-common mysql-common proj-data unixodbc-common zlib1g
+#11 10.90 Suggested packages:
+#11 10.90   geotiff-bin gdal-bin libgeotiff-epsg libhdf4-alt-dev hdf4-tools
+#11 10.90   libheif-plugin-ffmpegdec libheif-plugin-jpegdec libheif-plugin-jpegenc
+#11 10.90   libheif-plugin-j2kdec libheif-plugin-j2kenc libheif-plugin-kvazaar
+#11 10.90   libheif-plugin-rav1e libheif-plugin-svtenc liblcms2-utils odbc-postgresql
+#11 10.90   tdsodbc ogdi-bin proj-bin postgis
+#11 10.90 Recommended packages:
+#11 10.90   proj-bin gpg-wks-client libheif-plugin-x265 libheif-plugin-aomenc libodbccr2
+#11 10.90   poppler-data publicsuffix
+#11 11.21 The following NEW packages will be installed:
+#11 11.21   fontconfig-config fonts-dejavu-core fonts-dejavu-mono gdal-data gdal-plugins
+#11 11.21   libabsl20240722 libaec0 libaom3 libarmadillo14 libarpack2t64 libavif16
+#11 11.21   libblas3 libblosc1 libboost-serialization1.83.0 libbrotli1 libcfitsio10t64
+#11 11.21   libcurl3t64-gnutls libcurl4t64 libdav1d7 libde265-0 libdeflate0 libexpat1
+#11 11.21   libfontconfig1 libfreetype6 libfreexl1 libfyba0t64 libgav1-1 libgdal36
+#11 11.21   libgeos-c1t64 libgeos3.15.1 libgeotiff5 libgfortran5 libgif7 libgmpxx4ldbl
+#11 11.21   libgpgme11t64 libgpgmepp6t64 libhdf4-0-alt libhdf5-310 libhdf5-hl-310
+#11 11.21   libheif-plugin-dav1d libheif-plugin-libde265 libheif1 libjbig0
+#11 11.21   libjpeg62-turbo libjson-c5 libkmlbase1t64 libkmldom1t64 libkmlengine1t64
+#11 11.21   liblapack3 liblcms2-2 liblerc4 libltdl7 libmariadb3 libminizip1t64 libmpfr6
+#11 11.21   libnetcdf22 libnghttp2-14 libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8
+#11 11.21   libnspr4 libnss3 libodbc2 libodbcinst2 libogdi4.1 libopenjp2-7
+#11 11.21   libpng16-16t64 libpoppler147 libproj25 libprotobuf-c1 libpsl5t64
+#11 11.21   libqhull-r8.0 librav1e0.7 librtmp1 librttopo1 libsfcgal2 libsharpyuv0
+#11 11.21   libsnappy1v5 libspatialite8t64 libssh2-1t64 libsvtav1enc2 libsz2 libtiff6
+#11 11.21   libtirpc-common libtirpc3t64 liburiparser1 libwebp7 libxerces-c3.2t64
+#11 11.21   libyuv0 mariadb-common mysql-common postgresql-17-postgis-3
+#11 11.21   postgresql-17-postgis-3-scripts proj-data unixodbc-common
+#11 11.21 The following packages will be upgraded:
+#11 11.21   zlib1g
+#11 11.36 1 upgraded, 95 newly installed, 0 to remove and 19 not upgraded.
+#11 11.36 Need to get 59.8 MB of archives.
+#11 11.36 After this operation, 244 MB of additional disk space will be used.
+#11 11.36 Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+#11 11.46 Get:2 http://deb.debian.org/debian trixie/main amd64 zlib1g amd64 1:1.3.dfsg+really1.3.1-1+deb13u1 [88.7 kB]
+#11 11.48 Get:3 http://deb.debian.org/debian trixie/main amd64 fonts-dejavu-mono all 2.37-8 [489 kB]
+#11 11.62 Get:4 http://deb.debian.org/debian trixie/main amd64 fonts-dejavu-core all 2.37-8 [840 kB]
+#11 11.67 Get:5 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 gdal-data all 3.13.3+dfsg-2.pgdg13+1 [466 kB]
+#11 11.70 Get:6 http://deb.debian.org/debian trixie/main amd64 fontconfig-config amd64 2.15.0-2.3 [318 kB]
+#11 11.81 Get:7 http://deb.debian.org/debian trixie/main amd64 libabsl20240722 amd64 20240722.0-4 [492 kB]
+#11 11.93 Get:8 http://deb.debian.org/debian trixie/main amd64 libaec0 amd64 1.1.3-1+b1 [23.8 kB]
+#11 11.93 Get:9 http://deb.debian.org/debian trixie/main amd64 libaom3 amd64 3.12.1-1+deb13u1 [1,872 kB]
+#11 11.94 Get:10 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 gdal-plugins amd64 3.13.3+dfsg-2.pgdg13+1 [236 kB]
+#11 11.98 Get:11 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 libgeos3.15.1 amd64 3.15.1-1.pgdg13+1 [1,151 kB]
+#11 ...
+
+#51 [demo-seed builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --frozen --no-dev --no-install-project
+#51 0.376 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#51 0.376 Creating virtual environment at: .venv
+#51 0.656 Downloading asyncpg (3.6MiB)
+#51 0.656 Downloading pydantic-core (2.2MiB)
+#51 0.656 Downloading uvloop (4.3MiB)
+#51 0.658 Downloading sqlalchemy (4.4MiB)
+#51 9.715  Downloaded pydantic-core
+#51 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 12.21 Get:12 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 libgeos-c1t64 amd64 3.15.1-1.pgdg13+1 [134 kB]
+#11 12.24 Get:13 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 proj-data all 9.9.0-1.pgdg13+1 [6,384 kB]
+#11 12.99 Get:14 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 libproj25 amd64 9.9.0-1.pgdg13+1 [1,562 kB]
+#11 13.17 Get:15 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 libsfcgal2 amd64 2.3.0-1.pgdg13+1 [4,141 kB]
+#11 13.31 Get:16 http://deb.debian.org/debian trixie/main amd64 libblas3 amd64 3.12.1-6 [160 kB]
+#11 13.51 Get:17 http://deb.debian.org/debian trixie/main amd64 libgfortran5 amd64 14.2.0-19 [836 kB]
+#11 13.62 Get:18 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 postgresql-17-postgis-3-scripts all 3.5.3+dfsg-2.pgdg13+1 [1,279 kB]
+#11 13.76 Get:19 https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive/main amd64 postgresql-17-postgis-3 amd64 3.5.3+dfsg-2.pgdg13+1 [3,588 kB]
+#11 14.38 Get:20 http://deb.debian.org/debian trixie/main amd64 liblapack3 amd64 3.12.1-6 [2,447 kB]
+#11 15.38 Get:21 http://deb.debian.org/debian trixie/main amd64 libarpack2t64 amd64 3.9.1-6 [104 kB]
+#11 ...
+
+#29 [bff base 2/3] RUN npm install -g --allow-scripts=pnpm pnpm@12.18.0
+#29 14.18 
+#29 14.18 added 2 packages in 14s
+#29 14.18 npm notice
+#29 14.18 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#29 14.18 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#29 14.18 npm notice To update run: npm install -g npm@12.2.3
+#29 14.18 npm notice
+#29 DONE 14.4s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 15.42 Get:22 http://deb.debian.org/debian trixie/main amd64 libarmadillo14 amd64 1:14.2.3+dfsg-1+b1 [102 kB]
+#11 15.45 Get:23 http://deb.debian.org/debian trixie/main amd64 libdav1d7 amd64 1.5.1-1 [559 kB]
+#11 ...
+
+#57 [web base 3/3] WORKDIR /app
+#57 DONE 0.0s
+
+#58 [web dev 1/7] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+#58 DONE 0.0s
+
+#59 [web dev 2/7] COPY docker/node-dev-entrypoint.sh ./docker/node-dev-entrypoint.sh
+#59 DONE 0.0s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 15.67 Get:24 http://deb.debian.org/debian trixie/main amd64 libgav1-1 amd64 0.19.0-3+b1 [353 kB]
+#11 ...
+
+#60 [bff dev 3/7] RUN chmod +x ./docker/node-dev-entrypoint.sh
+#60 DONE 0.2s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 15.81 Get:25 http://deb.debian.org/debian trixie/main amd64 librav1e0.7 amd64 0.7.1-9+b2 [946 kB]
+#11 ...
+
+#61 [web dev 4/7] COPY apps ./apps
+#61 DONE 0.0s
+
+#62 [bff dev 5/7] COPY packages ./packages
+#62 DONE 0.1s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 16.15 Get:26 http://deb.debian.org/debian trixie/main amd64 libsvtav1enc2 amd64 2.3.0+dfsg-1 [2,489 kB]
+#11 17.38 Get:27 http://deb.debian.org/debian trixie/main amd64 libjpeg62-turbo amd64 1:2.1.5-4 [168 kB]
+#11 17.94 Get:28 http://deb.debian.org/debian trixie/main amd64 libyuv0 amd64 0.0.1904.20250204-1 [174 kB]
+#11 20.08 Get:29 http://deb.debian.org/debian trixie/main amd64 libavif16 amd64 1.2.1-1.2 [133 kB]
+#11 21.09 Get:30 http://deb.debian.org/debian trixie/main amd64 libsnappy1v5 amd64 1.2.2-1 [29.3 kB]
+#11 21.74 Get:31 http://deb.debian.org/debian trixie/main amd64 libblosc1 amd64 1.21.5+ds-1+b2 [49.5 kB]
+#11 ...
+
+#63 [web dev 6/7] RUN --mount=type=cache,target=/pnpm/store     CI=true pnpm install --frozen-lockfile --store-dir /pnpm/store     && sha256sum pnpm-lock.yaml > node_modules/.pnpm-lock.sha256
+#63 0.302 Scope: all 7 workspace projects
+#63 0.359 ? Verifying lockfile against supply-chain policies (726 entries)...
+#63 1.194 Packages are copied from the content-addressable store to the virtual store.
+#63 1.194   Content-addressable store is at: /pnpm/store/v11
+#63 1.194   Virtual store is at:             node_modules/.pnpm
+#63 1.363 Downloading next@16.4.6: 0.00 B/43.66 MB
+#63 2.208 Downloading @turbo/linux-64@2.11.11: 0.00 B/19.83 MB
+#63 3.052 [WARN] Tarball download average speed 3 KiB/s (size 5 KiB) is below 50 KiB/s: https://registry.npmjs.org/corser/-/corser-2.0.1.tgz (GET)
+#63 3.124 [WARN] Tarball download average speed 7 KiB/s (size 8 KiB) is below 50 KiB/s: https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-4.2.1.tgz (GET)
+#63 4.130 Progress: resolved 569, reused 0, downloaded 153, added 152
+#63 4.269 Downloading storybook@10.6.7: 0.00 B/6.13 MB
+#63 4.369 Downloading @img/sharp-libvips-linux-x64@1.3.4: 0.00 B/8.21 MB
+#63 5.164 Downloading @next/swc-linux-x64-gnu@16.4.6: 0.00 B/35.23 MB
+#63 6.198 Progress: resolved 569, reused 0, downloaded 254, added 253
+#63 7.273 Downloading @next/swc-linux-x64-gnu@16.4.6: 1.08 MB/35.23 MB
+#63 7.758 Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 0.00 B/8.83 MB
+#63 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 23.96 Get:32 http://deb.debian.org/debian trixie/main amd64 libboost-serialization1.83.0 amd64 1.83.0-4.2 [333 kB]
+#11 25.11 Get:33 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+#11 25.69 Get:34 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+#11 25.78 Get:35 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+#11 25.85 Get:36 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+#11 ...
+
+#51 [demo-seed builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --frozen --no-dev --no-install-project
+#51 14.07  Downloaded asyncpg
+#51 14.72  Downloaded uvloop
+#51 14.73  Downloaded sqlalchemy
+#51 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 25.95 Get:37 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+#11 25.97 Get:38 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+#11 26.02 Get:39 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+#11 26.07 Get:40 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+#11 26.24 Get:41 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+#11 26.49 Get:42 http://deb.debian.org/debian trixie/main amd64 libcfitsio10t64 amd64 4.6.2-2 [577 kB]
+#11 26.90 Get:43 http://deb.debian.org/debian trixie/main amd64 libcurl4t64 amd64 8.14.1-2+deb13u7 [392 kB]
+#11 27.10 Get:44 http://deb.debian.org/debian-security trixie-security/main amd64 libde265-0 amd64 1.1.3-0+deb13u1 [202 kB]
+#11 27.18 Get:45 http://deb.debian.org/debian trixie/main amd64 libdeflate0 amd64 1.23-2 [47.3 kB]
+#11 27.20 Get:46 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u6 [283 kB]
+#11 27.33 Get:47 http://deb.debian.org/debian trixie/main amd64 libfreetype6 amd64 2.13.3+dfsg-1+deb13u2 [452 kB]
+#11 27.59 Get:48 http://deb.debian.org/debian trixie/main amd64 libfontconfig1 amd64 2.15.0-2.3 [392 kB]
+#11 27.85 Get:49 http://deb.debian.org/debian trixie/main amd64 libminizip1t64 amd64 1:1.3.dfsg+really1.3.1-1+deb13u1 [53.2 kB]
+#11 27.88 Get:50 http://deb.debian.org/debian trixie/main amd64 libfreexl1 amd64 2.0.0-1+b3 [40.0 kB]
+#11 27.91 Get:51 http://deb.debian.org/debian trixie/main amd64 libfyba0t64 amd64 4.1.1-11+b1 [113 kB]
+#11 27.98 Get:52 http://deb.debian.org/debian trixie/main amd64 libjbig0 amd64 2.1-6.1+b2 [32.1 kB]
+#11 28.05 Get:53 http://deb.debian.org/debian trixie/main amd64 liblerc4 amd64 4.0.0+ds-5 [183 kB]
+#11 28.15 Get:54 http://deb.debian.org/debian trixie/main amd64 libsharpyuv0 amd64 1.5.0-0.1 [116 kB]
+#11 28.22 Get:55 http://deb.debian.org/debian trixie/main amd64 libwebp7 amd64 1.5.0-0.1 [318 kB]
+#11 28.43 Get:56 http://deb.debian.org/debian trixie/main amd64 libtiff6 amd64 4.7.0-3+deb13u3 [345 kB]
+#11 28.64 Get:57 http://deb.debian.org/debian trixie/main amd64 libgeotiff5 amd64 1.7.4-1 [68.3 kB]
+#11 28.68 Get:58 http://deb.debian.org/debian trixie/main amd64 libgif7 amd64 5.2.2-1+deb13u1 [44.1 kB]
+#11 28.70 Get:59 http://deb.debian.org/debian trixie/main amd64 libsz2 amd64 1.1.3-1+b1 [8,080 B]
+#11 28.71 Get:60 http://deb.debian.org/debian trixie/main amd64 libhdf4-0-alt amd64 4.3.0-1+b1 [269 kB]
+#11 28.91 Get:61 http://deb.debian.org/debian trixie/main amd64 libhdf5-310 amd64 1.14.5+repack-3 [1,344 kB]
+#11 29.78 Get:62 http://deb.debian.org/debian-security trixie-security/main amd64 libheif-plugin-libde265 amd64 1.23.7-2~deb13u1 [21.8 kB]
+#11 29.80 Get:63 http://deb.debian.org/debian-security trixie-security/main amd64 libheif-plugin-dav1d amd64 1.23.7-2~deb13u1 [24.2 kB]
+#11 29.81 Get:64 http://deb.debian.org/debian-security trixie-security/main amd64 libheif1 amd64 1.23.7-2~deb13u1 [846 kB]
+#11 30.38 Get:65 http://deb.debian.org/debian trixie/main amd64 libjson-c5 amd64 0.18+ds-1 [46.0 kB]
+#11 30.42 Get:66 http://deb.debian.org/debian trixie/main amd64 liburiparser1 amd64 0.9.8+dfsg-2 [45.5 kB]
+#11 30.44 Get:67 http://deb.debian.org/debian trixie/main amd64 libkmlbase1t64 amd64 1.3.0-12+b2 [50.5 kB]
+#11 30.48 Get:68 http://deb.debian.org/debian trixie/main amd64 libkmldom1t64 amd64 1.3.0-12+b2 [158 kB]
+#11 30.57 Get:69 http://deb.debian.org/debian trixie/main amd64 libkmlengine1t64 amd64 1.3.0-12+b2 [80.1 kB]
+#11 30.63 Get:70 http://deb.debian.org/debian trixie/main amd64 mysql-common all 5.8+1.1.1 [6,784 B]
+#11 30.63 Get:71 http://deb.debian.org/debian trixie/main amd64 mariadb-common all 1:11.8.9+ds-0+deb13u1 [30.5 kB]
+#11 30.65 Get:72 http://deb.debian.org/debian trixie/main amd64 libmariadb3 amd64 1:11.8.9+ds-0+deb13u1 [185 kB]
+#11 30.77 Get:73 http://deb.debian.org/debian trixie/main amd64 libhdf5-hl-310 amd64 1.14.5+repack-3 [69.3 kB]
+#11 30.81 Get:74 http://deb.debian.org/debian trixie/main amd64 libnetcdf22 amd64 1:4.9.3-1 [517 kB]
+#11 31.18 Get:75 http://deb.debian.org/debian trixie/main amd64 libltdl7 amd64 2.5.4-4 [416 kB]
+#11 31.44 Get:76 http://deb.debian.org/debian trixie/main amd64 libodbc2 amd64 2.3.12-2+deb13u1 [151 kB]
+#11 31.51 Get:77 http://deb.debian.org/debian trixie/main amd64 unixodbc-common all 2.3.12-2+deb13u1 [8,732 B]
+#11 31.52 Get:78 http://deb.debian.org/debian trixie/main amd64 libodbcinst2 amd64 2.3.12-2+deb13u1 [35.3 kB]
+#11 31.54 Get:79 http://deb.debian.org/debian trixie/main amd64 libtirpc-common all 1.3.6+ds-1 [11.0 kB]
+#11 31.54 Get:80 http://deb.debian.org/debian trixie/main amd64 libtirpc3t64 amd64 1.3.6+ds-1 [83.3 kB]
+#11 31.59 Get:81 http://deb.debian.org/debian trixie/main amd64 libogdi4.1 amd64 4.1.1+ds-5 [217 kB]
+#11 31.78 Get:82 http://deb.debian.org/debian trixie/main amd64 libopenjp2-7 amd64 2.5.3-2.1~deb13u2 [205 kB]
+#11 31.84 Get:83 http://deb.debian.org/debian-security trixie-security/main amd64 libgpgme11t64 amd64 1.24.2-3+deb13u1 [346 kB]
+#11 32.06 Get:84 http://deb.debian.org/debian-security trixie-security/main amd64 libgpgmepp6t64 amd64 1.24.2-3+deb13u1 [341 kB]
+#11 32.29 Get:85 http://deb.debian.org/debian trixie/main amd64 liblcms2-2 amd64 2.16-2+deb13u2 [160 kB]
+#11 32.39 Get:86 http://deb.debian.org/debian trixie/main amd64 libnspr4 amd64 2:4.36-1 [110 kB]
+#11 32.46 Get:87 http://deb.debian.org/debian trixie/main amd64 libnss3 amd64 2:3.110-1+deb13u5 [1,393 kB]
+#11 33.13 Get:88 http://deb.debian.org/debian trixie/main amd64 libpoppler147 amd64 25.03.0-5+deb13u4 [2,036 kB]
+#11 34.26 Get:89 http://deb.debian.org/debian trixie/main amd64 libqhull-r8.0 amd64 2020.2-6+b2 [248 kB]
+#11 34.46 Get:90 http://deb.debian.org/debian trixie/main amd64 librttopo1 amd64 1.1.0-4 [179 kB]
+#11 34.52 Get:91 http://deb.debian.org/debian trixie/main amd64 libspatialite8t64 amd64 5.1.0-3+b2 [1,864 kB]
+#11 ...
+
+#63 [web dev 6/7] RUN --mount=type=cache,target=/pnpm/store     CI=true pnpm install --frozen-lockfile --store-dir /pnpm/store     && sha256sum pnpm-lock.yaml > node_modules/.pnpm-lock.sha256
+#63 8.785 Progress: resolved 569, reused 0, downloaded 466, added 465
+#63 9.828 Progress: resolved 569, reused 0, downloaded 552, added 551
+#63 10.88 Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 1.06 MB/8.83 MB
+#63 10.93 ✓ Lockfile passes supply-chain policies (726 entries in 10.6s)
+#63 10.93 Lockfile is up to date, resolution step is skipped
+#63 11.97 Downloading @next/swc-linux-x64-gnu@16.4.6: 4.49 MB/35.23 MB
+#63 12.98 Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 2.85 MB/8.83 MB
+#63 13.99 Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 3.63 MB/8.83 MB
+#63 15.00 Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 4.84 MB/8.83 MB
+#63 16.02 Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 6.74 MB/8.83 MB
+#63 17.06 Downloading @next/swc-linux-x64-gnu@16.4.6: 10.81 MB/35.23 MB
+#63 18.06 Downloading @next/swc-linux-x64-gnu@16.4.6: 12.68 MB/35.23 MB
+#63 19.08 Downloading @next/swc-linux-x64-gnu@16.4.6: 14.22 MB/35.23 MB
+#63 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 35.37 Get:92 http://deb.debian.org/debian trixie/main amd64 libxerces-c3.2t64 amd64 3.2.4+debian-1.3+b2 [898 kB]
+#11 35.76 Get:93 http://deb.debian.org/debian trixie/main amd64 libgdal36 amd64 3.10.3+dfsg-1 [9,260 kB]
+#11 38.88 Get:94 http://deb.debian.org/debian trixie/main amd64 libgmpxx4ldbl amd64 2:6.3.0+dfsg-3 [329 kB]
+#11 38.96 Get:95 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+#11 39.16 Get:96 http://deb.debian.org/debian trixie/main amd64 libprotobuf-c1 amd64 1.5.1-1 [20.5 kB]
+#11 39.32 debconf: unable to initialize frontend: Dialog
+#11 39.32 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 39.32 debconf: falling back to frontend: Readline
+#11 39.33 debconf: unable to initialize frontend: Readline
+#11 39.33 debconf: (This frontend requires a controlling tty.)
+#11 39.33 debconf: falling back to frontend: Teletype
+#11 39.34 debconf: unable to initialize frontend: Teletype
+#11 39.34 debconf: (This frontend requires a controlling tty.)
+#11 39.34 debconf: falling back to frontend: Noninteractive
+#11 41.13 Preconfiguring packages ...
+#11 41.20 Fetched 59.8 MB in 28s (2,141 kB/s)
+#11 41.23 Selecting previously unselected package libexpat1:amd64.
+#11 41.23 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12599 files and directories currently installed.)
+#11 41.25 Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+#11 41.25 Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#11 41.30 Preparing to unpack .../zlib1g_1%3a1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb ...
+#11 41.31 Unpacking zlib1g:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) over (1:1.3.dfsg+really1.3.1-1+b1) ...
+#11 41.36 Setting up zlib1g:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
+#11 41.41 Selecting previously unselected package fonts-dejavu-mono.
+#11 41.41 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12607 files and directories currently installed.)
+#11 41.42 Preparing to unpack .../00-fonts-dejavu-mono_2.37-8_all.deb ...
+#11 41.43 Unpacking fonts-dejavu-mono (2.37-8) ...
+#11 41.49 Selecting previously unselected package fonts-dejavu-core.
+#11 41.49 Preparing to unpack .../01-fonts-dejavu-core_2.37-8_all.deb ...
+#11 41.52 Unpacking fonts-dejavu-core (2.37-8) ...
+#11 41.61 Selecting previously unselected package fontconfig-config.
+#11 41.61 Preparing to unpack .../02-fontconfig-config_2.15.0-2.3_amd64.deb ...
+#11 41.61 Unpacking fontconfig-config (2.15.0-2.3) ...
+#11 41.66 Selecting previously unselected package gdal-data.
+#11 41.67 Preparing to unpack .../03-gdal-data_3.13.3+dfsg-2.pgdg13+1_all.deb ...
+#11 41.67 Unpacking gdal-data (3.13.3+dfsg-2.pgdg13+1) ...
+#11 41.74 Selecting previously unselected package gdal-plugins:amd64.
+#11 41.74 Preparing to unpack .../04-gdal-plugins_3.13.3+dfsg-2.pgdg13+1_amd64.deb ...
+#11 41.75 Unpacking gdal-plugins:amd64 (3.13.3+dfsg-2.pgdg13+1) ...
+#11 41.80 Selecting previously unselected package libabsl20240722:amd64.
+#11 41.80 Preparing to unpack .../05-libabsl20240722_20240722.0-4_amd64.deb ...
+#11 41.81 Unpacking libabsl20240722:amd64 (20240722.0-4) ...
+#11 41.92 Selecting previously unselected package libaec0:amd64.
+#11 41.92 Preparing to unpack .../06-libaec0_1.1.3-1+b1_amd64.deb ...
+#11 41.93 Unpacking libaec0:amd64 (1.1.3-1+b1) ...
+#11 41.96 Selecting previously unselected package libaom3:amd64.
+#11 41.97 Preparing to unpack .../07-libaom3_3.12.1-1+deb13u1_amd64.deb ...
+#11 41.97 Unpacking libaom3:amd64 (3.12.1-1+deb13u1) ...
+#11 42.10 Selecting previously unselected package libblas3:amd64.
+#11 42.10 Preparing to unpack .../08-libblas3_3.12.1-6_amd64.deb ...
+#11 42.10 Unpacking libblas3:amd64 (3.12.1-6) ...
+#11 42.16 Selecting previously unselected package libgfortran5:amd64.
+#11 42.16 Preparing to unpack .../09-libgfortran5_14.2.0-19_amd64.deb ...
+#11 42.17 Unpacking libgfortran5:amd64 (14.2.0-19) ...
+#11 42.24 Selecting previously unselected package liblapack3:amd64.
+#11 42.25 Preparing to unpack .../10-liblapack3_3.12.1-6_amd64.deb ...
+#11 42.25 Unpacking liblapack3:amd64 (3.12.1-6) ...
+#11 42.45 Selecting previously unselected package libarpack2t64:amd64.
+#11 42.45 Preparing to unpack .../11-libarpack2t64_3.9.1-6_amd64.deb ...
+#11 42.46 Unpacking libarpack2t64:amd64 (3.9.1-6) ...
+#11 42.50 Selecting previously unselected package libarmadillo14.
+#11 42.50 Preparing to unpack .../12-libarmadillo14_1%3a14.2.3+dfsg-1+b1_amd64.deb ...
+#11 42.51 Unpacking libarmadillo14 (1:14.2.3+dfsg-1+b1) ...
+#11 42.55 Selecting previously unselected package libdav1d7:amd64.
+#11 42.56 Preparing to unpack .../13-libdav1d7_1.5.1-1_amd64.deb ...
+#11 42.56 Unpacking libdav1d7:amd64 (1.5.1-1) ...
+#11 42.63 Selecting previously unselected package libgav1-1:amd64.
+#11 42.63 Preparing to unpack .../14-libgav1-1_0.19.0-3+b1_amd64.deb ...
+#11 42.63 Unpacking libgav1-1:amd64 (0.19.0-3+b1) ...
+#11 42.69 Selecting previously unselected package librav1e0.7:amd64.
+#11 42.70 Preparing to unpack .../15-librav1e0.7_0.7.1-9+b2_amd64.deb ...
+#11 42.70 Unpacking librav1e0.7:amd64 (0.7.1-9+b2) ...
+#11 42.79 Selecting previously unselected package libsvtav1enc2:amd64.
+#11 42.79 Preparing to unpack .../16-libsvtav1enc2_2.3.0+dfsg-1_amd64.deb ...
+#11 42.80 Unpacking libsvtav1enc2:amd64 (2.3.0+dfsg-1) ...
+#11 42.95 Selecting previously unselected package libjpeg62-turbo:amd64.
+#11 42.95 Preparing to unpack .../17-libjpeg62-turbo_1%3a2.1.5-4_amd64.deb ...
+#11 42.96 Unpacking libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+#11 43.01 Selecting previously unselected package libyuv0:amd64.
+#11 43.01 Preparing to unpack .../18-libyuv0_0.0.1904.20250204-1_amd64.deb ...
+#11 43.01 Unpacking libyuv0:amd64 (0.0.1904.20250204-1) ...
+#11 ...
+
+#51 [demo-seed builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --frozen --no-dev --no-install-project
+#51 41.29 Prepared 30 packages in 40.90s
+#51 41.34 Installed 30 packages in 50ms
+#51 41.64 Bytecode compiled 962 files in 295ms
+#51 41.64  + alembic==1.20.1
+#51 41.64  + annotated-doc==0.0.5
+#51 41.64  + annotated-types==0.8.0
+#51 41.64  + anyio==4.16.0
+#51 41.64  + asyncpg==0.32.0
+#51 41.64  + certifi==2026.10.23
+#51 41.64  + click==8.5.0
+#51 41.64  + fastapi==0.162.0
+#51 41.64  + greenlet==3.5.6
+#51 41.64  + h11==0.16.0
+#51 41.64  + httpcore==1.0.9
+#51 41.64  + httptools==0.9.0
+#51 41.64  + httpx==0.28.1
+#51 41.64  + idna==3.20
+#51 41.64  + mako==1.4.3
+#51 41.64  + markupsafe==3.0.4
+#51 41.64  + opentelemetry-api==1.45.2
+#51 41.64  + pydantic==2.14.3
+#51 41.64  + pydantic-core==2.50.4
+#51 41.64  + pydantic-settings==2.16.2
+#51 41.64  + python-dotenv==1.2.4
+#51 41.64  + pyyaml==6.0.3
+#51 41.64  + sqlalchemy==2.1.8
+#51 41.64  + starlette==1.10.0
+#51 41.64  + typing-extensions==4.16.0
+#51 41.64  + typing-inspection==0.4.5
+#51 41.64  + uvicorn==0.54.0
+#51 41.64  + uvloop==0.23.0
+#51 41.64  + watchfiles==1.3.0
+#51 41.64  + websockets==17.4
+#51 DONE 42.2s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 43.09 Selecting previously unselected package libavif16:amd64.
+#11 43.09 Preparing to unpack .../19-libavif16_1.2.1-1.2_amd64.deb ...
+#11 43.09 Unpacking libavif16:amd64 (1.2.1-1.2) ...
+#11 43.14 Selecting previously unselected package libsnappy1v5:amd64.
+#11 43.15 Preparing to unpack .../20-libsnappy1v5_1.2.2-1_amd64.deb ...
+#11 43.16 Unpacking libsnappy1v5:amd64 (1.2.2-1) ...
+#11 43.22 Selecting previously unselected package libblosc1:amd64.
+#11 43.22 Preparing to unpack .../21-libblosc1_1.21.5+ds-1+b2_amd64.deb ...
+#11 43.22 Unpacking libblosc1:amd64 (1.21.5+ds-1+b2) ...
+#11 43.28 Selecting previously unselected package libboost-serialization1.83.0:amd64.
+#11 43.28 Preparing to unpack .../22-libboost-serialization1.83.0_1.83.0-4.2_amd64.deb ...
+#11 43.28 Unpacking libboost-serialization1.83.0:amd64 (1.83.0-4.2) ...
+#11 43.38 Selecting previously unselected package libbrotli1:amd64.
+#11 43.38 Preparing to unpack .../23-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+#11 43.39 Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#11 43.53 Selecting previously unselected package libnghttp2-14:amd64.
+#11 43.53 Preparing to unpack .../24-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+#11 43.54 Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+#11 43.59 Selecting previously unselected package libnghttp3-9:amd64.
+#11 43.59 Preparing to unpack .../25-libnghttp3-9_1.8.0-1_amd64.deb ...
+#11 43.60 Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+#11 43.65 Selecting previously unselected package libngtcp2-16:amd64.
+#11 43.65 Preparing to unpack .../26-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+#11 43.65 Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#11 43.74 Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+#11 43.74 Preparing to unpack .../27-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+#11 43.75 Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#11 43.84 Selecting previously unselected package libpsl5t64:amd64.
+#11 43.84 Preparing to unpack .../28-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+#11 43.85 Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#11 43.97 Selecting previously unselected package librtmp1:amd64.
+#11 43.97 Preparing to unpack .../29-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+#11 43.98 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#11 44.01 Selecting previously unselected package libssh2-1t64:amd64.
+#11 44.02 Preparing to unpack .../30-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+#11 44.02 Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#11 44.07 Selecting previously unselected package libcurl3t64-gnutls:amd64.
+#11 44.07 Preparing to unpack .../31-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+#11 44.08 Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#11 44.13 Selecting previously unselected package libcfitsio10t64:amd64.
+#11 44.14 Preparing to unpack .../32-libcfitsio10t64_4.6.2-2_amd64.deb ...
+#11 44.14 Unpacking libcfitsio10t64:amd64 (4.6.2-2) ...
+#11 44.21 Selecting previously unselected package libcurl4t64:amd64.
+#11 44.21 Preparing to unpack .../33-libcurl4t64_8.14.1-2+deb13u7_amd64.deb ...
+#11 44.22 Unpacking libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+#11 44.28 Selecting previously unselected package libde265-0:amd64.
+#11 44.28 Preparing to unpack .../34-libde265-0_1.1.3-0+deb13u1_amd64.deb ...
+#11 44.28 Unpacking libde265-0:amd64 (1.1.3-0+deb13u1) ...
+#11 44.34 Selecting previously unselected package libdeflate0:amd64.
+#11 44.34 Preparing to unpack .../35-libdeflate0_1.23-2_amd64.deb ...
+#11 44.34 Unpacking libdeflate0:amd64 (1.23-2) ...
+#11 44.49 Selecting previously unselected package libpng16-16t64:amd64.
+#11 ...
+
+#64 [api runtime 4/8] COPY --from=builder --chown=app:app /app/.venv /app/.venv
+#64 DONE 0.4s
+
+#65 [migrate runtime 5/8] COPY --chown=app:app alembic.ini ./
+#65 DONE 0.1s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 44.49 Preparing to unpack .../36-libpng16-16t64_1.6.48-1+deb13u6_amd64.deb ...
+#11 44.49 Unpacking libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+#11 44.55 Selecting previously unselected package libfreetype6:amd64.
+#11 44.55 Preparing to unpack .../37-libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb ...
+#11 44.55 Unpacking libfreetype6:amd64 (2.13.3+dfsg-1+deb13u2) ...
+#11 ...
+
+#66 [migrate runtime 6/8] COPY --chown=app:app migrations ./migrations
+#66 DONE 0.0s
+
+#67 [api runtime 7/8] COPY --chown=app:app pipelines ./pipelines
+#67 DONE 0.0s
+
+#68 [api runtime 8/8] COPY --chown=app:app app ./app
+#68 DONE 0.1s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 44.62 Selecting previously unselected package libfontconfig1:amd64.
+#11 44.62 Preparing to unpack .../38-libfontconfig1_2.15.0-2.3_amd64.deb ...
+#11 44.62 Unpacking libfontconfig1:amd64 (2.15.0-2.3) ...
+#11 44.68 Selecting previously unselected package libminizip1t64:amd64.
+#11 44.68 Preparing to unpack .../39-libminizip1t64_1%3a1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb ...
+#11 44.68 Unpacking libminizip1t64:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
+#11 44.72 Selecting previously unselected package libfreexl1:amd64.
+#11 44.72 Preparing to unpack .../40-libfreexl1_2.0.0-1+b3_amd64.deb ...
+#11 44.73 Unpacking libfreexl1:amd64 (2.0.0-1+b3) ...
+#11 44.77 Selecting previously unselected package libfyba0t64:amd64.
+#11 44.77 Preparing to unpack .../41-libfyba0t64_4.1.1-11+b1_amd64.deb ...
+#11 44.78 Unpacking libfyba0t64:amd64 (4.1.1-11+b1) ...
+#11 44.82 Selecting previously unselected package libgeos3.15.1:amd64.
+#11 44.82 Preparing to unpack .../42-libgeos3.15.1_3.15.1-1.pgdg13+1_amd64.deb ...
+#11 44.82 Unpacking libgeos3.15.1:amd64 (3.15.1-1.pgdg13+1) ...
+#11 44.92 Selecting previously unselected package libgeos-c1t64:amd64.
+#11 44.92 Preparing to unpack .../43-libgeos-c1t64_3.15.1-1.pgdg13+1_amd64.deb ...
+#11 44.92 Unpacking libgeos-c1t64:amd64 (3.15.1-1.pgdg13+1) ...
+#11 44.97 Selecting previously unselected package proj-data.
+#11 44.98 Preparing to unpack .../44-proj-data_9.9.0-1.pgdg13+1_all.deb ...
+#11 44.98 Unpacking proj-data (9.9.0-1.pgdg13+1) ...
+#11 45.22 Selecting previously unselected package libjbig0:amd64.
+#11 45.23 Preparing to unpack .../45-libjbig0_2.1-6.1+b2_amd64.deb ...
+#11 45.23 Unpacking libjbig0:amd64 (2.1-6.1+b2) ...
+#11 45.25 Selecting previously unselected package liblerc4:amd64.
+#11 45.26 Preparing to unpack .../46-liblerc4_4.0.0+ds-5_amd64.deb ...
+#11 45.26 Unpacking liblerc4:amd64 (4.0.0+ds-5) ...
+#11 45.28 Selecting previously unselected package libsharpyuv0:amd64.
+#11 45.28 Preparing to unpack .../47-libsharpyuv0_1.5.0-0.1_amd64.deb ...
+#11 45.28 Unpacking libsharpyuv0:amd64 (1.5.0-0.1) ...
+#11 45.32 Selecting previously unselected package libwebp7:amd64.
+#11 45.32 Preparing to unpack .../48-libwebp7_1.5.0-0.1_amd64.deb ...
+#11 45.33 Unpacking libwebp7:amd64 (1.5.0-0.1) ...
+#11 45.38 Selecting previously unselected package libtiff6:amd64.
+#11 45.38 Preparing to unpack .../49-libtiff6_4.7.0-3+deb13u3_amd64.deb ...
+#11 45.38 Unpacking libtiff6:amd64 (4.7.0-3+deb13u3) ...
+#11 45.44 Selecting previously unselected package libproj25:amd64.
+#11 45.45 Preparing to unpack .../50-libproj25_9.9.0-1.pgdg13+1_amd64.deb ...
+#11 45.45 Unpacking libproj25:amd64 (9.9.0-1.pgdg13+1) ...
+#11 45.56 Selecting previously unselected package libgeotiff5:amd64.
+#11 45.56 Preparing to unpack .../51-libgeotiff5_1.7.4-1_amd64.deb ...
+#11 45.56 Unpacking libgeotiff5:amd64 (1.7.4-1) ...
+#11 45.60 Selecting previously unselected package libgif7:amd64.
+#11 45.60 Preparing to unpack .../52-libgif7_5.2.2-1+deb13u1_amd64.deb ...
+#11 45.61 Unpacking libgif7:amd64 (5.2.2-1+deb13u1) ...
+#11 45.64 Selecting previously unselected package libsz2:amd64.
+#11 45.65 Preparing to unpack .../53-libsz2_1.1.3-1+b1_amd64.deb ...
+#11 45.65 Unpacking libsz2:amd64 (1.1.3-1+b1) ...
+#11 45.69 Selecting previously unselected package libhdf4-0-alt:amd64.
+#11 45.69 Preparing to unpack .../54-libhdf4-0-alt_4.3.0-1+b1_amd64.deb ...
+#11 45.69 Unpacking libhdf4-0-alt:amd64 (4.3.0-1+b1) ...
+#11 45.75 Selecting previously unselected package libhdf5-310:amd64.
+#11 45.75 Preparing to unpack .../55-libhdf5-310_1.14.5+repack-3_amd64.deb ...
+#11 45.75 Unpacking libhdf5-310:amd64 (1.14.5+repack-3) ...
+#11 45.86 Selecting previously unselected package libheif-plugin-libde265:amd64.
+#11 45.86 Preparing to unpack .../56-libheif-plugin-libde265_1.23.7-2~deb13u1_amd64.deb ...
+#11 45.86 Unpacking libheif-plugin-libde265:amd64 (1.23.7-2~deb13u1) ...
+#11 45.89 Selecting previously unselected package libheif-plugin-dav1d:amd64.
+#11 45.90 Preparing to unpack .../57-libheif-plugin-dav1d_1.23.7-2~deb13u1_amd64.deb ...
+#11 45.90 Unpacking libheif-plugin-dav1d:amd64 (1.23.7-2~deb13u1) ...
+#11 45.93 Selecting previously unselected package libheif1:amd64.
+#11 45.94 Preparing to unpack .../58-libheif1_1.23.7-2~deb13u1_amd64.deb ...
+#11 45.94 Unpacking libheif1:amd64 (1.23.7-2~deb13u1) ...
+#11 46.01 Selecting previously unselected package libjson-c5:amd64.
+#11 ...
+
+#63 [web dev 6/7] RUN --mount=type=cache,target=/pnpm/store     CI=true pnpm install --frozen-lockfile --store-dir /pnpm/store     && sha256sum pnpm-lock.yaml > node_modules/.pnpm-lock.sha256
+#63 20.09 Downloading @next/swc-linux-x64-gnu@16.4.6: 15.99 MB/35.23 MB
+#63 21.10 Downloading @next/swc-linux-x64-gnu@16.4.6: 17.87 MB/35.23 MB
+#63 22.11 Downloading @next/swc-linux-x64-gnu@16.4.6: 19.66 MB/35.23 MB
+#63 23.13 Downloading @next/swc-linux-x64-gnu@16.4.6: 21.46 MB/35.23 MB
+#63 24.13 Downloading @next/swc-linux-x64-gnu@16.4.6: 23.75 MB/35.23 MB
+#63 25.14 Downloading @next/swc-linux-x64-gnu@16.4.6: 26.57 MB/35.23 MB
+#63 26.14 Downloading @next/swc-linux-x64-gnu@16.4.6: 29.50 MB/35.23 MB
+#63 27.15 Downloading @next/swc-linux-x64-gnu@16.4.6: 32.50 MB/35.23 MB
+#63 28.27 Downloading next@16.4.6: 35.26 MB/43.66 MB
+#63 29.30 Downloading next@16.4.6: 37.06 MB/43.66 MB
+#63 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 46.01 Preparing to unpack .../59-libjson-c5_0.18+ds-1_amd64.deb ...
+#11 46.02 Unpacking libjson-c5:amd64 (0.18+ds-1) ...
+#11 46.06 Selecting previously unselected package liburiparser1:amd64.
+#11 46.06 Preparing to unpack .../60-liburiparser1_0.9.8+dfsg-2_amd64.deb ...
+#11 46.06 Unpacking liburiparser1:amd64 (0.9.8+dfsg-2) ...
+#11 46.10 Selecting previously unselected package libkmlbase1t64:amd64.
+#11 46.10 Preparing to unpack .../61-libkmlbase1t64_1.3.0-12+b2_amd64.deb ...
+#11 46.11 Unpacking libkmlbase1t64:amd64 (1.3.0-12+b2) ...
+#11 46.15 Selecting previously unselected package libkmldom1t64:amd64.
+#11 46.15 Preparing to unpack .../62-libkmldom1t64_1.3.0-12+b2_amd64.deb ...
+#11 46.16 Unpacking libkmldom1t64:amd64 (1.3.0-12+b2) ...
+#11 46.21 Selecting previously unselected package libkmlengine1t64:amd64.
+#11 46.21 Preparing to unpack .../63-libkmlengine1t64_1.3.0-12+b2_amd64.deb ...
+#11 46.21 Unpacking libkmlengine1t64:amd64 (1.3.0-12+b2) ...
+#11 46.26 Selecting previously unselected package mysql-common.
+#11 46.27 Preparing to unpack .../64-mysql-common_5.8+1.1.1_all.deb ...
+#11 46.29 Unpacking mysql-common (5.8+1.1.1) ...
+#11 46.32 Selecting previously unselected package mariadb-common.
+#11 46.32 Preparing to unpack .../65-mariadb-common_1%3a11.8.9+ds-0+deb13u1_all.deb ...
+#11 46.33 Unpacking mariadb-common (1:11.8.9+ds-0+deb13u1) ...
+#11 46.36 Selecting previously unselected package libmariadb3:amd64.
+#11 46.36 Preparing to unpack .../66-libmariadb3_1%3a11.8.9+ds-0+deb13u1_amd64.deb ...
+#11 46.37 Unpacking libmariadb3:amd64 (1:11.8.9+ds-0+deb13u1) ...
+#11 46.41 Selecting previously unselected package libhdf5-hl-310:amd64.
+#11 46.41 Preparing to unpack .../67-libhdf5-hl-310_1.14.5+repack-3_amd64.deb ...
+#11 46.41 Unpacking libhdf5-hl-310:amd64 (1.14.5+repack-3) ...
+#11 46.44 Selecting previously unselected package libnetcdf22:amd64.
+#11 46.45 Preparing to unpack .../68-libnetcdf22_1%3a4.9.3-1_amd64.deb ...
+#11 46.45 Unpacking libnetcdf22:amd64 (1:4.9.3-1) ...
+#11 46.51 Selecting previously unselected package libltdl7:amd64.
+#11 46.51 Preparing to unpack .../69-libltdl7_2.5.4-4_amd64.deb ...
+#11 46.52 Unpacking libltdl7:amd64 (2.5.4-4) ...
+#11 46.55 Selecting previously unselected package libodbc2:amd64.
+#11 46.55 Preparing to unpack .../70-libodbc2_2.3.12-2+deb13u1_amd64.deb ...
+#11 46.55 Unpacking libodbc2:amd64 (2.3.12-2+deb13u1) ...
+#11 46.59 Selecting previously unselected package unixodbc-common.
+#11 46.59 Preparing to unpack .../71-unixodbc-common_2.3.12-2+deb13u1_all.deb ...
+#11 46.59 Unpacking unixodbc-common (2.3.12-2+deb13u1) ...
+#11 46.63 Selecting previously unselected package libodbcinst2:amd64.
+#11 46.63 Preparing to unpack .../72-libodbcinst2_2.3.12-2+deb13u1_amd64.deb ...
+#11 46.64 Unpacking libodbcinst2:amd64 (2.3.12-2+deb13u1) ...
+#11 46.66 Selecting previously unselected package libtirpc-common.
+#11 46.67 Preparing to unpack .../73-libtirpc-common_1.3.6+ds-1_all.deb ...
+#11 46.67 Unpacking libtirpc-common (1.3.6+ds-1) ...
+#11 46.71 Selecting previously unselected package libtirpc3t64:amd64.
+#11 46.71 Preparing to unpack .../74-libtirpc3t64_1.3.6+ds-1_amd64.deb ...
+#11 46.73 Adding 'diversion of /lib/x86_64-linux-gnu/libtirpc.so.3 to /lib/x86_64-linux-gnu/libtirpc.so.3.usr-is-merged by libtirpc3t64'
+#11 46.75 Adding 'diversion of /lib/x86_64-linux-gnu/libtirpc.so.3.0.0 to /lib/x86_64-linux-gnu/libtirpc.so.3.0.0.usr-is-merged by libtirpc3t64'
+#11 46.75 Unpacking libtirpc3t64:amd64 (1.3.6+ds-1) ...
+#11 46.80 Selecting previously unselected package libogdi4.1:amd64.
+#11 46.80 Preparing to unpack .../75-libogdi4.1_4.1.1+ds-5_amd64.deb ...
+#11 46.80 Unpacking libogdi4.1:amd64 (4.1.1+ds-5) ...
+#11 46.85 Selecting previously unselected package libopenjp2-7:amd64.
+#11 46.85 Preparing to unpack .../76-libopenjp2-7_2.5.3-2.1~deb13u2_amd64.deb ...
+#11 46.86 Unpacking libopenjp2-7:amd64 (2.5.3-2.1~deb13u2) ...
+#11 46.91 Selecting previously unselected package libgpgme11t64:amd64.
+#11 46.91 Preparing to unpack .../77-libgpgme11t64_1.24.2-3+deb13u1_amd64.deb ...
+#11 46.91 Unpacking libgpgme11t64:amd64 (1.24.2-3+deb13u1) ...
+#11 46.96 Selecting previously unselected package libgpgmepp6t64:amd64.
+#11 46.96 Preparing to unpack .../78-libgpgmepp6t64_1.24.2-3+deb13u1_amd64.deb ...
+#11 46.96 Unpacking libgpgmepp6t64:amd64 (1.24.2-3+deb13u1) ...
+#11 47.01 Selecting previously unselected package liblcms2-2:amd64.
+#11 47.02 Preparing to unpack .../79-liblcms2-2_2.16-2+deb13u2_amd64.deb ...
+#11 47.02 Unpacking liblcms2-2:amd64 (2.16-2+deb13u2) ...
+#11 47.07 Selecting previously unselected package libnspr4:amd64.
+#11 47.08 Preparing to unpack .../80-libnspr4_2%3a4.36-1_amd64.deb ...
+#11 47.08 Unpacking libnspr4:amd64 (2:4.36-1) ...
+#11 47.12 Selecting previously unselected package libnss3:amd64.
+#11 47.12 Preparing to unpack .../81-libnss3_2%3a3.110-1+deb13u5_amd64.deb ...
+#11 47.13 Unpacking libnss3:amd64 (2:3.110-1+deb13u5) ...
+#11 47.21 Selecting previously unselected package libpoppler147:amd64.
+#11 47.21 Preparing to unpack .../82-libpoppler147_25.03.0-5+deb13u4_amd64.deb ...
+#11 47.21 Unpacking libpoppler147:amd64 (25.03.0-5+deb13u4) ...
+#11 47.31 Selecting previously unselected package libqhull-r8.0:amd64.
+#11 47.31 Preparing to unpack .../83-libqhull-r8.0_2020.2-6+b2_amd64.deb ...
+#11 47.31 Unpacking libqhull-r8.0:amd64 (2020.2-6+b2) ...
+#11 47.37 Selecting previously unselected package librttopo1:amd64.
+#11 47.37 Preparing to unpack .../84-librttopo1_1.1.0-4_amd64.deb ...
+#11 47.38 Unpacking librttopo1:amd64 (1.1.0-4) ...
+#11 47.43 Selecting previously unselected package libspatialite8t64:amd64.
+#11 47.43 Preparing to unpack .../85-libspatialite8t64_5.1.0-3+b2_amd64.deb ...
+#11 47.43 Unpacking libspatialite8t64:amd64 (5.1.0-3+b2) ...
+#11 47.56 Selecting previously unselected package libxerces-c3.2t64:amd64.
+#11 47.56 Preparing to unpack .../86-libxerces-c3.2t64_3.2.4+debian-1.3+b2_amd64.deb ...
+#11 47.56 Unpacking libxerces-c3.2t64:amd64 (3.2.4+debian-1.3+b2) ...
+#11 47.66 Selecting previously unselected package libgdal36:amd64.
+#11 47.66 Preparing to unpack .../87-libgdal36_3.10.3+dfsg-1_amd64.deb ...
+#11 47.67 Unpacking libgdal36:amd64 (3.10.3+dfsg-1) ...
+#11 47.97 Selecting previously unselected package libgmpxx4ldbl:amd64.
+#11 47.97 Preparing to unpack .../88-libgmpxx4ldbl_2%3a6.3.0+dfsg-3_amd64.deb ...
+#11 47.97 Unpacking libgmpxx4ldbl:amd64 (2:6.3.0+dfsg-3) ...
+#11 48.01 Selecting previously unselected package libmpfr6:amd64.
+#11 48.01 Preparing to unpack .../89-libmpfr6_4.2.2-1_amd64.deb ...
+#11 48.02 Unpacking libmpfr6:amd64 (4.2.2-1) ...
+#11 48.08 Selecting previously unselected package libprotobuf-c1:amd64.
+#11 48.08 Preparing to unpack .../90-libprotobuf-c1_1.5.1-1_amd64.deb ...
+#11 48.08 Unpacking libprotobuf-c1:amd64 (1.5.1-1) ...
+#11 48.15 Selecting previously unselected package libsfcgal2:amd64.
+#11 48.15 Preparing to unpack .../91-libsfcgal2_2.3.0-1.pgdg13+1_amd64.deb ...
+#11 48.15 Unpacking libsfcgal2:amd64 (2.3.0-1.pgdg13+1) ...
+#11 48.33 Selecting previously unselected package postgresql-17-postgis-3-scripts.
+#11 48.33 Preparing to unpack .../92-postgresql-17-postgis-3-scripts_3.5.3+dfsg-2.pgdg13+1_all.deb ...
+#11 48.34 Unpacking postgresql-17-postgis-3-scripts (3.5.3+dfsg-2.pgdg13+1) ...
+#11 48.55 Selecting previously unselected package postgresql-17-postgis-3.
+#11 48.55 Preparing to unpack .../93-postgresql-17-postgis-3_3.5.3+dfsg-2.pgdg13+1_amd64.deb ...
+#11 48.55 Unpacking postgresql-17-postgis-3 (3.5.3+dfsg-2.pgdg13+1) ...
+#11 48.72 Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#11 48.72 Setting up liblcms2-2:amd64 (2.16-2+deb13u2) ...
+#11 48.73 Setting up libsharpyuv0:amd64 (1.5.0-0.1) ...
+#11 48.73 Setting up libaom3:amd64 (3.12.1-1+deb13u1) ...
+#11 48.74 Setting up mysql-common (5.8+1.1.1) ...
+#11 48.78 update-alternatives: using /etc/mysql/my.cnf.fallback to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+#11 48.78 Setting up liblerc4:amd64 (4.0.0+ds-5) ...
+#11 48.79 Setting up proj-data (9.9.0-1.pgdg13+1) ...
+#11 48.92 Setting up libtirpc-common (1.3.6+ds-1) ...
+#11 48.98 Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#11 49.01 Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#11 49.02 Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+#11 49.03 Setting up libdeflate0:amd64 (1.23-2) ...
+#11 ...
+
+#63 [bff dev 6/7] RUN --mount=type=cache,target=/pnpm/store     CI=true pnpm install --frozen-lockfile --store-dir /pnpm/store     && sha256sum pnpm-lock.yaml > node_modules/.pnpm-lock.sha256
+#63 30.31 Downloading next@16.4.6: 39.40 MB/43.66 MB
+#63 31.31 Downloading next@16.4.6: 41.49 MB/43.66 MB
+#63 32.33 Downloading next@16.4.6: 43.41 MB/43.66 MB
+#63 32.57 Packages: +569
+#63 32.57 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#63 32.60 Progress: resolved 569, reused 0, downloaded 569, added 569, done
+#63 32.61 .../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+#63 32.68 .../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+#63 32.77 
+#63 32.77 devDependencies:
+#63 32.77 + turbo 2.11.11
+#63 32.77 
+#63 32.78 Done in 32.5s using pnpm v12.18.0
+#63 DONE 33.2s
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 49.04 Setting up libqhull-r8.0:amd64 (2020.2-6+b2) ...
+#11 49.05 Setting up libabsl20240722:amd64 (20240722.0-4) ...
+#11 49.05 Setting up libprotobuf-c1:amd64 (1.5.1-1) ...
+#11 49.07 Setting up libjbig0:amd64 (2.1-6.1+b2) ...
+#11 49.08 Setting up libaec0:amd64 (1.1.3-1+b1) ...
+#11 49.09 Setting up gdal-data (3.13.3+dfsg-2.pgdg13+1) ...
+#11 49.10 Setting up libsnappy1v5:amd64 (1.2.2-1) ...
+#11 49.10 Setting up mariadb-common (1:11.8.9+ds-0+deb13u1) ...
+#11 49.12 update-alternatives: using /etc/mysql/mariadb.cnf to provide /etc/mysql/my.cnf (my.cnf) in auto mode
+#11 49.13 Setting up libboost-serialization1.83.0:amd64 (1.83.0-4.2) ...
+#11 49.13 Setting up libblas3:amd64 (3.12.1-6) ...
+#11 49.14 update-alternatives: using /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 to provide /usr/lib/x86_64-linux-gnu/libblas.so.3 (libblas.so.3-x86_64-linux-gnu) in auto mode
+#11 49.15 Setting up libgmpxx4ldbl:amd64 (2:6.3.0+dfsg-3) ...
+#11 49.15 Setting up libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+#11 49.16 Setting up libsvtav1enc2:amd64 (2.3.0+dfsg-1) ...
+#11 49.16 Setting up libmpfr6:amd64 (4.2.2-1) ...
+#11 49.17 Setting up libnspr4:amd64 (2:4.36-1) ...
+#11 49.18 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#11 49.18 Setting up fonts-dejavu-mono (2.37-8) ...
+#11 49.20 Setting up libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+#11 49.20 Setting up postgresql-17-postgis-3-scripts (3.5.3+dfsg-2.pgdg13+1) ...
+#11 49.21 update-alternatives: using /usr/share/postgresql/17/extension/postgis-3.control to provide /usr/share/postgresql/17/extension/postgis.control (postgresql-17-postgis.control) in auto mode
+#11 49.22 Setting up libmariadb3:amd64 (1:11.8.9+ds-0+deb13u1) ...
+#11 49.22 Setting up fonts-dejavu-core (2.37-8) ...
+#11 49.27 Setting up unixodbc-common (2.3.12-2+deb13u1) ...
+#11 ...
+
+#56 [corpus-load builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+#56 37.40  Downloaded pygments
+#56 38.13  Downloaded crewai-core
+#56 38.60  Downloaded docling-slim
+#56 40.24  Downloaded openai
+#56 40.94  Downloaded crewai
+#56 42.61  Downloaded aiohttp
+#56 43.01  Downloaded faker
+#56 43.24  Downloaded pydantic-core
+#56 43.42  Downloaded networkx
+#56 44.36  Downloaded shapely
+#56 45.09  Downloaded kernels
+#56 ...
+
+#11 [db 2/2] RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends ca-certificates;     echo "deb [ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] https://apt-archive.postgresql.org/pub/repos/apt trixie-pgdg-archive main"         > /etc/apt/sources.list.d/pgdg-archive.list;     apt-get update;     apt-get install -y --no-install-recommends         "postgresql-17-postgis-3=3.5.3+dfsg-2.pgdg13+1"         "postgresql-17-postgis-3-scripts=3.5.3+dfsg-2.pgdg13+1";     rm -rf /var/lib/apt/lists/*
+#11 49.29 Setting up libgav1-1:amd64 (0.19.0-3+b1) ...
+#11 49.29 Setting up libgeos3.15.1:amd64 (3.15.1-1.pgdg13+1) ...
+#11 49.30 Setting up libsfcgal2:amd64 (2.3.0-1.pgdg13+1) ...
+#11 49.31 Setting up libltdl7:amd64 (2.5.4-4) ...
+#11 49.32 Setting up libgfortran5:amd64 (14.2.0-19) ...
+#11 49.32 Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+#11 49.33 Setting up libwebp7:amd64 (1.5.0-0.1) ...
+#11 49.34 Setting up libgif7:amd64 (5.2.2-1+deb13u1) ...
+#11 49.35 Setting up libodbc2:amd64 (2.3.12-2+deb13u1) ...
+#11 49.36 Setting up liburiparser1:amd64 (0.9.8+dfsg-2) ...
+#11 49.36 Setting up libfyba0t64:amd64 (4.1.1-11+b1) ...
+#11 49.37 Setting up libdav1d7:amd64 (1.5.1-1) ...
+#11 49.38 Setting up libminizip1t64:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
+#11 49.39 Setting up libtiff6:amd64 (4.7.0-3+deb13u3) ...
+#11 49.40 Setting up librav1e0.7:amd64 (0.7.1-9+b2) ...
+#11 49.41 Setting up libblosc1:amd64 (1.21.5+ds-1+b2) ...
+#11 49.42 Setting up libopenjp2-7:amd64 (2.5.3-2.1~deb13u2) ...
+#11 49.43 Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#11 49.43 Setting up libgpgme11t64:amd64 (1.24.2-3+deb13u1) ...
+#11 49.44 Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#11 49.45 Setting up libde265-0:amd64 (1.1.3-0+deb13u1) ...
+#11 49.46 Setting up libkmlbase1t64:amd64 (1.3.0-12+b2) ...
+#11 49.46 Setting up libyuv0:amd64 (0.0.1904.20250204-1) ...
+#11 49.47 Setting up libjson-c5:amd64 (0.18+ds-1) ...
+#11 49.48 Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#11 49.49 Setting up libsz2:amd64 (1.1.3-1+b1) ...
+#11 49.50 Setting up gdal-plugins:amd64 (3.13.3+dfsg-2.pgdg13+1) ...
+#11 49.51 Setting up libgpgmepp6t64:amd64 (1.24.2-3+deb13u1) ...
+#11 49.51 Setting up libodbcinst2:amd64 (2.3.12-2+deb13u1) ...
+#11 49.52 Setting up libavif16:amd64 (1.2.1-1.2) ...
+#11 49.53 Setting up liblapack3:amd64 (3.12.1-6) ...
+#11 49.54 update-alternatives: using /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3 to provide /usr/lib/x86_64-linux-gnu/liblapack.so.3 (liblapack.so.3-x86_64-linux-gnu) in auto mode
+#11 49.54 Setting up libarpack2t64:amd64 (3.9.1-6) ...
+#11 49.55 Setting up libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+#11 49.55 Setting up libtirpc3t64:amd64 (1.3.6+ds-1) ...
+#11 49.56 Setting up libogdi4.1:amd64 (4.1.1+ds-5) ...
+#11 49.56 Setting up fontconfig-config (2.15.0-2.3) ...
+#11 49.63 debconf: unable to initialize frontend: Dialog
+#11 49.63 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 49.63 debconf: falling back to frontend: Readline
+#11 49.64 debconf: unable to initialize frontend: Readline
+#11 49.64 debconf: (This frontend requires a controlling tty.)
+#11 49.64 debconf: falling back to frontend: Teletype
+#11 49.64 debconf: unable to initialize frontend: Teletype
+#11 49.64 debconf: (This frontend requires a controlling tty.)
+#11 49.64 debconf: falling back to frontend: Noninteractive
+#11 49.67 Setting up libgeos-c1t64:amd64 (3.15.1-1.pgdg13+1) ...
+#11 49.67 Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#11 49.68 Setting up libnss3:amd64 (2:3.110-1+deb13u5) ...
+#11 49.69 Setting up libxerces-c3.2t64:amd64 (3.2.4+debian-1.3+b2) ...
+#11 49.69 Setting up libkmldom1t64:amd64 (1.3.0-12+b2) ...
+#11 49.70 Setting up libcfitsio10t64:amd64 (4.6.2-2) ...
+#11 49.71 Setting up libfreetype6:amd64 (2.13.3+dfsg-1+deb13u2) ...
+#11 49.72 Setting up libhdf4-0-alt:amd64 (4.3.0-1+b1) ...
+#11 49.72 Setting up librttopo1:amd64 (1.1.0-4) ...
+#11 49.73 Setting up libhdf5-310:amd64 (1.14.5+repack-3) ...
+#11 49.74 Setting up libfreexl1:amd64 (2.0.0-1+b3) ...
+#11 49.75 Setting up libarmadillo14 (1:14.2.3+dfsg-1+b1) ...
+#11 49.75 Setting up libfontconfig1:amd64 (2.15.0-2.3) ...
+#11 49.76 Setting up libhdf5-hl-310:amd64 (1.14.5+repack-3) ...
+#11 49.76 Setting up libpoppler147:amd64 (25.03.0-5+deb13u4) ...
+#11 49.77 Setting up libproj25:amd64 (9.9.0-1.pgdg13+1) ...
+#11 49.77 Setting up libnetcdf22:amd64 (1:4.9.3-1) ...
+#11 49.78 Setting up libkmlengine1t64:amd64 (1.3.0-12+b2) ...
+#11 49.79 Setting up libgeotiff5:amd64 (1.7.4-1) ...
+#11 49.79 Setting up libspatialite8t64:amd64 (5.1.0-3+b2) ...
+#11 49.80 Setting up libheif-plugin-dav1d:amd64 (1.23.7-2~deb13u1) ...
+#11 49.80 Setting up libheif-plugin-libde265:amd64 (1.23.7-2~deb13u1) ...
+#11 49.81 Setting up libheif1:amd64 (1.23.7-2~deb13u1) ...
+#11 49.82 Setting up libgdal36:amd64 (3.10.3+dfsg-1) ...
+#11 49.82 Setting up postgresql-17-postgis-3 (3.5.3+dfsg-2.pgdg13+1) ...
+#11 49.83 Processing triggers for libc-bin (2.41-12+deb13u4) ...
+#11 49.88 Processing triggers for postgresql-common (294.pgdg13+2) ...
+#11 49.93 debconf: unable to initialize frontend: Dialog
+#11 49.93 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 49.93 debconf: falling back to frontend: Readline
+#11 49.93 debconf: unable to initialize frontend: Readline
+#11 49.93 debconf: (This frontend requires a controlling tty.)
+#11 49.93 debconf: falling back to frontend: Teletype
+#11 49.94 debconf: unable to initialize frontend: Teletype
+#11 49.94 debconf: (This frontend requires a controlling tty.)
+#11 49.94 debconf: falling back to frontend: Noninteractive
+#11 49.97 Building PostgreSQL dictionaries from installed myspell/hunspell packages...
+#11 49.97 Removing obsolete dictionary files:
+#11 50.01 + rm -rf /var/lib/apt/lists/apt-archive.postgresql.org_pub_repos_apt_dists_trixie-pgdg-archive_InRelease /var/lib/apt/lists/apt-archive.postgresql.org_pub_repos_apt_dists_trixie-pgdg-archive_main_binary-amd64_Packages.lz4 /var/lib/apt/lists/apt.postgresql.org_pub_repos_apt_dists_trixie-pgdg_17_binary-amd64_Packages.lz4 /var/lib/apt/lists/apt.postgresql.org_pub_repos_apt_dists_trixie-pgdg_InRelease /var/lib/apt/lists/apt.postgresql.org_pub_repos_apt_dists_trixie-pgdg_main_binary-amd64_Packages.lz4 /var/lib/apt/lists/auxfiles /var/lib/apt/lists/deb.debian.org_debian-security_dists_trixie-security_InRelease /var/lib/apt/lists/deb.debian.org_debian-security_dists_trixie-security_main_binary-amd64_Packages.lz4 /var/lib/apt/lists/deb.debian.org_debian_dists_trixie-updates_InRelease /var/lib/apt/lists/deb.debian.org_debian_dists_trixie-updates_main_binary-amd64_Packages.lz4 /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_InRelease /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_main_binary-amd64_Packages.lz4 /var/lib/apt/lists/lock /var/lib/apt/lists/partial
+#11 DONE 50.2s
+
+#69 [bff dev 7/7] RUN pnpm --filter @property/shared build     && pnpm --filter @property/design-tokens build     && chown -R node:node /app
+#69 0.520 $ tsc -p tsconfig.json && cp src/api.d.ts dist/api.d.ts
+#69 0.785 $ tsc -p tsconfig.json && node scripts/build-css.ts
+#69 ...
+
+#70 [demo-seed] exporting to image
+#70 exporting layers 4.7s done
+#70 exporting manifest sha256:b45be04f784ec4eddac425ea78f66e815deb483fe680fa92f4256476e59e0a44 0.0s done
+#70 exporting config sha256:7f65b90a825da9ab6380b23ba279e21831a225a7e877e5bcb276f901a0f1e289 0.0s done
+#70 exporting attestation manifest sha256:8e986a5dd2149903b39f9ab8bf84abaa77f193cfcc5d4994dcf7af27c197c829 0.0s done
+#70 exporting manifest list sha256:cfc905611e71036dee9d5895d0f8e32c6c5e55a9a05be93f37a1ed7d3a4caa89 0.0s done
+#70 naming to docker.io/library/property-api-fresh-demo-seed:latest done
+#70 unpacking to docker.io/library/property-api-fresh-demo-seed:latest 0.7s done
+#70 DONE 5.6s
+
+#71 [api] exporting to image
+#71 exporting layers 4.7s done
+#71 exporting manifest sha256:562681bf58b39fe03e2033ad5f66ea7dbceedeb015bc44945c8da62426da6214 0.0s done
+#71 exporting config sha256:2938739fc3ec8b9968cfed4ed5a8948b3728b7af5554333a08dbe71171f97c7d 0.0s done
+#71 exporting attestation manifest sha256:bbc4144fa27e21d6ad14994e59ebe426552ba35413a5bebb9a5c74c9c8280263 0.0s done
+#71 exporting manifest list sha256:71df0d3c8f96f9e642c22de200a724d5c4ce9e580fad09a25f84399487a71650 0.0s done
+#71 naming to docker.io/library/property-api-fresh-api:latest 0.0s done
+#71 unpacking to docker.io/library/property-api-fresh-api:latest 0.7s done
+#71 DONE 5.6s
+
+#72 [migrate] exporting to image
+#72 exporting layers 4.7s done
+#72 exporting manifest sha256:7579e9322c64053b0c0c414527e00cff7c6e137dc177bfc554f13b86300ae7e1 0.0s done
+#72 exporting config sha256:5f6d5006b9756e4086e087c930f9f57b757704dcdc99d426352e6f18b0f85c1e 0.0s done
+#72 exporting attestation manifest sha256:67937f270b4bcca7f052e560da8e20087a028193a42306806e03f63f2749d403 0.0s done
+#72 exporting manifest list sha256:e0d55f1f58a64e3775e1625ed02dedba4888d8bfa5de74f6e18eee549b685c47 0.0s done
+#72 naming to docker.io/library/property-api-fresh-migrate:latest done
+#72 unpacking to docker.io/library/property-api-fresh-migrate:latest 0.7s done
+#72 DONE 5.6s
+
+#73 [demo-seed] resolving provenance for metadata file
+#73 DONE 0.1s
+
+#74 [api] resolving provenance for metadata file
+#74 DONE 0.0s
+
+#75 [migrate] resolving provenance for metadata file
+#75 DONE 0.0s
+
+#76 [db] exporting to image
+#76 ...
+
+#56 [corpus-load builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+#56 47.96  Downloaded tokenizers
+#56 49.37  Downloaded psycopg-binary
+#56 49.48  Downloaded pypdfium2
+#56 50.34  Downloaded hf-xet
+#56 51.12  Downloaded sqlalchemy
+#56 51.47  Downloaded cryptography
+#56 52.09  Downloaded lxml
+#56 53.65  Downloaded sympy
+#56 53.89  Downloaded pdfminer-six
+#56 54.94  Downloaded pillow
+#56 55.08  Downloaded grpcio
+#56 ...
+
+#69 [bff dev 7/7] RUN pnpm --filter @property/shared build     && pnpm --filter @property/design-tokens build     && chown -R node:node /app
+#69 1.275 wrote /app/packages/design-tokens/dist/tokens.css
+#69 ...
+
+#76 [db] exporting to image
+#76 exporting layers 12.6s done
+#76 exporting manifest sha256:656218d2e96846374ea496eb4a05aa55644f92d287249cd88acf114ff960a85a done
+#76 exporting config sha256:bc58a94946a43c4a9637c5a0989b97f8582db85cd5dd8967df32982a6c717a56 done
+#76 exporting attestation manifest sha256:07e0b141edf317986b0445e77c06afce04fa6c04afd8293da58aa70c3ef3bebf done
+#76 exporting manifest list sha256:9af4d439266e9a84fb9cd051bed37804a2b9b7b618ea0e0a4ba68f2bcf09d389 done
+#76 naming to docker.io/library/property-api-fresh-db:latest done
+#76 unpacking to docker.io/library/property-api-fresh-db:latest
+#76 unpacking to docker.io/library/property-api-fresh-db:latest 1.2s done
+#76 DONE 13.9s
+
+#77 [db] resolving provenance for metadata file
+#77 DONE 0.0s
+
+#56 [corpus-load builder 4/4] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+#56 63.94  Downloaded torch
+#56 67.94  Downloaded docling-parse
+#56 68.22  Downloaded pandas
+#56 69.66  Downloaded transformers
+#56 70.98  Downloaded numpy
+#56 72.27  Downloaded uv
+#56 76.85  Downloaded rapidocr
+#56 77.11  Downloaded onnxruntime
+#56 79.67  Downloaded scipy
+#56 84.75  Downloaded pyarrow
+#56 86.25  Downloaded opencv-python-headless
+#56 88.45  Downloaded lancedb
+#56 88.45 Prepared 182 packages in 1m 28s
+#56 96.66 Installed 182 packages in 8.20s
+#56 101.1 Bytecode compiled 20367 files in 4.43s
+#56 101.1  + accelerate==1.16.0
+#56 101.1  + aiofiles==24.1.0
+#56 101.1  + aiohappyeyeballs==2.7.1
+#56 101.1  + aiohttp==3.14.5
+#56 101.1  + aiosignal==1.4.0
+#56 101.1  + aiosqlite==0.21.0
+#56 101.1  + annotated-doc==0.0.7
+#56 101.1  + annotated-types==0.8.0
+#56 101.1  + anyio==4.16.0
+#56 101.1  + appdirs==1.4.4
+#56 101.1  + attrs==26.1.0
+#56 101.1  + beautifulsoup4==4.15.0
+#56 101.1  + cel-python==0.5.0
+#56 101.1  + certifi==2026.11.20
+#56 101.1  + cffi==2.1.1
+#56 101.1  + charset-normalizer==3.5.3
+#56 101.1  + click==8.5.1
+#56 101.1  + colorlog==6.12.0
+#56 101.1  + crewai==1.15.51
+#56 101.1  + crewai-cli==1.15.51
+#56 101.1  + crewai-core==1.15.51
+#56 101.1  + cryptography==51.0.1
+#56 101.1  + defusedxml==0.7.1
+#56 101.1  + deprecation==2.1.0
+#56 101.1  + dill==0.4.1
+#56 101.1  + distro==1.9.0
+#56 101.1  + doclang==0.11.0
+#56 101.1  + docling==2.158.0
+#56 101.1  + docling-core==2.110.0
+#56 101.1  + docling-ibm-models==4.0.5
+#56 101.1  + docling-parse==7.29.0
+#56 101.1  + docling-slim==2.158.0
+#56 101.1  + docstring-parser==0.18.0
+#56 101.1  + et-xmlfile==2.0.0
+#56 101.1  + faker==40.69.0
+#56 101.1  + filelock==4.5.0
+#56 101.1  + filetype==1.2.0
+#56 101.1  + flatbuffers==25.12.19
+#56 101.1  + frozenlist==1.8.0
+#56 101.1  + fsspec==2026.9.0
+#56 101.1  + google-re2==1.1.20261208
+#56 101.1  + googleapis-common-protos==1.76.0
+#56 101.1  + grpcio==1.86.0
+#56 101.1  + h11==0.16.0
+#56 101.1  + h2==4.4.1
+#56 101.1  + hf-xet==1.8.2
+#56 101.1  + hpack==4.2.0
+#56 101.1  + httpcore==1.0.9
+#56 101.1  + httpcore2==2.18.1
+#56 101.1  + httpx==0.28.1
+#56 101.1  + httpx-sse==0.4.3
+#56 101.1  + httpx2==2.18.1
+#56 101.1  + huggingface-hub==2.7.0
+#56 101.1  + hyperframe==6.1.0
+#56 101.1  + idna==3.22
+#56 101.1  + instructor==1.15.4
+#56 101.1  + jinja2==3.1.6
+#56 101.1  + jiter==0.14.0
+#56 101.1  + jmespath==1.1.0
+#56 101.1  + json-repair==0.60.1
+#56 101.1  + json5==0.10.0
+#56 101.1  + jsonref==1.1.0
+#56 101.1  + jsonschema==4.26.0
+#56 101.1  + jsonschema-specifications==2025.9.1
+#56 101.1  + kernels==0.19.1
+#56 101.1  + lance-namespace==0.13.0
+#56 101.1  + lance-namespace-urllib3-client==0.13.0
+#56 101.1  + lancedb==0.42.1
+#56 101.1  + langcodes==3.5.1
+#56 101.1  + lark==1.3.1
+#56 101.1  + latex2mathml==3.81.1
+#56 101.1  + linkify-it-py==2.2.0
+#56 101.1  + lxml==6.2.1
+#56 101.1  + mail-parser==4.15.0
+#56 101.1  + markdown-it-py==4.3.0
+#56 101.1  + marko==2.2.6
+#56 101.1  + markupsafe==3.0.4
+#56 101.1  + mcp==1.30.0
+#56 101.1  + mdit-py-plugins==0.7.0
+#56 101.1  + mdurl==0.1.2
+#56 101.1  + mpire==2.10.2
+#56 101.1  + mpmath==1.3.0
+#56 101.1  + multidict==7.2.1
+#56 101.1  + multiprocess==0.70.19
+#56 101.1  + networkx==3.7
+#56 101.1  + numpy==2.5.5
+#56 101.1  + oauthlib==4.0.1
+#56 101.1  + olefile==0.47
+#56 101.1  + omegaconf==2.4.0
+#56 101.1  + onnxruntime==1.32.0
+#56 101.1  + openai==2.54.0
+#56 101.1  + opencv-python-headless==5.1.0.95
+#56 101.1  + openpyxl==3.1.5
+#56 101.1  + opentelemetry-api==1.46.1
+#56 101.1  + opentelemetry-exporter-http-transport==0.67b1
+#56 101.1  + opentelemetry-exporter-otlp-common==0.67b1
+#56 101.1  + opentelemetry-exporter-otlp-proto-common==1.46.1
+#56 101.1  + opentelemetry-exporter-otlp-proto-http==1.46.1
+#56 101.1  + opentelemetry-proto==1.46.1
+#56 101.1  + opentelemetry-sdk==1.46.1
+#56 101.1  + opentelemetry-semantic-conventions==0.67b1
+#56 101.1  + packaging==26.4
+#56 101.1  + pandas==3.1.2
+#56 101.1  + pdfminer-six==20260107
+#56 101.1  + pdfplumber==0.11.11
+#56 101.1  + pendulum==3.3.0
+#56 101.1  + pgvector==0.5.1
+#56 101.1  + pillow==13.0.0
+#56 101.1  + platformdirs==4.14.10
+#56 101.1  + pluggy==1.7.0
+#56 101.1  + polyfactory==3.5.0
+#56 101.1  + portalocker==2.7.0
+#56 101.1  + propcache==0.5.4
+#56 101.1  + protobuf==7.37.0
+#56 101.1  + psutil==7.2.2
+#56 101.1  + psycopg==3.3.10
+#56 101.1  + psycopg-binary==3.3.10
+#56 101.1  + pyarrow==26.0.1
+#56 101.1  + pyclipper==1.4.0
+#56 101.1  + pycparser==3.12
+#56 101.1  + pydantic==2.12.5
+#56 101.1  + pydantic-core==2.41.5
+#56 101.1  + pydantic-settings==2.16.4
+#56 101.1  + pygments==2.21.0
+#56 101.1  + pyjwt==2.15.1
+#56 101.1  + pylatexenc==2.11
+#56 101.1  + pypdfium2==5.15.2
+#56 101.1  + python-dateutil==4.0.0
+#56 101.1  + python-docx==1.2.0
+#56 101.1  + python-dotenv==1.2.4
+#56 101.1  + python-multipart==0.0.34
+#56 101.1  + python-oxmsg==0.0.2
+#56 101.1  + python-pptx==1.0.2
+#56 101.1  + pyyaml==6.0.4
+#56 101.1  + qdrant-client==1.14.3
+#56 101.1  + rapidocr==3.10.1
+#56 101.1  + referencing==0.37.0
+#56 101.1  + regex==2026.1.15
+#56 101.1  + requests==2.34.2
+#56 101.1  + rich==14.3.4
+#56 101.1  + rpds-py==2026.9.1
+#56 101.1  + rtree==1.4.1
+#56 101.1  + safetensors==0.8.0
+#56 101.1  + scipy==1.18.1
+#56 101.1  + semchunk==3.2.5
+#56 101.1  + setuptools==84.2.1
+#56 101.1  + shapely==2.2.0
+#56 101.1  + shellingham==1.5.4
+#56 101.1  + six==1.17.0
+#56 101.1  + sniffio==1.3.1
+#56 101.1  + soupsieve==4.1.4
+#56 101.1  + sqlalchemy==2.1.10
+#56 101.1  + sse-starlette==3.7.1
+#56 101.1  + starlette==1.10.0
+#56 101.1  + sympy==1.14.0
+#56 101.1  + tabulate==0.10.0
+#56 101.1  + tenacity==9.2.1
+#56 101.1  + textual==8.2.8
+#56 101.1  + tokenizers==0.23.3
+#56 101.1  + tomli==2.0.2
+#56 101.1  + tomli-w==1.1.0
+#56 101.1  + tomlkit==0.15.3
+#56 101.1  + torch==2.15.0+cpu
+#56 101.1  + torchvision==0.29.2+cpu
+#56 101.1  + tqdm==4.70.1
+#56 101.1  + transformers==5.27.0
+#56 101.1  + tree-sitter==0.26.1
+#56 101.1  + tree-sitter-c==0.24.2
+#56 101.1  + tree-sitter-javascript==0.25.0
+#56 101.1  + tree-sitter-python==0.25.0
+#56 101.1  + tree-sitter-typescript==0.23.2
+#56 101.1  + truststore==0.10.5
+#56 101.1  + typer==0.27.3
+#56 101.1  + typing-extensions==4.16.0
+#56 101.1  + typing-inspection==0.4.5
+#56 101.1  + tzdata==2026.6
+#56 101.1  + urllib3==2.8.0
+#56 101.1  + uv==0.13.14
+#56 101.1  + uvicorn==0.56.0
+#56 101.1  + websockets==17.4
+#56 101.1  + xlsxwriter==3.3.5
+#56 101.1  + yarl==1.25.1
+#56 DONE 103.1s
+
+#69 [web dev 7/7] RUN pnpm --filter @property/shared build     && pnpm --filter @property/design-tokens build     && chown -R node:node /app
+#69 DONE 55.8s
+
+#78 [bff] exporting to image
+#78 exporting layers
+#78 ...
+
+#79 [corpus-load runtime 4/7] COPY --from=builder /app/.venv /app/.venv
+#79 ...
+
+#80 [web] exporting to image
+#80 ...
+
+#79 [agents-setup runtime 4/7] COPY --from=builder /app/.venv /app/.venv
+#79 DONE 7.4s
+
+#81 [agents runtime 5/7] COPY agents ./agents
+#81 DONE 0.4s
+
+#82 [agents runtime 6/7] COPY pipelines ./pipelines
+#82 DONE 0.0s
+
+#83 [corpus-load runtime 7/7] COPY evals ./evals
+#83 DONE 0.0s
+
+#84 [agents] exporting to image
+#84 exporting layers
+#84 ...
+
+#85 [agents-setup] exporting to image
+#85 ...
+
+#86 [corpus-load] exporting to image
+#86 ...
+
+#78 [bff] exporting to image
+#78 exporting layers 42.5s done
+#78 exporting manifest sha256:0174fc09fc935615c9aaa97afad7655a6e6ee9b7847e77fc05a71f661453a0e3 0.0s done
+#78 exporting config sha256:373f6aed3af6f6af433f2b1094c58da839ebf8860a25ed51b8afe563cc9bb517 0.0s done
+#78 exporting attestation manifest sha256:1b613b71571f2dd3086e79fa800d6a7dd4755fc09c3735f5a6cf5bdc76d0abd3 0.0s done
+#78 exporting manifest list sha256:0821ff736a88eeca4a7949589d2f06f7acab11f92894aec5ea914102c7b593ab done
+#78 naming to docker.io/library/property-api-fresh-bff:latest done
+#78 unpacking to docker.io/library/property-api-fresh-bff:latest
+#78 ...
+
+#80 [web] exporting to image
+#80 exporting layers 42.5s done
+#80 exporting manifest sha256:238ba95716db994852faadf7c24bc7106bbfa6ac727066e0dd5161060bd578c3 0.0s done
+#80 exporting config sha256:d128e72214244edfe91591f03cf0765abc6c5e0e9175945eb072c4cae5e23bdf 0.0s done
+#80 exporting attestation manifest sha256:41e032d49fb0d6f79fd4b86a58c431517d85282a2cfbb2e102f1ff75c4249c5a 0.0s done
+#80 exporting manifest list sha256:eaaa1d5814ad8899ded1267f4e9449dbf293644dd349071741fa7759651e7f11 0.0s done
+#80 naming to docker.io/library/property-api-fresh-web:latest done
+#80 unpacking to docker.io/library/property-api-fresh-web:latest
+#80 unpacking to docker.io/library/property-api-fresh-web:latest 17.9s done
+#80 DONE 60.5s
+
+#78 [bff] exporting to image
+#78 unpacking to docker.io/library/property-api-fresh-bff:latest 17.9s done
+#78 DONE 60.5s
+
+#85 [agents-setup] exporting to image
+#85 ...
+
+#87 [web] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [bff] resolving provenance for metadata file
+#88 DONE 0.0s
+
+#86 [corpus-load] exporting to image
+#86 ...
+
+#85 [agents-setup] exporting to image
+#85 exporting layers 120.1s done
+#85 exporting manifest sha256:5f7000e4ff3dced488ed55009d71a02ad2444d6031a54d9ff57dbe4d4ecd83a2 0.0s done
+#85 exporting config sha256:72a7a8593a01e7fd9071fac81bf48b6f54135e7704ba33a8713eddad01c151d8 0.0s done
+#85 exporting attestation manifest sha256:52a36c1c10a18aaa9c8b0ab9c6739b8e36491896decbbd45b76dd5141effb507 0.0s done
+#85 exporting manifest list sha256:2f4abb88108c2034c88e75a233bb7265a8c940cffeb3236b1f051bd1cee3819a
+#85 exporting manifest list sha256:2f4abb88108c2034c88e75a233bb7265a8c940cffeb3236b1f051bd1cee3819a 0.0s done
+#85 naming to docker.io/library/property-api-fresh-agents-setup:latest done
+#85 unpacking to docker.io/library/property-api-fresh-agents-setup:latest
+#85 ...
+
+#84 [agents] exporting to image
+#84 exporting layers 120.1s done
+#84 exporting manifest sha256:ce1b2d52e6664da1cc6d008cfa3c49ef596703f3c538de43b7fcacb2a7579d7a 0.0s done
+#84 exporting config sha256:d4fd1d09acac38f6a6a92228ca0408fdf07755471aaafe17a3ab2411743091b1 0.0s done
+#84 exporting attestation manifest sha256:f1223bbece39d896999c6998f3129be586f5bdb4b5c8a83fb3359ac6b66b232d 0.0s done
+#84 exporting manifest list sha256:d8b869015cbcaa3938eb794d1f4560737d0fc87943bf20584cd76523c16b1b22 0.0s done
+#84 naming to docker.io/library/property-api-fresh-agents:latest done
+#84 unpacking to docker.io/library/property-api-fresh-agents:latest
+#84 ...
+
+#86 [corpus-load] exporting to image
+#86 exporting layers 120.1s done
+#86 exporting manifest sha256:ad48cb2fdc6ea1e1c46c75ed4917ce4f04d7694657e4c0e6f2a17988f98371d8 0.0s done
+#86 exporting config sha256:c72778866d9cacf951eea1104efc484cbce6427fa775cb55fbc749372e853666 0.0s done
+#86 exporting attestation manifest sha256:98244568c050238fabac499d3199f52101c33ae10640775bf531700954e0f272 0.0s done
+#86 exporting manifest list sha256:63eafbe2f5e14f7a91a597cd53e6a41030bd7c548ce92c12eef95134e70424f5 0.0s done
+#86 naming to docker.io/library/property-api-fresh-corpus-load:latest done
+#86 unpacking to docker.io/library/property-api-fresh-corpus-load:latest
+#86 ...
+
+#84 [agents] exporting to image
+#84 unpacking to docker.io/library/property-api-fresh-agents:latest 16.3s done
+#84 DONE 136.6s
+
+#86 [corpus-load] exporting to image
+#86 unpacking to docker.io/library/property-api-fresh-corpus-load:latest 16.3s done
+#86 DONE 136.6s
+
+#85 [agents-setup] exporting to image
+#85 unpacking to docker.io/library/property-api-fresh-agents-setup:latest 16.4s done
+#85 DONE 136.7s
+
+#89 [agents] resolving provenance for metadata file
+#89 DONE 0.1s
+
+#90 [corpus-load] resolving provenance for metadata file
+#90 DONE 0.0s
+
+#91 [agents-setup] resolving provenance for metadata file
+#91 DONE 0.0s
+ Image property-api-fresh-bff Built 
+ Image property-api-fresh-corpus-load Built 
+ Image property-api-fresh-agents-setup Built 
+ Image property-api-fresh-migrate Built 
+ Image property-api-fresh-agents Built 
+ Image property-api-fresh-web Built 
+ Image property-api-fresh-db Built 
+ Image property-api-fresh-demo-seed Built 
+ Image property-api-fresh-api Built 
+build took 4 min
+
+== up-check 2026-12-13T00:10:16Z: property-api-fresh, files compose.yaml:compose.override.yaml
+5.8.1
+
+== docker compose down (volumes are kept)
+
+== docker compose up -d
+ Network property-api-fresh_default Creating 
+ Network property-api-fresh_egress Creating 
+ Volume property-api-fresh_corpus-files Creating 
+ Network property-api-fresh_airgap Creating 
+ Volume property-api-fresh_pgdata-trixie Creating 
+ Volume property-api-fresh_ollama-models Creating 
+ Volume property-api-fresh_docling-artifacts Creating 
+ Volume property-api-fresh_bff-watchlist Creating 
+ Volume property-api-fresh_corpus-files Created 
+ Volume property-api-fresh_docling-artifacts Created 
+ Volume property-api-fresh_bff-watchlist Created 
+ Volume property-api-fresh_pgdata-trixie Created 
+ Volume property-api-fresh_ollama-models Created 
+ Network property-api-fresh_default Created 
+ Network property-api-fresh_airgap Created 
+ Container property-api-fresh-db-1 Creating 
+ Network property-api-fresh_egress Created 
+ Container property-api-fresh-agents-setup-1 Creating 
+ Container property-api-fresh-ollama-pull-1 Creating 
+ Container property-api-fresh-agents-setup-1 Created 
+ Container property-api-fresh-ollama-pull-1 Created 
+ Container property-api-fresh-ollama-1 Creating 
+ Container property-api-fresh-db-1 Created 
+ Container property-api-fresh-migrate-1 Creating 
+ Container property-api-fresh-migrate-1 Created 
+ Container property-api-fresh-demo-seed-1 Creating 
+ Container property-api-fresh-ollama-1 Created 
+ Container property-api-fresh-corpus-load-1 Creating 
+ Container property-api-fresh-corpus-load-1 Created 
+ Container property-api-fresh-agents-1 Creating 
+ Container property-api-fresh-demo-seed-1 Created 
+ Container property-api-fresh-api-1 Creating 
+ Container property-api-fresh-api-1 Created 
+ Container property-api-fresh-bff-1 Creating 
+ Container property-api-fresh-agents-1 Created 
+ Container property-api-fresh-bff-1 Created 
+ Container property-api-fresh-web-1 Creating 
+ Container property-api-fresh-web-1 Created 
+ Container property-api-fresh-agents-setup-1 Starting 
+ Container property-api-fresh-ollama-pull-1 Starting 
+ Container property-api-fresh-db-1 Starting 
+ Container property-api-fresh-agents-setup-1 Started 
+ Container property-api-fresh-agents-setup-1 Waiting 
+ Container property-api-fresh-ollama-pull-1 Started 
+ Container property-api-fresh-ollama-pull-1 Waiting 
+ Container property-api-fresh-db-1 Started 
+ Container property-api-fresh-db-1 Waiting 
+ Container property-api-fresh-db-1 Healthy 
+ Container property-api-fresh-migrate-1 Starting 
+ Container property-api-fresh-migrate-1 Started 
+ Container property-api-fresh-migrate-1 Waiting 
+ Container property-api-fresh-migrate-1 Exited 
+ Container property-api-fresh-demo-seed-1 Starting 
+ Container property-api-fresh-demo-seed-1 Started 
+ Container property-api-fresh-demo-seed-1 Waiting 
+ Container property-api-fresh-demo-seed-1 Exited 
+ Container property-api-fresh-api-1 Starting 
+ Container property-api-fresh-api-1 Started 
+ Container property-api-fresh-api-1 Waiting 
+ Container property-api-fresh-api-1 Healthy 
+ Container property-api-fresh-bff-1 Starting 
+ Container property-api-fresh-bff-1 Started 
+ Container property-api-fresh-bff-1 Waiting 
+ Container property-api-fresh-bff-1 Healthy 
+ Container property-api-fresh-web-1 Starting 
+ Container property-api-fresh-web-1 Started 
+ Container property-api-fresh-agents-setup-1 Exited 
+ Container property-api-fresh-ollama-pull-1 Exited 
+ Container property-api-fresh-ollama-1 Starting 
+ Container property-api-fresh-ollama-1 Started 
+ Container property-api-fresh-ollama-1 Waiting 
+ Container property-api-fresh-ollama-1 Healthy 
+ Container property-api-fresh-corpus-load-1 Starting 
+ Container property-api-fresh-corpus-load-1 Started 
+ Container property-api-fresh-corpus-load-1 Waiting 
+ Container property-api-fresh-corpus-load-1 Exited 
+ Container property-api-fresh-agents-1 Starting 
+ Container property-api-fresh-agents-1 Started 
+
+== waiting for the stack (at most 180 min)
+ok   every service is up, every init service exited 0
+
+== services
+SERVICE        STATE     STATUS
+agents         running   Up 10 seconds (healthy)
+agents-setup   exited    Exited (0) 56 minutes ago
+api            running   Up 57 minutes (healthy)
+bff            running   Up 57 minutes (healthy)
+corpus-load    exited    Exited (0) 11 seconds ago
+db             running   Up 58 minutes (healthy)
+demo-seed      exited    Exited (0) 57 minutes ago
+migrate        exited    Exited (0) 58 minutes ago
+ollama         running   Up 33 minutes (healthy)
+ollama-pull    exited    Exited (0) 33 minutes ago
+web            running   Up 57 minutes (healthy)
+
+== HTTP
+ok   api ready http://127.0.0.1:18000/ready: 200
+ok   bff health http://127.0.0.1:13001/health: 200
+ok   web http://127.0.0.1:13000/: 200
+ok   demo profile http://127.0.0.1:18000/properties/1008370012: 200
+
+== database: code corpus and worker heartbeat
+ok   code_sections: 1116
+ok   worker: ready, heartbeat 0 s ago
+
+== up-check passed
+
+== first up took 59 min
+== fresh-clone test passed
+fresh-clone-test: kept /tmp/claude-1000/s/785108921739/scratchpad/fresh/property-api-fresh.EMBNcJ/property-api and project property-api-fresh (FRESH_KEEP=1)

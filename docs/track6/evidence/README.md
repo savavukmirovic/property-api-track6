@@ -15,6 +15,7 @@ produced by a script or exported by a command. None is written by hand.
 | `eval-hierarchical-<UTC time>.log` | `make eval-hierarchical ARGS="--limit N"`, with a header line giving the call limit | for each case and approach (the Flow, the hierarchical crew): the outcome code, model calls and seconds, then accuracy and checks per approach; IDs and codes only |
 | `eval-ocr-vision-<UTC time>.log` | `make eval-ocr-vision ARGS="--models ..."`, with a header line | each vision model's CER and seconds per page of the synthetic test document against RapidOCR's, then the document's CER per escalation threshold; numbers only, never a deed |
 | `agents-report-judge-<UTC time>.log` | `make agents-report BBL=1008370012`, with a header line | a report on the demo building with the judge on: its progress, outcome and time |
+| `up-check-offline-fresh-<UTC time>.log` | `make up-check OFFLINE=1` on the fresh clone's project, `property-api-fresh`, with a header line | the same checks with every network internal, on a stack with the extensions on, then the stack back on its normal networks |
 | `up-check-online.log`, `up-check-offline.log` | `make up-check` and `make up-check OFFLINE=1`, piped through `tee` | every service healthy, every init service exited 0 |
 | `report-1008370012.json` | `make export-report BBL=1008370012` | the demo building's approved report, as the public answer serves it |
 | `review-stats.txt` | `make review-stats` | the decisions by criterion R1 to R4 |

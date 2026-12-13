@@ -16,6 +16,9 @@ loaded corpus or a real network cut was measured in the verification phase, and 
 numbers are in [evaluation.md](evaluation.md). What is still open is marked **pending**
 below.
 
+The deck's four extensions were added afterwards, on five more stacked branches; see
+[Extensions](#extensions).
+
 ## Where things are documented
 
 | Document | Covers | Commands |
@@ -24,7 +27,7 @@ below.
 | [db-migration.md](db-migration.md) | the move to the pgvector image and a new volume | `make db-migrate-volume`, `make db-parity` |
 | [local-inference.md](local-inference.md) | Ollama, models, the egress guard, offline checks | `make models-pull`, `make agents-smoke`, `make agents-bench`, `make offline-check`, `make offline-drill`, `make up-offline` |
 | [corpus.md](corpus.md) | the code corpus and the deeds | `make corpus-setup`, `make corpus-load`, `make corpus-verify`, `make corpus-repin`, `make corpus-search`, `make deeds-ocr` |
-| [golden-protocols.md](golden-protocols.md), [evaluation.md](evaluation.md) | golden sets, metrics, results | `make eval-retrieval`, `make eval-ocr`, `make eval-matcher` |
+| [golden-protocols.md](golden-protocols.md), [evaluation.md](evaluation.md) | golden sets, metrics, results | `make eval-retrieval`, `make eval-ocr`, `make eval-matcher`, `make eval-judge`, `make eval-ocr-vision`, `make eval-hierarchical` |
 | [reports.md](reports.md) | report tables and the eight checks | |
 | [worker.md](worker.md) | the flow, the crews, the worker | `make agents-report`, `make fabrication-drill`, `make eval-reports` |
 | [rubric-v1.md](rubric-v1.md), [review.md](review.md) | the rubric, the API's and BFF's routes, the web panel | `make reviewer`, `make review-stats`, `make export-report` |
@@ -97,6 +100,21 @@ The method, each step tied to what it left in the repository.
 6. **Do not merge what you cannot explain.** Each branch can be read in about ten
    minutes; branches 4, 9 and 13 take 45 to 60. After a review fix you get a
    `git range-diff` for every branch it touches.
+
+## Extensions
+
+The deck lists four extensions for a longer run. They were added after the core, each
+on its own branch and pull request, stacked in this order: merge them in this order.
+
+| Extension | Branch, PR | What it does | Proven by | Not proven |
+|---|---|---|---|---|
+| LLM-as-judge | `feat/llm-judge`, #4 (migration 0015) | After a report is assembled, a second model, `qwen3:14b-q4_K_M`, gives each finding the rubric criteria it doubts (R1–R4), or none. The reviewer sees it as a "Second opinion"; viewers and the print page never do. It never approves, edits or blocks a report: a finding it cannot judge is recorded `not_judged` with a fixed reason. On by default; `AGENTS_JUDGE_MODEL=` turns it off | `make eval-judge` on the 24 reviewed findings: agreement 0.46, precision 0.20 and recall 0.75 on rejections. Report 22 with the judge: 34.6 minutes against 16.0 without; `make eval-reports` 0 problems ([evaluation.md](evaluation.md#judge-agreement-with-the-reviewers)) | That its advice helps a reviewer: it flags far more than the reviewers rejected. Why a judge call took 170 s in the report against 47 s in the eval |
+| OCR vision escalation | `feat/ocr-vision-escalation`, #5 (migration 0016) | A deed page RapidOCR scored below 0.95 is read again by `gemma4:12b-it-qat`. The reading is taken only where the two agree; both are kept in `corpus_page_readings`. On by default; `AGENTS_VISION_MODEL=` turns it off | `make eval-ocr-vision` on the synthetic document: CER 0.001 against RapidOCR's 0.033; `glm-ocr` read worse than RapidOCR. `make eval-ocr-synthetic` with it on: one page read again, CER 0.032, the second run reads nothing ([evaluation.md](evaluation.md#ocr-escalation-vision-models-against-rapidocr)) | Real deeds. RapidOCR's score hardly picks out the worst page of the synthetic document, so the threshold is a cost choice, not a measured one |
+| Hierarchical delegation | `test/hierarchical-eval`, #6 | `make eval-hierarchical`: a CrewAI manager delegating to the matcher and the drafter, against the production Flow, on the same cases and checks. Evals only; a test keeps it out of production | 10 cases: section right 4 against 3, 155 s against 656 s a case, 2.0 against 3.5 calls. Production stays on the Flow ([evaluation.md](evaluation.md#hierarchical-delegation-against-the-flow)) | More than 10 cases, another manager model, a GPU |
+| A shared GPU host | `build/shared-gpu-host`, #7 | `deploy/gpu-host`: Ollama on a GPU behind a gateway with a token, TLS from its own CA, and the inference API only. `compose.remote-ollama.yaml` points a stack at it through a proxy named `ollama` | Simulated on a CPU, both sides on one machine: 401 without the token, 403 off the inference paths, another CA refused, preflight, M1 smoke and `make offline-check` through the proxy ([evaluation.md](evaluation.md#shared-gpu-host-simulated-on-a-cpu)). The run found and closed a hole: the gateway served the inference paths without the token | A GPU, two stacks at once, a real LAN. The proxy has a route out: "no route out" then rests on the LAN or the firewall |
+| Docs | `docs/track6-extensions`, #8 | This section, the plan's deviations, the README's sizes, the fresh clone with the extensions on | `make fresh-clone-test` of this branch, the judge and the escalation on: built with `--pull --no-cache`, about 18 GB of models downloaded, first `up` in 59 minutes, the worker ready ([evidence](evidence/fresh-clone-20261213T000558Z.log)). Then `make up-check OFFLINE=1` on the same project: passed ([evidence](evidence/up-check-offline-fresh-20261213T010930Z.log)). Both ran in the throwaway project `property-api-fresh`, so the main stack's database never saw migration 0016 before the merge | A report generated in the fresh clone |
+
+A cost dashboard, the deck's last extension, stays out of scope.
 
 ## Branches
 
@@ -200,6 +218,8 @@ These lie outside Track 6. Each needs its own change.
 | Re-running `make reviewer` leaves the reviewer's open sessions valid until they expire (refresh tokens: 7 days). Rotating `AUTH_SECRET` ends every session | the final security review |
 | The dev BFF falls back to the public default `AUTH_SECRET` when it is empty, so viewer tokens can be forged. No reviewer exists without a strong secret, and production refuses the default | the final security review |
 | A pull whose digest does not match the pin leaves the model on the volume; preflight refuses it, but it is not deleted | the final security review |
+| gemma4's runner can pass Ollama's 16 GB cap on a long prompt: the kernel kills it, and the call fails with a 500 `unexpected EOF`. It happened 4 times in `make eval-hierarchical`, once in the production Flow's path. In the worker such a call fails the whole run (`model_call_failed`), and the report has to be generated again. The judge's own calls are the exception: a finding it cannot judge says so and the report goes on | `test/hierarchical-eval` ([evaluation.md](evaluation.md#hierarchical-delegation-against-the-flow)) |
+| The flow measures its deadlines on `job.clock` and hands them to `guarded()`, which compares them with `time.monotonic()`. In production both are `time.monotonic`; a test that injects another clock gets deadlines on two clocks | `agents/crews/guardrails.py`, `agents/flows/due_diligence.py`; seen while adding the judge |
 
 ## Open decisions
 

@@ -92,8 +92,12 @@ Measured on the tested machine (below), CPU only. Details in
 | Fabricated citations | `make fabrication-drill` 6 of 6 refused; `make eval-reports` 0 problems over 3 reports |
 | OCR, synthetic test document (not a deed) | 10 scanned-like pages, CER 0.033; a second run reads nothing again |
 | Network off | two `make offline-drill` windows and `make up-check OFFLINE=1` passed |
-| Fresh clone | built with `--pull --no-cache`, first `up` in 46 minutes, worker ready |
+| Fresh clone | built with `--pull --no-cache`, first `up` in 46 minutes, worker ready; with the extensions (about 18 GB of models) in 59 minutes, and `make up-check OFFLINE=1` passed on it |
 | Reviewer path | 22 curl requests through the BFF; Playwright 14 of 14, axe clean |
+| Judge (second opinion), 24 reviewed findings | agrees with the reviewer on 11; flags far more than was rejected (precision 0.20): advice only |
+| OCR vision escalation, synthetic document | `gemma4:12b-it-qat` CER 0.001 against RapidOCR's 0.033 when it reads every page |
+| Hierarchical crew against the Flow, 10 cases | no more accurate, four to five times slower: production stays on the Flow |
+| Shared GPU host | simulated on a CPU: token, TLS and path rules hold, smoke and offline-check pass; no GPU tested |
 
 ## Quickstart
 
@@ -127,10 +131,15 @@ while the code corpus is converted and embedded on the CPU:
    the BFF, the web app and the agents.
 2. `migrate` creates the schema. Then `demo-seed` loads the Track 1 data for three
    demo lots (`DEMO_BBLS`, see [docs/track6/demo-seed.md](docs/track6/demo-seed.md)).
-3. `ollama-pull` downloads the pinned models (about 8 GB). `agents-setup` downloads the
+3. `ollama-pull` downloads the pinned models: about 18 GB, of which 9 GB is the judge
+   (`AGENTS_JUDGE_MODEL=` in `.env` skips it). `agents-setup` downloads the
    NYC code PDFs and Docling's models. `corpus-load` converts the code, splits it into
    sections and embeds it.
 4. The worker (`agents`) starts once the corpus is loaded.
+
+With the OCR escalation on (the default), `corpus-load` also has the chat model read
+again each deed page RapidOCR scored below 0.95, about 2.5 minutes a page on a CPU.
+Turning it on or off, or changing its model, OCRs every deed again once.
 
 The API, the BFF and the web app do not wait for Track 6, so the app is usable before the
 models are. Until the worker is ready, the reviewer's Generate button stays off and says
@@ -141,13 +150,14 @@ why. Every later `docker compose up -d` is quick and needs no network;
 |---|---|
 | Docker | Engine 28.3.3 or later (see Ports) and Compose v2 |
 | Memory | 24 GB or more. Ollama is capped at 16 GB, the corpus load at 6 GB (`.env`). With 16 GB, run `qwen3.5:9b-q4_K_M` with Ollama at 12 GB (`.env.example` says how) |
-| Disk | About 25 GB (estimated): images, models, code corpus and the database |
+| Disk | About 35 GB (estimated): images, about 18 GB of models, code corpus and the database |
 
 ### Tested platform
 
 The tested machine is Linux x86_64 (Ubuntu 26.04, kernel 7.0) with 16 cores and 30 GB of
 memory, CPU only, running Docker Engine 29.10.1 and Compose 5.8.1. A report of eight
-violations is expected to take 15 to 30 minutes there;
+violations took 16 minutes there without the judge and 35 with it (the judge runs after
+the drafter has left memory, so 24 GB still holds);
 [docs/track6/evaluation.md](docs/track6/evaluation.md) has the measured times.
 
 - **macOS: untested.** Docker Desktop runs containers in a VM without the GPU, so the
@@ -155,6 +165,8 @@ violations is expected to take 15 to 30 minutes there;
 - **Windows (WSL 2) and arm64 Linux: untested.** The images are multi-arch, with no
   fixed platform.
 - **NVIDIA GPU: untested.** Add `compose.gpu.yaml` through `COMPOSE_FILE` (`.env`).
+- **A shared GPU host for several stacks: untested on a GPU**, run on a CPU only. See
+  [docs/track6/local-inference.md](docs/track6/local-inference.md#a-shared-gpu-host).
 
 ### Offline
 
