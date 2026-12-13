@@ -247,6 +247,13 @@ services:
       # The chat model and the embedder stay loaded together.
       OLLAMA_MAX_LOADED_MODELS: "2"
       OLLAMA_KEEP_ALIVE: 30m
+      # The runner (llama.cpp's llama-server) keeps the prompts it has seen in RAM, up to
+      # 8192 MiB by default, on top of the model: gemma4's runner grew 1 GiB a long prompt
+      # and the kernel killed it at the cap below. 0 turns that cache off; at 2048 MiB the
+      # judge's runner and the embedder came within 0.4 GiB of the cap. The runner reads
+      # llama.cpp's LLAMA_ARG_* variables from Ollama's environment. Measured in
+      # docs/track6/evaluation.md#the-runners-prompt-cache.
+      LLAMA_ARG_CACHE_RAM: "0"
       # No blob cleanup at start: ollama-pull shares the volume, and the cleanup deletes
       # another process's unfinished downloads (ollama#19337).
       OLLAMA_NOPRUNE: "1"
@@ -255,8 +262,8 @@ services:
     volumes:
       - ollama-models:/models:ro
     # The report model (gemma4:12b-it-qat, 7.2 GB), its 16384-token context and the
-    # embedder. Its runner grows past 12 GB during a run (killed at 12.5 GB in the matcher
-    # eval) and held under 16 GB. Docs: docs/track6/local-inference.md.
+    # embedder. With the prompt cache off (above) its runner holds 8.5 GiB, the judge's
+    # (qwen3:14b) 11.5 GiB, the embedder's 2.4 GiB. Docs: docs/track6/local-inference.md.
     mem_limit: ${OLLAMA_MEM_LIMIT:-16g}
     depends_on:
       ollama-pull:

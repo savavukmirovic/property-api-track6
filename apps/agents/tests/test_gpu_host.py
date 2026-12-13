@@ -104,6 +104,10 @@ def test_the_hosts_ollama_has_no_port_and_no_route_out() -> None:
     assert ollama["gpus"] == "all"
     assert ollama["image"] == STACK["ollama"]["image"]
     assert ollama["environment"]["OLLAMA_NO_CLOUD"] == "1"
+    assert (
+        ollama["environment"]["LLAMA_ARG_CACHE_RAM"]
+        == STACK["ollama"]["environment"]["LLAMA_ARG_CACHE_RAM"]
+    )
     assert ollama["volumes"] == ["ollama-models:/models:ro"]
 
 

@@ -250,8 +250,9 @@ timed out on the first case, so the comparison would have measured only that.
 
 - **The Ollama errors are memory, not the approach's logic.** Each was gemma4's runner
   killed by the `ollama` container's 16 GB cap (`oom_kill 4` in its cgroup, the runner
-  `signal: killed`, then a 500 `unexpected EOF`). The runner needs about 13 GB
-  ([memory](#memory-peak-per-service)), and long prompts took it over the cap. The
+  `signal: killed`, then a 500 `unexpected EOF`). Each new long prompt added to the
+  runner's prompt cache until it passed the cap; the cache is now off
+  ([the runner's prompt cache](#the-runners-prompt-cache)). The
   hierarchical crew's prompts are longer (the manager's carries the coworkers and the
   delegation tools), which fits three kills against one, but this run does not prove it.
 - **On the 7 cases both finished** (vt-02, 03, 04, 06, 07, 08, 10), the section was right
@@ -651,6 +652,60 @@ stack went back to its own Ollama, and only the host project's volume was delete
   is the documented risk: the "no route out" claim then rests on the LAN or this
   machine's firewall.
 
+## The runner's prompt cache
+
+Why gemma4's runner was killed in long runs, and the setting that stops it:
+`LLAMA_ARG_CACHE_RAM=0` on `ollama` ([compose.yaml](../../compose.yaml)) and on the GPU
+host.
+
+### Method
+
+The kernel log of 2026-12-12 holds the four kills of `make eval-hierarchical`. Each time
+the cgroup was the `ollama` container's and the process `llama-server`, Ollama's runner,
+with 15.0 to 15.8 GiB of anonymous memory. Ollama 0.40.21 starts the runner with no
+`--cache-ram`, so llama.cpp's default holds: up to 8192 MiB of past prompts kept in RAM,
+on top of the model.
+
+A throwaway Ollama measured it: the stack's image, environment and 16 GiB cap, the
+stack's models mounted read-only, the embedder loaded first. A script sent distinct
+prompts of synthetic text (about 5,500 tokens of seeded common words; no deed, no row of
+the database) and read after each the runner's anonymous memory (`RssAnon`), which the
+kernel cannot take back, and the cgroup's `oom_kill`. In its second mode it alternates two
+system prompts of about 1,200 words, as the matcher and the drafter alternate, and times
+each call. CPU only, 16 CPUs. The script is not in the repository; its log is
+([evidence](evidence/oom-cache-20261213T185633Z.log)).
+
+### Results
+
+| Model | `LLAMA_ARG_CACHE_RAM` | Runner after the first prompt | After the last | Prompts |
+|---|---|---|---|---|
+| gemma4:12b-it-qat | unset (8192 MiB) | 8.64 GiB | 13.76 GiB, 1.03 GiB more each prompt | 6 |
+| gemma4:12b-it-qat | 2048 | 8.64 GiB | 9.68 GiB from the second on | 5 |
+| qwen3:14b-q4_K_M (the judge) | 2048 | 11.49 GiB | 13.18 GiB from the third on | 5 |
+| qwen3:14b-q4_K_M | 0 | 11.49 GiB | 11.49 GiB | 3 |
+| gemma4:12b-it-qat, timed | 0 | 8.45 GiB | 8.45 GiB | 6 |
+
+The embedder's runner holds 2.40 GiB while it is loaded. No run was killed: in the
+unset run the embedder had been unloaded (its 30 minutes of keep-alive) by the fourth
+prompt. With it loaded, the sixth prompt's 13.76 GiB makes 16.16 GiB, over the cap.
+
+- **The cause** is the cache: without the setting the runner grows by each new long
+  prompt, up to 8 GiB more, and the cap is 16 GiB. The measured run stopped at six
+  prompts, before a kill; the kills of 2026-12-12 are at the size this growth reaches.
+- **2048 MiB is not enough for the judge.** qwen3:14b's runner and the embedder hold
+  15.58 GiB, 0.4 GiB under the cap; the plan asked for 1.5 GiB. 1024 MiB was not
+  measured: by the size of one entry (0.84 GiB) it makes about 14.7 GiB, still under that
+  margin.
+- **0 is chosen.** The runner keeps its size: gemma4 8.45 GiB and qwen3:14b 11.49 GiB,
+  13.9 GiB with the embedder, 2.1 GiB under the cap. `memory.peak` reached 16.00 GiB in
+  that run: the page cache of the model files, which the kernel takes back; `oom_kill`
+  stayed 0.
+- **The cost.** Alternating two prompts, calls 3 to 6 took 97 to 99 s with 2048 MiB and
+  137 to 138 s with 0: the cache let each call skip its system prompt. In a report the
+  matcher and the drafter alternate for each searched violation. A report's time with
+  the cache off is not measured: no new report for the demo building can be generated
+  while report 22 awaits review.
+
 ## Memory: peak per service
 
 The peak memory of each Track 6 service inside its container, against its `mem_limit`
@@ -671,8 +726,9 @@ also gives `anon`, the memory that cannot be taken back.
 | `corpus-load` | the first load | not measured in the container | | 6 GB |
 | `ollama-pull`, `agents-setup` | the first `up` | not measured | | 1 GB |
 
-- gemma4's runner needs about 13 GB, so the 16 GB cap leaves about 3 GB. With 12 GB it
-  was killed (see the matcher results).
+- The 12.9 GiB of `anon` includes the runner's prompt cache, since turned off: alone,
+  gemma4's runner holds 8.5 GiB ([the runner's prompt cache](#the-runners-prompt-cache)).
+  With 12 GB it was killed (see the matcher results).
 - The corpus load's peak is the one measured outside the container: Docling at about
   3.7 GiB on Title 28 Chapter 1 ([corpus.md](corpus.md)). The corpus is loaded already,
   so a container measurement would need a fresh load; the fresh-clone test runs one.
