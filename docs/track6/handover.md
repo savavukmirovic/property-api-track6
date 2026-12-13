@@ -123,6 +123,7 @@ Side findings fixed since, each on its own branch, stacked on #8 in this order.
 | Fix | Branch, PR | What changed | Proven by |
 |---|---|---|---|
 | Ollama's runner killed in long runs | `fix/ollama-prompt-cache`, #9 | `LLAMA_ARG_CACHE_RAM=0` on `ollama` and on the GPU host: the runner keeps no past prompts in RAM. llama.cpp's default, up to 8 GiB on top of the model, took gemma4's runner past the 16 GiB cap; such a call failed the whole run | A throwaway Ollama with the stack's cap: without the setting gemma4's runner grew 1.03 GiB each long prompt; set to 0, gemma4's held 8.45 GiB and the judge 11.49 GiB. Calls that alternate two prompts are slower, 137 s against 98 s ([evaluation.md](evaluation.md#the-runners-prompt-cache)) |
+| The guardrail's deadline on another clock | `fix/guarded-clock`, #10 | `guarded()` compared the flow's deadlines, set on `job.clock`, with `time.monotonic()`. It now takes the flow's clock, through the matcher, the drafter and the judge. In production both were `time.monotonic`; a run given another clock had a violation read as refused (`guardrail_failed`) when no model was asked | Four tests with a clock far from `time.monotonic()`, failing before the fix: `tests/test_guardrails.py`, the flow's and the judge's |
 
 ## Branches
 
@@ -226,7 +227,6 @@ These lie outside Track 6. Each needs its own change.
 | Re-running `make reviewer` leaves the reviewer's open sessions valid until they expire (refresh tokens: 7 days). Rotating `AUTH_SECRET` ends every session | the final security review |
 | The dev BFF falls back to the public default `AUTH_SECRET` when it is empty, so viewer tokens can be forged. No reviewer exists without a strong secret, and production refuses the default | the final security review |
 | A pull whose digest does not match the pin leaves the model on the volume; preflight refuses it, but it is not deleted | the final security review |
-| The flow measures its deadlines on `job.clock` and hands them to `guarded()`, which compares them with `time.monotonic()`. In production both are `time.monotonic`; a test that injects another clock gets deadlines on two clocks | `agents/crews/guardrails.py`, `agents/flows/due_diligence.py`; seen while adding the judge |
 
 ## Open decisions
 

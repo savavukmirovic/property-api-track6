@@ -191,6 +191,19 @@ def test_a_failed_judge_call_does_not_fail_the_run(
     assert status == "succeeded"
 
 
+def test_the_judge_reads_its_deadline_on_the_flows_clock(
+    loader_engine: Engine, connection: Connection, settings: WorkerSettings, fake: FakeOllama
+) -> None:
+    answers(fake, DRAFT_2005, MATCH_301, DRAFT_301, {"concerns": []}, {"concerns": []})
+
+    # Far behind time.monotonic(): read on the wrong clock, every deadline is past.
+    report_id, _ = report(loader_engine, connection, settings, clock=lambda: -1e9)
+
+    found = judgements(connection, report_id)
+    assert found["hpd:1001"][:3] == ("judged", [], None)
+    assert found["dob_now:2002"][:3] == ("judged", [], None)
+
+
 def test_past_the_judges_budget_a_finding_is_not_judged(
     loader_engine: Engine, connection: Connection, settings: WorkerSettings, fake: FakeOllama
 ) -> None:
@@ -198,8 +211,7 @@ def test_past_the_judges_budget_a_finding_is_not_judged(
     trace = Trace()
 
     def clock() -> float:
-        # The first finding is judged in time; the judge's budget is gone after it. The
-        # guardrail loop reads time.monotonic() for its deadline, so this clock does too.
+        # The first finding is judged in time; the judge's budget is gone after it.
         late = any(s.step == "judge" for s in trace.steps)
         return time.monotonic() + (1_000_000.0 if late else 0.0)
 

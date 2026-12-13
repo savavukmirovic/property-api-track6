@@ -259,6 +259,7 @@ class DueDiligenceFlow(Flow[ReportState]):
                             model=model,
                             record=self._job.record,
                             deadline=deadline,
+                            clock=self._job.clock,
                         )
                         if found is None:
                             reasons[ref] = (
@@ -340,6 +341,7 @@ class DueDiligenceFlow(Flow[ReportState]):
                 model=self._model,
                 record=self._job.record,
                 deadline=deadline,
+                clock=self._job.clock,
             )
             if chosen.refused:
                 self._leave(work.ref, self._why_none(deadline))
@@ -368,6 +370,7 @@ class DueDiligenceFlow(Flow[ReportState]):
             model=self._model,
             record=self._job.record,
             deadline=deadline,
+            clock=self._job.clock,
         )
         if written is None:
             self._leave(work.ref, self._why_none(deadline))

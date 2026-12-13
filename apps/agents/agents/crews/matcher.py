@@ -6,6 +6,7 @@ The candidates go into the task's text, never through a tool call. The answer is
 of the candidates) hold it; a refused answer is asked again (``guardrails``).
 """
 
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final
@@ -13,7 +14,7 @@ from typing import Final
 from crewai import CrewOutput, Task
 
 from agents import checks
-from agents.crews.guardrails import Ask, Record, attempt_seed, guarded
+from agents.crews.guardrails import Ask, Clock, Record, attempt_seed, guarded
 from agents.llm import chat_model, kickoff, local_agent, local_crew
 from agents.models import SectionMatch, Violation
 from agents.prompts import (
@@ -78,6 +79,7 @@ def match(
     model: str,
     record: Record,
     deadline: float | None = None,
+    clock: Clock = time.monotonic,
 ) -> Match:
     """The matcher's choice among ``hits`` for ``violation``."""
     if not hits:
@@ -117,5 +119,6 @@ def match(
         check=check,
         record=record,
         deadline=deadline,
+        clock=clock,
     )
     return found if found is not None else Match(key=None, refused=True)
