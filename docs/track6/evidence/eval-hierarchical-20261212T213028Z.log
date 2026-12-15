@@ -1,0 +1,48 @@
+# make eval-hierarchical ARGS="--limit 10" with AGENTS_LLM_TIMEOUT=900 for both approaches, 2026-12-12T21:30:28Z, host Linux x86_64, 16 CPUs, CPU only
+# branch test/hierarchical-eval; golden matcher cases, IDs and outcomes only
+eval-hierarchical: 10 cases, model gemma4:12b-it-qat
+eval-json: {"approach": "flow", "calls": 4, "case": "vt-01", "code": "evidence_not_verbatim", "passed": false, "right": false, "seconds": 182.1}
+eval-json: {"approach": "flow", "calls": 1, "case": "vt-02", "code": "none", "passed": true, "right": false, "seconds": 116.8}
+eval-json: {"approach": "flow", "calls": 2, "case": "vt-03", "code": "finding", "passed": true, "right": true, "seconds": 321.2}
+eval-json: {"approach": "flow", "calls": 1, "case": "vt-04", "code": "none", "passed": true, "right": false, "seconds": 114.1}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+eval-json: {"approach": "flow", "calls": 2, "case": "vt-05", "code": "ModelCallError", "passed": false, "right": false, "seconds": 101.0}
+eval-json: {"approach": "flow", "calls": 1, "case": "vt-06", "code": "none", "passed": true, "right": false, "seconds": 128.8}
+eval-json: {"approach": "flow", "calls": 4, "case": "vt-07", "code": "evidence_not_verbatim", "passed": false, "right": true, "seconds": 390.1}
+eval-json: {"approach": "flow", "calls": 2, "case": "vt-08", "code": "finding", "passed": true, "right": true, "seconds": 220.1}
+eval-json: {"approach": "flow", "calls": 2, "case": "vt-09", "code": "finding", "passed": true, "right": true, "seconds": 204.2}
+eval-json: {"approach": "flow", "calls": 1, "case": "vt-10", "code": "none", "passed": true, "right": false, "seconds": 118.1}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:crewai.flow.runtime:Error executing listener call_llm_native_tools: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+eval-json: {"approach": "hierarchical", "calls": 4, "case": "vt-01", "code": "InternalServerError", "passed": false, "right": false, "seconds": 677.2}
+eval-json: {"approach": "hierarchical", "calls": 3, "case": "vt-02", "code": "none", "passed": true, "right": false, "seconds": 663.5}
+eval-json: {"approach": "hierarchical", "calls": 5, "case": "vt-03", "code": "finding", "passed": true, "right": true, "seconds": 941.6}
+eval-json: {"approach": "hierarchical", "calls": 3, "case": "vt-04", "code": "none", "passed": true, "right": false, "seconds": 647.6}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:crewai.flow.runtime:Error executing listener call_llm_native_tools: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+eval-json: {"approach": "hierarchical", "calls": 2, "case": "vt-05", "code": "InternalServerError", "passed": false, "right": false, "seconds": 85.3}
+eval-json: {"approach": "hierarchical", "calls": 3, "case": "vt-06", "code": "none", "passed": true, "right": false, "seconds": 644.5}
+eval-json: {"approach": "hierarchical", "calls": 5, "case": "vt-07", "code": "finding", "passed": true, "right": true, "seconds": 932.8}
+eval-json: {"approach": "hierarchical", "calls": 5, "case": "vt-08", "code": "finding", "passed": true, "right": true, "seconds": 951.9}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+ERROR:root:OpenAI API call failed: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:crewai.flow.runtime:Error executing listener call_llm_native_tools: Error code: 500 - {'error': {'message': 'an error was encountered while running the model: unexpected EOF', 'type': 'api_error', 'param': None, 'code': None}}
+eval-json: {"approach": "hierarchical", "calls": 2, "case": "vt-09", "code": "InternalServerError", "passed": false, "right": false, "seconds": 149.7}
+eval-json: {"approach": "hierarchical", "calls": 3, "case": "vt-10", "code": "none", "passed": true, "right": false, "seconds": 605.9}
+eval-hierarchical: flow: section right 4/10 (0.40); findings passing the checks 3/5; 2.0 model calls per case; median 155 s per case; outcomes: ModelCallError 1, evidence_not_verbatim 2, finding 3, none 4
+eval-hierarchical: hierarchical: section right 3/10 (0.30); findings passing the checks 3/3; 3.5 model calls per case; median 656 s per case; outcomes: InternalServerError 3, finding 3, none 4
+eval-json: {"approach": "flow", "calls_per_case": 2, "cases": 10, "findings_chosen": 5, "findings_passed": 3, "median_seconds": 155.5, "outcomes": {"ModelCallError": 1, "evidence_not_verbatim": 2, "finding": 3, "none": 4}, "section_right": 4}
+eval-json: {"approach": "hierarchical", "calls_per_case": 3.5, "cases": 10, "findings_chosen": 3, "findings_passed": 3, "median_seconds": 655.5, "outcomes": {"InternalServerError": 3, "finding": 3, "none": 4}, "section_right": 3}
+took 8207 s
