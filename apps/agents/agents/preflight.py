@@ -84,6 +84,25 @@ def check(
     return problems
 
 
+def judge_problems(settings: ModelSettings, http: httpx.Client) -> list[Problem]:
+    """What stops the judge (``agents_judge_model``) from running; empty when it can. The
+    judge is advice, so a problem here never stops the worker: the flow writes the report
+    and says the findings were not judged (agents/crews/judge.py)."""
+    tag = settings.agents_judge_model
+    if not tag:
+        return []
+    pin = load_pins().get(tag)
+    if pin is None:
+        return [Problem("model_not_pinned", f"{tag} is not in agents/models.json")]
+    if pin.role != "llm":
+        return [Problem("model_wrong_role", f"{tag} is pinned as {pin.role}")]
+    try:
+        on_disk = {model.name: model.digest for model in ollama.local_models(http)}
+    except ollama.OllamaError as error:
+        return [Problem("ollama_unreachable", str(error))]
+    return disk_problems(tag, pin, on_disk)
+
+
 def disk_problems(tag: str, pin: Pin | None, on_disk: Mapping[str, str]) -> list[Problem]:
     """Whether ``tag`` is on the server's disk (``on_disk``: tag to digest) as pinned."""
     digest = on_disk.get(tag)

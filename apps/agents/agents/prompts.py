@@ -8,9 +8,13 @@ finding by:
 - R3: the corrective action is concrete and within what the section requires;
 - R4: no claim goes beyond the cited section.
 
-``RUBRIC_VERSION`` is the rubric document's version and a hash of every constant here,
-so a report says exactly which prompts wrote it. A retry adds one fixed line per refusal
-(``RETRY_NOTES``), never the refused answer.
+``RUBRIC_VERSION`` is the rubric document's version and a hash of the matcher's and the
+drafter's constants, so a report says exactly which prompts wrote it. A retry adds one
+fixed line per refusal (``RETRY_NOTES``), never the refused answer.
+
+The judge's constants have a version of their own (``JUDGE_VERSION``): the judge advises
+the reviewer on a written finding, so a new judge prompt leaves the reports as they are,
+and an approved report does not become stale for it.
 """
 
 import hashlib
@@ -72,6 +76,42 @@ Write two things:
 )
 DRAFTER_EXPECTED: Final = "The evidence quoted from the section, and the corrective action."
 
+JUDGE_DOCUMENT: Final = "judge-v1"
+JUDGE_ROLE: Final = "Corrective action reviewer"
+JUDGE_GOAL: Final = (
+    "Tell a human reviewer which rubric criteria a drafted finding fails, so that the "
+    "reviewer looks closer there."
+)
+JUDGE_BACKSTORY: Final = (
+    "You check corrective actions drafted for building owners against one code section, "
+    "by four criteria. R1: the section applies to the violation. R2: the evidence is a "
+    "verbatim quote of the section that supports R1. R3: the corrective action is concrete "
+    "and within what the section requires. R4: no claim goes beyond the cited section. You "
+    "never rewrite a finding; a person decides."
+)
+JUDGE_TASK: Final = """A violation was issued for a building in New York City. A finding was
+drafted for it.
+
+Violation ({source}, {violation_id}):
+{violation_text}
+
+Cited section {key}: {title}
+{section_text}
+
+Evidence quoted from the section:
+{evidence}
+
+Corrective action:
+{corrective_action}
+
+Name the criteria this finding fails, each at most once:
+- R1: the section does not apply to the violation;
+- R2: the evidence is not the section's own words, or does not support R1;
+- R3: the action is vague, or asks for more or other than the section requires;
+- R4: the action claims something the section does not say.
+Answer an empty list if the finding meets all four."""
+JUDGE_EXPECTED: Final = "The criteria the finding fails, or an empty list."
+
 RETRY_NOTES: Final[dict[Refusal, str]] = {
     Refusal.NO_STRUCTURED_OUTPUT: "Your last answer did not follow the answer's structure.",
     Refusal.NOT_A_CANDIDATE: "Your last answer named a section that is not a candidate.",
@@ -116,6 +156,15 @@ def _hash() -> str:
 
 
 RUBRIC_VERSION: Final = f"{RUBRIC_DOCUMENT}+{_hash()}"
+
+
+def _judge_hash() -> str:
+    parts = [JUDGE_ROLE, JUDGE_GOAL, JUDGE_BACKSTORY, JUDGE_TASK, JUDGE_EXPECTED, RETRY_NOTE]
+    parts.extend(f"{refusal.value}={note}" for refusal, note in sorted(RETRY_NOTES.items()))
+    return hashlib.sha256("\x00".join(parts).encode()).hexdigest()[:12]
+
+
+JUDGE_VERSION: Final = f"{JUDGE_DOCUMENT}+{_judge_hash()}"
 
 
 def prompt_hash(text: str) -> str:

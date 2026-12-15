@@ -1,9 +1,10 @@
 """What the models answer and what a report holds, as Pydantic models.
 
-A model writes two things only:
+A model writes three things only:
 
 - ``SectionMatch``: the matcher's choice among the candidates it was given, or none;
-- ``ActionDraft``: the drafter's verbatim evidence and its corrective action.
+- ``ActionDraft``: the drafter's verbatim evidence and its corrective action;
+- ``JudgeAnswer``: the judge's advice on a finding, as criteria codes (R1 to R4) only.
 
 Everything else in a report is the code's: which violation a finding is for
 (``ViolationRef``), the section the drafter was given, and the citation: title, text,
@@ -31,6 +32,8 @@ CODE_PATTERN: Final = r"^[a-z][a-z0-9_]*$"
 BBL_PATTERN: Final = r"^[1-5][0-9]{9}$"
 MODEL_PATTERN: Final = r"^ollama/[^@\s]+@sha256:[0-9a-f]{64}$"
 CRITERIA: Final = ("R1", "R2", "R3", "R4")
+
+Criterion = Literal["R1", "R2", "R3", "R4"]
 
 Code = Annotated[str, StringConstraints(pattern=CODE_PATTERN)]
 SectionKey = Annotated[str, StringConstraints(pattern=rf"^{CORPUS_KEY_PATTERN}$")]
@@ -91,6 +94,23 @@ class ActionDraft(_Strict):
     corrective_action: str = Field(
         description="What the owner must do to comply, within what the section requires."
     )
+
+
+class JudgeAnswer(_Strict):
+    """The judge's answer on one finding: the rubric's criteria it fails, if any."""
+
+    concerns: list[Criterion] = Field(
+        description="The criteria (R1, R2, R3, R4) this finding fails, each at most once;"
+        " an empty list if it meets all four."
+    )
+
+
+class NotJudgedReason(StrEnum):
+    """Why the judge gave no advice on a finding. The database lists the same (0015)."""
+
+    JUDGE_UNAVAILABLE = "judge_unavailable"
+    GUARDRAIL_FAILED = "guardrail_failed"
+    BUDGET = "budget"
 
 
 class ViolationRef(_Strict):
@@ -160,6 +180,25 @@ class NotAnalysed(_Strict):
     detail: Code | None = None
 
 
+class FindingJudgement(_Strict):
+    """The judge's advice on the finding for ``violation``: the criteria it fails, or why
+    it gave none. Advice for the reviewer only: it changes nothing in the finding."""
+
+    violation: ViolationRef
+    concerns: tuple[Criterion, ...] = ()
+    not_judged: NotJudgedReason | None = None
+    model: Annotated[str, StringConstraints(pattern=MODEL_PATTERN)]
+    judge_version: Annotated[str, StringConstraints(min_length=1)]
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if len(set(self.concerns)) != len(self.concerns):
+            raise ValueError("a criterion is named twice")
+        if self.not_judged is not None and self.concerns:
+            raise ValueError("a finding the judge did not judge has no concerns")
+        return self
+
+
 class ReportDraft(_Strict):
     """What one run writes: its inputs, each a finding or not analysed."""
 
@@ -174,6 +213,17 @@ class ReportDraft(_Strict):
     inputs: tuple[Violation, ...]
     findings: tuple[Finding, ...] = ()
     not_analysed: tuple[NotAnalysed, ...] = ()
+    # The judge's advice, at most one per finding; none when the judge is off.
+    judgements: tuple[FindingJudgement, ...] = ()
+
+    @model_validator(mode="after")
+    def _judgements_are_of_findings(self) -> Self:
+        judged = [judgement.violation for judgement in self.judgements]
+        if len(set(judged)) != len(judged):
+            raise ValueError("a finding is judged twice")
+        if not set(judged) <= {finding.violation for finding in self.findings}:
+            raise ValueError("a judgement is not of one of the report's findings")
+        return self
 
     @model_validator(mode="after")
     def _inputs_are_findings_and_not_analysed(self) -> Self:

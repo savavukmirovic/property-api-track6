@@ -51,7 +51,8 @@ The public answer never holds:
 
 - a reviewer's subject or comment;
 - a rejected finding, a criterion or the cited section's full text;
-- a run, the worker or an error.
+- a run, the worker or an error;
+- the judge's advice.
 
 A test walks every key of the answer to check this.
 
@@ -60,7 +61,12 @@ A test walks every key of the answer to check this.
 - `working`: the newest report in any state (`awaiting_review`, `approved`,
   `rejected`). It has every finding, each with the full text of its cited section, so
   the reviewer can check the evidence offline. It also has the review, if there is
-  one, and its own freshness.
+  one, and its own freshness. Each finding has `judge`: the judge's advice
+  ([worker.md](worker.md), step 5), with `outcome` (`judged` or `not_judged`), the
+  `concerns` (criteria codes), the reason in a code and in words when there is none,
+  the judge model by digest and the judge's prompt version; null when no judge ran.
+  The web shows it as one line under the finding, "Second opinion from <tag>, advice
+  only: …".
 - `run`: the newest run, with its status, progress (`done`, `total`), times and a
   failure code.
 - `worker`: whether a worker beat within the last minute, and its state

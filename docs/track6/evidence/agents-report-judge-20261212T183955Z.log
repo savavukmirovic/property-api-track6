@@ -1,0 +1,16 @@
+# make agents-report BBL=1008370012, 2026-12-12T18:39:55Z, host Linux x86_64, 16 CPUs, CPU only
+# branch feat/llm-judge; chat gemma4:12b-it-qat, judge qwen3:14b-q4_K_M
+docker compose run --rm --no-deps agents python -m agents.report "$BBL" 
+agents-report: run 22 queued for 1008370012
+agents-report: run 22: queued
+agents-report: run 22: running, 0/8 violations
+agents-report: run 22: running, 1/8 violations
+agents-report: run 22: running, 2/8 violations
+agents-report: run 22: running, 3/8 violations
+agents-report: run 22: running, 4/8 violations
+agents-report: run 22: running, 5/8 violations
+agents-report: run 22: running, 6/8 violations
+agents-report: run 22: running, 7/8 violations
+agents-report: run 22: running, 8/8 violations
+agents-report: run 22: succeeded: report 22, 8 findings, 299 not analysed
+took 2078 s

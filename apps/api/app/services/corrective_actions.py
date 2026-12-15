@@ -45,6 +45,7 @@ from app.repositories.violations import ViolationsRepository
 from app.schemas.corrective_actions import (
     MATCH_METHOD_TEXT,
     NOT_ANALYSED_TEXT,
+    NOT_JUDGED_TEXT,
     CorrectiveActionReport,
     CorrectiveActionsPublic,
     CorrectiveActionsReviewer,
@@ -53,13 +54,16 @@ from app.schemas.corrective_actions import (
     Disclosure,
     Finding,
     FindingDecision,
+    FindingJudge,
     FindingReview,
     Freshness,
     FreshnessReason,
     FreshnessVerdict,
+    JudgeOutcome,
     LeftOut,
     MatchMethod,
     NotAnalysedReason,
+    NotJudgedReason,
     PublishedFinding,
     PublishedReport,
     PublishedReview,
@@ -120,6 +124,20 @@ def _violation(row: InputRow) -> ReportViolation:
     )
 
 
+def _judge(row: FindingRow) -> FindingJudge | None:
+    if row.judge_outcome is None or row.judge_model is None or row.judge_version is None:
+        return None
+    reason = None if row.judge_reason is None else NotJudgedReason(row.judge_reason)
+    return FindingJudge(
+        outcome=JudgeOutcome(row.judge_outcome),
+        concerns=[Criterion(c) for c in row.judge_concerns or ()],
+        reason=reason,
+        reason_text=None if reason is None else NOT_JUDGED_TEXT[reason],
+        model=row.judge_model,
+        judge_version=row.judge_version,
+    )
+
+
 def _finding(row: FindingRow, inputs: dict[Ref, InputRow]) -> Finding:
     method = MatchMethod(row.match_method)
     return Finding(
@@ -137,6 +155,7 @@ def _finding(row: FindingRow, inputs: dict[Ref, InputRow]) -> Finding:
         corrective_action=row.corrective_action,
         match_method=method,
         match_method_text=MATCH_METHOD_TEXT[method],
+        judge=_judge(row),
     )
 
 

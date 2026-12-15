@@ -41,7 +41,13 @@ alwaysApply: false
 - Agents get no tools, memory, knowledge, planning or delegation. Candidates go into the
   task text; Ollama's tool calling is unreliable on local models.
 - The matcher answers only with a section key from the candidates it was given, or
-  `null`. The drafter answers only with `evidence` and `corrective_action`.
+  `null`. The drafter answers only with `evidence` and `corrective_action`. The judge
+  answers only with criteria codes (`R1` to `R4`), never text.
+- The judge (`agents/crews/judge.py`) is a second, larger model, built from
+  `settings.judge_settings` through the same factory. It runs after the findings are
+  drafted, with the chat model unloaded first and itself unloaded after: the two need
+  not fit in memory together. It advises only: it never changes, drops or approves a
+  finding, and a failure of the judge never fails a run (`not_judged` with a code).
 - One small crew per violation, inside `try`/`except`. One failure becomes a
   `not_analysed` entry; it never ends the report.
 - Never hold a database transaction while a model answers. The report, its inputs and
@@ -53,7 +59,9 @@ alwaysApply: false
 - Retrieval tools return text **plus** section and page. A tool returning bare text makes
   citation impossible downstream.
 - Prompts are Python constants in `agents/prompts.py`, written against criteria R1 to
-  R4 of `docs/track6/rubric-v1.md`. Their hash is part of `rubric_version`.
+  R4 of `docs/track6/rubric-v1.md`. The matcher's and drafter's hash is part of
+  `rubric_version`; the judge's is `JUDGE_VERSION`, apart, so a new judge prompt leaves
+  approved reports current.
 - `apps/agents` never imports `app`. It reads violations from the API over HTTP with
   `X-Agents-Token`, and the database through the schema. Migrations stay in `apps/api`.
   The agents never hold `INTERNAL_API_TOKEN`.
@@ -71,7 +79,9 @@ alwaysApply: false
   report pass.
 - The model never writes `violation_ref`, the section key handed to the drafter, the
   page, the URL or the confidence. Code does.
-- Model text never reaches a report outside `evidence` and `corrective_action`.
+- Model text never reaches a report outside `evidence` and `corrective_action`. The
+  judge's advice is stored as codes (`corrective_action_finding_judgements`) and served
+  to the reviewer only, never in the public answer or the print page.
   `not_analysed.detail` is a fixed code; raw output and guardrail reasons go only to
   `corrective_action_run_steps`, which no API serves.
 - Reports, reviews and run steps are append-only. A report is a draft until a reviewer
@@ -81,7 +91,8 @@ alwaysApply: false
 - The retrieval golden set is pinned by sha256. Never edit it to raise a score; a key
   the corpus lacks is excluded by a logged rule.
 - Run `make eval-retrieval` after any change to chunking, embedding or ranking, and
-  `make eval-matcher` and `make eval-reports` after any change to a prompt or a model.
+  `make eval-matcher` and `make eval-reports` after any change to a prompt or a model,
+  and `make eval-judge` after any change to the judge's prompt or model.
   Report the numbers in `docs/track6/evaluation.md`.
 - Tests that need Ollama or downloaded models carry the `ollama` or `models` marker.
   Everything else runs against the fake Ollama server.

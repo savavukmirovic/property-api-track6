@@ -34,6 +34,7 @@ REPORT_TABLES = (
     "corrective_action_run_steps",
     "corrective_action_reviews",
     "corrective_action_finding_reviews",
+    "corrective_action_finding_judgements",
 )
 
 
@@ -780,6 +781,7 @@ async def test_the_report_tables_are_append_only(
         {"id": run_id},
     )
     await _review(db_session, report_id, finding_id, "approved", "accepted", [])
+    await _run(db_session, _JUDGEMENT, _judgement(report_id, finding_id))
     column = {
         "corrective_action_reports": "seed",
         "corrective_action_inputs": "outcome",
@@ -787,6 +789,7 @@ async def test_the_report_tables_are_append_only(
         "corrective_action_run_steps": "step",
         "corrective_action_reviews": "decision",
         "corrective_action_finding_reviews": "decision",
+        "corrective_action_finding_judgements": "outcome",
     }[table]
 
     assert (
@@ -958,4 +961,79 @@ async def test_the_worker_says_why_its_setup_is_incomplete_in_a_code(
             {"state": state, "reason": reason},
         )
         == constraint
+    )
+
+
+# The judge's advice (migration 0015)
+
+_JUDGEMENT = """
+    INSERT INTO corrective_action_finding_judgements
+        (report_id, finding_id, outcome, concerns, reason, model, judge_version)
+    VALUES (:report, :finding, :outcome, :concerns, :reason, :model, 'judge-v1+abc')
+"""
+
+
+def _judgement(report_id: int, finding_id: int, **overrides: Any) -> dict[str, Any]:
+    return {
+        "report": report_id,
+        "finding": finding_id,
+        "outcome": "judged",
+        "concerns": ["R3"],
+        "reason": None,
+        "model": MODEL,
+    } | overrides
+
+
+async def test_a_judgement_names_criteria_or_why_there_is_none(db_session: AsyncSession) -> None:
+    _, report_id, finding_id = await _written(db_session)
+
+    await _run(db_session, _JUDGEMENT, _judgement(report_id, finding_id))
+
+    kept = await _run(
+        db_session,
+        "SELECT concerns FROM corrective_action_finding_judgements WHERE finding_id = :id",
+        {"id": finding_id},
+    )
+    assert kept == ["R3"]
+
+
+@pytest.mark.parametrize(
+    ("overrides", "constraint"),
+    [
+        ({"outcome": "maybe", "concerns": []}, "outcome_check"),
+        ({"concerns": ["R5"]}, "concerns_check"),
+        ({"concerns": ["R1", "R1"]}, "concerns_check"),
+        ({"outcome": "not_judged", "reason": "budget"}, "concerns_check"),
+        ({"reason": "budget"}, "reason_check"),
+        ({"outcome": "not_judged", "concerns": [], "reason": None}, "reason_check"),
+        ({"outcome": "not_judged", "concerns": [], "reason": "The judge was slow"}, "reason_check"),
+        ({"model": "gpt-4o"}, "model_check"),
+    ],
+)
+async def test_a_judgement_holds_codes_only(
+    db_session: AsyncSession, overrides: dict[str, Any], constraint: str
+) -> None:
+    _, report_id, finding_id = await _written(db_session)
+
+    refused = await _refused(db_session, _JUDGEMENT, _judgement(report_id, finding_id, **overrides))
+
+    assert refused == f"corrective_action_finding_judgements_{constraint}"
+
+
+async def test_a_finding_has_one_judgement_of_its_own_report(db_session: AsyncSession) -> None:
+    _, report_id, finding_id = await _written(db_session)
+    await _run(db_session, _JUDGEMENT, _judgement(report_id, finding_id))
+
+    assert (
+        await _refused(db_session, _JUDGEMENT, _judgement(report_id, finding_id))
+        == "corrective_action_finding_judgements_pkey"
+    )
+
+
+async def test_a_judgement_names_its_findings_report(db_session: AsyncSession) -> None:
+    _, report_id, finding_id = await _written(db_session)
+
+    assert (
+        await _refused(db_session, _JUDGEMENT, _judgement(report_id + 1, finding_id))
+        == "corrective_action_finding_judgements_finding_fkey"
     )

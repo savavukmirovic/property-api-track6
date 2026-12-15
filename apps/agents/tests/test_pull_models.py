@@ -147,6 +147,25 @@ def test_models_on_disk_as_pinned_need_no_server_and_no_network(rig: Rig) -> Non
     assert rig.status().startswith("complete ")
 
 
+def test_the_judge_is_pulled_with_the_stacks_models_and_empty_is_off(rig: Rig) -> None:
+    judge = model("judge:14b")
+    rig.pin(
+        (LLM.tag, "llm", LLM.digest),
+        (EMBED.tag, "embedding", EMBED.digest),
+        (judge.tag, "llm", judge.digest),
+    )
+    LLM.write(rig.models)
+    EMBED.write(rig.models)
+    judge.write(rig.registry)
+
+    pulled = rig.run(LLM.tag, EMBED.tag, AGENTS_JUDGE_MODEL=judge.tag, FAKE_PULL="ok")
+    assert f"{judge.tag} pulled and verified" in pulled.stdout
+
+    off = rig.run(LLM.tag, EMBED.tag, AGENTS_JUDGE_MODEL="")
+    assert off.returncode == 0, off.stderr
+    assert judge.tag not in off.stdout
+
+
 def test_models_in_ollamas_v2_layout_are_found_as_pinned(rig: Rig) -> None:
     rig.pin((LLM.tag, "llm", LLM.digest), (EMBED.tag, "embedding", EMBED.digest))
     LLM.write(rig.models, v2=True)

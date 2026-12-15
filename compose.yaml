@@ -18,6 +18,9 @@ x-app-env: &app-env
 x-models: &models
   AGENTS_LLM_MODEL: ${AGENTS_LLM_MODEL:-gemma4:12b-it-qat}
   AGENTS_EMBED_MODEL: ${AGENTS_EMBED_MODEL:-qwen3-embedding:0.6b}
+  # The judge: a second model's advice on each finding (agents/crews/judge.py). Empty
+  # in .env turns it off; set, ollama-pull downloads it too.
+  AGENTS_JUDGE_MODEL: ${AGENTS_JUDGE_MODEL-qwen3:14b-q4_K_M}
 
 x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
 

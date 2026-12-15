@@ -8,7 +8,7 @@ AGENTS := apps/agents
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
 	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr eval-ocr-synthetic agents-report fabrication-drill \
-	eval-reports review-stats export-report reviewer test-js up-check fresh-clone-test eval-matcher
+	eval-reports review-stats export-report reviewer test-js up-check fresh-clone-test eval-matcher eval-judge
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -239,6 +239,14 @@ eval-matcher: ## Bench part 2: matcher accuracy per model on the golden set (cor
 	fi; \
 	docker compose up -d --wait ollama && \
 	$$inhibit docker compose run --rm --no-deps agents python -m evals.matcher $(ARGS)
+
+eval-judge: ## The judge's advice against the reviewers' decisions (stack up, reviews stored). ARGS="--model ... --limit N"
+	@inhibit=""; \
+	if command -v systemd-inhibit >/dev/null 2>&1; then \
+		inhibit="systemd-inhibit --what=sleep:idle --who=property-api --why=eval-judge"; \
+	fi; \
+	docker compose up -d --wait ollama && \
+	$$inhibit docker compose run --rm --no-deps agents python -m evals.judge $(ARGS)
 
 # Reviews (docs/track6/review.md). They run in the API's image, on the stack's database.
 review-stats: ## Reviewers' decisions: by criterion R1-R4, first drafts against drafts asked for again

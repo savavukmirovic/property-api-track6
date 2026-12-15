@@ -42,6 +42,9 @@ class ModelSettings(BaseSettings):
     agents_ollama_url: str = "http://ollama:11434"
     agents_llm_model: str = "gemma4:12b-it-qat"
     agents_embed_model: str = "qwen3-embedding:0.6b"
+    # The judge: a second, larger model that advises the reviewer on each finding
+    # (agents/crews/judge.py). Empty turns it off.
+    agents_judge_model: str = "qwen3:14b-q4_K_M"
     # Seconds one chat call may take before it fails. Retries are off (agents/llm.py), so
     # this bounds a stuck call. The bench (D6) measures what a call takes on this machine.
     agents_llm_timeout: float = Field(default=300.0, gt=0)
@@ -72,6 +75,22 @@ class ModelSettings(BaseSettings):
                 "Use a local tag"
             )
         return tag.strip()
+
+    @field_validator("agents_judge_model")
+    @classmethod
+    def _local_judge(cls, tag: str) -> str:
+        if tag.strip() and is_cloud_model(tag):
+            raise ValueError(
+                f"{tag} is an Ollama cloud model: its prompts would go to ollama.com. "
+                "Use a local tag, or none to turn the judge off"
+            )
+        return tag.strip()
+
+    @property
+    def judge_settings(self) -> Self:
+        """These settings with the judge as the chat model, for the judge's crews: the
+        factory checks every agent against the settings its crew was built with."""
+        return self.model_copy(update={"agents_llm_model": self.agents_judge_model})
 
     @field_validator("agents_ollama_url")
     @classmethod
@@ -124,6 +143,9 @@ class WorkerSettings(Settings):
     # Seconds of model work for one violation, and for one report.
     agents_violation_budget: float = Field(default=480.0, gt=0)
     agents_report_budget: float = Field(default=3600.0, gt=0)
+    # Seconds the judge may take over all of one report's findings, after the report's
+    # own budget: a finding it does not reach is ``not_judged`` (budget).
+    agents_judge_budget: float = Field(default=1200.0, gt=0)
     # The worker's name in agents_worker_status; the container's host name by default.
     agents_worker_name: str = Field(default_factory=lambda: os.uname().nodename or "agents")
 

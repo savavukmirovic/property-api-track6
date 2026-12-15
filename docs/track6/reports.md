@@ -17,6 +17,7 @@ How it is served, asked for and reviewed is in [review.md](review.md).
 | `corrective_action_findings` | One per input whose outcome is a finding, with its own copy of what it cites | worker |
 | `corrective_action_run_steps` | The run's trace: model, prompt hash, raw output, verdict, reason. Never served | worker |
 | `corrective_action_reviews`, `corrective_action_finding_reviews` | One review per report, with a decision on each of its findings | API |
+| `corrective_action_finding_judgements` | The judge's advice on each finding: R1 to R4 codes, or not judged with a fixed reason ([worker.md](worker.md), step 5). Reviewer-only | worker |
 
 There is no key to a Track 1 table. A violation's ID is unique only within its source,
 and a refetch replaces Track 1's rows, so a report keeps its own snapshot. The queue's
@@ -42,8 +43,12 @@ trigger reads `bbl_fetches` but holds no key to it.
 - **A review** decides on every finding of its report, at once (a deferred check). A
   rejected finding names one or more of R1 to R4 ([rubric-v1.md](rubric-v1.md)), each
   once; an accepted one names none. A second review of the same report is refused.
-- **Append-only.** Reports, inputs, findings, run steps and reviews refuse UPDATE and
-  DELETE. The trigger guards against mistakes, not against a database superuser.
+- **The judge's advice** is one row per finding, of the same report. A judged finding
+  names none or some of R1 to R4, each once; a finding not judged names none and gives
+  one of `judge_unavailable`, `guardrail_failed` or `budget`. It is advice: it never
+  changes a finding, and a review is never read from it.
+- **Append-only.** Reports, inputs, findings, judgements, run steps and reviews refuse
+  UPDATE and DELETE. The trigger guards against mistakes, not against a database superuser.
 
 ## The Layer-1 checks
 

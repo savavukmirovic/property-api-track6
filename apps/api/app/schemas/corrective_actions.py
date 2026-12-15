@@ -8,7 +8,8 @@ Two answers for a lot:
   reason, no run, worker or error.
 - ``CorrectiveActionsReviewer``, for a signed-in reviewer through the BFF: the same, and
   the working report (the newest, whatever its state) with every finding and the text of
-  each cited section, the last run and the worker's state.
+  each cited section, the judge's advice on each finding, the last run and the worker's
+  state.
 
 Model text (evidence, corrective action) is plain text: clients show it as such, never as
 markdown or links.
@@ -49,6 +50,29 @@ class MatchMethod(StrEnum):
 MATCH_METHOD_TEXT: dict[MatchMethod, str] = {
     MatchMethod.DECLARED: "The violation names this section.",
     MatchMethod.AGENT: "The violation names no section; a search and the model chose this one.",
+}
+
+
+class JudgeOutcome(StrEnum):
+    """judged: the judge named the criteria it thinks the finding fails (maybe none).
+    not_judged: it gave no advice, for ``reason``."""
+
+    JUDGED = "judged"
+    NOT_JUDGED = "not_judged"
+
+
+class NotJudgedReason(StrEnum):
+    """Why the judge gave no advice on a finding."""
+
+    JUDGE_UNAVAILABLE = "judge_unavailable"
+    GUARDRAIL_FAILED = "guardrail_failed"
+    BUDGET = "budget"
+
+
+NOT_JUDGED_TEXT: dict[NotJudgedReason, str] = {
+    NotJudgedReason.JUDGE_UNAVAILABLE: "The judge model was not available.",
+    NotJudgedReason.GUARDRAIL_FAILED: "The judge gave no answer in the expected form.",
+    NotJudgedReason.BUDGET: "The judge ran out of time before this finding.",
 }
 
 
@@ -157,8 +181,25 @@ class PublishedFinding(BaseModel):
     match_method_text: str = Field(description="match_method in words.")
 
 
+class FindingJudge(BaseModel):
+    """A second, larger local model's advice on the finding, for the reviewer only. It
+    changes nothing: the reviewer decides (docs/track6/rubric-v1.md)."""
+
+    outcome: JudgeOutcome
+    concerns: list[Criterion] = Field(
+        description="The criteria the judge thinks the finding fails; empty: none, or not judged."
+    )
+    reason: NotJudgedReason | None = Field(description="not_judged only: why, as a code.")
+    reason_text: str | None = Field(description="reason in words.")
+    model: str = Field(description="ollama/<tag>@<digest> of the judge.")
+    judge_version: str = Field(description="The judge's prompt version.")
+
+
 class Finding(PublishedFinding):
     section_text: str = Field(description="The cited section's full text, as cited.")
+    judge: FindingJudge | None = Field(
+        description="The judge's advice; null when no judge ran for the report."
+    )
 
 
 class LeftOut(BaseModel):
