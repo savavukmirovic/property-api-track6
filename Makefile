@@ -8,7 +8,7 @@ AGENTS := apps/agents
 	lint-js fmt psql build generate db-migrate-volume db-parity ci-local models-pull agents-smoke \
 	agents-bench offline-check up-offline offline-drill env corpus-setup corpus-load corpus-verify \
 	corpus-repin corpus-search eval-retrieval deeds-ocr eval-ocr eval-ocr-synthetic agents-report fabrication-drill \
-	eval-reports review-stats export-report reviewer test-js up-check fresh-clone-test eval-matcher eval-judge
+	eval-reports review-stats export-report reviewer test-js up-check fresh-clone-test eval-matcher eval-judge eval-ocr-vision
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -218,6 +218,17 @@ eval-ocr: ## CER of the deed OCR against data/golden/ocr (stack up, deeds OCR'd)
 
 eval-ocr-synthetic: ## The deed OCR path on a synthetic test document, in a throwaway database (stack up). Not a deed
 	scripts/ocr-synthetic.sh
+
+# The OCR escalation's choice of model and threshold, measured on the synthetic document
+# only: every page read by RapidOCR and by each vision model, scored against its exact
+# transcription. CPU minutes per page and model.
+eval-ocr-vision: ## CER of vision models against RapidOCR on the synthetic document (stack up). ARGS="--models ..."
+	@inhibit=""; \
+	if command -v systemd-inhibit >/dev/null 2>&1; then \
+		inhibit="systemd-inhibit --what=sleep:idle --who=property-api --why=eval-ocr-vision"; \
+	fi; \
+	docker compose up -d --wait ollama && \
+	$$inhibit docker compose run --rm --no-deps corpus-load python -m evals.ocr_vision $(ARGS)
 
 # Track 6, the reports (docs/track6/worker.md). The worker in the `agents` service takes
 # the runs; these run beside it, in the same image, on the stack that is up.

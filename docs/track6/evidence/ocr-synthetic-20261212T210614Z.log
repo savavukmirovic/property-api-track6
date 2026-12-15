@@ -1,0 +1,31 @@
+== synthetic OCR test, 20261212T210614Z
+A synthetic, deed-like document of invented text (apps/agents/evals/synthetic_ocr.py),
+typed and damaged like a scan, with its exact transcription. NOT a real deed: this
+shows the OCR path works end to end; it does not measure OCR on ACRIS deeds.
+host: Linux x86_64, 16 CPUs; throwaway database track6_synthetic_ocr on the stack's db
+
+== the document
+synthetic-ocr: FT_0000000000001: 10 pages, ppi [150, 200, 300], 7875 characters typed, sha256 c8b852dcf76e
+
+== throwaway database
+NOTICE:  database "track6_synthetic_ocr" does not exist, skipping
+INFO  [alembic.runtime.migration] Running upgrade 0015 -> 0016, corpus_page_readings: both readings of a deed page the OCR escalation read again
+
+== OCR, first run
+deeds-ocr: FT_0000000000001: OCR, lot 1008370012
+deeds-ocr: FT_0000000000001: 10 pages (0 without text), OCR score mean 0.981, lowest 0.946, 171 s
+deeds-ocr: FT_0000000000001: written
+deeds-ocr: deeds=1 skipped=0 ocr=1 pages_ocr=10 unlinked=0 left_out=0
+deeds-ocr: escalation gemma4:12b-it-qat below 0.950: asked=1 vision=1 refused=0 failed=0
+took 185 s
+
+== OCR, second run: nothing is read again
+deeds-ocr: FT_0000000000001: OCR'd already
+deeds-ocr: deeds=1 skipped=1 ocr=0 pages_ocr=0 unlinked=0 left_out=0
+deeds-ocr: escalation gemma4:12b-it-qat below 0.950: asked=0 vision=0 refused=0 failed=0
+
+== CER against the transcription
+eval-ocr: FT_0000000000001: pages=10 reference_chars=7541 unreadable_markers=0 handwriting_markers=7 cer=0.0321 cer_with_handwriting_noise=0.0347 lowest_ppi=150
+eval-ocr: overall: pages=10 reference_chars=7541 unreadable_markers=0 handwriting_markers=7 cer=0.0321 cer_with_handwriting_noise=0.0347
+eval-json: {"cer": 0.032091, "cer_with_handwriting_noise": 0.034743, "deed": "FT_0000000000001", "edits": 242, "handwriting_chars": 20, "handwriting_markers": 7, "lowest_ppi": 150, "pages": 10, "reference_chars": 7541, "unreadable_markers": 0}
+eval-json: {"cer": 0.032091, "cer_with_handwriting_noise": 0.034743, "deed": "overall", "edits": 242, "handwriting_chars": 20, "handwriting_markers": 7, "pages": 10, "pending": false, "reference_chars": 7541, "unreadable_markers": 0}

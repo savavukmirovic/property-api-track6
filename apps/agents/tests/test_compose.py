@@ -111,7 +111,9 @@ def test_corpus_load_gets_the_database_login_and_no_other_secret() -> None:
         "AGENTS_LLM_MODEL",
         "AGENTS_EMBED_MODEL",
         "AGENTS_JUDGE_MODEL",
+        "AGENTS_VISION_MODEL",
         "AGENTS_OLLAMA_URL",
+        "AGENTS_OCR_ESCALATE_BELOW",
         "CORPUS_DIR",
         "DOCLING_ARTIFACTS_PATH",
         "DEEDS_DIR",
@@ -127,6 +129,7 @@ def test_the_worker_gets_the_database_login_and_the_agents_token_only() -> None:
         "AGENTS_LLM_MODEL",
         "AGENTS_EMBED_MODEL",
         "AGENTS_JUDGE_MODEL",
+        "AGENTS_VISION_MODEL",
         "AGENTS_OLLAMA_URL",
         "AGENTS_API_URL",
         "AGENTS_API_TOKEN",
@@ -208,6 +211,9 @@ def test_the_model_defaults_match_the_settings() -> None:
         assert default_of(env["AGENTS_LLM_MODEL"]) == fields["agents_llm_model"].default
         assert default_of(env["AGENTS_EMBED_MODEL"]) == fields["agents_embed_model"].default
         assert default_of(env["AGENTS_JUDGE_MODEL"]) == fields["agents_judge_model"].default
+        assert default_of(env["AGENTS_VISION_MODEL"]) == fields["agents_vision_model"].default
+    escalate = environment("corpus-load")["AGENTS_OCR_ESCALATE_BELOW"]
+    assert float(default_of(escalate)) == fields["agents_ocr_escalate_below"].default
     for name in ("corpus-load", "agents"):
         assert environment(name)["AGENTS_OLLAMA_URL"] == fields["agents_ollama_url"].default
 
@@ -215,6 +221,11 @@ def test_the_model_defaults_match_the_settings() -> None:
 def test_an_empty_judge_in_env_turns_the_judge_off() -> None:
     # ${NAME-default}: an empty AGENTS_JUDGE_MODEL in .env stays empty, so it is off.
     assert environment("agents")["AGENTS_JUDGE_MODEL"].startswith("${AGENTS_JUDGE_MODEL-")
+
+
+def test_an_empty_vision_model_in_env_turns_the_ocr_escalation_off() -> None:
+    # ${NAME-default}: an empty AGENTS_VISION_MODEL in .env stays empty, so it is off.
+    assert environment("corpus-load")["AGENTS_VISION_MODEL"].startswith("${AGENTS_VISION_MODEL-")
 
 
 def test_the_order_is_download_then_serve_then_load_then_agents() -> None:

@@ -9,6 +9,7 @@ scanned page the test draws.
 """
 
 import hashlib
+import json
 import math
 import os
 from collections.abc import Iterator, Mapping, Sequence
@@ -20,6 +21,7 @@ from sqlalchemy import Engine, text
 
 from agents import local_only
 from agents.locks import try_lock
+from agents.prompts import OCR_VERSION
 from agents.settings import Settings
 from pipelines.corpus import ocr_deeds
 from pipelines.corpus.manifest import load_manifest
@@ -92,6 +94,7 @@ def ocr(
     *,
     dry_run: bool = False,
     recorded: Mapping[str, str] | None = None,
+    escalation: ocr_deeds.Escalation | None = None,
 ) -> tuple[ocr_deeds.DeedResult, list[str]]:
     said: list[str] = []
     with engine.connect() as connection:
@@ -103,6 +106,7 @@ def ocr(
             dry_run=dry_run,
             recorded=recorded or {},
             say=said.append,
+            escalation=escalation,
         )
     return result, said
 
@@ -396,11 +400,13 @@ def main_env(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> FakeDeedTools:
-    """main() on the loaders' database, with a deed of the demo lot in ``tmp_path``."""
+    """main() on the loaders' database, with a deed of the demo lot in ``tmp_path``, the
+    OCR escalation off (on by default; its main() test sets it)."""
     add_legal(legals, DEMO, LOT)
     save(tmp_path, f"{DEMO}.pdf")
     tools = FakeDeedTools({f"{DEMO}.pdf": pages("a", "b")})
-    monkeypatch.setattr(ocr_deeds, "Settings", lambda: loader_db)
+    no_escalation = loader_db.model_copy(update={"agents_vision_model": ""})
+    monkeypatch.setattr(ocr_deeds, "Settings", lambda: no_escalation)
     monkeypatch.setattr(ocr_deeds, "LocalDeedTools", lambda manifest, folder: tools)
     monkeypatch.setattr(ocr_deeds, "recorded_lots", dict)
     monkeypatch.setenv("DEEDS_DIR", str(tmp_path))
@@ -423,6 +429,32 @@ def test_main_writes_only_when_asked_and_then_skips(
     assert capsys.readouterr().out.splitlines()[-1] == (
         "deeds-ocr: deeds=1 skipped=1 ocr=0 pages_ocr=0 unlinked=0 left_out=0"
     )
+
+
+@pytest.mark.usefixtures("main_env")
+def test_main_with_the_escalation_on_reads_nothing_until_its_model_is_there(
+    loader_db: Settings,
+    loader_engine: Engine,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The default: the chat model reads low-scored pages again. Without Ollama no deed is
+    # OCR'd, so none is recorded with a fingerprint whose escalation never ran.
+    escalating = loader_db.model_copy(
+        update={
+            "agents_vision_model": Settings.model_fields["agents_vision_model"].default,
+            "agents_ollama_url": "http://127.0.0.1:9",
+        }
+    )
+    assert escalating.agents_vision_model
+    monkeypatch.setattr(ocr_deeds, "Settings", lambda: escalating)
+    assert ocr_deeds.main(["--no-dry-run"]) == 0
+    assert ocr_deeds.main(["--no-dry-run", "--strict"]) == 1
+    assert (
+        capsys.readouterr().out.splitlines()
+        == ["deeds-ocr: not ready: vision model: Ollama unreachable: OllamaError"] * 2
+    )
+    assert rows(loader_engine, "SELECT count(*) FROM corpus_documents") == [(0,)]
 
 
 @pytest.mark.usefixtures("main_env")
@@ -461,3 +493,123 @@ def test_a_scanned_page_is_read_offline(tmp_path: Path, capfd: pytest.CaptureFix
     assert " ".join(page.text.split()) == " ".join(lines)
     assert page.score is not None and page.score > 0.9
     assert local_only.MARKER not in capfd.readouterr().err
+
+
+# The OCR escalation: a vision model reads again the pages RapidOCR scored low.
+
+VISION = "glm-ocr:latest"
+RAPID = "THIS INDENTURE made the 14th day of March 2019 between the parties"
+READ = "THIS INDENTURE, made the 14th day of March, 2019, between the parties"
+READINGS = (
+    "SELECT page, engine, model, text, ocr_score FROM corpus_page_readings ORDER BY page, engine"
+)
+
+
+class FakeReader:
+    """The vision model's reading per page; a page it has none of raises DeedError."""
+
+    def __init__(self, readings: Mapping[int, str]) -> None:
+        self.readings = dict(readings)
+        self.calls: list[int] = []
+
+    def __call__(self, path: Path, page: int) -> str:
+        self.calls.append(page)
+        if page not in self.readings:
+            raise DeedError("vision model: OllamaError")
+        return self.readings[page]
+
+
+def escalation(reader: FakeReader, below: float = 0.95) -> ocr_deeds.Escalation:
+    return ocr_deeds.Escalation(VISION, "sha256:" + "a" * 64, below, reader)
+
+
+@pytest.mark.usefixtures("legals")
+def test_a_page_scored_low_holds_the_vision_reading_and_both_are_kept(
+    loader_engine: Engine, tmp_path: Path
+) -> None:
+    add_legal(loader_engine, DEMO, LOT)
+    path = save(tmp_path, f"{DEMO}.pdf")
+    tools = FakeDeedTools({path.name: [OcrPage(1, RAPID, 0.97), OcrPage(2, RAPID, 0.90)]})
+    reader = FakeReader({1: "never asked", 2: f"  {READ}\n"})
+    on = escalation(reader)
+
+    result, said = ocr(loader_engine, tmp_path, tools, escalation=on)
+
+    assert reader.calls == [2]
+    assert result.escalation == ocr_deeds.EscalationSummary(VISION, 0.95, 1, 1, 0, 0)
+    assert rows(
+        loader_engine, "SELECT page, text, text_source FROM corpus_pages ORDER BY page"
+    ) == [
+        (1, RAPID, "rapidocr"),
+        (2, READ, "vision"),
+    ]
+    assert rows(loader_engine, READINGS) == [
+        (2, "rapidocr", None, RAPID, 0.90),
+        (2, "vision", f"ollama/{VISION}@sha256:{'a' * 64}", READ, 0.90),
+    ]
+    assert rows(loader_engine, "SELECT fingerprint FROM corpus_documents") == [
+        (ocr_deeds.fingerprint(MANIFEST, on),)
+    ]
+    ocr_deeds.report(result, dry_run=False, say=said.append)
+    assert said[-1] == (
+        f"deeds-ocr: escalation {VISION} below 0.950: asked=1 vision=1 refused=0 failed=0"
+    )
+    assert not any(READ in line or RAPID in line for line in said)
+
+    again, _ = ocr(loader_engine, tmp_path, tools, escalation=on)
+
+    assert again.summary.pages_ocr == 0
+    assert reader.calls == [2]
+
+
+@pytest.mark.usefixtures("legals")
+def test_a_reading_that_disagrees_fails_or_has_nothing_to_agree_with_leaves_rapidocrs(
+    loader_engine: Engine, tmp_path: Path
+) -> None:
+    add_legal(loader_engine, DEMO, LOT)
+    path = save(tmp_path, f"{DEMO}.pdf")
+    tools = FakeDeedTools(
+        {path.name: [OcrPage(1, RAPID, 0.5), OcrPage(2, RAPID, 0.5), OcrPage(3, "", None)]}
+    )
+    reader = FakeReader({1: "The image shows a scanned legal document with a seal.", 3: READ})
+
+    result, _ = ocr(loader_engine, tmp_path, tools, escalation=escalation(reader))
+
+    assert reader.calls == [1, 2, 3]
+    assert result.escalation == ocr_deeds.EscalationSummary(VISION, 0.95, 3, 0, 2, 1)
+    assert result.failures == []
+    assert rows(
+        loader_engine, "SELECT page, text, text_source FROM corpus_pages ORDER BY page"
+    ) == [
+        (1, RAPID, "rapidocr"),
+        (2, RAPID, "rapidocr"),
+        (3, "", "rapidocr"),
+    ]
+    assert rows(loader_engine, READINGS) == []
+
+
+def test_the_escalation_changes_the_fingerprint_only_when_it_is_on() -> None:
+    off = ocr_deeds.fingerprint(MANIFEST)
+    assert "escalation" not in off
+    on = ocr_deeds.fingerprint(MANIFEST, escalation(FakeReader({})))
+    assert on != off
+    described = json.loads(on)["escalation"]
+    assert described["model"] == f"{VISION}@sha256:{'a' * 64}"
+    assert described["below"] == 0.95
+    assert described["prompt"] == OCR_VERSION
+    assert ocr_deeds.fingerprint(MANIFEST, escalation(FakeReader({}), below=0.9)) != on
+
+
+@pytest.mark.parametrize(
+    ("vision", "rapidocr", "taken"),
+    [
+        (READ, RAPID, True),
+        (READ, "", False),
+        ("", RAPID, False),
+        ("A photo of a page.", RAPID, False),
+    ],
+)
+def test_a_reading_is_taken_only_when_it_agrees_with_rapidocr(
+    vision: str, rapidocr: str, taken: bool
+) -> None:
+    assert ocr_deeds.agrees(vision, rapidocr) is taken

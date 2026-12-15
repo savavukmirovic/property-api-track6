@@ -283,6 +283,105 @@ transcribed.
 |---|---|---|---|---|---|---|---|
 | overall | | | | | | | |
 
+## OCR escalation: vision models against RapidOCR
+
+Which local vision model, if any, reads a page better than RapidOCR, and below which OCR
+score the escalation ([corpus.md](corpus.md)) should ask it.
+
+### Method
+
+`make eval-ocr-vision ARGS="--models TAG ..."` (`apps/agents/evals/ocr_vision.py`) writes
+the synthetic test document [above](#a-synthetic-test-document), reads it with RapidOCR
+through the deed OCR path, then has each candidate read every page image exactly as the
+escalation would: 200 dpi, at most 1600 px, grey, through `agents.llm.read_page_image`,
+temperature 0 and a fixed seed. Each reading is scored against the exact transcription
+with the CER `make eval-ocr` reports, edits summed over pages. For each distinct OCR
+score it then gives the document's CER when every page RapidOCR scored below it is read
+by the model instead. The candidates run one at a time, each unloaded after. It never
+reads a deed.
+
+The candidates, pinned in `agents/models.json`:
+
+- `gemma4:12b-it-qat`, the chat model, already on disk;
+- `glm-ocr:latest` (2.7 GB), a model made for OCR;
+- `qwen3-vl:4b-instruct` (3.3 GB), a small general vision model.
+
+The rule set before the run: take the model with the lowest CER, and only if it reads
+the pages below the threshold better than RapidOCR; if none does, the escalation stays
+off.
+
+### Results
+
+Measured 2026-12-12 on the tested machine, CPU only, 16 threads
+([evidence](evidence/eval-ocr-vision-20261212T193051Z.log)); 93 minutes for the three
+candidates.
+
+| Engine | CER over 10 pages | Edits / 7,541 characters | Seconds per page | Pages without a reading |
+|---|---|---|---|---|
+| RapidOCR (baseline) | 0.033 | 248 | 3 | 0 |
+| `glm-ocr:latest` | 0.063 | 472 | 185 | 0 |
+| `qwen3-vl:4b-instruct` | 0.001 | 6 | 216 | 0 |
+| **`gemma4:12b-it-qat`** | **0.001** | **5** | **150** | 0 |
+
+Per page, RapidOCR's score against its CER and the two best models:
+
+| Page | ppi | OCR score | RapidOCR | `qwen3-vl:4b` | `gemma4:12b` |
+|---|---|---|---|---|---|
+| 7 | 300 | 0.946 | 0.015 | 0.000 | 0.000 |
+| 10 | 300 | 0.966 | 0.003 | 0.000 | 0.000 |
+| 9 | 150 | 0.983 | 0.071 | 0.000 | 0.000 |
+| 5 | 150 | 0.984 | 0.027 | 0.001 | 0.000 |
+| 6 | 150 | 0.987 | 0.213 | 0.007 | 0.009 |
+| 1 | 300 | 0.988 | 0.038 | 0.001 | 0.000 |
+| 8 | 200 | 0.988 | 0.010 | 0.000 | 0.000 |
+| 4 | 200 | 0.989 | 0.010 | 0.000 | 0.000 |
+| 2 | 300 | 0.990 | 0.001 | 0.000 | 0.000 |
+| 3 | 200 | 0.991 | 0.004 | 0.000 | 0.000 |
+
+The document's CER with `gemma4:12b-it-qat` reading the pages scored below a threshold:
+
+| Threshold | Pages read again | Document CER | Model time on a CPU |
+|---|---|---|---|
+| off | 0 | 0.033 | 0 |
+| **0.95** (default) | 1 | 0.032 | about 2 min |
+| 0.985 | 4 | 0.023 | about 9 min |
+| 0.988 | 6 | 0.006 | about 15 min |
+| 0.99 | 8 | 0.001 | about 20 min |
+| every page | 10 | 0.001 | about 25 min |
+
+- **The model: `gemma4:12b-it-qat`.** It has the lowest CER, it is the fastest of the
+  three, and as the chat model it costs no download. It reads every page below every
+  threshold at least as well as RapidOCR, so by the rule the escalation is on by default
+  (`AGENTS_VISION_MODEL=gemma4:12b-it-qat`). `qwen3-vl:4b-instruct` reads almost as
+  well, and is the choice where the chat model is not a vision model.
+- **`glm-ocr` reads worse than RapidOCR** (0.063 against 0.033), and worse on 8 of 10
+  pages. It is pinned only so the comparison can be run again.
+- **The threshold: 0.95.** On this document RapidOCR's score hardly finds the pages it
+  misread: its worst page by far, page 6 (CER 0.213), scored 0.987, above four
+  cleaner pages. Below 0.95 only page 7 is read again, and the CER barely moves. Most
+  of the gain needs 0.988 or more, which here means reading more than half the pages
+  again, at about 2.5 minutes a page on a CPU, every time a deed is OCR'd. 0.95 keeps
+  the escalation to the pages RapidOCR itself doubts; real scans are expected to score
+  lower than this clean document, so it will read more of their pages.
+  `AGENTS_OCR_ESCALATE_BELOW=0.99` buys the lower CER here where the time is
+  acceptable, on a GPU host for one ([local-inference.md](local-inference.md)).
+- **End to end, with the default.** `make eval-ocr-synthetic` with the escalation on
+  ([evidence](evidence/ocr-synthetic-20261212T210614Z.log)): `asked=1 vision=1
+  refused=0 failed=0`, the document's CER 0.032 (242 edits), the figure above; the deed
+  took 171 s instead of 30 s. The second run read nothing again (`pages_ocr=0`,
+  `asked=0`).
+- **The agreement check** ([corpus.md](corpus.md)) is not part of this measurement,
+  which scores each reading against the transcription, not the two against each other.
+  With both readings of every page within a CER of 0.22 of the transcription, none
+  should come near its limit of 0.5; the escalation's own summary line counts the
+  readings it refused.
+- **What it does not show:** how the models read real ACRIS deeds, whose typewriter
+  text, stamps and handwriting this typed document does not have, or whether a lower
+  score marks a worse page there. Run the same command on transcribed deed pages before
+  changing the threshold for them. A vision model can also produce fluent text that is
+  not on the page; the agreement check and keeping both readings in
+  `corpus_page_readings` are the guard against that, not this measurement.
+
 ## Throughput: bench part 1
 
 What one chat call costs on this machine. [local-inference.md](local-inference.md#checks)

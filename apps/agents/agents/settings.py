@@ -45,6 +45,12 @@ class ModelSettings(BaseSettings):
     # The judge: a second, larger model that advises the reviewer on each finding
     # (agents/crews/judge.py). Empty turns it off.
     agents_judge_model: str = "qwen3:14b-q4_K_M"
+    # OCR escalation: a local vision model that reads again a deed page RapidOCR scored
+    # low (pipelines/corpus/ocr_deeds.py). The chat model reads best of the candidates
+    # (docs/track6/evaluation.md), so it needs no download of its own. Empty turns it off.
+    agents_vision_model: str = "gemma4:12b-it-qat"
+    # The OCR score below which a page is read again by the vision model.
+    agents_ocr_escalate_below: float = Field(default=0.95, ge=0, le=1)
     # Seconds one chat call may take before it fails. Retries are off (agents/llm.py), so
     # this bounds a stuck call. The bench (D6) measures what a call takes on this machine.
     agents_llm_timeout: float = Field(default=300.0, gt=0)
@@ -76,13 +82,13 @@ class ModelSettings(BaseSettings):
             )
         return tag.strip()
 
-    @field_validator("agents_judge_model")
+    @field_validator("agents_judge_model", "agents_vision_model")
     @classmethod
-    def _local_judge(cls, tag: str) -> str:
+    def _local_optional_model(cls, tag: str) -> str:
         if tag.strip() and is_cloud_model(tag):
             raise ValueError(
                 f"{tag} is an Ollama cloud model: its prompts would go to ollama.com. "
-                "Use a local tag, or none to turn the judge off"
+                "Use a local tag, or none to turn it off"
             )
         return tag.strip()
 

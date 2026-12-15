@@ -23,11 +23,20 @@ What it builds stays on the stack's Ollama server:
 
 ``local_crew`` checks all of this when it builds a crew (``crew_problems``), and the tests
 hold a crew built any other way to the same list.
+
+``read_page_image`` is the one model call that is not a crew: a vision model reads a
+scanned page image for the OCR escalation. /v1 cannot send an image with a seed and
+``num_predict``, so it goes through Ollama's native /api/chat (agents/ollama.py), to the
+same server, with thinking off, temperature 0 and a seed.
 """
 
+import base64
+import time
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any, Final
 
+import httpx
 from crewai import LLM, Agent, Crew, CrewOutput, Process, Task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai.llms.base_llm import BaseLLM
@@ -35,7 +44,8 @@ from crewai.llms.providers.openai_compatible.completion import OpenAICompatibleC
 from crewai.rag.embeddings.providers.ollama.types import OllamaProviderSpec
 from pydantic import BaseModel
 
-from agents.settings import ModelSettings
+from agents import ollama
+from agents.settings import ModelSettings, is_cloud_model
 
 PROVIDER: Final = "ollama"
 # Equal to OLLAMA_CONTEXT_LENGTH on the ollama service (compose.yaml). With less, Ollama
@@ -47,6 +57,11 @@ TEMPERATURE: Final = 0.1
 MAX_OUTPUT_TOKENS: Final = 1024
 # Ollama ignores the key; the SDK refuses to start without one.
 API_KEY: Final = "ollama"
+
+
+# A page's text, read by a vision model. A dense page is about 3,000 characters, under
+# 1,000 tokens; this bounds a model that runs on.
+PAGE_OUTPUT_TOKENS: Final = 2048
 
 
 class LocalOnlyError(RuntimeError):
@@ -210,3 +225,57 @@ def crew_problems(crew: Crew, settings: ModelSettings) -> list[str]:
         if task.tools:
             problems.append(f"task {index}: it has tools")
     return problems
+
+
+@dataclass(frozen=True, slots=True)
+class PageReading:
+    """What a vision model read on one page image."""
+
+    text: str
+    prompt_tokens: int
+    output_tokens: int
+    seconds: float
+
+
+class PageReadError(RuntimeError):
+    """The vision model gave no usable reading of the page."""
+
+
+def read_page_image(
+    http: httpx.Client, model: str, image: bytes, *, prompt: str, seed: int
+) -> PageReading:
+    """One page image read by ``model`` on the stack's Ollama (``ollama.client``).
+
+    Raises ``PageReadError`` when the answer is empty or was cut at the output limit,
+    and ``ollama.OllamaError`` when the call fails.
+    """
+    if not model or is_cloud_model(model):
+        raise LocalOnlyError(f"{model or 'no model'} is not a local vision model")
+    started = time.monotonic()
+    answer = ollama.request(
+        http,
+        "POST",
+        "/api/chat",
+        {
+            "model": model,
+            "messages": [
+                {"role": "user", "content": prompt, "images": [base64.b64encode(image).decode()]}
+            ],
+            "stream": False,
+            "think": False,
+            "options": {"temperature": 0, "seed": seed, "num_predict": PAGE_OUTPUT_TOKENS},
+        },
+    )
+    seconds = time.monotonic() - started
+    message = answer.get("message") if isinstance(answer, dict) else None
+    text = message.get("content") if isinstance(message, dict) else None
+    if not isinstance(text, str) or not text.strip():
+        raise PageReadError("the model read no text")
+    if answer.get("done_reason") == "length":
+        raise PageReadError(f"the reading was cut at {PAGE_OUTPUT_TOKENS} tokens")
+    return PageReading(
+        text=text.strip(),
+        prompt_tokens=int(answer.get("prompt_eval_count") or 0),
+        output_tokens=int(answer.get("eval_count") or 0),
+        seconds=seconds,
+    )
