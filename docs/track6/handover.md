@@ -116,6 +116,14 @@ on its own branch and pull request, stacked in this order: merge them in this or
 
 A cost dashboard, the deck's last extension, stays out of scope.
 
+### Fixes after the extensions
+
+Side findings fixed since, each on its own branch, stacked on #8 in this order.
+
+| Fix | Branch, PR | What changed | Proven by |
+|---|---|---|---|
+| Ollama's runner killed in long runs | `fix/ollama-prompt-cache`, #9 | `LLAMA_ARG_CACHE_RAM=0` on `ollama` and on the GPU host: the runner keeps no past prompts in RAM. llama.cpp's default, up to 8 GiB on top of the model, took gemma4's runner past the 16 GiB cap; such a call failed the whole run | A throwaway Ollama with the stack's cap: without the setting gemma4's runner grew 1.03 GiB each long prompt; set to 0, gemma4's held 8.45 GiB and the judge 11.49 GiB. Calls that alternate two prompts are slower, 137 s against 98 s ([evaluation.md](evaluation.md#the-runners-prompt-cache)) |
+
 ## Branches
 
 The stack is linear. Each branch reads against the one before it. The review
@@ -218,7 +226,6 @@ These lie outside Track 6. Each needs its own change.
 | Re-running `make reviewer` leaves the reviewer's open sessions valid until they expire (refresh tokens: 7 days). Rotating `AUTH_SECRET` ends every session | the final security review |
 | The dev BFF falls back to the public default `AUTH_SECRET` when it is empty, so viewer tokens can be forged. No reviewer exists without a strong secret, and production refuses the default | the final security review |
 | A pull whose digest does not match the pin leaves the model on the volume; preflight refuses it, but it is not deleted | the final security review |
-| gemma4's runner can pass Ollama's 16 GB cap on a long prompt: the kernel kills it, and the call fails with a 500 `unexpected EOF`. It happened 4 times in `make eval-hierarchical`, once in the production Flow's path. In the worker such a call fails the whole run (`model_call_failed`), and the report has to be generated again. The judge's own calls are the exception: a finding it cannot judge says so and the report goes on | `test/hierarchical-eval` ([evaluation.md](evaluation.md#hierarchical-delegation-against-the-flow)) |
 | The flow measures its deadlines on `job.clock` and hands them to `guarded()`, which compares them with `time.monotonic()`. In production both are `time.monotonic`; a test that injects another clock gets deadlines on two clocks | `agents/crews/guardrails.py`, `agents/flows/due_diligence.py`; seen while adding the judge |
 
 ## Open decisions

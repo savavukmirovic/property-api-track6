@@ -226,9 +226,14 @@ count wins clearly, the bench results say how to set it.
 - `OLLAMA_NUM_PARALLEL=1`: one request at a time. A second one waits.
 - `OLLAMA_MAX_LOADED_MODELS=2`: the chat model and the embedder stay loaded together.
 - `OLLAMA_KEEP_ALIVE=30m`: a model stays loaded for 30 minutes after its last call.
+- `LLAMA_ARG_CACHE_RAM=0`: the runner keeps no past prompts in RAM. llama.cpp's default,
+  up to 8192 MiB on top of the model, took gemma4's runner past the 16 GB cap in long
+  runs. Ollama's runner reads this llama.cpp variable from Ollama's environment; the
+  measurement shows it took effect
+  ([evaluation.md](evaluation.md#the-runners-prompt-cache)).
 - `mem_limit`: `ollama` 16 GB (`OLLAMA_MEM_LIMIT`), for the report model, its
   16384-token cache and the embedder. gemma4:12b-it-qat's runner grew past 12 GB in the
-  matcher eval and was killed there; under 16 GB it held. qwen3.5:9b-q4_K_M fits in 12 GB; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
+  matcher eval and was killed there; that growth was the prompt cache, now off. qwen3.5:9b-q4_K_M fits in 12 GB; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
   6 GB (`CORPUS_MEM_LIMIT`), for Docling; `ollama-pull` and `agents-setup` 1 GB. Ollama
   does not check, on a CPU, that a second model fits, so the limit must hold both.
   corpus-load's peak was measured converting the four PDFs (about 3.7 GiB,

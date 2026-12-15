@@ -193,6 +193,11 @@ def test_the_server_context_is_the_one_the_client_budgets() -> None:
     assert environment("ollama")["OLLAMA_CONTEXT_LENGTH"] == str(CONTEXT_LENGTH)
 
 
+def test_the_runners_prompt_cache_is_off() -> None:
+    # llama-server's default, up to 8192 MiB, took gemma4's runner past the 16 GiB cap.
+    assert environment("ollama")["LLAMA_ARG_CACHE_RAM"] == "0"
+
+
 def test_both_ollama_services_share_one_pinned_image_and_never_prune_or_go_cloud() -> None:
     assert SERVICES["ollama"]["image"] == SERVICES["ollama-pull"]["image"]
     assert "@sha256:" in SERVICES["ollama"]["image"]
