@@ -1,0 +1,19 @@
+# The stack's `ollama` when a shared GPU host serves the models (compose.remote-ollama.yaml):
+# plain HTTP on 11434 inside the airgap network, as the stack's own server listens, passed
+# on to the GPU host over HTTPS with the token. The host's certificate must chain to the
+# CA in OLLAMA_REMOTE_CA; no other certificate is accepted.
+{
+	admin off
+	auto_https off
+}
+
+:11434 {
+	reverse_proxy {$OLLAMA_REMOTE_URL} {
+		header_up Host {upstream_hostport}
+		header_up Authorization "Bearer {$OLLAMA_REMOTE_TOKEN}"
+		transport http {
+			tls_trust_pool file /etc/caddy/remote-ca.pem
+			response_header_timeout 15m
+		}
+	}
+}

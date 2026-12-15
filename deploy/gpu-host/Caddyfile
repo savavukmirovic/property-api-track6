@@ -1,0 +1,34 @@
+# The GPU host's gateway (compose.yaml): HTTPS on 8443 with a certificate from Caddy's own
+# CA, a bearer token, and the inference API only.
+{
+	# No admin API, no access to the host's trust store.
+	admin off
+	skip_install_trust
+	# The certificate's name: what the stacks put in OLLAMA_REMOTE_URL.
+	default_sni {$GPU_HOST_NAME}
+}
+
+{$GPU_HOST_NAME}:8443, 127.0.0.1:8443 {
+	tls internal
+
+	@anonymous not header Authorization "Bearer {$OLLAMA_REMOTE_TOKEN}"
+	# What the stacks call: the version and model checks, embeddings, chat (native and
+	# OpenAI-compatible) and unloads. Never pull, push, create, copy or delete.
+	@inference path /api/version /api/tags /api/ps /api/show /api/embed /api/chat /api/generate /v1/chat/completions /v1/models
+
+	# One route, run in the order written. Outside a route Caddy sorts the directives in
+	# its own order, where `handle` comes before `respond`: with the proxy in a handle
+	# block, the inference paths were served without the token (found when this was run,
+	# docs/track6/evaluation.md).
+	route {
+		respond @anonymous 401
+		request_header @inference -Authorization
+		reverse_proxy @inference ollama:11434 {
+			# A long answer on a busy GPU still comes back.
+			transport http {
+				response_header_timeout 15m
+			}
+		}
+		respond 403
+	}
+}

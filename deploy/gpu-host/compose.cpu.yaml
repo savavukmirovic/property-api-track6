@@ -1,0 +1,20 @@
+# Runs the GPU host on a machine without a GPU, as the project was tested: no `gpus`,
+# and the models of a local stack's volume, read-only, so nothing is downloaded.
+#
+#     docker compose -f compose.yaml -f compose.cpu.yaml up -d --wait
+services:
+  ollama-pull:
+    profiles: [never]
+  ollama:
+    gpus: !reset []
+    depends_on: !reset {}
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+    volumes: !override
+      - stack-models:/models:ro
+
+volumes:
+  stack-models:
+    external: true
+    name: ${STACK_MODELS_VOLUME:-property-api_ollama-models}

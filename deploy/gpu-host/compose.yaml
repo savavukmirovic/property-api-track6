@@ -1,0 +1,111 @@
+# A shared GPU host for Track 6: one Ollama server on a machine with a GPU, which one or
+# more stacks on the same LAN use instead of their own (docs/track6/local-inference.md,
+# "A shared GPU host"). Run it on the GPU machine, from this folder:
+#
+#     cp env.example .env      # then set GPU_HOST_NAME, GPU_HOST_BIND and the token
+#     docker compose up -d --wait
+#
+# - ollama-pull downloads the models agents/models.json pins, checked by digest, with
+#   the stack's own script. It is the only service with a route to the internet.
+# - ollama serves them on the GPU, on an internal network, with no published port.
+# - gateway (Caddy) is the only way in: HTTPS with a certificate from Caddy's own CA, on
+#   the LAN address GPU_HOST_BIND only. It refuses a request without the bearer token
+#   (401) and any path but the inference API (403), so a client cannot pull, delete or
+#   create a model here.
+#
+# UNTESTED ON A GPU. The project was built without one; this file was run on a CPU with
+# compose.cpu.yaml (docs/track6/evaluation.md, "Shared GPU host").
+name: property-api-gpuhost
+
+x-ollama-image: &ollama-image ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+
+x-models: &models
+  AGENTS_LLM_MODEL: ${AGENTS_LLM_MODEL:-gemma4:12b-it-qat}
+  AGENTS_EMBED_MODEL: ${AGENTS_EMBED_MODEL:-qwen3-embedding:0.6b}
+  AGENTS_JUDGE_MODEL: ${AGENTS_JUDGE_MODEL-qwen3:14b-q4_K_M}
+  AGENTS_VISION_MODEL: ${AGENTS_VISION_MODEL-}
+
+services:
+  ollama-pull:
+    image: *ollama-image
+    entrypoint: ["/bin/bash", "/pull/pull-models.sh"]
+    networks: [egress]
+    restart: "no"
+    environment:
+      <<: *models
+      OLLAMA_MODELS: /models
+      OLLAMA_PULL_EXTRA: ${OLLAMA_PULL_EXTRA:-}
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NO_CLOUD: "1"
+      PULL_STRICT: "1"
+    volumes:
+      - ollama-models:/models
+      - ../../docker/ollama/pull-models.sh:/pull/pull-models.sh:ro
+      - ../../apps/agents/agents/models.json:/pull/models.json:ro
+
+  ollama:
+    image: *ollama-image
+    networks: [backend]
+    gpus: all
+    environment:
+      OLLAMA_MODELS: /models
+      # agents/llm.py budgets this context (CONTEXT_LENGTH), as on the stack's own server.
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      # Two requests at once, from one stack or two, and the chat model, the embedder
+      # and the judge loaded together: a GPU with 24 GB holds them.
+      OLLAMA_NUM_PARALLEL: "2"
+      OLLAMA_MAX_LOADED_MODELS: "3"
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - ollama-models:/models:ro
+    restart: unless-stopped
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  gateway:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    networks: [backend, lan]
+    environment:
+      GPU_HOST_NAME: ${GPU_HOST_NAME:?set GPU_HOST_NAME, the name or address the stacks use}
+      OLLAMA_REMOTE_TOKEN: ${OLLAMA_REMOTE_TOKEN:?set OLLAMA_REMOTE_TOKEN, a long random string}
+    ports:
+      # The LAN address only, never 0.0.0.0.
+      - "${GPU_HOST_BIND:?set GPU_HOST_BIND, this machine's LAN address}:8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Caddy's CA and the gateway's certificate. The stacks trust its root:
+      # docker compose cp gateway:/data/caddy/pki/authorities/local/root.crt gpu-host-ca.pem
+      - gateway-data:/data
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      # Caddy answers on its own port without the token: a 401 means it is up.
+      test: ["CMD-SHELL", "wget -q -O /dev/null --no-check-certificate https://127.0.0.1:8443/api/version 2>&1 | grep -q 401"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  # Ollama's only network: no route out, and nothing but the gateway on it.
+  backend:
+    internal: true
+  # The gateway's published port.
+  lan: {}
+  # Downloads, for ollama-pull only.
+  egress: {}
+
+volumes:
+  ollama-models:
+  gateway-data:

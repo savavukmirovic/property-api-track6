@@ -289,6 +289,57 @@ untested, and needs the NVIDIA Container Toolkit on the host. To use it, put thi
 COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.gpu.yaml
 ```
 
+## A shared GPU host
+
+One machine with a GPU can serve the models to every stack on the LAN. **Untested on a
+GPU**: the project had none. The setup was run on a CPU, as both sides on one machine
+([evaluation.md](evaluation.md#shared-gpu-host-simulated-on-a-cpu)).
+
+**On the GPU machine**, [`deploy/gpu-host`](../../deploy/gpu-host/compose.yaml) runs:
+
+- `ollama-pull`: the stack's own script and `models.json`, so the same models arrive,
+  checked by digest. It is the only service with a route to the internet.
+- `ollama`: the GPU, two requests at once, up to three models loaded. Its only network
+  is internal, and it has no published port.
+- `gateway`: Caddy, the only way in. It serves HTTPS with a certificate from its own CA,
+  on the LAN address only, and refuses:
+  - a request without the bearer token (401);
+  - any path but the inference API (403), so no stack can pull, delete or create a
+    model there.
+
+```sh
+cd deploy/gpu-host
+cp env.example .env        # GPU_HOST_NAME, GPU_HOST_BIND, OLLAMA_REMOTE_TOKEN (openssl rand -hex 32)
+docker compose up -d --wait
+docker compose cp gateway:/data/caddy/pki/authorities/local/root.crt gpu-host-ca.pem
+```
+
+**On each stack**, copy `gpu-host-ca.pem` next to `.env` and set:
+
+```sh
+COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.remote-ollama.yaml
+OLLAMA_REMOTE_URL=https://gpu-host.lan:8443
+OLLAMA_REMOTE_TOKEN=<the host's token>
+OLLAMA_REMOTE_CA=./gpu-host-ca.pem
+```
+
+[`compose.remote-ollama.yaml`](../../compose.remote-ollama.yaml) replaces `ollama` with
+a small Caddy proxy of the same name and port. It passes each call on over HTTPS with
+the token, and accepts only a certificate from the host's CA. The agents still call
+`http://ollama:11434`, so the guard, the settings and the checks do not change.
+`preflight` checks the models' digests on the host through the proxy, and `ollama-pull`
+does not run.
+
+**What changes for "local only":**
+
+- The models still run on a machine you control, and no prompt leaves the LAN.
+- The proxy is the one container with a route beyond this machine (the `gpu-lan`
+  network). Every other Track 6 service stays on `airgap`. The claim "no route out"
+  therefore holds only if the LAN has no internet, or if this machine's firewall lets
+  the proxy reach the GPU host only.
+- Prompts and answers cross the LAN encrypted. Anyone with the token can use the host,
+  so keep the token in `.env`, as the other secrets are kept.
+
 ## Run it
 
 ```sh

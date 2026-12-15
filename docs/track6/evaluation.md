@@ -608,6 +608,49 @@ reviewer.
 - **To keep reports fast on a CPU, turn the judge off** with `AGENTS_JUDGE_MODEL=` in
   `.env`.
 
+## Shared GPU host, simulated on a CPU
+
+The project had no GPU, so the shared GPU host ([local-inference.md](local-inference.md#a-shared-gpu-host))
+was run with both sides on one machine:
+
+- **The host:** project `property-api-gpuhost` (`deploy/gpu-host/compose.yaml` and
+  `compose.cpu.yaml`), on the CPU, reading the stack's models read-only. Its gateway
+  listened on the Docker bridge address (172.17.0.1) instead of a LAN address. The
+  token was random, for this run only.
+- **The stack:** `compose.remote-ollama.yaml` on top, its `ollama` the proxy.
+
+Run 2026-12-12 ([evidence](evidence/gpu-host-cpu-20261212T235755Z.log)); after it the
+stack went back to its own Ollama, and only the host project's volume was deleted.
+
+| Check | Result |
+|---|---|
+| No token, or a wrong one, on `/api/version` and `/v1/chat/completions` | 401 |
+| The token, `/api/version` | 200 |
+| The token, `/api/pull`, `/api/delete`, `/api/create` | 403 |
+| A client trusting another CA | refused (curl exit 60) |
+| The stack's proxy trusting another CA | 502, `x509: certificate signed by unknown authority` |
+| `python -m agents.preflight` through the proxy | ready, both digests as pinned |
+| `make agents-smoke` (M1) through the proxy | ok in 72 s; the host's Ollama served it and holds both models |
+| `make offline-check` | passed: no guard refusal, the airgap has no route out |
+| The proxy's own route out | reaches 1.1.1.1:443, as documented |
+
+- **A hole this run found and closed.** In the first version of the gateway's Caddyfile
+  the token check came first as written. Caddy, though, runs a site's directives in its
+  own order, where `handle` comes before `respond`. The inference paths, in a `handle`
+  block, were served without the token: `/api/version` answered 200 with none. Only the
+  other paths were refused, 401 instead of 403. The checks now sit in one `route`,
+  which runs as written. A test holds that order, and the table above is the result.
+  The earlier test compared positions in the file's text, so it passed while the hole
+  was open.
+- **A second fix.** With `OLLAMA_REMOTE_CA` naming a file that did not exist, Docker
+  mounted an empty directory in its place and the proxy exited with a TLS error. The
+  overlay now mounts the CA with `create_host_path: false`, so `up` stops and names
+  the missing file.
+- **What it does not show:** a GPU (`gpus: all` never ran), two stacks sharing the host
+  at once, a real LAN between them, or the time a GPU would save. The proxy's route out
+  is the documented risk: the "no route out" claim then rests on the LAN or this
+  machine's firewall.
+
 ## Memory: peak per service
 
 The peak memory of each Track 6 service inside its container, against its `mem_limit`

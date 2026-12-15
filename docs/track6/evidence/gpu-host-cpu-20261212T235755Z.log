@@ -1,0 +1,61 @@
+# the shared GPU host simulated on a CPU, 2026-12-12T23:57:55Z, host Linux x86_64, 16 CPUs, no GPU
+# branch build/shared-gpu-host; host project property-api-gpuhost (compose.yaml + compose.cpu.yaml),
+# GPU_HOST_NAME=GPU_HOST_BIND=172.17.0.1 (the docker bridge, not the LAN); token random, not shown
+
+== the host
+gateway Up 2 minutes (healthy) 80/tcp, 443/tcp, 2019/tcp, 443/udp, 172.17.0.1:8443->8443/tcp
+ollama Up 4 minutes (healthy) 11434/tcp
+CA copied: subject=CN=Caddy Local Authority - 2026 ECC Root
+
+== the gateway, from this machine
+no token        : /api/version -> 401 (curl exit 0)
+wrong token     : /api/version -> 401 (curl exit 0)
+no token, chat  : /v1/chat/completions -> 401 (curl exit 0)
+the token       : /api/version -> 200 (curl exit 0)
+the token, pull : /api/pull -> 403 (curl exit 0)
+the token, delete: /api/delete -> 403 (curl exit 0)
+the token, create: /api/create -> 403 (curl exit 0)
+another CA       : /api/version -> curl exit 60 (60: certificate not trusted)
+
+== the stack's ollama becomes the proxy
+ Container property-api-ollama-1 Recreated 
+ Container property-api-ollama-1 Started 
+ Container property-api-ollama-1 Healthy 
+image caddy:2.11.9-alpine; networks property-api_airgap property-api_gpu-lan 
+
+== the proxy refuses a host whose certificate is not from the host's CA
+  HTTP/1.1 502 Bad Gateway
+proxy with another CA: exit of wget above is the refusal
+tls: failed to verify certificate: x509: certificate signed by unknown authority
+
+== preflight, through the proxy
+preflight: ready (http://ollama:11434; gemma4:12b-it-qat@38044be4f923; qwen3-embedding:0.6b@ac6da0dfba84)
+
+== make agents-smoke (M1), through the proxy
+smoke: preflight ok: gemma4:12b-it-qat@38044be4f923; qwen3-embedding:0.6b@ac6da0dfba84 (0.1 s)
+smoke: wire ok: JSON as the schema asks, no thinking, 49 tokens (29.2 s)
+smoke: crew ok: result.pydantic.colour = 'blue' (40.7 s)
+smoke: embeddings ok: 2 vectors of 1024 numbers (1.6 s)
+smoke: context ok: chat 16384 tokens, embeddings 2048 (0.0 s)
+smoke: M1 ok in 71.7 s
+took 78 s
+
+== the host served it
+POST requests in the host ollama log: 4
+NAME                    ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               
+qwen3-embedding:0.6b    ac6da0dfba84    994 MB    100% CPU     2048       llamacpp    29 minutes from now    
+gemma4:12b-it-qat       38044be4f923    8.0 GB    100% CPU     16384      llamacpp    29 minutes from now    
+
+== make offline-check
+offline-check: read 211 lines (ollama-pull ollama agents-setup corpus-load agents)
+offline-check: guard refusals: 0
+offline-check: Ollama 400 answers: 0
+offline-check: truncated prompts: 0
+offline-check: egress: ollama-pull cannot resolve db, as intended
+offline-check: egress: agents-setup cannot resolve db, as intended
+offline-check: airgap: no route out (OSError 101), as intended
+offline-check: control: a refused connection, a 400 and a cut prompt are each caught
+offline-check: passed
+
+== the proxy's route out (the documented risk: gpu-lan is not internal)
+proxy reaches 1.1.1.1:443
