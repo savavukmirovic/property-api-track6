@@ -247,6 +247,10 @@ because they are not pushed.
 | "The NYC code PDFs" | Housing Maintenance Code, and Admin Code Title 28, Chapters 1 to 3; not the Building Code (Chapter 33 included) or the MDL | HPD violations cite the first and DOB NOW violations the second. Citations of the 1968 Building Code, the current Building Code or the MDL are reported as not in the corpus. | 9 |
 | Done when (Module 1): network disconnected | First an `internal: true` network, then a scripted window with the host network off, then the cable pulled | Each level can be repeated. The cable pull is the final proof. | 4, 18, 19 |
 | `force_full_page_ocr=True` | The full-page OCR option of the pinned Docling 2.158, with RapidOCR on onnxruntime | The option name follows the pinned Docling release. | 11 |
+| LLM-as-judge (extension) | A second, larger model (`qwen3:14b-q4_K_M`) gives each finding advisory R1–R4 codes, shown to the reviewer only. It never approves, edits or blocks a report | The reviewer stays the gate. Against the reviewers it agreed on 11 of 24 findings, with precision 0.20 on rejections: advice, not a verdict. | `feat/llm-judge` |
+| Vision escalation for OCR (extension) | Pages RapidOCR scored below 0.95 are read again by the chat model, which is also a vision model. The reading is taken only if the two agree, and both readings are kept | On the synthetic document `gemma4:12b-it-qat` read best of three candidates (CER 0.001 against RapidOCR's 0.033) and needs no download. Real deeds are not measured. | `feat/ocr-vision-escalation` |
+| Hierarchical delegation (extension) | Measured against the Flow in `make eval-hierarchical`; production stays on the Flow | No more accurate on 10 cases, four to five times slower, and the manager, not code, would decide what runs past the guardrails. | `test/hierarchical-eval` |
+| A shared GPU host (extension) | `deploy/gpu-host` and `compose.remote-ollama.yaml`: a token, TLS from the host's own CA, the inference API only | Run on a CPU with both sides on one machine; untested on a GPU. | `build/shared-gpu-host` |
 | Build the golden set from real deeds before writing agent code | The retrieval golden set lands before any agent code. The OCR set lands before the OCR branch. | Deeds are downloaded and transcribed by hand, in parallel with the code. | 7, 11 |
 | `findings[{ violation_id, … }]`, and Layer 1 checks that every `violation_id` exists in the input | Each finding names its violation by source and id (`violation_ref`) | A violation id is unique only within its source (DOB BIS, DOB NOW, ECB, HPD). Layer-1 check 2 checks the pair against the input snapshot. | 12, 13 |
 | `review_status: draft \| approved` | Kept. A reviewer can also reject a whole report: it stays `draft`, its review records `rejected`, and nothing from it is published | A rejected draft must not look like one still waiting for review, and its reject reasons feed `make review-stats`. | 12, 14 |
@@ -264,8 +268,9 @@ These cannot be automated, and they are what a fresh clone lacks.
 
 ## Out of scope
 
-- LLM-as-judge, a cost dashboard, vision escalation for OCR, hierarchical
-  delegation.
+- A cost dashboard. The deck's other extensions, LLM-as-judge, vision escalation
+  for OCR, hierarchical delegation and a shared GPU host, were added after the core
+  (see "Deviations from the deck", and [handover.md](handover.md#extensions)).
 - The responsible party from deeds.
 - The 1968 Building Code, Building Code Chapter 33 and the Multiple Dwelling
   Law in the corpus.

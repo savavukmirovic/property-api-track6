@@ -1,0 +1,40 @@
+# make up-check OFFLINE=1 on project property-api-fresh (the fresh clone of docs/track6-extensions, extensions on), 20261213T010930Z, host Linux x86_64, 16 CPUs
+
+== up-check 2026-12-13T01:09:30Z: property-api-fresh, files compose.yaml:compose.override.yaml:compose.offline.yaml
+5.8.1
+
+== docker compose down (volumes are kept)
+
+== docker compose up -d --no-build --pull never (every network internal)
+
+== waiting for the stack (at most 20 min)
+ok   every service is up, every init service exited 0
+
+== services
+SERVICE        STATE     STATUS
+agents         running   Up 18 seconds (healthy)
+agents-setup   exited    Exited (0) 34 seconds ago
+api            running   Up 27 seconds (healthy)
+bff            running   Up 16 seconds (healthy)
+corpus-load    exited    Exited (0) 19 seconds ago
+db             running   Up 35 seconds (healthy)
+demo-seed      exited    Exited (0) 27 seconds ago
+migrate        exited    Exited (0) 28 seconds ago
+ollama         running   Up 34 seconds (healthy)
+ollama-pull    exited    Exited (0) 34 seconds ago
+web            running   Up 10 seconds (healthy)
+
+== HTTP
+ok   api ready api:8000/ready (inside the container): 200
+ok   bff health bff:3001/health (inside the container): 200
+ok   web web:3000/ (inside the container): 200
+ok   demo profile api:8000/properties/1008370012 (inside the container): 200
+
+== database: code corpus and worker heartbeat
+ok   code_sections: 1116
+ok   worker: ready, heartbeat 4 s ago
+
+== back to the normal networks: down, then up -d --no-build --pull never
+
+== up-check passed (offline overlay)
+exit 0
