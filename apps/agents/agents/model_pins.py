@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints, TypeAdapter
 
 PINS_FILE: Final = Path(__file__).with_name("models.json")
 
-Role = Literal["llm", "embedding"]
+Role = Literal["llm", "embedding", "vision"]
 
 
 class Pin(BaseModel):

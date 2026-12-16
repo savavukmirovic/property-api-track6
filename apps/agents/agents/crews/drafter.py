@@ -11,6 +11,7 @@ and its page) and 6 (every section the action names is known) hold the answer; a
 refused one is asked again (``guardrails``).
 """
 
+import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Final
@@ -19,7 +20,7 @@ from crewai import CrewOutput, Task
 
 from agents import checks
 from agents.checks import Quote, StoredSection
-from agents.crews.guardrails import Ask, Record, attempt_seed, guarded
+from agents.crews.guardrails import Ask, Clock, Record, attempt_seed, guarded
 from agents.crews.matcher import violation_text
 from agents.llm import chat_model, kickoff, local_agent, local_crew
 from agents.models import ActionDraft, Violation
@@ -88,6 +89,7 @@ def draft(
     model: str,
     record: Record,
     deadline: float | None = None,
+    clock: Clock = time.monotonic,
 ) -> Draft | None:
     """The drafter's accepted answer for ``violation`` and ``section``; None when every
     attempt was refused or the deadline passed."""
@@ -128,4 +130,5 @@ def draft(
         check=check,
         record=record,
         deadline=deadline,
+        clock=clock,
     )

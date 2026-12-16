@@ -16,6 +16,9 @@ loaded corpus or a real network cut was measured in the verification phase, and 
 numbers are in [evaluation.md](evaluation.md). What is still open is marked **pending**
 below.
 
+The deck's four extensions were added afterwards, on five more stacked branches; see
+[Extensions](#extensions).
+
 ## Where things are documented
 
 | Document | Covers | Commands |
@@ -24,7 +27,7 @@ below.
 | [db-migration.md](db-migration.md) | the move to the pgvector image and a new volume | `make db-migrate-volume`, `make db-parity` |
 | [local-inference.md](local-inference.md) | Ollama, models, the egress guard, offline checks | `make models-pull`, `make agents-smoke`, `make agents-bench`, `make offline-check`, `make offline-drill`, `make up-offline` |
 | [corpus.md](corpus.md) | the code corpus and the deeds | `make corpus-setup`, `make corpus-load`, `make corpus-verify`, `make corpus-repin`, `make corpus-search`, `make deeds-ocr` |
-| [golden-protocols.md](golden-protocols.md), [evaluation.md](evaluation.md) | golden sets, metrics, results | `make eval-retrieval`, `make eval-ocr`, `make eval-matcher` |
+| [golden-protocols.md](golden-protocols.md), [evaluation.md](evaluation.md) | golden sets, metrics, results | `make eval-retrieval`, `make eval-ocr`, `make eval-matcher`, `make eval-judge`, `make eval-ocr-vision`, `make eval-hierarchical` |
 | [reports.md](reports.md) | report tables and the eight checks | |
 | [worker.md](worker.md) | the flow, the crews, the worker | `make agents-report`, `make fabrication-drill`, `make eval-reports` |
 | [rubric-v1.md](rubric-v1.md), [review.md](review.md) | the rubric, the API's and BFF's routes, the web panel | `make reviewer`, `make review-stats`, `make export-report` |
@@ -97,6 +100,30 @@ The method, each step tied to what it left in the repository.
 6. **Do not merge what you cannot explain.** Each branch can be read in about ten
    minutes; branches 4, 9 and 13 take 45 to 60. After a review fix you get a
    `git range-diff` for every branch it touches.
+
+## Extensions
+
+The deck lists four extensions for a longer run. They were added after the core, each
+on its own branch and pull request, stacked in this order: merge them in this order.
+
+| Extension | Branch, PR | What it does | Proven by | Not proven |
+|---|---|---|---|---|
+| LLM-as-judge | `feat/llm-judge`, #4 (migration 0015) | After a report is assembled, a second model, `qwen3:14b-q4_K_M`, gives each finding the rubric criteria it doubts (R1–R4), or none. The reviewer sees it as a "Second opinion"; viewers and the print page never do. It never approves, edits or blocks a report: a finding it cannot judge is recorded `not_judged` with a fixed reason. On by default; `AGENTS_JUDGE_MODEL=` turns it off | `make eval-judge` on the 24 reviewed findings: agreement 0.46, precision 0.20 and recall 0.75 on rejections. Report 22 with the judge: 34.6 minutes against 16.0 without; `make eval-reports` 0 problems ([evaluation.md](evaluation.md#judge-agreement-with-the-reviewers)) | That its advice helps a reviewer: it flags far more than the reviewers rejected. Why a judge call took 170 s in the report against 47 s in the eval |
+| OCR vision escalation | `feat/ocr-vision-escalation`, #5 (migration 0016) | A deed page RapidOCR scored below 0.95 is read again by `gemma4:12b-it-qat`. The reading is taken only where the two agree; both are kept in `corpus_page_readings`. On by default; `AGENTS_VISION_MODEL=` turns it off | `make eval-ocr-vision` on the synthetic document: CER 0.001 against RapidOCR's 0.033; `glm-ocr` read worse than RapidOCR. `make eval-ocr-synthetic` with it on: one page read again, CER 0.032, the second run reads nothing ([evaluation.md](evaluation.md#ocr-escalation-vision-models-against-rapidocr)) | Real deeds. RapidOCR's score hardly picks out the worst page of the synthetic document, so the threshold is a cost choice, not a measured one |
+| Hierarchical delegation | `test/hierarchical-eval`, #6 | `make eval-hierarchical`: a CrewAI manager delegating to the matcher and the drafter, against the production Flow, on the same cases and checks. Evals only; a test keeps it out of production | 10 cases: section right 4 against 3, 155 s against 656 s a case, 2.0 against 3.5 calls. Production stays on the Flow ([evaluation.md](evaluation.md#hierarchical-delegation-against-the-flow)) | More than 10 cases, another manager model, a GPU |
+| A shared GPU host | `build/shared-gpu-host`, #7 | `deploy/gpu-host`: Ollama on a GPU behind a gateway with a token, TLS from its own CA, and the inference API only. `compose.remote-ollama.yaml` points a stack at it through a proxy named `ollama` | Simulated on a CPU, both sides on one machine: 401 without the token, 403 off the inference paths, another CA refused, preflight, M1 smoke and `make offline-check` through the proxy ([evaluation.md](evaluation.md#shared-gpu-host-simulated-on-a-cpu)). The run found and closed a hole: the gateway served the inference paths without the token | A GPU, two stacks at once, a real LAN. The proxy has a route out: "no route out" then rests on the LAN or the firewall |
+| Docs | `docs/track6-extensions`, #8 | This section, the plan's deviations, the README's sizes, the fresh clone with the extensions on | `make fresh-clone-test` of this branch, the judge and the escalation on: built with `--pull --no-cache`, about 18 GB of models downloaded, first `up` in 59 minutes, the worker ready ([evidence](evidence/fresh-clone-20261213T000558Z.log)). Then `make up-check OFFLINE=1` on the same project: passed ([evidence](evidence/up-check-offline-fresh-20261213T010930Z.log)). Both ran in the throwaway project `property-api-fresh`, so the main stack's database never saw migration 0016 before the merge | A report generated in the fresh clone |
+
+A cost dashboard, the deck's last extension, stays out of scope.
+
+### Fixes after the extensions
+
+Side findings fixed since, each on its own branch, stacked on #8 in this order.
+
+| Fix | Branch, PR | What changed | Proven by |
+|---|---|---|---|
+| Ollama's runner killed in long runs | `fix/ollama-prompt-cache`, #9 | `LLAMA_ARG_CACHE_RAM=0` on `ollama` and on the GPU host: the runner keeps no past prompts in RAM. llama.cpp's default, up to 8 GiB on top of the model, took gemma4's runner past the 16 GiB cap; such a call failed the whole run | A throwaway Ollama with the stack's cap: without the setting gemma4's runner grew 1.03 GiB each long prompt; set to 0, gemma4's held 8.45 GiB and the judge 11.49 GiB. Calls that alternate two prompts are slower, 137 s against 98 s ([evaluation.md](evaluation.md#the-runners-prompt-cache)) |
+| The guardrail's deadline on another clock | `fix/guarded-clock`, #10 | `guarded()` compared the flow's deadlines, set on `job.clock`, with `time.monotonic()`. It now takes the flow's clock, through the matcher, the drafter and the judge. In production both were `time.monotonic`; a run given another clock had a violation read as refused (`guardrail_failed`) when no model was asked | Four tests with a clock far from `time.monotonic()`, failing before the fix: `tests/test_guardrails.py`, the flow's and the judge's |
 
 ## Branches
 

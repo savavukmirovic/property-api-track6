@@ -232,9 +232,25 @@ code documents, under the same lock, and `make deeds-ocr` runs the same step alo
   page headers and the text inside pictures included, one per line. That is what a
   transcription of the page holds. Tables are not structured, so no table markup enters
   the text. Each page keeps its OCR score.
+- **Pages read again (the OCR escalation).** With `AGENTS_VISION_MODEL` set to a model
+  pinned in `agents/models.json` (by default the chat model, `gemma4:12b-it-qat`; empty
+  turns it off), each page RapidOCR scored below
+  `AGENTS_OCR_ESCALATE_BELOW`, or not at all, is rendered as an image (200 dpi, at most
+  1600 px on its longer side, grey) and read by that local vision model. The call goes
+  through `agents.llm.read_page_image`, Ollama's native chat on the stack's server, with
+  temperature 0 and a fixed seed. Its reading replaces RapidOCR's only when RapidOCR
+  read something and the two agree on at least half the characters (a CER of at most
+  0.5 between them). A model that describes the page instead of reading it, or reads
+  another one, is not taken. A reading that fails or is refused leaves RapidOCR's text.
+  For each page the reading replaced, both readings are kept in `corpus_page_readings`;
+  `corpus_pages.text_source` says which one the page holds. Which model and which
+  threshold are measured on the synthetic document with `make eval-ocr-vision`
+  ([evaluation.md](evaluation.md#ocr-escalation-vision-models-against-rapidocr)).
 - **What is skipped.** A deed whose row has the file's sha256 and the current
-  fingerprint (library versions, layout model, OCR options) is skipped, so a second run
-  prints `pages_ocr=0`. A PDF saved again, or a new fingerprint, replaces the row's file
+  fingerprint (library versions, layout model, OCR options, and the escalation's model,
+  digest, threshold and prompt version when it is on) is skipped, so a second run
+  prints `pages_ocr=0`. Turning the escalation on, or changing it, OCRs every deed again
+  once; with it off, the fingerprint is the one deeds had before it existed. A PDF saved again, or a new fingerprint, replaces the row's file
   facts and all its pages in one transaction.
 - **What stays.** A deed's row and pages stay when its PDF is removed from the folder.
   Nothing here deletes a code document.
@@ -243,9 +259,10 @@ code documents, under the same lock, and `make deeds-ocr` runs the same step alo
   refusal is named only by its class, SQLSTATE and constraint, because PostgreSQL would
   quote the row.
 
-The summary line:
+The summary line, and with the escalation on a second one, counts only:
 
     deeds-ocr: deeds=3 skipped=0 ocr=3 pages_ocr=11 unlinked=0 left_out=0
+    deeds-ocr: escalation gemma4:12b-it-qat below 0.950: asked=2 vision=1 refused=1 failed=0
 
 `make deeds-ocr` and `make eval-ocr` mount the OCR manifest from the working tree over
 the image's copy, so a deed recorded after the image was built is known. The

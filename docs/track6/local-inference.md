@@ -226,9 +226,14 @@ count wins clearly, the bench results say how to set it.
 - `OLLAMA_NUM_PARALLEL=1`: one request at a time. A second one waits.
 - `OLLAMA_MAX_LOADED_MODELS=2`: the chat model and the embedder stay loaded together.
 - `OLLAMA_KEEP_ALIVE=30m`: a model stays loaded for 30 minutes after its last call.
+- `LLAMA_ARG_CACHE_RAM=0`: the runner keeps no past prompts in RAM. llama.cpp's default,
+  up to 8192 MiB on top of the model, took gemma4's runner past the 16 GB cap in long
+  runs. Ollama's runner reads this llama.cpp variable from Ollama's environment; the
+  measurement shows it took effect
+  ([evaluation.md](evaluation.md#the-runners-prompt-cache)).
 - `mem_limit`: `ollama` 16 GB (`OLLAMA_MEM_LIMIT`), for the report model, its
   16384-token cache and the embedder. gemma4:12b-it-qat's runner grew past 12 GB in the
-  matcher eval and was killed there; under 16 GB it held. qwen3.5:9b-q4_K_M fits in 12 GB; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
+  matcher eval and was killed there; that growth was the prompt cache, now off. qwen3.5:9b-q4_K_M fits in 12 GB; `agents` 2 GB (`AGENTS_MEM_LIMIT`); `corpus-load`
   6 GB (`CORPUS_MEM_LIMIT`), for Docling; `ollama-pull` and `agents-setup` 1 GB. Ollama
   does not check, on a CPU, that a second model fits, so the limit must hold both.
   corpus-load's peak was measured converting the four PDFs (about 3.7 GiB,
@@ -288,6 +293,57 @@ untested, and needs the NVIDIA Container Toolkit on the host. To use it, put thi
 ```sh
 COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.gpu.yaml
 ```
+
+## A shared GPU host
+
+One machine with a GPU can serve the models to every stack on the LAN. **Untested on a
+GPU**: the project had none. The setup was run on a CPU, as both sides on one machine
+([evaluation.md](evaluation.md#shared-gpu-host-simulated-on-a-cpu)).
+
+**On the GPU machine**, [`deploy/gpu-host`](../../deploy/gpu-host/compose.yaml) runs:
+
+- `ollama-pull`: the stack's own script and `models.json`, so the same models arrive,
+  checked by digest. It is the only service with a route to the internet.
+- `ollama`: the GPU, two requests at once, up to three models loaded. Its only network
+  is internal, and it has no published port.
+- `gateway`: Caddy, the only way in. It serves HTTPS with a certificate from its own CA,
+  on the LAN address only, and refuses:
+  - a request without the bearer token (401);
+  - any path but the inference API (403), so no stack can pull, delete or create a
+    model there.
+
+```sh
+cd deploy/gpu-host
+cp env.example .env        # GPU_HOST_NAME, GPU_HOST_BIND, OLLAMA_REMOTE_TOKEN (openssl rand -hex 32)
+docker compose up -d --wait
+docker compose cp gateway:/data/caddy/pki/authorities/local/root.crt gpu-host-ca.pem
+```
+
+**On each stack**, copy `gpu-host-ca.pem` next to `.env` and set:
+
+```sh
+COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.remote-ollama.yaml
+OLLAMA_REMOTE_URL=https://gpu-host.lan:8443
+OLLAMA_REMOTE_TOKEN=<the host's token>
+OLLAMA_REMOTE_CA=./gpu-host-ca.pem
+```
+
+[`compose.remote-ollama.yaml`](../../compose.remote-ollama.yaml) replaces `ollama` with
+a small Caddy proxy of the same name and port. It passes each call on over HTTPS with
+the token, and accepts only a certificate from the host's CA. The agents still call
+`http://ollama:11434`, so the guard, the settings and the checks do not change.
+`preflight` checks the models' digests on the host through the proxy, and `ollama-pull`
+does not run.
+
+**What changes for "local only":**
+
+- The models still run on a machine you control, and no prompt leaves the LAN.
+- The proxy is the one container with a route beyond this machine (the `gpu-lan`
+  network). Every other Track 6 service stays on `airgap`. The claim "no route out"
+  therefore holds only if the LAN has no internet, or if this machine's firewall lets
+  the proxy reach the GPU host only.
+- Prompts and answers cross the LAN encrypted. Anyone with the token can use the host,
+  so keep the token in `.env`, as the other secrets are kept.
 
 ## Run it
 

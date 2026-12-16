@@ -1,0 +1,46 @@
+# Ollama runner memory with and without a prompt-cache cap; ollama/ollama:0.40.21, mem_limit 16g, OLLAMA_CONTEXT_LENGTH 16384, embedder loaded; synthetic prompts; host Linux x86_64, 16 CPUs, CPU only
+## LLAMA_ARG_CACHE_RAM=unset, 2026-12-13T18:56:34Z
+# grow gemma4:12b-it-qat, embedder loaded; cgroup 3.14 GiB, peak 3.14, oom_kill 0, runners GiB [2.40]
+prompt 1: 5529 tokens, 542 s; cgroup 13.74 GiB, peak 13.75, oom_kill 0, runners GiB [8.64 2.40]
+prompt 2: 5529 tokens, 552 s; cgroup 14.24 GiB, peak 14.24, oom_kill 0, runners GiB [9.67 2.40]
+prompt 3: 5529 tokens, 554 s; cgroup 14.08 GiB, peak 14.32, oom_kill 0, runners GiB [10.70 2.40]
+prompt 4: 5529 tokens, 553 s; cgroup 11.89 GiB, peak 14.48, oom_kill 0, runners GiB [11.72]
+prompt 5: 5529 tokens, 552 s; cgroup 12.92 GiB, peak 14.48, oom_kill 0, runners GiB [12.74]
+prompt 6: 5529 tokens, 553 s; cgroup 13.94 GiB, peak 14.48, oom_kill 0, runners GiB [13.76]
+## LLAMA_ARG_CACHE_RAM=2048, 2026-12-13T19:51:47Z
+# grow gemma4:12b-it-qat, embedder loaded; cgroup 3.12 GiB, peak 3.12, oom_kill 0, runners GiB [2.40]
+prompt 1: 5529 tokens, 565 s; cgroup 13.64 GiB, peak 13.65, oom_kill 0, runners GiB [8.64 2.40]
+prompt 2: 5529 tokens, 557 s; cgroup 13.65 GiB, peak 14.05, oom_kill 0, runners GiB [9.67 2.40]
+prompt 3: 5529 tokens, 556 s; cgroup 13.66 GiB, peak 14.05, oom_kill 0, runners GiB [9.68 2.40]
+prompt 4: 5529 tokens, 555 s; cgroup 11.25 GiB, peak 14.05, oom_kill 0, runners GiB [9.68]
+prompt 5: 5529 tokens, 554 s; cgroup 11.26 GiB, peak 14.05, oom_kill 0, runners GiB [9.68]
+## LLAMA_ARG_CACHE_RAM=2048, 2026-12-13T20:38:22Z
+# grow qwen3:14b-q4_K_M, embedder loaded; cgroup 3.15 GiB, peak 3.15, oom_kill 0, runners GiB [2.40]
+prompt 1: 5532 tokens, 850 s; cgroup 14.08 GiB, peak 14.21, oom_kill 0, runners GiB [11.49 2.40]
+prompt 2: 5532 tokens, 836 s; cgroup 14.92 GiB, peak 14.93, oom_kill 0, runners GiB [12.33 2.40]
+prompt 3: 5532 tokens, 834 s; cgroup 13.35 GiB, peak 15.77, oom_kill 0, runners GiB [13.18]
+prompt 4: 5532 tokens, 839 s; cgroup 13.35 GiB, peak 15.77, oom_kill 0, runners GiB [13.18]
+prompt 5: 5532 tokens, 836 s; cgroup 13.35 GiB, peak 15.77, oom_kill 0, runners GiB [13.18]
+## LLAMA_ARG_CACHE_RAM=2048, 2026-12-13T21:48:24Z
+# speed gemma4:12b-it-qat, embedder loaded; cgroup 3.37 GiB, peak 3.37, oom_kill 0, runners GiB [2.40]
+call 1 (system 1): 1475 tokens evaluated, prompt 138.2 s, total 151.3 s; cgroup 14.50 GiB, peak 14.51, oom_kill 0, runners GiB [8.45 2.40]
+call 2 (system 0): 1475 tokens evaluated, prompt 138.7 s, total 139.2 s; cgroup 15.29 GiB, peak 15.29, oom_kill 0, runners GiB [9.23 2.40]
+call 3 (system 1): 1475 tokens evaluated, prompt 98.6 s, total 99.2 s; cgroup 15.13 GiB, peak 15.63, oom_kill 0, runners GiB [9.24 2.40]
+call 4 (system 0): 1475 tokens evaluated, prompt 96.6 s, total 97.1 s; cgroup 15.13 GiB, peak 15.63, oom_kill 0, runners GiB [9.24 2.40]
+call 5 (system 1): 1475 tokens evaluated, prompt 98.0 s, total 98.6 s; cgroup 15.13 GiB, peak 15.63, oom_kill 0, runners GiB [9.24 2.40]
+call 6 (system 0): 1475 tokens evaluated, prompt 98.5 s, total 99.1 s; cgroup 15.14 GiB, peak 15.63, oom_kill 0, runners GiB [9.24 2.40]
+## LLAMA_ARG_CACHE_RAM=0, 2026-12-13T21:59:58Z
+# speed gemma4:12b-it-qat, embedder loaded; cgroup 3.11 GiB, peak 3.11, oom_kill 0, runners GiB [2.40]
+call 1 (system 1): 1475 tokens evaluated, prompt 137.4 s, total 150.3 s; cgroup 14.45 GiB, peak 14.46, oom_kill 0, runners GiB [8.45 2.40]
+call 2 (system 0): 1475 tokens evaluated, prompt 137.4 s, total 137.8 s; cgroup 14.46 GiB, peak 14.46, oom_kill 0, runners GiB [8.45 2.40]
+call 3 (system 1): 1475 tokens evaluated, prompt 136.9 s, total 137.2 s; cgroup 14.46 GiB, peak 14.46, oom_kill 0, runners GiB [8.45 2.40]
+call 4 (system 0): 1475 tokens evaluated, prompt 137.5 s, total 137.9 s; cgroup 14.46 GiB, peak 14.46, oom_kill 0, runners GiB [8.45 2.40]
+call 5 (system 1): 1475 tokens evaluated, prompt 136.6 s, total 136.9 s; cgroup 14.46 GiB, peak 14.46, oom_kill 0, runners GiB [8.45 2.40]
+call 6 (system 0): 1475 tokens evaluated, prompt 138.1 s, total 138.5 s; cgroup 14.46 GiB, peak 14.46, oom_kill 0, runners GiB [8.45 2.40]
+# done 2026-12-13T22:14:02Z
+## LLAMA_ARG_CACHE_RAM=0, 2026-12-13T22:15:01Z
+# grow qwen3:14b-q4_K_M, embedder loaded; cgroup 3.13 GiB, peak 3.13, oom_kill 0, runners GiB [2.40]
+prompt 1: 5532 tokens, 668 s; cgroup 14.59 GiB, peak 16.00, oom_kill 0, runners GiB [11.49 2.40]
+prompt 2: 5532 tokens, 520 s; cgroup 14.06 GiB, peak 16.00, oom_kill 0, runners GiB [11.49 2.40]
+prompt 3: 5532 tokens, 517 s; cgroup 14.06 GiB, peak 16.00, oom_kill 0, runners GiB [11.49 2.40]
+# done qwen3 off 2026-12-13T22:43:32Z

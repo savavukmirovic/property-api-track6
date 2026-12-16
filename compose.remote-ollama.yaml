@@ -1,0 +1,47 @@
+# Track 6 on a shared GPU host (deploy/gpu-host) instead of this machine's Ollama. Turn it
+# on in .env, with the host's address, token and CA (docs/track6/local-inference.md):
+#
+#     COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.remote-ollama.yaml
+#     OLLAMA_REMOTE_URL=https://gpu-host.lan:8443
+#     OLLAMA_REMOTE_TOKEN=...
+#     OLLAMA_REMOTE_CA=./gpu-host-ca.pem
+#
+# The `ollama` service becomes a small proxy with the same name and port, so the agents
+# still call http://ollama:11434, and the guard, the settings and every check stay as they
+# are; preflight checks the models' digests on the host through it. The proxy is the only
+# container on `gpu-lan`, a network with a route beyond this machine: the airgap holds
+# for every other service, but the claim "no route out" now rests on the LAN, so give
+# the LAN no internet, or allow only the GPU host on this machine's firewall.
+# Nothing is downloaded here: ollama-pull does not run, the host pulls its own models.
+services:
+  ollama:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    networks: !override [airgap, gpu-lan]
+    environment: !override
+      OLLAMA_REMOTE_URL: ${OLLAMA_REMOTE_URL:?set OLLAMA_REMOTE_URL, https://<gpu host>:8443}
+      OLLAMA_REMOTE_TOKEN: ${OLLAMA_REMOTE_TOKEN:?set OLLAMA_REMOTE_TOKEN, the GPU host's token}
+    volumes: !override
+      - ./docker/remote-ollama/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Long syntax: a CA file that is not there stops `up`, where the short one would
+      # mount an empty directory in its place and the proxy would exit.
+      - type: bind
+        source: ${OLLAMA_REMOTE_CA:?set OLLAMA_REMOTE_CA, the GPU host's CA certificate}
+        target: /etc/caddy/remote-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+    mem_limit: 256m
+    depends_on: !reset {}
+    healthcheck: !override
+      # Through to the host: healthy only when the host answers with the token.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:11434/api/version"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 5s
+
+  ollama-pull:
+    profiles: [local-ollama]
+
+networks:
+  gpu-lan: {}

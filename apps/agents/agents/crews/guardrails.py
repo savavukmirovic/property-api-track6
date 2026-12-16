@@ -45,6 +45,9 @@ class Ask:
 
 
 Record = Callable[[RunStep], None]
+# What a deadline is measured on: the flow's clock (``Job.clock``), so that the deadline it
+# sets and the one checked here are on the same clock.
+Clock = Callable[[], float]
 
 
 def attempt_seed(seed: int, attempt: int) -> int:
@@ -61,13 +64,14 @@ def guarded[T](
     check: Callable[[CrewOutput], T],
     record: Record,
     deadline: float | None = None,
+    clock: Clock = time.monotonic,
 ) -> T | None:
     """The first answer the checks pass, or None once ``MAX_ATTEMPTS`` are refused or
-    ``deadline`` (a ``time.monotonic()`` value) passes. ``ask(attempt, last_refusal)``
-    builds an attempt's call."""
+    ``deadline`` (a ``clock()`` value) passes. ``ask(attempt, last_refusal)`` builds an
+    attempt's call. Durations in the trace stay on ``time.monotonic()``."""
     refusal: Refusal | None = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        if deadline is not None and time.monotonic() >= deadline:
+        if deadline is not None and clock() >= deadline:
             return None
         call = ask(attempt, refusal)
         started = time.monotonic()

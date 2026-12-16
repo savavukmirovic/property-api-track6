@@ -21,7 +21,13 @@ from agents.sections import CORPUS_KEY_PATTERN, IN_CORPUS, Family, family, find_
 from agents.settings import Settings
 from evals.golden import load_retrieval, recorded_violations
 
-CORPUS_TABLES: Final = ("corpus_documents", "corpus_pages", "code_sections", "code_chunks")
+CORPUS_TABLES: Final = (
+    "corpus_documents",
+    "corpus_pages",
+    "corpus_page_readings",
+    "code_sections",
+    "code_chunks",
+)
 
 INSERT_DOCUMENT: Final = text(
     """
@@ -415,6 +421,76 @@ def test_page_fields_keep_their_shape(
     connection: Connection, deed_id: int, changes: dict[str, Any], constraint: str
 ) -> None:
     assert refusal(connection, INSERT_PAGE, {**page(deed_id), **changes}) == constraint
+
+
+# The OCR escalation's readings (migration 0016)
+
+VISION_MODEL: Final = "ollama/glm-ocr:latest@sha256:" + "a" * 64
+INSERT_READING: Final = text(
+    """
+    INSERT INTO corpus_page_readings (document_id, page, engine, model, text, ocr_score)
+    VALUES (:document_id, :page, :engine, :model, :text, :ocr_score)
+    """
+)
+
+
+def reading(document_id: int, **changes: Any) -> dict[str, Any]:
+    return {
+        "document_id": document_id,
+        "page": 1,
+        "engine": "vision",
+        "model": VISION_MODEL,
+        "text": "read again",
+        "ocr_score": 0.9,
+        **changes,
+    }
+
+
+def test_a_page_holds_rapidocrs_text_unless_it_says_otherwise(
+    connection: Connection, deed_id: int
+) -> None:
+    connection.execute(INSERT_PAGE, page(deed_id))
+    source = connection.execute(text("SELECT text_source FROM corpus_pages")).scalar_one()
+    assert source == "rapidocr"
+    assert (
+        refusal(
+            connection,
+            text("UPDATE corpus_pages SET text_source = 'tesseract' WHERE document_id = :id"),
+            {"id": deed_id},
+        )
+        == "corpus_pages_text_source_check"
+    )
+
+
+def test_both_readings_of_a_page_are_kept_and_go_with_the_page(
+    connection: Connection, deed_id: int
+) -> None:
+    connection.execute(INSERT_PAGE, page(deed_id))
+    connection.execute(INSERT_READING, reading(deed_id))
+    connection.execute(INSERT_READING, reading(deed_id, engine="rapidocr", model=None))
+    assert refusal(connection, INSERT_READING, reading(deed_id)) == "corpus_page_readings_pkey"
+
+    connection.execute(text("DELETE FROM corpus_pages WHERE document_id = :id"), {"id": deed_id})
+
+    assert count_rows(connection, "corpus_page_readings") == 0
+
+
+@pytest.mark.parametrize(
+    ("changes", "constraint"),
+    [
+        ({"engine": "tesseract"}, "corpus_page_readings_engine_check"),
+        ({"model": None}, "corpus_page_readings_model_check"),
+        ({"engine": "rapidocr"}, "corpus_page_readings_model_check"),
+        ({"model": "glm-ocr:latest"}, "corpus_page_readings_model_pattern_check"),
+        ({"ocr_score": 1.5}, "corpus_page_readings_ocr_score_check"),
+        ({"page": 2}, "corpus_page_readings_page_fkey"),
+    ],
+)
+def test_reading_fields_keep_their_shape(
+    connection: Connection, deed_id: int, changes: dict[str, Any], constraint: str
+) -> None:
+    connection.execute(INSERT_PAGE, page(deed_id))
+    assert refusal(connection, INSERT_READING, {**reading(deed_id), **changes}) == constraint
 
 
 # Sections

@@ -1,0 +1,120 @@
+# make eval-ocr-vision, 2026-12-12T19:30:51Z, host Linux x86_64, 16 CPUs, CPU only
+# branch feat/ocr-vision-escalation; the synthetic document only, never a deed
+eval-ocr-vision: rapidocr: read 10 pages
+eval-ocr-vision: glm-ocr:latest: page 1: CER 0.000, 197 s, 334 tokens
+eval-ocr-vision: glm-ocr:latest: page 2: CER 0.047, 189 s, 298 tokens
+eval-ocr-vision: glm-ocr:latest: page 3: CER 0.054, 183 s, 212 tokens
+eval-ocr-vision: glm-ocr:latest: page 4: CER 0.057, 185 s, 234 tokens
+eval-ocr-vision: glm-ocr:latest: page 5: CER 0.059, 181 s, 219 tokens
+eval-ocr-vision: glm-ocr:latest: page 6: CER 0.099, 195 s, 345 tokens
+eval-ocr-vision: glm-ocr:latest: page 7: CER 0.130, 176 s, 101 tokens
+eval-ocr-vision: glm-ocr:latest: page 8: CER 0.076, 181 s, 160 tokens
+eval-ocr-vision: glm-ocr:latest: page 9: CER 0.080, 186 s, 241 tokens
+eval-ocr-vision: glm-ocr:latest: page 10: CER 0.080, 178 s, 164 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 1: CER 0.001, 237 s, 293 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 2: CER 0.000, 227 s, 287 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 3: CER 0.000, 216 s, 231 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 4: CER 0.000, 218 s, 247 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 5: CER 0.001, 214 s, 227 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 6: CER 0.007, 229 s, 306 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 7: CER 0.000, 193 s, 118 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 8: CER 0.000, 205 s, 180 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 9: CER 0.000, 216 s, 236 tokens
+eval-ocr-vision: qwen3-vl:4b-instruct: page 10: CER 0.000, 203 s, 172 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 1: CER 0.000, 177 s, 268 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 2: CER 0.000, 164 s, 269 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 3: CER 0.000, 147 s, 213 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 4: CER 0.000, 154 s, 235 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 5: CER 0.000, 149 s, 221 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 6: CER 0.009, 172 s, 298 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 7: CER 0.000, 119 s, 115 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 8: CER 0.000, 136 s, 177 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 9: CER 0.000, 148 s, 227 tokens
+eval-ocr-vision: gemma4:12b-it-qat: page 10: CER 0.000, 130 s, 163 tokens
+eval-ocr-vision: document FT_0000000000001 (synthetic), 10 pages
+page  ppi  score  rapidocr  glm-ocr:latest (s)  qwen3-vl:4b-instruct (s)  gemma4:12b-it-qat (s)
+   1   300  0.988     0.038    0.000 (197)    0.001 (237)    0.000 (177)
+   2   300  0.990     0.001    0.047 (189)    0.000 (227)    0.000 (164)
+   3   200  0.991     0.004    0.054 (183)    0.000 (216)    0.000 (147)
+   4   200  0.989     0.010    0.057 (185)    0.000 (218)    0.000 (154)
+   5   150  0.984     0.027    0.059 (181)    0.001 (214)    0.000 (149)
+   6   150  0.987     0.213    0.099 (195)    0.007 (229)    0.009 (172)
+   7   300  0.946     0.015    0.130 (176)    0.000 (193)    0.000 (119)
+   8   200  0.988     0.010    0.076 (181)    0.000 (205)    0.000 (136)
+   9   150  0.983     0.071    0.080 (186)    0.000 (216)    0.000 (148)
+  10   300  0.966     0.003    0.080 (178)    0.000 (203)    0.000 (130)
+eval-ocr-vision: rapidocr: CER 0.033 (248 edits / 7541 characters), 0 pages without a reading
+eval-ocr-vision: glm-ocr:latest: CER 0.063 (472 edits / 7541 characters), 185 s per page, 0 pages without a reading
+eval-ocr-vision: qwen3-vl:4b-instruct: CER 0.001 (6 edits / 7541 characters), 216 s per page, 0 pages without a reading
+eval-ocr-vision: gemma4:12b-it-qat: CER 0.001 (5 edits / 7541 characters), 150 s per page, 0 pages without a reading
+eval-ocr-vision: glm-ocr:latest below 0.946: 0 pages escalated, document CER 0.033
+eval-ocr-vision: glm-ocr:latest below 0.966: 1 pages escalated, document CER 0.039
+eval-ocr-vision: glm-ocr:latest below 0.983: 2 pages escalated, document CER 0.046
+eval-ocr-vision: glm-ocr:latest below 0.984: 3 pages escalated, document CER 0.046
+eval-ocr-vision: glm-ocr:latest below 0.987: 4 pages escalated, document CER 0.050
+eval-ocr-vision: glm-ocr:latest below 0.988: 5 pages escalated, document CER 0.042
+eval-ocr-vision: glm-ocr:latest below 0.988: 6 pages escalated, document CER 0.047
+eval-ocr-vision: glm-ocr:latest below 0.989: 7 pages escalated, document CER 0.044
+eval-ocr-vision: glm-ocr:latest below 0.990: 8 pages escalated, document CER 0.049
+eval-ocr-vision: glm-ocr:latest below 0.991: 9 pages escalated, document CER 0.056
+eval-ocr-vision: glm-ocr:latest below 1.010: 10 pages escalated, document CER 0.063
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.946: 0 pages escalated, document CER 0.033
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.966: 1 pages escalated, document CER 0.032
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.983: 2 pages escalated, document CER 0.032
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.984: 3 pages escalated, document CER 0.026
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.987: 4 pages escalated, document CER 0.023
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.988: 5 pages escalated, document CER 0.007
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.988: 6 pages escalated, document CER 0.006
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.989: 7 pages escalated, document CER 0.003
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.990: 8 pages escalated, document CER 0.001
+eval-ocr-vision: qwen3-vl:4b-instruct below 0.991: 9 pages escalated, document CER 0.001
+eval-ocr-vision: qwen3-vl:4b-instruct below 1.010: 10 pages escalated, document CER 0.001
+eval-ocr-vision: gemma4:12b-it-qat below 0.946: 0 pages escalated, document CER 0.033
+eval-ocr-vision: gemma4:12b-it-qat below 0.966: 1 pages escalated, document CER 0.032
+eval-ocr-vision: gemma4:12b-it-qat below 0.983: 2 pages escalated, document CER 0.032
+eval-ocr-vision: gemma4:12b-it-qat below 0.984: 3 pages escalated, document CER 0.026
+eval-ocr-vision: gemma4:12b-it-qat below 0.987: 4 pages escalated, document CER 0.023
+eval-ocr-vision: gemma4:12b-it-qat below 0.988: 5 pages escalated, document CER 0.007
+eval-ocr-vision: gemma4:12b-it-qat below 0.988: 6 pages escalated, document CER 0.006
+eval-ocr-vision: gemma4:12b-it-qat below 0.989: 7 pages escalated, document CER 0.003
+eval-ocr-vision: gemma4:12b-it-qat below 0.990: 8 pages escalated, document CER 0.001
+eval-ocr-vision: gemma4:12b-it-qat below 0.991: 9 pages escalated, document CER 0.001
+eval-ocr-vision: gemma4:12b-it-qat below 1.010: 10 pages escalated, document CER 0.001
+eval-json: {"cer": 0.032887, "edits": 248, "engine": "rapidocr", "failed_pages": 0, "pages": 10, "prompt_version": null, "reference_chars": 7541, "seconds_per_page": null}
+eval-json: {"cer": 0.062591, "edits": 472, "engine": "glm-ocr:latest", "failed_pages": 0, "pages": 10, "prompt_version": "ocr-page-v1+edd3c240b5b4", "reference_chars": 7541, "seconds_per_page": 185.2}
+eval-json: {"cer": 0.000796, "edits": 6, "engine": "qwen3-vl:4b-instruct", "failed_pages": 0, "pages": 10, "prompt_version": "ocr-page-v1+edd3c240b5b4", "reference_chars": 7541, "seconds_per_page": 215.8}
+eval-json: {"cer": 0.000663, "edits": 5, "engine": "gemma4:12b-it-qat", "failed_pages": 0, "pages": 10, "prompt_version": "ocr-page-v1+edd3c240b5b4", "reference_chars": 7541, "seconds_per_page": 149.6}
+eval-json: {"cer": 0.032887, "engine": "glm-ocr:latest", "escalate_below": 0.9460884615384615, "pages_escalated": 0}
+eval-json: {"cer": 0.038987, "engine": "glm-ocr:latest", "escalate_below": 0.96622, "pages_escalated": 1}
+eval-json: {"cer": 0.045617, "engine": "glm-ocr:latest", "escalate_below": 0.9831553333333335, "pages_escalated": 2}
+eval-json: {"cer": 0.046413, "engine": "glm-ocr:latest", "escalate_below": 0.984335294117647, "pages_escalated": 3}
+eval-json: {"cer": 0.050126, "engine": "glm-ocr:latest", "escalate_below": 0.9873891666666665, "pages_escalated": 4}
+eval-json: {"cer": 0.041506, "engine": "glm-ocr:latest", "escalate_below": 0.9879335714285714, "pages_escalated": 5}
+eval-json: {"cer": 0.047474, "engine": "glm-ocr:latest", "escalate_below": 0.9884968181818183, "pages_escalated": 6}
+eval-json: {"cer": 0.043761, "engine": "glm-ocr:latest", "escalate_below": 0.9890227777777777, "pages_escalated": 7}
+eval-json: {"cer": 0.049463, "engine": "glm-ocr:latest", "escalate_below": 0.9900650000000001, "pages_escalated": 8}
+eval-json: {"cer": 0.056226, "engine": "glm-ocr:latest", "escalate_below": 0.9907941176470589, "pages_escalated": 9}
+eval-json: {"cer": 0.062591, "engine": "glm-ocr:latest", "escalate_below": 1.01, "pages_escalated": 10}
+eval-json: {"cer": 0.032887, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9460884615384615, "pages_escalated": 0}
+eval-json: {"cer": 0.032091, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.96622, "pages_escalated": 1}
+eval-json: {"cer": 0.031826, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9831553333333335, "pages_escalated": 2}
+eval-json: {"cer": 0.025726, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.984335294117647, "pages_escalated": 3}
+eval-json: {"cer": 0.022676, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9873891666666665, "pages_escalated": 4}
+eval-json: {"cer": 0.007161, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9879335714285714, "pages_escalated": 5}
+eval-json: {"cer": 0.006233, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9884968181818183, "pages_escalated": 6}
+eval-json: {"cer": 0.002652, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9890227777777777, "pages_escalated": 7}
+eval-json: {"cer": 0.001459, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9900650000000001, "pages_escalated": 8}
+eval-json: {"cer": 0.001326, "engine": "qwen3-vl:4b-instruct", "escalate_below": 0.9907941176470589, "pages_escalated": 9}
+eval-json: {"cer": 0.000796, "engine": "qwen3-vl:4b-instruct", "escalate_below": 1.01, "pages_escalated": 10}
+eval-json: {"cer": 0.032887, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9460884615384615, "pages_escalated": 0}
+eval-json: {"cer": 0.032091, "engine": "gemma4:12b-it-qat", "escalate_below": 0.96622, "pages_escalated": 1}
+eval-json: {"cer": 0.031826, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9831553333333335, "pages_escalated": 2}
+eval-json: {"cer": 0.025726, "engine": "gemma4:12b-it-qat", "escalate_below": 0.984335294117647, "pages_escalated": 3}
+eval-json: {"cer": 0.022543, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9873891666666665, "pages_escalated": 4}
+eval-json: {"cer": 0.007161, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9879335714285714, "pages_escalated": 5}
+eval-json: {"cer": 0.006233, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9884968181818183, "pages_escalated": 6}
+eval-json: {"cer": 0.00252, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9890227777777777, "pages_escalated": 7}
+eval-json: {"cer": 0.001326, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9900650000000001, "pages_escalated": 8}
+eval-json: {"cer": 0.001193, "engine": "gemma4:12b-it-qat", "escalate_below": 0.9907941176470589, "pages_escalated": 9}
+eval-json: {"cer": 0.000663, "engine": "gemma4:12b-it-qat", "escalate_below": 1.01, "pages_escalated": 10}
+took 5567 s

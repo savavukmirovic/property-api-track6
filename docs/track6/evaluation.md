@@ -205,6 +205,77 @@ The rule proposed before the run (higher accuracy when present; within two cases
 faster model) would have picked qwen3.5:9b: the models are one case apart there. The
 choice weighed wrong answers instead, which the rule did not count.
 
+## Hierarchical delegation against the Flow
+
+Whether a CrewAI manager that delegates to the matcher and the drafter does the work
+better, or cheaper, than the production Flow, where code routes the violation from one
+to the other. A measurement only: the hierarchical crew lives in `apps/agents/evals/`,
+and a test fails if a flow, a crew or the worker imports its factory.
+
+### Method
+
+`make eval-hierarchical ARGS="--limit N"` (`apps/agents/evals/hierarchical.py`) runs
+both on the matcher eval's golden cases, each searched once and given the same
+candidates, on the chat model with one seed:
+
+- **Flow:** the production matcher, then the production drafter on the section it chose,
+  each with its guardrail and retries, as the worker runs them;
+- **Hierarchical:** `llm.experimental_hierarchical_crew`, one task "match, then draft"
+  with a structured answer; a manager (`gemma4:12b-it-qat`, at most 8 turns) delegates to
+  the matcher and drafter agents as production builds them. Its answer is held to the
+  same Layer-1 checks (structured, a candidate, in the corpus, the evidence verbatim,
+  every section named known). No retry: a refusal is the outcome.
+
+Per approach: the section accuracy, the findings that pass the checks, the model calls
+per case (CrewAI's LLM call events, manager and coworkers alike), seconds per case, and
+each refusal or error by its code or class.
+
+### Results
+
+Measured 2026-12-12 on the tested machine, CPU only, the first 10 cases, not the 20 of
+the plan: on a CPU the 10 took 2 h 17 min
+([evidence](evidence/eval-hierarchical-20261212T213028Z.log)). Both ran with a limit of
+900 s a model call instead of production's 300 s: in a first run with 300 s
+([evidence](evidence/eval-hierarchical-20261212T211754Z.log)) the manager's second call
+timed out on the first case, so the comparison would have measured only that.
+
+| | Flow (production) | Hierarchical |
+|---|---|---|
+| Section right | 4 / 10 | 3 / 10 |
+| Findings passing the checks | 3 of 5 drafted | 3 of 3 drafted |
+| Model calls per case | 2.0 | 3.5 |
+| Median seconds per case | 155 | 656 |
+| Runs that failed on an Ollama error | 1 (vt-05) | 3 (vt-01, vt-05, vt-09) |
+| Other outcomes | `none` 4, `evidence_not_verbatim` 2 | `none` 4 |
+
+- **The Ollama errors are memory, not the approach's logic.** Each was gemma4's runner
+  killed by the `ollama` container's 16 GB cap (`oom_kill 4` in its cgroup, the runner
+  `signal: killed`, then a 500 `unexpected EOF`). Each new long prompt added to the
+  runner's prompt cache until it passed the cap; the cache is now off
+  ([the runner's prompt cache](#the-runners-prompt-cache)). The
+  hierarchical crew's prompts are longer (the manager's carries the coworkers and the
+  delegation tools), which fits three kills against one, but this run does not prove it.
+- **On the 7 cases both finished** (vt-02, 03, 04, 06, 07, 08, 10), the section was right
+  for the same 3 (vt-03, vt-07, vt-08) and both answered "none applies" on the same 4
+  (an honest answer where the search did not put the expected section among the
+  candidates, as in 10 of the matcher eval's 22 cases). The hierarchical crew wrote a
+  finding that passed the checks on all 3; the Flow on 2. On vt-07 the Flow's drafter
+  quoted the section inexactly three times, while the delegated drafter quoted it
+  exactly. On these 7 the median was 664 s a case against 129 s.
+- **The decision: production stays on the Flow.** On these cases the hierarchical crew is
+  no more accurate. It takes four to five times as long and more model calls, and it hit
+  the memory cap more often. In the Flow, code decides what runs, in what order and when
+  to stop, so each step has its guardrail, its retries, its recorded run step and its
+  share of the budget. In the crew the manager decides, so those can only be applied to
+  the whole answer. One case of better quoting (vt-07) does not outweigh that. A drafter
+  that quotes better is a change to the drafter, and the Flow can take it.
+- **What it does not show:** 10 cases, one seed, one model, so a difference of one case is
+  noise. The Flow retries a refused step and the hierarchical crew does not, which favors
+  the Flow on refusals, though here it lost two findings to them and the crew none. The
+  accuracy is over the first 10 cases only; the matcher's over all 22 is in its
+  [results](#matcher-accuracy-per-model). It does not test another
+  manager model, nor a GPU, where the time difference would shrink but not the calls.
+
 ## OCR: character error rate on deeds
 
 ### Method
@@ -282,6 +353,105 @@ transcribed.
 | Deed | Pages | Reference characters | `[?]` | `[HW]` | Lowest ppi | CER | CER with handwriting noise |
 |---|---|---|---|---|---|---|---|
 | overall | | | | | | | |
+
+## OCR escalation: vision models against RapidOCR
+
+Which local vision model, if any, reads a page better than RapidOCR, and below which OCR
+score the escalation ([corpus.md](corpus.md)) should ask it.
+
+### Method
+
+`make eval-ocr-vision ARGS="--models TAG ..."` (`apps/agents/evals/ocr_vision.py`) writes
+the synthetic test document [above](#a-synthetic-test-document), reads it with RapidOCR
+through the deed OCR path, then has each candidate read every page image exactly as the
+escalation would: 200 dpi, at most 1600 px, grey, through `agents.llm.read_page_image`,
+temperature 0 and a fixed seed. Each reading is scored against the exact transcription
+with the CER `make eval-ocr` reports, edits summed over pages. For each distinct OCR
+score it then gives the document's CER when every page RapidOCR scored below it is read
+by the model instead. The candidates run one at a time, each unloaded after. It never
+reads a deed.
+
+The candidates, pinned in `agents/models.json`:
+
+- `gemma4:12b-it-qat`, the chat model, already on disk;
+- `glm-ocr:latest` (2.7 GB), a model made for OCR;
+- `qwen3-vl:4b-instruct` (3.3 GB), a small general vision model.
+
+The rule set before the run: take the model with the lowest CER, and only if it reads
+the pages below the threshold better than RapidOCR; if none does, the escalation stays
+off.
+
+### Results
+
+Measured 2026-12-12 on the tested machine, CPU only, 16 threads
+([evidence](evidence/eval-ocr-vision-20261212T193051Z.log)); 93 minutes for the three
+candidates.
+
+| Engine | CER over 10 pages | Edits / 7,541 characters | Seconds per page | Pages without a reading |
+|---|---|---|---|---|
+| RapidOCR (baseline) | 0.033 | 248 | 3 | 0 |
+| `glm-ocr:latest` | 0.063 | 472 | 185 | 0 |
+| `qwen3-vl:4b-instruct` | 0.001 | 6 | 216 | 0 |
+| **`gemma4:12b-it-qat`** | **0.001** | **5** | **150** | 0 |
+
+Per page, RapidOCR's score against its CER and the two best models:
+
+| Page | ppi | OCR score | RapidOCR | `qwen3-vl:4b` | `gemma4:12b` |
+|---|---|---|---|---|---|
+| 7 | 300 | 0.946 | 0.015 | 0.000 | 0.000 |
+| 10 | 300 | 0.966 | 0.003 | 0.000 | 0.000 |
+| 9 | 150 | 0.983 | 0.071 | 0.000 | 0.000 |
+| 5 | 150 | 0.984 | 0.027 | 0.001 | 0.000 |
+| 6 | 150 | 0.987 | 0.213 | 0.007 | 0.009 |
+| 1 | 300 | 0.988 | 0.038 | 0.001 | 0.000 |
+| 8 | 200 | 0.988 | 0.010 | 0.000 | 0.000 |
+| 4 | 200 | 0.989 | 0.010 | 0.000 | 0.000 |
+| 2 | 300 | 0.990 | 0.001 | 0.000 | 0.000 |
+| 3 | 200 | 0.991 | 0.004 | 0.000 | 0.000 |
+
+The document's CER with `gemma4:12b-it-qat` reading the pages scored below a threshold:
+
+| Threshold | Pages read again | Document CER | Model time on a CPU |
+|---|---|---|---|
+| off | 0 | 0.033 | 0 |
+| **0.95** (default) | 1 | 0.032 | about 2 min |
+| 0.985 | 4 | 0.023 | about 9 min |
+| 0.988 | 6 | 0.006 | about 15 min |
+| 0.99 | 8 | 0.001 | about 20 min |
+| every page | 10 | 0.001 | about 25 min |
+
+- **The model: `gemma4:12b-it-qat`.** It has the lowest CER, it is the fastest of the
+  three, and as the chat model it costs no download. It reads every page below every
+  threshold at least as well as RapidOCR, so by the rule the escalation is on by default
+  (`AGENTS_VISION_MODEL=gemma4:12b-it-qat`). `qwen3-vl:4b-instruct` reads almost as
+  well, and is the choice where the chat model is not a vision model.
+- **`glm-ocr` reads worse than RapidOCR** (0.063 against 0.033), and worse on 8 of 10
+  pages. It is pinned only so the comparison can be run again.
+- **The threshold: 0.95.** On this document RapidOCR's score hardly finds the pages it
+  misread: its worst page by far, page 6 (CER 0.213), scored 0.987, above four
+  cleaner pages. Below 0.95 only page 7 is read again, and the CER barely moves. Most
+  of the gain needs 0.988 or more, which here means reading more than half the pages
+  again, at about 2.5 minutes a page on a CPU, every time a deed is OCR'd. 0.95 keeps
+  the escalation to the pages RapidOCR itself doubts; real scans are expected to score
+  lower than this clean document, so it will read more of their pages.
+  `AGENTS_OCR_ESCALATE_BELOW=0.99` buys the lower CER here where the time is
+  acceptable, on a GPU host for one ([local-inference.md](local-inference.md)).
+- **End to end, with the default.** `make eval-ocr-synthetic` with the escalation on
+  ([evidence](evidence/ocr-synthetic-20261212T210614Z.log)): `asked=1 vision=1
+  refused=0 failed=0`, the document's CER 0.032 (242 edits), the figure above; the deed
+  took 171 s instead of 30 s. The second run read nothing again (`pages_ocr=0`,
+  `asked=0`).
+- **The agreement check** ([corpus.md](corpus.md)) is not part of this measurement,
+  which scores each reading against the transcription, not the two against each other.
+  With both readings of every page within a CER of 0.22 of the transcription, none
+  should come near its limit of 0.5; the escalation's own summary line counts the
+  readings it refused.
+- **What it does not show:** how the models read real ACRIS deeds, whose typewriter
+  text, stamps and handwriting this typed document does not have, or whether a lower
+  score marks a worse page there. Run the same command on transcribed deed pages before
+  changing the threshold for them. A vision model can also produce fluent text that is
+  not on the page; the agreement check and keeping both readings in
+  `corpus_page_readings` are the guard against that, not this measurement.
 
 ## Throughput: bench part 1
 
@@ -439,6 +609,103 @@ reviewer.
 - **To keep reports fast on a CPU, turn the judge off** with `AGENTS_JUDGE_MODEL=` in
   `.env`.
 
+## Shared GPU host, simulated on a CPU
+
+The project had no GPU, so the shared GPU host ([local-inference.md](local-inference.md#a-shared-gpu-host))
+was run with both sides on one machine:
+
+- **The host:** project `property-api-gpuhost` (`deploy/gpu-host/compose.yaml` and
+  `compose.cpu.yaml`), on the CPU, reading the stack's models read-only. Its gateway
+  listened on the Docker bridge address (172.17.0.1) instead of a LAN address. The
+  token was random, for this run only.
+- **The stack:** `compose.remote-ollama.yaml` on top, its `ollama` the proxy.
+
+Run 2026-12-12 ([evidence](evidence/gpu-host-cpu-20261212T235755Z.log)); after it the
+stack went back to its own Ollama, and only the host project's volume was deleted.
+
+| Check | Result |
+|---|---|
+| No token, or a wrong one, on `/api/version` and `/v1/chat/completions` | 401 |
+| The token, `/api/version` | 200 |
+| The token, `/api/pull`, `/api/delete`, `/api/create` | 403 |
+| A client trusting another CA | refused (curl exit 60) |
+| The stack's proxy trusting another CA | 502, `x509: certificate signed by unknown authority` |
+| `python -m agents.preflight` through the proxy | ready, both digests as pinned |
+| `make agents-smoke` (M1) through the proxy | ok in 72 s; the host's Ollama served it and holds both models |
+| `make offline-check` | passed: no guard refusal, the airgap has no route out |
+| The proxy's own route out | reaches 1.1.1.1:443, as documented |
+
+- **A hole this run found and closed.** In the first version of the gateway's Caddyfile
+  the token check came first as written. Caddy, though, runs a site's directives in its
+  own order, where `handle` comes before `respond`. The inference paths, in a `handle`
+  block, were served without the token: `/api/version` answered 200 with none. Only the
+  other paths were refused, 401 instead of 403. The checks now sit in one `route`,
+  which runs as written. A test holds that order, and the table above is the result.
+  The earlier test compared positions in the file's text, so it passed while the hole
+  was open.
+- **A second fix.** With `OLLAMA_REMOTE_CA` naming a file that did not exist, Docker
+  mounted an empty directory in its place and the proxy exited with a TLS error. The
+  overlay now mounts the CA with `create_host_path: false`, so `up` stops and names
+  the missing file.
+- **What it does not show:** a GPU (`gpus: all` never ran), two stacks sharing the host
+  at once, a real LAN between them, or the time a GPU would save. The proxy's route out
+  is the documented risk: the "no route out" claim then rests on the LAN or this
+  machine's firewall.
+
+## The runner's prompt cache
+
+Why gemma4's runner was killed in long runs, and the setting that stops it:
+`LLAMA_ARG_CACHE_RAM=0` on `ollama` ([compose.yaml](../../compose.yaml)) and on the GPU
+host.
+
+### Method
+
+The kernel log of 2026-12-12 holds the four kills of `make eval-hierarchical`. Each time
+the cgroup was the `ollama` container's and the process `llama-server`, Ollama's runner,
+with 15.0 to 15.8 GiB of anonymous memory. Ollama 0.40.21 starts the runner with no
+`--cache-ram`, so llama.cpp's default holds: up to 8192 MiB of past prompts kept in RAM,
+on top of the model.
+
+A throwaway Ollama measured it: the stack's image, environment and 16 GiB cap, the
+stack's models mounted read-only, the embedder loaded first. A script sent distinct
+prompts of synthetic text (about 5,500 tokens of seeded common words; no deed, no row of
+the database) and read after each the runner's anonymous memory (`RssAnon`), which the
+kernel cannot take back, and the cgroup's `oom_kill`. In its second mode it alternates two
+system prompts of about 1,200 words, as the matcher and the drafter alternate, and times
+each call. CPU only, 16 CPUs. The script is not in the repository; its log is
+([evidence](evidence/oom-cache-20261213T185633Z.log)).
+
+### Results
+
+| Model | `LLAMA_ARG_CACHE_RAM` | Runner after the first prompt | After the last | Prompts |
+|---|---|---|---|---|
+| gemma4:12b-it-qat | unset (8192 MiB) | 8.64 GiB | 13.76 GiB, 1.03 GiB more each prompt | 6 |
+| gemma4:12b-it-qat | 2048 | 8.64 GiB | 9.68 GiB from the second on | 5 |
+| qwen3:14b-q4_K_M (the judge) | 2048 | 11.49 GiB | 13.18 GiB from the third on | 5 |
+| qwen3:14b-q4_K_M | 0 | 11.49 GiB | 11.49 GiB | 3 |
+| gemma4:12b-it-qat, timed | 0 | 8.45 GiB | 8.45 GiB | 6 |
+
+The embedder's runner holds 2.40 GiB while it is loaded. No run was killed: in the
+unset run the embedder had been unloaded (its 30 minutes of keep-alive) by the fourth
+prompt. With it loaded, the sixth prompt's 13.76 GiB makes 16.16 GiB, over the cap.
+
+- **The cause** is the cache: without the setting the runner grows by each new long
+  prompt, up to 8 GiB more, and the cap is 16 GiB. The measured run stopped at six
+  prompts, before a kill; the kills of 2026-12-12 are at the size this growth reaches.
+- **2048 MiB is not enough for the judge.** qwen3:14b's runner and the embedder hold
+  15.58 GiB, 0.4 GiB under the cap; the plan asked for 1.5 GiB. 1024 MiB was not
+  measured: by the size of one entry (0.84 GiB) it makes about 14.7 GiB, still under that
+  margin.
+- **0 is chosen.** The runner keeps its size: gemma4 8.45 GiB and qwen3:14b 11.49 GiB,
+  13.9 GiB with the embedder, 2.1 GiB under the cap. `memory.peak` reached 16.00 GiB in
+  that run: the page cache of the model files, which the kernel takes back; `oom_kill`
+  stayed 0.
+- **The cost.** Alternating two prompts, calls 3 to 6 took 97 to 99 s with 2048 MiB and
+  137 to 138 s with 0: the cache let each call skip its system prompt. In a report the
+  matcher and the drafter alternate for each searched violation. A report's time with
+  the cache off is not measured: no new report for the demo building can be generated
+  while report 22 awaits review.
+
 ## Memory: peak per service
 
 The peak memory of each Track 6 service inside its container, against its `mem_limit`
@@ -459,8 +726,9 @@ also gives `anon`, the memory that cannot be taken back.
 | `corpus-load` | the first load | not measured in the container | | 6 GB |
 | `ollama-pull`, `agents-setup` | the first `up` | not measured | | 1 GB |
 
-- gemma4's runner needs about 13 GB, so the 16 GB cap leaves about 3 GB. With 12 GB it
-  was killed (see the matcher results).
+- The 12.9 GiB of `anon` includes the runner's prompt cache, since turned off: alone,
+  gemma4's runner holds 8.5 GiB ([the runner's prompt cache](#the-runners-prompt-cache)).
+  With 12 GB it was killed (see the matcher results).
 - The corpus load's peak is the one measured outside the container: Docling at about
   3.7 GiB on Title 28 Chapter 1 ([corpus.md](corpus.md)). The corpus is loaded already,
   so a container measurement would need a fresh load; the fresh-clone test runs one.

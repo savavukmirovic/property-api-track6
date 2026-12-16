@@ -17,13 +17,14 @@ as the matcher and the drafter: thinking off, a seed, structured output, at most
 ``MAX_ATTEMPTS`` attempts, every attempt in the run's trace (step ``judge``).
 """
 
+import time
 from typing import Final
 
 from crewai import CrewOutput, Task
 
 from agents import checks
 from agents.crews.drafter import WINDOW_CHARS
-from agents.crews.guardrails import Ask, Record, attempt_seed, guarded
+from agents.crews.guardrails import Ask, Clock, Record, attempt_seed, guarded
 from agents.crews.matcher import violation_text
 from agents.llm import chat_model, kickoff, local_agent, local_crew
 from agents.models import Criterion, Finding, JudgeAnswer, Violation
@@ -81,6 +82,7 @@ def judge(
     model: str,
     record: Record,
     deadline: float | None = None,
+    clock: Clock = time.monotonic,
 ) -> tuple[Criterion, ...] | None:
     """The criteria ``finding`` fails in the judge's view (empty: none), or None once every
     attempt is refused or ``deadline`` passes. A failed call raises ``ModelCallError``."""
@@ -118,4 +120,5 @@ def judge(
         check=check,
         record=record,
         deadline=deadline,
+        clock=clock,
     )

@@ -324,6 +324,19 @@ def test_past_the_reports_budget_a_violation_is_left_out(
     assert outcomes(connection, report_id)["dob_now:2002"] == ("not_analysed", "budget", None)
 
 
+def test_the_guardrail_reads_its_deadline_on_the_flows_clock(
+    loader_engine: Engine, connection: Connection, settings: WorkerSettings, fake: FakeOllama
+) -> None:
+    answers(fake, DRAFT_2005, MATCH_301, DRAFT_301)
+
+    # A clock far behind time.monotonic(): every deadline the flow sets on it lies in
+    # time.monotonic()'s past, so reading one on the wrong clock leaves both out.
+    report_id, _ = report(loader_engine, connection, settings, clock=lambda: -1e9)
+
+    assert outcomes(connection, report_id)["hpd:1001"] == ("finding", None, None)
+    assert outcomes(connection, report_id)["dob_now:2002"] == ("finding", None, None)
+
+
 def test_a_failed_model_call_fails_the_run(
     loader_engine: Engine, connection: Connection, settings: WorkerSettings, fake: FakeOllama
 ) -> None:
